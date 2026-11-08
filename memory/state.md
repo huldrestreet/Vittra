@@ -29,3 +29,6 @@
   * ✅ `Arm 2 (B2_recomb4 — 4 parents / 512 units)`: Complete (**`0.8562` Part 1 / `0.8373` Part 2 comp11**, best on **`sv-matte 0.3100`**, **`en-matte 0.2740`**, and **`sv-en-par 0.7820`**, `1.325%` adult compute share, **`+0.0274` mean gate `+78%`**).
   * 🔄 `Arm 3 (C1_orth_high085)`: Running Part 1 (`0.9109` mean in Blocks 3–5, #1 ahead of `Arm 2` `0.9211`!).
   * ⏳ `Arm 4..6`: Queued (automated completion + `final_exam_eval_birth.py` Monday ~05:00 CET).
+- **Next Step Immediately After `Birth-Bench` (Step 2b — Pre-R3 Bit-Exact Equivalence & Speed Test, ~10 min):**
+  * Verify the three bit-identical memory/sync optimizations discovered during the R4 audit (**Fix A1**: eliminate ~21 redundant GPU→CPU `active` syncs per step in `recur.py:278–286` & `pool.py:374–380`; **Fix A2**: eliminate temporary VRAM tensor allocation in `paged.py:1103` `_own_moments` via direct `copy_(..., non_blocking=True)`; **Fix A3**: `grad is None` guard in `GradSNR.observe`).
+  * **Protocol:** (Part A, 2 min) 20 steps at fixed `seed=42` before vs. after requiring **`max_abs_diff == 0.0` (`torch.equal`)** on losses, weights, and gradients; (Part B, 5 min) 200-step throughput & VRAM benchmark before folding into the Round 3 launch fork (`Fork v1.5`).
