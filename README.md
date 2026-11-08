@@ -107,12 +107,23 @@ Following the clean conventions of `volotat/mini-AGI`, our complete engineering 
 - **[`memory/corpus_and_packing.md`](memory/corpus_and_packing.md)** — Prefix-sum shard packing (`pack_stream_v2.py` & `pack_chatt_v6.py`), ordered per-shard packing hashes, question-header shingle deduplication (`RG-02`), and Three-Eye corpus verification (`Linnea + Saga + Mimir`).
 - **[`memory/pre_round_prune.md`](memory/pre_round_prune.md)**
 - **[`memory/expert_biography.md`](memory/expert_biography.md)** — Genealogy of the 4 expert generations (`Gen 1–4`) and individual biographies of notable experts (`uid 42`, `uid 45`, `uid 611`, `uid 641`, `uid 724`, `uid 772`, `uid 777`).
-- **[`memory/voice_through_rounds.md`](memory/voice_through_rounds.md)** — Her voice through the ages: unaltered Swedish & English generation excerpts from `step 399k` (`166` experts) to `step 1,883k` (`496/496` adults, `19.8%` repetition). — How we evaluated and proved surgical `Pre-R3 Prune` (`496 → 481`): 15× accelerated 88-block Per-Lane Slot-Exclusion (`rank_experts_r3.py`), 8-arm `Prune-Bench`, counterfactual `Arm 4 noswap`, and discovery of R1 math brake `uid 45` (`-0.0259 nats`). — Developmental rounds (`Runda 1–8`), the 6-phase intra-round lifecycle, and bilingual Swedish/English pedagogy.
+- **[`memory/voice_through_rounds.md`](memory/voice_through_rounds.md)** — Her voice through the ages: unaltered Swedish & English generation excerpts from `step 399k` (`166` experts) to `step 1,883k` (`496/496` adults, `19.8%` repetition).
+- **[`memory/pre_round_prune.md`](memory/pre_round_prune.md)** — How we evaluated and proved surgical `Pre-R3 Prune` (`496 → 481`): 15× accelerated 88-block Per-Lane Slot-Exclusion (`rank_experts_r3.py`), 8-arm `Prune-Bench`, counterfactual `Arm 4 noswap`, and discovery of R1 math brake `uid 45` (`-0.0259 nats`).
+- **[`memory/philosophy_and_rounds.md`](memory/philosophy_and_rounds.md)** — Developmental rounds (`Runda 1–8`), the 6-phase intra-round lifecycle, and bilingual Swedish/English pedagogy.
 - **[`memory/experiments.md`](memory/experiments.md)** — Numbered experiments **`H1–H20`** (hardware/kernel baselines `B0–B9b`, Lifecycle Fork `v1.1–v1.4`, `Prune-Bench`, `Pre-R3 Prune`, and Two-Part `Birth-Bench`).
 - **[`memory/decisions.md`](memory/decisions.md)** — Settled architectural, lifecycle, and measurement decisions.
 - **[`memory/conventions.md`](memory/conventions.md)** — Measurement discipline, shard-packing invariants, three-eye corpus hygiene, and public safety rules.
 - **[`memory/history.md`](memory/history.md)** — Chronological log of the run and discoveries.
 - **[`memory/state.md`](memory/state.md)** — Current live state of Round 2 (`Woody`) and Round 3 preparation (`Labb`).
+
+### 🔭 Runda 4 Research Radar (13 Reference Repositories Audited)
+- **[`memory/r4_radar_01_open_fable.md`](memory/r4_radar_01_open_fable.md)** — **`OpenFable`** (`CoherenceProbe` per-loop logit-lens, loop-indexed `LoRA(r=8)`, and `FableForge`).
+- **[`memory/r4_radar_02_titans_and_ttt.md`](memory/r4_radar_02_titans_and_ttt.md)** — **`Titans` & `TTT-LM`** (Surprise-gated Neural Long-Term Memory with Newton-Schulz/`Muon` on surprise momentum `S_t`, and Value Residuals).
+- **[`memory/r4_radar_03_dynmoe.md`](memory/r4_radar_03_dynmoe.md)** — **`DynMoE` (ICLR 2025)** (`Top-Any` adaptive per-token routing and **Orphan-Token Compass** for pointing newborn experts at unclaimed tokens).
+- **[`memory/r4_radar_04_moeut.md`](memory/r4_radar_04_moeut.md)** — **`MoEUT` (NeurIPS 2024)** (`Peri-LN`, cross-depth `note_balance()` over all 24 loops, and per-head attention output gating).
+- **[`memory/r4_radar_05_huginn_and_latent_steering.md`](memory/r4_radar_05_huginn_and_latent_steering.md)** — **`Huginn-3.5B`, `recpre-adapt` & `Latent Steering`** (`SandwichBlock`, proof of why `halt_freeze` must stay active during training, linear reasoning steering vectors `u_t`, plus elimination of 12 GPU→CPU syncs/step in `minagi/recur.py:284`).
+- **[`memory/r4_radar_06_forgetting_replications.md`](memory/r4_radar_06_forgetting_replications.md)** — **Independent `mini-AGI` Replications (`dreddnafious` & `Fodev JEO`)** (The Quadratic Trunk-Displacement Law $\Delta L \propto (\text{LR}_{\text{trunk}} \times N_{\text{steps}})^{2.1}$, `Trunk Anchor Regularization`, and fail-closed `serve.py` safety gates).
+- **[`memory/r4_radar_07_ktransformers_and_offloading.md`](memory/r4_radar_07_ktransformers_and_offloading.md)** — **`KTransformers` (SOSP 2025 + `KT-FT` 2026) & `Mixtral-Offloading`** (Pinned-RAM `non_blocking` slot transfers in `minagi/paged.py` and CPU/GPU AVX-512 co-computation on `Woody`'s Ryzen 9 9900X).
 
 ---
 
