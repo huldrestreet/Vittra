@@ -64,3 +64,21 @@ We locked the **15 verified `Pre-R3 Prune` experts** (`496 → 481` in `base_wei
 - **Verified Step-0 Result on Full 360-Block Round 3 Held-Out (`spread`):**
   * `base_weights_496` (before `Pre-R3 Prune`): **`1.1889 nats`**
   * `base_weights_481` (after removing the 15 experts): **`1.1817 nats` (`-0.0072 nats` immediate gain at step 0, plus `-15 × 18.9 MB = -283 MB` RAM/disk freed!)**
+
+---
+
+### Stage 5: Post-Maturation Forensics (`step 1,431,841 → 1,961,489`, `+1.085B` Chars) & Final `step 1,961,489` Re-Verification (2026-11-08)
+
+While `Prune-Bench` and `Birth-Bench` ran from the frozen `step 1,431,841` snapshot, `Woody` completed `11` remaining Consolidation swaps (`pruning [34, 111, 443, 499, 512, 526, 552, 638, 655, 658, 659]` and birthing `uid 767..777`) and `452,023` steps of pure Maturation (`growth.k: 0`) to reach the final sealed Round 2 checkpoint at **`step 1,961,489` (`0.6935 nats`)**.
+
+Comparing every expert across those **`+529,648` steps (`+1,084.7M` characters)** revealed two critical insights:
+1. **3 of the 15 `step 1,431k` candidates blossomed into major stars during the Maturation Phase (and MUST be saved at `step 1,961,489`):**
+   - **`uid 632` (`born 1,106,163`):** `recent` jumped `1.34% → 9.06%` (`+7.72%`), `gate` climbed `+0.0596 → +0.1509`, with `+20,880` new admits and **`+477.6M` tokens** processed!
+   - **`uid 592` (`born 1,016,016`):** `recent` jumped `0.34% → 6.02%` (`+5.69%`), `gate` quadrupled `+0.0436 → +0.1821`, with `+16,616` new admits and **`+592.9M` tokens** processed!
+   - **`uid 167` (`born 100,631`):** `recent` jumped `3.43% → 8.47%` (`+5.03%`), with `+18,474` new admits and **`+279.8M` tokens** processed!
+2. **Meanwhile, the true brakes confirmed their collapse (`uid 45` `25.36% → 0.06%`, `uid 48` `1.24% → 0.09%` with pool-lowest `1,274` admits), and 14 new bottom/negative-gate candidates emerged at `step 1,961,489`:**
+   - **`uid 64` (`born 0`):** Dropped to pool-lowest `recent = 0.025%` and the **only negative gate in the entire 496-expert pool (`gate = -0.0287`)**!
+   - **Lowest token/admission experts over the last `530k` steps:** `uid 641` (`5.0M` tokens), `uid 523` (`8.1M`), `uid 605` (`8.7M`, `1,823` admits), `uid 624` (`9.4M`), `uid 665` (`9.8M`), `uid 633` (`10.5M`, `1,629` admits), `uid 579` (`10.7M`, `rec 0.132%`), `uid 108` (`13.2M`, `rec 0.184%`), `uid 554` (`13.9M`, `rec 0.056%`), `uid 674` (`15.3M`, `rec 0.141%`), `uid 521` (`21.1M`, `rec 0.035%`), `uid 679` (`21.5M`, `1,652` admits, `rec 0.104%`), `uid 728` (`rec 0.034%`), and `uid 768` (`rec 0.181%`).
+3. **Protocol Before Round 3 Production Launch on `Woody` (Step 2d):**
+   - Keep `base_weights_481` (`step 1,431,841`) fixed for all `Birth-Bench` and `Steg 2c` benchmark arms so every arm shares an identical baseline.
+   - Before cutting over `Woody`'s sealed `step 1,961,489` checkpoint to Round 3, run `rank_experts_r3.py` + `ablate_sets.py` directly on `step 1,961,489` (~12–15 min on `Woody`) to spare `uid 632, 592, 167` and lock the updated `step 1,961,489` `Pre-R3 Prune` set!
