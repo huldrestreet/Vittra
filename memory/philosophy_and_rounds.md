@@ -45,3 +45,24 @@ Within each developmental round, we do not simply leave `AutoGrow` on a static s
 In monolithic training (where the same static dataset is read from step 0 to the end), the first 32–64 experts claim the entire router geometry early on. When new experts are added millions of steps later, **no new domains are arriving in the data stream** — so newborns have no unclaimed territory to colonize and either starve (`0/22` in upstream `E52`) or duplicate existing elders (`31` originals carrying `54%` of traffic).
 
 By coupling **Developmental Rounds (new lanes in every round)** with our **Two-Speed 6-Phase Lifecycle (`0.85` frontier exploration in Phases 1–2 → `0.30–0.45` niche refinement and succession in Phases 4–5)**, every future round (`Runda 3 → Runda 8`) has a built-in, repeatable structural mechanism to absorb any new capability we introduce without disturbing the foundation of earlier rounds.
+
+---
+
+## 4. Tom's 3-Cohort Observability Lens ("Årsrings-Analysen") & The Compounding Two-Stage Rocket
+
+Training in developmental rounds also gives us a **scientific observability** that flat, monolithic one-pass training can never provide. Because each round introduces distinct lanes at a known point in the model's life, our 11 competence lanes in `runda3_cl_val` naturally separate into **three historical age cohorts ("årsringar")**:
+
+1. **Cohort 1 — The Oldest Foundation (`Runda 1` Heritage, 4 lanes: `en-chatt`, `en-reasoning`, `en-stories`, `en-wiki`):**
+   - *Measures retention & continued maturation of the oldest memories.* Across all arms (`Del 1 → Del 2 → Final Exam`), Cohort 1 continues to improve (`1.014 → 1.007 → 1.004 nats`), proving **zero catastrophic forgetting** of Round 1 knowledge while new experts are born.
+2. **Cohort 2 — The Previous Round's Expansion (`Runda 2` Heritage, 3 lanes: `sv-wiki`, `sv-web`, `en-edu`):**
+   - *Measures whether the Swedish language explosion from Round 2 continues to deepen.* Both `Arm 1 (B1)` (`0.9596`) and `Arm 4 (C2: orth=0.30)` (`0.9457` Del 2 / `0.9620` Final Exam) actively improve Round 2 Swedish beyond the baseline.
+3. **Cohort 3 — Brand-New Frontier Lanes (`Runda 3` Pioneers, 4 lanes: `sv-matte`, `en-matte` + `sv-chatt`, `sv-en-par`):**
+   - *Measures pure frontier exploration vs. long-term niche consolidation on unseen capabilities.*
+   - In **Part 1 (Birth Phase)**, high angle **`Arm 3 (orth = 0.85)` wins Cohort 3 outright (`0.5750`**, `Matte = 0.2975`, `SvDlg = 0.8525`), whereas low angle `Arm 4 (orth = 0.30)` lags behind (`0.5883`, `Matte = 0.3220`) because existing Round 2 parents do not yet point into Round 3 math.
+   - In **Part 2 & the Disjoint Final Exam (Adult Maturation)**, low angle **`Arm 4 (orth = 0.30)` (`0.5775` / `0.5777`)** and 4-parent **`Arm 2 (B2)` (`0.5775` / `Matte = 0.2920`)** surge to `#1`, while **`mv1 (B1 + C1)` hits `0.5695` (`Matte = 0.2920`, `SvDlg = 0.8470`)** during Part 2!
+
+### Why Phase 3 Maturation Turns Phase 1–2 Pioneers into Phase 4–5 Parents on the New Lanes
+This 3-cohort proof explains why the **sequence** of our 6 phases creates a compounding two-stage rocket inside every round:
+- In **Phases 1–2 (`orth = 0.85` + `B1` + `B2`)**, Wave 1 pioneers shoot out from Round 2 parents to claim the brand-new **Cohort 3** niches (`sv-matte`, `en-matte`, `sv-chatt`).
+- In **Phase 3 (Maturation Phase 1, `growth.k: 0`)**, those Wave 1 pioneers finish their `150M`-character youth window and mature into high-gate adult masters *inside* the new Cohort 3 niches.
+- Consequently, when **Phases 4–5 (`orth = 0.30` + `4` co-trained parents `B2` + `B1`)** begin after Phase 3, the matured Wave 1 pioneers are now **eligible adult parents**! Wave 2 specialists with low angle (`orth = 0.30`) therefore spawn *both* alongside older Cohort 1/2 elders *and* directly alongside the newly matured Cohort 3 pioneers — reinforcing and deepening the rapid frontier gains from Phases 1–2!
