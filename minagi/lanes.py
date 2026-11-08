@@ -74,11 +74,13 @@ def feeds(lanes, subjects):
 
 class LaneSchedule:
     TAU = 0.15          # how far back the slopes look, in log characters
-    MIN_EFF = 30.0      # weight of checks before a subject's fit is used
+    MIN_EFF = 8.0       # Husets Fork v1.5: activate auto-steering after ~8 effective checks (~50M chars in Phase 1)
+    ROUND_OFFSET = 2e8  # 200M char offset in log-decay so early Phase 1 checks do not decay before MIN_EFF is reached
     FLOOR = 0.25        # no subject below a quarter of an even share
     CEIL = 3.0          # nor above three times one
     STEP = 0.05         # most a share moves at one check, in log terms
     R_STAR = 15.4       # how fast re-reading loses value (Muennighoff et al.)
+    FREE_EPOCHS = 3.0   # Husets Fork v1.5: full exploration for the first 3 passes of a lane
 
     def __init__(self, lanes, sizes, subjects=(), mode="auto", weights=None):
         if mode not in MODES:
@@ -106,10 +108,12 @@ class LaneSchedule:
         read, and every older reading weighs a little less."""
         if self.mode != "auto":
             return
-        decay = (1.0 if self.last is None or self.last <= 0 or total <= 0
-                 else math.exp(-max(0.0, math.log(total / self.last))
+        round_tot = sum(self.read.values())
+        eff_tot = (round_tot if round_tot > 0 else float(total)) + self.ROUND_OFFSET
+        decay = (1.0 if self.last is None or self.last <= 0 or eff_tot <= 0
+                 else math.exp(-max(0.0, math.log(eff_tot / self.last))
                                / self.TAU))
-        self.last = total
+        self.last = eff_tot
         for f in self.fits.values():
             for i in range(5):
                 f[i] *= decay
@@ -151,14 +155,24 @@ class LaneSchedule:
         got = [g for g in got if g is not None]
         if not got or self.read[lane] <= 0:
             return None
-        return sum(abs(al) * L for al, L in got) / self.read[lane]
+        size = self.sizes.get(lane, 0.0)
+        epochs = (self.read[lane] / size) if size > 0 else 0.0
+        # Husets Fork v1.5: allow full exploration during the first FREE_EPOCHS
+        # passes; once a lane has been read >= 2.0 full passes, do not reward a
+        # rising held-out loss (al < 0 = overfitting on a small lane), and
+        # multiply by reread(lane) so small lanes taper smoothly after Phase 1-2.
+        terms = []
+        for al, L in got:
+            slope = max(0.0, al) if epochs >= 2.0 else abs(al)
+            terms.append(slope * L)
+        return (sum(terms) / self.read[lane]) * self.reread(lane)
 
     def reread(self, lane):
         """What reading this lane again is worth against new text."""
         size = self.sizes.get(lane, 0.0)
         if size <= 0:
             return 1.0
-        return math.exp(-max(0.0, self.read[lane] / size - 1.0) / self.R_STAR)
+        return math.exp(-max(0.0, self.read[lane] / size - self.FREE_EPOCHS) / self.R_STAR)
 
     def targets(self):
         """The shares the evidence asks for, inside the limits."""
@@ -291,9 +305,18 @@ class LaneSchedule:
         counted visits too, and start again from zero."""
         s = cls(lanes, sizes, subjects, mode, weights)
         n = max(len(s.names), 1)
+        saved_read = (d or {}).get("read", {}) if isinstance(d, dict) else {}
+        has_overlap = any(k in saved_read for k in s.names)
         for k in s.names:
-            s.read[k] = total / n
-        if not d or d.get("mode") != mode or mode == "fixed":
+            # Husets Fork v1.5: if transitioning to a new round (or adding a new
+            # lane k not in saved_read when saved_read exists), start the new
+            # lane at 0.0 characters read rather than attributing the previous
+            # round's billions of characters to a brand-new lane.
+            if d is None:
+                s.read[k] = total / n
+            else:
+                s.read[k] = float(saved_read.get(k, 0.0))
+        if not d or d.get("mode") != mode or mode == "fixed" or not has_overlap:
             return s
         old = {k: float(v) for k, v in d.get("shares", {}).items()
                if k in s.names}
