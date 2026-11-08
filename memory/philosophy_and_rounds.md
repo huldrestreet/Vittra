@@ -25,15 +25,23 @@ Within each developmental round, we do not simply leave `AutoGrow` on a static s
 
 1. **Step 0 — Surgical `Pre-Round Prune` (`496 → 481` at Round 3 entry):**
    - Before birthing new pioneers for a new round, we cross-reference multi-arm runs and Per-Lane Slot-Exclusion to remove old experts that act as active brakes on the new round's domains (such as R1 relic `uid 45`, `-0.0259 nats` on `en-matte-r3`) or collapse to `0.00%` deadweight across all arms.
-2. **Phase 1 — Pioneer Growth (`~60%` of the round's new experts):**
-   - New experts are birthed with **high exploratory niche angle** (`birth_orth_weight: 0.60–0.85`), 4-parent co-adapted unit recombination (`birth_recombine: 4`), and energy rescaling (`birth_energy_rescale: 1`) so they rapidly colonize the new domains introduced in the round. Zero pruning during Phase 1.
-3. **Analysis 1 + Phase 2 — Consolidation 1 (`+1 / -1` swaps at the mid-round ceiling):**
-   - Live evaluation (`Arm 2 live` policy: ablate among the 8 coldest adult experts in the current round, never touching experts within their `150M`-character youth protection window) replaces only verified deadweight/brakes with fresh pioneers.
+2. **Phase 1 — Pioneer Growth (`~60%` of the round's new experts) with HIGH Orthogonal Angle (`birth_orth_weight = 0.85`):**
+   - New experts are birthed with a **high orthogonal pioneer angle (`0.85`, proven in `Birth-Bench Arm 3`)**, 4-parent co-adapted unit recombination (`birth_recombine: 4`), and energy rescaling (`birth_energy_rescale: 1`). Because a new round introduces brand-new lanes where no existing elder has its router row pointed, the high `0.85` angle propels pioneers out of the existing parent cluster (`sibling cosine = 0.3363`) straight into the unclaimed frontier (`sv-matte 0.3130` at `0.85` vs `0.3540` at `0.30`). Zero pruning during Phase 1.
+3. **Analysis 1 + Phase 2 — Consolidation 1 (`+1 / -1` swaps at the mid-round ceiling, HIGH Orthogonal Angle `0.85`):**
+   - Live evaluation (`Arm 2 live` policy: ablate among the 8 coldest adult experts in the current round, never touching experts within their `150M`-character youth protection window) recycles both any Phase 1 pioneer that shot into an empty direction (`0.00%` post-trial `recent`) and remaining old deadweight, birthing replacements at `orth = 0.85` to complete the frontier colonization.
 4. **Phase 3 — Maturation Phase 1 (`growth.k: 0`, zero births / zero prunes):**
    - The pool is frozen so every Wave 1 pioneer finishes its trial window and matures undisturbed without newborn routing turbulence.
 5. **Phase 3b — Mid-Round Benchmark & `Pre-Phase 4` Analysis:**
    - Using the real matured Phase 3 checkpoint, we run an isolated analysis on the lab rig to evaluate a surgical `Pre-Phase 4 Prune` and test combined `Prune + Birth` arms on authentic mid-round weights.
-6. **Analysis 2 + Phase 4 — Directed Growth 2 (final `~40%` of the round's new experts):**
-   - Having measured which experts became true domain masters in Phases 1–3, Wave 2 children are birthed through **experience-weighted parent selection** (`r3_experienced`: `usage_share * sqrt(|gate|)`) to deepen and bridge the strongest specialists.
-7. **Phase 5 & Phase 6 — Consolidation 2 + Final Maturation (`growth.k: 0`):**
-   - Every expert in the expanded pool matures to 100% adulthood before the round is sealed and archived.
+6. **Analysis 2 + Phase 4 — Directed Growth 2 (final `~40%` of the round's new experts) with LOWER Orthogonal Angle (`birth_orth_weight = 0.30–0.45`):**
+   - By the end of Phase 3, the new round's niches are already staked out and our Per-Lane Analysis knows which exact adult experts are the masters of the new lanes. Wave 2 children are therefore birthed at a **lower orthogonal angle (`0.30–0.45`, proven in `Birth-Bench Arm 4`)** from the strongest domain masters, spawning *inside* those proven niches so their inherited FFN weights match the routed tokens from step 0 — refining, subdividing, and offloading their parents' expertise.
+7. **Phase 5 & Phase 6 — Consolidation 2 (`orth = 0.30–0.45`) + Final Maturation (`growth.k: 0`):**
+   - Phase 5 (`+1 / -1` at `orth = 0.30–0.45`) allows sharper second-wave specialists to succeed aging elders inside established niches, and Phase 6 (`k: 0`) matures all experts to `100%` adulthood before the round is sealed and the next round's lanes arrive.
+
+---
+
+## 3. Why Rounds + Two-Speed Niche Geometry Beats Monolithic Training
+
+In monolithic training (where the same static dataset is read from step 0 to the end), the first 32–64 experts claim the entire router geometry early on. When new experts are added millions of steps later, **no new domains are arriving in the data stream** — so newborns have no unclaimed territory to colonize and either starve (`0/22` in upstream `E52`) or duplicate existing elders (`31` originals carrying `54%` of traffic).
+
+By coupling **Developmental Rounds (new lanes in every round)** with our **Two-Speed 6-Phase Lifecycle (`0.85` frontier exploration in Phases 1–2 → `0.30–0.45` niche refinement and succession in Phases 4–5)**, every future round (`Runda 3 → Runda 8`) has a built-in, repeatable structural mechanism to absorb any new capability we introduce without disturbing the foundation of earlier rounds.
