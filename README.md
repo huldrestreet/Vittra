@@ -47,19 +47,19 @@ This model does not grow in a sterile lab. She grows inside **Huset** (*The Hous
 
 ![Round 2 Complete Analysis & Catch-Up Curve](assets/runda2_helhetsanalys.png)
 
-### Key Milestones in Round 2 (`step 349,739 → 1,947,061+` | `115.87%` of Round 2 = `3,987.6M` chars | `4.69B` total chars — `+131.5M` ahead of upstream!)
+### Key Milestones in Round 2 — OFFICIALLY COMPLETED & SEALED (`step 349,739 → 1,961,489` | `116.73%` of Round 2 = `4,017.1M` chars | `4.72B` total chars — `+161M` ahead of upstream!)
 - **🏆 All-Time Record Held-Out Loss (`22` blocks `< 0.7000`):**
-  * **Total Held-Out (5 domains):** **`0.6935 nats`** (`step 1,944,011`), **`0.6945 nats`** (`step 1,843,545`), and **`0.6946 nats`** (`step 1,937,927`)
+  * **Total Held-Out (5 domains):** **`0.6935 nats`** (`step 1,944,011`, `1.0005 bits/char`, perplexity `2.00`), **`0.6945 nats`** (`step 1,843,545`), and **`0.6946 nats`** (`step 1,937,927`)
   * **4 Real Unmemorized Domains (`sv-wiki`, `sv-grund-wiki`, `eng-edu`, `sv-grund-web`):** **`0.8642 nats`** (`step 1,944,011`) and **`0.8655 nats`** (`step 1,937,927`)
     - `sv-wiki`: **`0.768 nats`** (record at `step 1,944,011` — first time `< 0.77`!)
     - `sv-grund-wiki`: **`0.834 nats`** (record at `step 1,913,955`!)
     - `eng-edu`: **`0.844 nats`** (record at `step 1,937,927`!)
     - `sv-grund-web`: **`0.990 nats`** (record at `step 1,904,807`!)
-  * **Greedy 8-gram Repetition (`[adapted]`):** Down to **`19.8%`** best (`step 1,883,333`), **`25.0%`** at the `0.6935` record block (`step 1,944,011`), and **`29.9%` rolling 25-block mean**!
-- **🌱 Expert Pool Vitality (`496 / 496` Adult Experts, `0` Cold `< 0.1%`):**
-  * **100% (`496 / 496`)** of experts have graduated nearly `3×` past the `150M`-character (`141,907`-step) youth protection window (`youngest uid 777` has age `417,375` steps = `2.94 × survival`).
-  * **`463 / 496` (`93.3%`)** have active card-admission frequency `recent >= 0.5%` (`434 / 496 = 87.5%` have `recent >= 1.0%`, and `0 / 496` are below `0.10%`!).
-  * Across all **4 expert generations** (Gen 1 Originals `born=0`, Gen 2 Early R2, Gen 3 Fork v1.2/v1.4 Growth `255→496`, and Gen 4 Consolidation Replacements `uid 759..777` where youngest `uid 777` has climbed to **`11.68%` recent / `+0.0983` gate** and `uid 772` to **`9.62%` recent / `+0.1252` gate**), **`99.5%–100%` are active**!
+  * **Greedy 8-gram Repetition (`[adapted]`):** Down to **`13.5–19.8%`** best, **`23.8%`** at the final sealed checkpoint (`step 1,961,489`), and **`29.9%` mean across all 150 Maturation blocks**!
+- **🌱 Expert Pool Vitality at Sealed Final Checkpoint (`step 1,961,489` — `496 / 496` Adult Experts):**
+  * **100% (`496 / 496`)** of experts have graduated `>3.2×` past the `150M`-character (`141,907`-step) youth protection window (`youngest uid 777` has age `458,777` steps = `3.23 × survival`).
+  * **`490 / 496` (`98.8%`)** have `recent >= 0.1%` (`456 / 496 = 91.9%` have `recent >= 0.5%`), and the two identified Round 1 math brakes **`uid 45` (`0.06%` recent)** and **`uid 48` (`0.09%` recent)** organically phased themselves out below `0.10%` by the final step!
+  * Across all **4 expert generations** (Gen 1 Originals `born=0`, Gen 2 Early R2, Gen 3 Fork v1.2/v1.4 Growth `255→496`, and Gen 4 Consolidation Replacements `uid 759..777` where `uid 772` reached **`gate +0.1458` / `498.8M` uses** and youngest `uid 777` reached **`gate +0.1207` / `474.1M` uses**), **`97.8%–100%` are active**!
 
 ![Husets Fork v1.4 Evolution — 6-Panel Telemetry](assets/fork_v14_evolution.png)
 
