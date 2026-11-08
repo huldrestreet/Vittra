@@ -1,0 +1,153 @@
+[
+  {
+    "arm": "arm0_recent",
+    "status": "ok",
+    "swaps": 12,
+    "rows": [
+      {
+        "step": 1432500,
+        "dropped": [
+          34
+        ],
+        "n_pool": 496,
+        "eff_survival_steps": 141906,
+        "per_step_texts": 1.051,
+        "window_texts": 149150.7,
+        "stale_qualified_in_pool": 0,
+        "fallback_used": true
+      },
+      {
+        "step": 1434000,
+        "dropped": [
+          353
+        ],
+        "n_pool": 496,
+        "eff_survival_steps": 141906,
+        "per_step_texts": 1.0512,
+        "window_texts": 149165.7,
+        "stale_qualified_in_pool": 0,
+        "fallback_used": true
+      },
+      {
+        "step": 1435500,
+        "dropped": [
+          630
+        ],
+        "n_pool": 496,
+        "eff_survival_steps": 141906,
+        "per_step_texts": 1.0513,
+        "window_texts": 149180.6,
+        "stale_qualified_in_pool": 0,
+        "fallback_used": true
+      },
+      {
+        "step": 1437000,
+        "dropped": [
+          605
+        ],
+        "n_pool": 496,
+        "eff_survival_steps": 141906,
+        "per_step_texts": 1.0513,
+        "window_texts": 149184.3,
+        "stale_qualified_in_pool": 0,
+        "fallback_used": true
+      },
+      {
+        "step": 1438500,
+        "dropped": [
+          638
+        ],
+        "n_pool": 496,
+        "eff_survival_steps": 141906,
+        "per_step_texts": 1.0514,
+        "window_texts": 149199.2,
+        "stale_qualified_in_pool": 0,
+        "fallback_used": true
+      },
+      {
+        "step": 1440000,
+        "dropped": [
+          576
+        ],
+        "n_pool": 496,
+        "eff_survival_steps": 141906,
+        "per_step_texts": 1.0515,
+        "window_texts": 149214.1,
+        "stale_qualified_in_pool": 0,
+        "fallback_used": true
+      },
+      {
+        "step": 1441500,
+        "dropped": [
+          499
+        ],
+        "n_pool": 496,
+        "eff_survival_steps": 141906,
+        "per_step_texts": 1.0515,
+        "window_texts": 149217.7,
+        "stale_qualified_in_pool": 0,
+        "fallback_used": true
+      },
+      {
+        "step": 1443000,
+        "dropped": [
+          111
+        ],
+        "n_pool": 496,
+        "eff_survival_steps": 141906,
+        "per_step_texts": 1.0516,
+        "window_texts": 149232.5,
+        "stale_qualified_in_pool": 0,
+        "fallback_used": true
+      },
+      {
+        "step": 1444500,
+        "dropped": [
+          626
+        ],
+        "n_pool": 496,
+        "eff_survival_steps": 141906,
+        "per_step_texts": 1.0517,
+        "window_texts": 149247.3,
+        "stale_qualified_in_pool": 0,
+        "fallback_used": true
+      },
+      {
+        "step": 1446000,
+        "dropped": [
+          597
+        ],
+        "n_pool": 496,
+        "eff_survival_steps": 141906,
+        "per_step_texts": 1.0518,
+        "window_texts": 149262.1,
+        "stale_qualified_in_pool": 0,
+        "fallback_used": true
+      },
+      {
+        "step": 1447500,
+        "dropped": [
+          632
+        ],
+        "n_pool": 496,
+        "eff_survival_steps": 141906,
+        "per_step_texts": 1.0519,
+        "window_texts": 149265.6,
+        "stale_qualified_in_pool": 0,
+        "fallback_used": true
+      },
+      {
+        "step": 1449000,
+        "dropped": [
+          46
+        ],
+        "n_pool": 496,
+        "eff_survival_steps": 141906,
+        "per_step_texts": 1.052,
+        "window_texts": 149280.3,
+        "stale_qualified_in_pool": 0,
+        "fallback_used": true
+      }
+    ]
+  }
+]

@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+weights*/
+data/
+runs/*.log
+runs/corpus_index.json
+*.npz
+*.tmp
+.DS_Store

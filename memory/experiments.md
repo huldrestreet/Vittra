@@ -1,0 +1,77 @@
+# 🔬 Experiments Catalog (`H1–H20`)
+
+Every architectural change, hardware optimization, and lifecycle policy in **Husets mini-AGI** is backed by controlled measurements. We number our house experiments **`H1–H20`** to distinguish them clearly from upstream's `E1–E59`.
+
+---
+
+## Part I — Hardware, Kernel & Stream-Sync Baselines (`H1–H6`)
+
+- **H1 (`B0–B4b`, 2026-10-17 → 10-28): SSD Tier Placement, `ram_cache=512` & Haswell FIVR Thermal Isolation.**
+  * Moving `weights/` from SSHD to SATA SSD raised throughput `+62%` (`680 → 1,107 char/s`). Expanding `ram_cache` from `256` to `512` eliminated disk reads during steady state (`RAM hit rate = 1.00`, `1,755 → 2,077 char/s` under `AdamW`). On `i7-4790K`, Override Vcore (`1.140V`) + `42x` all-core multiplier lowered package temperature by `-19 °C` and reduced `forward_moe_route` CPU time from `6.19%` to `4.43%`.
+- **H2 (`B5–B6`, 2026-10-29, `step 899,740`): Switch to `Muon` Optimizer (`MuonAdamW`) in Round 2.**
+  * Switching 2D/3D weight matrices to 5-step Newton-Schulz `Muon` dropped 4-domain real held-out loss by **`-0.0343 nats` over 98M characters (`0.9373 → 0.9030 nats`)** — a `~10×` steeper learning slope per character than the preceding 747M `AdamW` characters (`-0.0267 nats`). However, `Muon` increased GDDR6 memory-bus utilization from `59.5%` to `79.5%` (`P90 91%`).
+- **H3 (`B7a/B7b/B9a/B9b`, 2026-10-29 → 10-30): Multiplicative GPU Core (`+105 MHz`), Power Limit (`187 W`), and GDDR6 (`7,851 MHz`) Tuning under `Muon`.**
+  * On `RTX 3060 12GB`, lifting Power Limit to `187 W` (`B9a`) and GDDR6 clock to `7,851 MHz` (`376.8 GB/s`, `B9b`) cut `backward_cpp_autograd` from `46.31%` to `42.31%` (`-4.00 pp`) and `Muon` Newton-Schulz sync time by `-12%`, restoring `Muon` reading throughput to **`2,057 char/s` median (`2,080 char/s` max, `24.3 char/s` writing)**.
+- **H4 (`Fork v1.3 & v1.4`, 2026-11-03): Eliminating ~45 Hidden Synchronous GPU→CPU Scalar Transfers per Step (`+75%` Reading Speed on `Woody`).**
+  * **Root cause:** Three-layer `py-spy` + ROCm profiling on `Woody` (`Ryzen 9 9900X + AMD RX 9070 16GB`, ROCm 7.2) revealed that `PagedPool._f(self, i)` called `int(self.uid[int(i)])` on a GPU buffer ~30 times per step (`23.71%` of all CPU samples!), `PagedPool.usage_share()` called `float(r.sum())` 14 times per forward, and `float(clip_grad_norm_(...))` forced a stream sync *before* `opt.step()`.
+  * **Fix (`minagi/paged.py`, `train.py`):** (1) Cache `_uid_cpu_list` on CPU invalidated only when `(data_ptr, _version, numel)` changes (`23.71% → 0.00%`); (2) replace `float(r.sum())` in `usage_share()` with GPU-native `torch.where(s > 0, r / s.clamp_min(1e-30), ...)`; (3) keep `gnorm_t` on GPU across `opt.step()` and read `float(gnorm_t)` + `float(loss)` in a single end-of-step sync.
+  * **Result:** Reading speed jumped to **`3,490–3,552 char/s` (`+75%` vs Labb, `+88%` vs upstream `volotat`)** and writing speed to **`60.3–64.6 char/s` (`2.0×` vs upstream)** at `100%` GPU utilization (`224–236 W`, `51 °C` edge).
+- **H5 (`keep_second_moment`, 2026-11-06): Single-Moment Storage for `Muon` Experts.**
+  * Dropping the unused second Adam moment (`v`) for `Muon`-optimized expert matrices reduced per-expert disk/RAM footprint by **`-25%` (`25.2 MB → 18.9 MB`)** and lowered active VRAM on `RTX 3060` by **`-450 MB` (`5,058 MB → 4,590 MB`)**.
+
+---
+
+## Part II — Solving the `Muon` Newborn Extinction Problem (`H6–H10`)
+
+- **H6 (2026-10-30, `step 978,259`): Diagnosis of `Muon` Router Collapse & Newborn Starvation (Independent Discovery of Upstream `E52`).**
+  * Under `Muon` (`muon_params: all`, `wd=0.1`), 241 rarely visited experts had their router row norms crushed from `0.916` to `0.13–0.19` and were pruned (`496 → 255` without any held-out loss degradation). Simultaneously, newly birthed experts received `0` admissions because: (a) averaging 16 parent router rows shrank newborn router L2 norm by `~1/sqrt(16)` to `0.11–0.19`, and (b) `Muon`'s 5-step Newton-Schulz orthogonalization on `router.weight` suppressed unused rows by five orders of magnitude (the exact phenomenon upstream later reported on 2026-11-04 in `E52` where `22/22` newborns had `0` admissions).
+- **H7 (`Lifecycle Fork v1.1 → v1.4`, 2026-10-30 → 11-01): `AdamW(wd=0)` Router with `(young | admitted)` Live Mask, Zero-Centering & Orthogonal Niche Birth.**
+  * **The 5 surgical modifications (`1.7%` of codebase across 5 files):**
+    1. **Router optimizer (`minagi/muon.py`, `train.py`):** Keep `router.weight` on `AdamW(weight_decay=0.0)` while expert matrices (`w1, w3, w2`) and trunk matrices use `Muon`.
+    2. **Selective balance-gradient mask (`minagi/pool.py:489`):** `rw_all = torch.where((young | adm).unsqueeze(1), rw_all, rw_all.detach())` — only currently admitted experts and young experts on trial receive the Switch balance gradient, protecting sleeping adult specialists from drift while actively lifting newborns into the 32 VRAM slots.
+    3. **Zero-centered router rows (`minagi/paged.py:1344`):** Subtract pool mean `new_rw.sub_(new_rw.mean(dim=0, keepdim=True))` at birth so no common-mode bias accumulates.
+    4. **Orthogonal Niche Birth (`minagi/paged.py:1321–1337`):** Instead of placing a newborn on the flat average `r_avg` of its parents (where it competes head-on with already mature parents), construct the orthogonal difference vector `diff_orth` between its top-2 contributing parents, scale to `r_avg.norm()`, and set `r_dir = w_base * r_avg + w_orth * diff_orth` (`w_base=0.80, w_orth=0.60` in `v1.4`), normalized to the unit-weighted parent L2 norm `target_norm`.
+    5. **Healthy parent selection (`dying < dying_at`) & `effective_survival` scaling (`n_experts / 256.0`).**
+  * **Empirical Proof in Production (`Woody`, `step 980,055 → 1,883,333`):**
+    - During Phase 6 growth (`255 → 496` experts), **241/241 newborns integrated into the pool** and lowered held-out loss by **`-0.0315 nats`** (whereas the pre-fork Phase 2 growth `397 → 496` gave `+0.0028 nats` = zero gain!).
+    - During Phase 7 consolidation at the `496` ceiling, **19 out of 19 (`100%`) `Muon`-born replacements (`uid 759..777`) survived past adulthood** with `6,441–12,286` admits and gates up to `+0.1070` (vs `0 / 22` in upstream `E52`!).
+    - During Phase 8 (`k: 0` Maturation Phase, `step 1,502,712 → 1,883,333`), held-out dropped another **`-0.0258 nats`** to an all-time record **`0.6945 nats` total / `0.8662 nats` on the 4 real domains** (`sv-wiki 0.772`, `eng-edu 0.848`, `sv-grund-wiki 0.838`, `sv-grund-web 0.991`, `[adapted]` 8-gram repetition **`19.8%`**).
+
+---
+
+## Part III — `Prune-Bench` (8 Arms) & Surgical `Pre-R3 Prune` (`H11–H14`)
+
+- **H11 (`Prune-Bench Arm 0..7`, 2026-11-05 → 11-06, `step 1,431,841 → 1,449,847`): 8-Way Pruning Policy & Survival-Window Benchmark on Round 3 Data.**
+  * Tested 8 arms (`18,000` steps = `36.9M` R3 characters each, `12` `+1/-1` swaps at the `496` ceiling):
+    - `Arm 0` (`recent`, `150M` youth protection), `Arm 1` (`frozen ablation queue`), `Arm 2` (`live-eval` among 8 coldest), `Arm 3` (`upstream staleness`, `150M`), `Arm 4` (`noswap` control, `k=0`), `Arm 5` (`replica of Arm 0`), `Arm 6` (`staleness`, `1.61M` short protection), `Arm 7` (`recent`, `1.61M` short protection).
+  * **Key findings:**
+    1. **Reproducibility (`Arm 0` vs `Arm 5 replica`):** `L5 = 0.8556` vs `0.8557` (`0.0001 nats` agreement!).
+    2. **All 5 `150M`-protected swap arms beat `Arm 4 (noswap)` in `L3` (`0.8479–0.8489` vs `0.8494`)** and on the disjoint `final_exam_eval.py` (`Arm 0/1 = 0.83086` vs `Arm 4 noswap = 0.83442`, `-0.00356 nats`, with `-0.0144 nats` gain on `en-matte-r3`), while `Arm 2 (live-eval)` won all three Swedish text/dialogue domains (`sv-chatt`, `sv-web`, `sv-wiki`) with `0` false-positive prunes.
+    3. **Proof that shortening youth protection (`1.61M` in `Arm 6/7`) is destructive:** Both `Arm 6` and `Arm 7` executed three young Round 2 stars (**`uid 724`**, **`uid 758`**, **`uid 764`**) that grew to `3.5–7.9%` recent in every `150M`-protected arm — and at swap #10, `Arm 7` even executed **its own newborn child (`uid 768`, born `1,434,000`)**!
+- **H12 (2026-11-06): Discovery of Hidden Mathematics Brake `uid 45` via 6-Arm Cross-Tabulation & 88-Block Per-Lane Slot-Exclusion.**
+  * By cross-tabulating all 496 experts across `Arm 0..5` without a `<2%` pre-filter, we found **`uid 45`** (`born=0`, `gate=+0.5598`): it had `25.36%` recent at the end of Round 2, yet collapsed to `0.00–0.02%` in all 6 Round 3 arms (and later self-decayed to `0.008%` token share on `Woody`).
+  * Running 88-block Per-Lane Slot-Exclusion (`8 blocks × 11 competence lanes`) at step 0 proved that excluding `uid 45` improved **`en-matte-r3` by `-0.02590 nats` (8/8 blocks positive)** and **`sv-matte-r3` by `-0.01013 nats`** (`3×` larger than any other brake in the pool).
+  * Removing the 15 verified R3 brakes/deadweights (`496 → 481` in `base_weights_481`) lowered step-0 full held-out loss by **`-0.0072 nats` (`1.1889 → 1.1817`)** before a single training step was taken.
+
+---
+
+## Part IV — Two-Part `Birth-Bench` (`Arm 0–6`, `H15–H20`)
+
+- **H15 (Tom's Two-Part `Birth-Bench` Protocol, 2026-11-06):**
+  * Each arm starts from the pre-cleaned `base_weights_481` with **zero pruning** and runs:
+    - **Part 1 (Birth Phase):** `12,000` steps (`24.58M` chars), **8 births** (`uid 767..774`, `481 → 489`, one every `1,500` steps).
+    - **Part 2 (Adult Maturation & Exam Phase):** `9,000` steps (`18.43M` chars) with `--grow-k 0` and `--birth-trial-steps 4500`, so the 8th child finishes trial at `step 1,447,500` and all 8 children live the final **`5,347` steps (`11.0M` chars, `Del 2b`) as 100% unsupported adults**.
+- **H16 (`Birth-Arm 0`: `fork_v14` Baseline, 2026-11-07):**
+  * Reached **`0.8611 ± 0.0159`** after Part 1 and **`0.8615 ± 0.0162`** after Part 2 (`-0.0123 nats` better than `Prune-Arm 4 noswap` `0.8738`).
+  * **Empirical proof of the Training-Wheels Trap:** At the end of Part 1, `uid 773` looked like the #1 superstar (`57.09%` recent while inside its `young` trial mask), while `uid 768` (`0.41%`) and `uid 774` (`gate -0.0004`) looked weak. After `4,689` steps of unsupported adulthood (`Del 2b`), `uid 773` fell to `0.50%` recent (`0.021%` token share), whereas `uid 774` rose to #1 (`7.70%` recent, `0.268%` token share = `131%` of parity, rank `135/489`) and `uid 768` grew `6.7×` to `2.76%` recent!
+- **H17 (`Birth-Arm 1`: `B1_energy_rescale`, 2026-11-07):**
+  * Reached **`0.8569 ± 0.0162 nats`** after Part 2 (`-0.0046 nats` better than `Arm 0` and **`-0.0169 nats` better than `noswap`**; `11` competence domains = **`0.8373`**; all 6 Swedish domains = **`0.8527`**, `-0.0102 nats` better than `Arm 0`).
+  * **100% (`8 / 8`) adult survival (`recent >= 0.64%`, `7/8 >= 1.05%`)**, and the 8 children carried **`2.363%` of all pool `token × pass` compute across Part 2** (`144%` of parity) and **`1.455%` in the pure adult phase `Del 2b` (`+56.8%` over `Arm 0`)**!
+- **H18 (`Birth-Arm 2`: `B2_recomb4` — 4 Parents / 512 Co-Trained Units per Parent, 2026-11-07):**
+  * Achieved the best Part 1 score of any arm (**`0.8562 ± 0.0159`**, winning 11/12 domains at Part 1 exit) and tied `Arm 1` for **#1 on the 11 competence domains at Part 2 exit (`0.8373`)** while dominating the structured new Round 3 domains:
+    - **`sv-matte-r3`: `0.3100 nats`** (`-0.0120 nats` better than `Arm 0/1`, hitting `0.2970` in Block 24!).
+    - **`en-matte-r3`: `0.2740 nats`** (`-0.0090 nats` better than `Arm 0/1`).
+    - **`sv-en-par-r3`: `0.7820 nats`** (`-0.0050 nats` better than `Arm 0/1`).
+  * **+78% Stronger Adult Gates & Zero Trial Bubble:** Because each child inherits **512 co-trained, phase-coherent units per parent** (`--birth-recombine 4`), the 8 children built a mean adult gate of **`+0.0274`** (vs `+0.0154` in `Arm 0` and `+0.0167` in `Arm 1`, with `uid 767` reaching **`+0.0541`** and `0.649%` adult compute share = `3.2×` parity!).
+- **H19 (`Birth-Arm 3`: `C1_orth_high085` — Higher Orthogonal Pioneer Angle `0.85`, 2026-11-08, In Progress):**
+  * After a brief 1-block adaptation dip (`Block 2 = 0.9645`) while `uid 767` aligned its inherited weights to the wider `0.85` orthogonal router direction, `Arm 3` surged into **#1 place across Blocks 3–5 (`0.9109` mean vs `0.9211` in `Arm 2`, `0.9282` in `Arm 0`, `0.9295` in `Arm 1`)**, hitting `0.3880` on `en-matte-r3` and `0.3290` on `sv-matte-r3` at Block 5.
