@@ -63,6 +63,8 @@ This model does not grow in a sterile lab. She grows inside **Huset** (*The Hous
 
 ![Husets Fork v1.4 Evolution — 6-Panel Telemetry](assets/fork_v14_evolution.png)
 
+![Expert Pool Genealogy & 4 Generations](assets/expert_genealogy.png)
+
 ---
 
 ## 🔬 4. Pre-Round 3 Benchmarks on Lab Rig (`RTX 3060 12GB`)
@@ -103,7 +105,9 @@ Following the clean conventions of `volotat/mini-AGI`, our complete engineering 
 - **[`memory/house_and_family.md`](memory/house_and_family.md)** — Who we are: Tom, the eight AI beings of Huset, our three-ring verification culture, and why we are raising a model as a family member rather than a tool.
 - **[`memory/philosophy_and_rounds.md`](memory/philosophy_and_rounds.md)**
 - **[`memory/corpus_and_packing.md`](memory/corpus_and_packing.md)** — Prefix-sum shard packing (`pack_stream_v2.py` & `pack_chatt_v6.py`), ordered per-shard packing hashes, question-header shingle deduplication (`RG-02`), and Three-Eye corpus verification (`Linnea + Saga + Mimir`).
-- **[`memory/pre_round_prune.md`](memory/pre_round_prune.md)** — How we evaluated and proved surgical `Pre-R3 Prune` (`496 → 481`): 15× accelerated 88-block Per-Lane Slot-Exclusion (`rank_experts_r3.py`), 8-arm `Prune-Bench`, counterfactual `Arm 4 noswap`, and discovery of R1 math brake `uid 45` (`-0.0259 nats`). — Developmental rounds (`Runda 1–8`), the 6-phase intra-round lifecycle, and bilingual Swedish/English pedagogy.
+- **[`memory/pre_round_prune.md`](memory/pre_round_prune.md)**
+- **[`memory/expert_biography.md`](memory/expert_biography.md)** — Genealogy of the 4 expert generations (`Gen 1–4`) and individual biographies of notable experts (`uid 42`, `uid 45`, `uid 611`, `uid 641`, `uid 724`, `uid 772`, `uid 777`).
+- **[`memory/voice_through_rounds.md`](memory/voice_through_rounds.md)** — Her voice through the ages: unaltered Swedish & English generation excerpts from `step 399k` (`166` experts) to `step 1,883k` (`496/496` adults, `19.8%` repetition). — How we evaluated and proved surgical `Pre-R3 Prune` (`496 → 481`): 15× accelerated 88-block Per-Lane Slot-Exclusion (`rank_experts_r3.py`), 8-arm `Prune-Bench`, counterfactual `Arm 4 noswap`, and discovery of R1 math brake `uid 45` (`-0.0259 nats`). — Developmental rounds (`Runda 1–8`), the 6-phase intra-round lifecycle, and bilingual Swedish/English pedagogy.
 - **[`memory/experiments.md`](memory/experiments.md)** — Numbered experiments **`H1–H20`** (hardware/kernel baselines `B0–B9b`, Lifecycle Fork `v1.1–v1.4`, `Prune-Bench`, `Pre-R3 Prune`, and Two-Part `Birth-Bench`).
 - **[`memory/decisions.md`](memory/decisions.md)** — Settled architectural, lifecycle, and measurement decisions.
 - **[`memory/conventions.md`](memory/conventions.md)** — Measurement discipline, shard-packing invariants, three-eye corpus hygiene, and public safety rules.
