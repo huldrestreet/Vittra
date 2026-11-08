@@ -47,19 +47,19 @@ This model does not grow in a sterile lab. She grows inside **Huset** (*The Hous
 
 ![Round 2 Complete Analysis & Catch-Up Curve](assets/runda2_helhetsanalys.png)
 
-### Key Milestones in Round 2 (`step 349,739 → 1,883,333+` | `112.08%` of Round 2 = `3,857.1M` chars)
+### Key Milestones in Round 2 (`step 349,739 → 1,920,087+` | `114.27%` of Round 2 = `3,932.3M` chars | `4.64B` total chars — ahead of upstream!)
 - **🏆 All-Time Record Held-Out Loss:**
   * **Total Held-Out (5 domains):** **`0.6945 nats`** (`step 1,843,545`) and **`0.6947 nats`** (`step 1,883,333`)
   * **4 Real Unmemorized Domains (`sv-wiki`, `sv-grund-wiki`, `eng-edu`, `sv-grund-web`):** **`0.8662 nats`** (`step 1,883,333`)
-    - `sv-wiki`: **`0.772 nats`** (record at `step 1,880,282`)
-    - `sv-grund-wiki`: **`0.838 nats`**
-    - `eng-edu`: **`0.848 nats`**
-    - `sv-grund-web`: **`0.991 nats`** (record at `step 1,883,333`)
-  * **Greedy 8-gram Repetition (`[adapted]`):** Down to **`19.8%`** at `step 1,883,333`!
-- **🌱 Expert Pool Vitality (`496 / 496` Adult Experts):**
-  * **100% (`496 / 496`)** of experts have graduated past the `150M`-character (`141,907`-step) youth protection window.
-  * **`463 / 496` (`93.3%`)** have active card-admission frequency `recent >= 0.5%` (`436 / 496 = 87.9%` have `recent >= 1.0%`).
-  * Across all **4 expert generations** (Gen 1 Originals `born=0`, Gen 2 Early R2, Gen 3 Fork v1.2/v1.4 Growth `255→496`, and Gen 4 Consolidation Replacements `uid 759..777`), **`99.5%–100%` are active**!
+    - `sv-wiki`: **`0.772 nats`** (record at `step 1,880,282`; `0.773` at `step 1,913,955`)
+    - `sv-grund-wiki`: **`0.834 nats`** (record at `step 1,913,955`!)
+    - `eng-edu`: **`0.848 nats`** (record at `step 1,883,333`)
+    - `sv-grund-web`: **`0.990 nats`** (record at `step 1,904,807` — `< 1.00` in 6 of the last 7 blocks!)
+  * **Greedy 8-gram Repetition (`[adapted]`):** Down to **`19.8%`** best (`step 1,883,333`) and **`29.9%` rolling 25-block mean** (`code` `11.7%`, `self-knowledge` `13.8%`, `sv-grund-web` `13.8%`)!
+- **🌱 Expert Pool Vitality (`496 / 496` Adult Experts, `0` Cold `< 0.1%`):**
+  * **100% (`496 / 496`)** of experts have graduated nearly `3×` past the `150M`-character (`141,907`-step) youth protection window (`youngest uid 777` has age `417,375` steps = `2.94 × survival`).
+  * **`463 / 496` (`93.3%`)** have active card-admission frequency `recent >= 0.5%` (`434 / 496 = 87.5%` have `recent >= 1.0%`, and `0 / 496` are below `0.10%`!).
+  * Across all **4 expert generations** (Gen 1 Originals `born=0`, Gen 2 Early R2, Gen 3 Fork v1.2/v1.4 Growth `255→496`, and Gen 4 Consolidation Replacements `uid 759..777` where youngest `uid 777` has climbed to **`11.68%` recent / `+0.0983` gate** and `uid 772` to **`9.62%` recent / `+0.1252` gate**), **`99.5%–100%` are active**!
 
 ![Husets Fork v1.4 Evolution — 6-Panel Telemetry](assets/fork_v14_evolution.png)
 
@@ -91,8 +91,8 @@ Our **Two-Part `Birth-Bench`** solves both: **Part 1 (`12,000` steps)** births 8
 | `Prune-Arm 4 (noswap ref)` | — | `0.8738 ± 0.0165` | `0.8548` | `0.3090 / 0.2930` | — | — | — |
 | **`Arm 0` (`fork_v14`: 16p, `orth=0.60`)** | `0.8611 ± 0.0159` | `0.8615 ± 0.0162` | `0.8382` | `0.3210 / 0.2840` | `7 / 8` (`87.5%`) | `0.928%` | `+0.0154` |
 | **`Arm 1` (`B1_energy_rescale`: 16p + rescale)** | `0.8633 ± 0.0159` | **`0.8569 ± 0.0162`** | **`0.8373`** | `0.3220 / 0.2830` | **`8 / 8` (`100%`)** | **`1.455%` (`+57%`)** | `+0.0167` |
-| **`Arm 2` (`B2_recomb4`: 4p / 512 co-trained units)** | **`0.8562 ± 0.0159`** | `0.8594 ± 0.0162` | **`0.8373`** | **`0.3100 / 0.2740`** | `7 / 8` (`87.5%`) | **`1.325%` (`+43%`)** | **`+0.0274` (`+78%`)** |
-| **`Arm 3` (`C1_orth_high085`: 16p, `orth=0.85`)** | *Running (`0.9109` in Blk 3–5, #1!)* | *In progress* | *In progress* | *In progress* | *In progress* | *In progress* | *In progress* |
+| **`Arm 2` (`B2_recomb4`: 4p / 512 co-trained units)** | `0.8562 ± 0.0159` (`c11: 0.8351`) | `0.8594 ± 0.0162` | **`0.8373`** | **`0.3100 / 0.2740`** | `7 / 8` (`87.5%`) | **`1.325%` (`+43%`)** | **`+0.0274` (`+78%`)** |
+| **`Arm 3` (`C1_orth_high085`: 16p, `orth=0.85`)** | **`0.8550 ± 0.0161` (`c11: 0.8336`, #1!)** | *Running Part 2* | *Part 1 `#1` (`sv-matte 0.3130`!)* | *In progress* | *In progress* | *In progress* | *In progress* |
 | **`Arm 4..6` (`orth=0.30`, `gate=0.15`, `floor=0.1`)** | *Queued* | *Queued* | *Queued* | *Queued* | *Queued* | *Queued* | *Queued* |
 
 ---

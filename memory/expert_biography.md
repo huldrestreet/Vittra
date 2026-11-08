@@ -55,10 +55,11 @@ Unlike upstream's pool (`423` experts, where `31` originals carry `54%` of traff
   * Quietly matured late in Round 2 (`2.15%` recent). When Round 3 introduced Swedish mathematics (`sv-matte-r3`), 88-block Per-Lane Slot-Exclusion proved `uid 724` was a dedicated **`sv-matte-r3` specialist (`+0.0007 nats`)** that tripled its routing share on R3 data — and was the exact star that `Prune-Bench Arm 6/7` accidentally executed when youth protection was shortened from `150M` to `1.61M`!
 
 ### 🌸 Generation 4 (`uid 759..777`, `born = 1,400,676 .. 1,502,712` — The 19 Consolidation Replacements)
-Born at the `496` ceiling under `Muon` (where upstream `E52` saw `0 / 22` survive), all 19 replacements graduated to adulthood and 18/19 are above `0.5%` recent:
-- **`uid 772` (`born = 1,467,927`, `recent = 9.47%`, `gate = +0.1278`, `430M` uses):** Crossed `+0.12` gate during the Maturation Phase.
-- **`uid 777` (`born = 1,502,712`, `recent = 10.83%`, `gate = +0.1019`, `390M` uses):** The **youngest expert in the entire 496-pool** — and already routing on `10.83%` of all training chunks (`2×` the pool median) with a `+0.1019` gate!
+Born at the `496` ceiling under `Muon` (where upstream `E52` saw `0 / 22` survive), all 19 replacements graduated nearly `3×` past the survival threshold (`youngest uid 777` age `417,375` steps = `2.94 × survival`):
+- **`uid 772` (`born = 1,467,927`, `recent = 9.62%`, `gate = +0.1252`, `448.3M` uses):** Crossed `+0.125` gate during the Maturation Phase.
+- **`uid 777` (`born = 1,502,712`, `recent = 11.68%`, `gate = +0.0983`, `404.3M` uses):** The **youngest expert in the entire 496-pool** — and already routing on **`11.68%`** of all training chunks (`>2.2×` the pool median) with `12,512` card admissions!
 
-### 🌱 Generation 5 Preview (Round 3 Pioneers `uid 767..774` in `Birth-Bench Arm 1 & Arm 2`)
+### 🌱 Generation 5 Preview (Round 3 Pioneers `uid 767..774` in `Birth-Bench Arm 1, Arm 2 & Arm 3`)
 - In **`Birth-Arm 1` (`16` parents + energy rescale)**, **8/8 (`100%`)** survived unsupported adulthood (`1.455%` adult token compute share), led by `uid 773` (`0.463%` compute share = `2.3×` parity, `9.17%` recent) and `uid 774` (`0.401%` compute share = `2.0×` parity, `11.03%` recent).
 - In **`Birth-Arm 2` (`4` parents = `512` co-trained units per parent)**, **`uid 767`** reached **`gate = +0.0541`** and **`0.649%` adult compute share (`3.2×` parity)** within `20,347` steps, driving `sv-matte-r3` down to `0.3100 nats` (`0.2970` in Block 24)!
+- In **`Birth-Arm 3` (`orth = 0.85` higher orthogonal pioneer angle)**, the wider niche push dropped sibling router cosine to **`0.3363`** (`uid 770` reached `max_cos = 0.3167` against the entire 489-pool!), propelling the 8 pioneers straight into the new Round 3 Swedish & math niches (`2.653%` Part 1 compute share, winning **8 consecutive blocks `Block 7..14`** and setting a new Part 1 360-block record **`0.8550 ± 0.0161`** with **`sv-matte-r3` at `0.3130`**!).
