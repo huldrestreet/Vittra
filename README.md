@@ -85,6 +85,16 @@ Before launching Round 3 on `Woody` (`PID 230402`), we completed all **7 single-
 2. **`Fork v1.5 LaneSchedule` (`minagi/lanes.py`) & `growth.max_experts` (`minagi/pool.py`, `train.py`):**
    - Reset `read[k] = 0.0` for new round lanes, granted `FREE_EPOCHS = 3.0` free exploration passes (`reread = 1.0`) in Phases 1–2 before gently shifting reading shares to large lanes, and added an anti-overfitting guard (`al = max(0.0, al)` when `epochs >= 2.0`) for small lanes (`huset-r3 = 2.28M`).
    - Added explicit `growth.max_experts` (`552` in Phases 1–2 → `600` in Phases 4–5) across 6 equal `~500M`-character phases (`3,033.27M` chars total ≈ `10.5` days on `Woody`).
+3. **Round 3 Phase 1 Live Telemetry on `Woody` (`PID 233750`, `step 2,026,874`, `133.0M` chars = `26.6%` of Phase 1 / `4.38%` of R3):**
+   - **Expert Pool (`481 → 501 / 552`, `+20` `MV3` pioneers born):** `18` of `20` pioneers have already graduated past the `4,500`-step trial window (`98.29%` combined `recent` compute share, `5.46%` mean!). Our spared mathematics specialist **`uid 418`** (`0.37%` recent in R2) jumped to **rank #14 of 493 experts (`29.39%` recent)**!
+   - **New All-Time Competence Record (`comp11 = 0.8409 nats` at `Chk 22`, `HO12 = 0.8653` at `Chk 15`):**
+     * **Cohort 1 (`R1` English Base):** `1.148 → 1.0105 nats` (`en-reasoning-r3`: `1.384 → 0.921 nats`, `-0.463 nats`!).
+     * **Cohort 2 (`R2` Swedish/Edu):** `0.9823 nats`.
+     * **Cohort 3 (`New R3 Lanes`):** `1.054 → 0.5617 nats` (**`sv-matte-r3 0.279`**, **`en-matte-r3 0.250`**, **`sv-en-par-r3 0.748`**, **`sv-chatt-r3 0.945`**), solving `'Beräkna 43 + 28,5.\nSvar: '` = **`71,5<|endoftext|>`**, `'Solve the equation x + 38 = 95.\nAnswer: '` = **`57<|endoftext|>`**, and `'Lös 2x + 10 = 26.\nSvar: '` = **`8<|endoftext|>`** 100% correctly!
+
+![Round 3 Phase 1 Live Deep-Dive](assets/runda3_fas1_live.png)
+
+![11-Arm Birth-Bench & Mellantest-R2 Overview](assets/birth_bench_11arms_mellantest.png)
 
 ---
 

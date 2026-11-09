@@ -52,3 +52,16 @@ Genom att separera alla ämneslanes på svenska och engelska får Runda 4 **full
 17. **`en-no-r4`** *(NY i R4!)* — **Science & Technology på engelska (Biology + Physics + Chemistry + Everyday Engineering/Systems).**
 18. **`sv-kod-r4`** *(NY i R4!)* — **Grundläggande Kod & Datorkunskap på svenska (Datorns uppbyggnad, Filsystem/Linux, Logik, Python & Bash med svenska förklaringar).**
 19. **`en-kod-r4`** *(NY i R4!)* — **Basic Coding & Computer Literacy på engelska (Computer fundamentals, Filesystems/Linux, Logic, Python & Bash).**
+
+---
+
+## 3. Låst Volym-, Hygien-, Läroplans- & Källbreddsramverk (Beslutat 2026-11-09)
+
+1. **Volymregel (`-25 %` av R3 först → `+50 %` på totalen = `~4,55 miljarder` tecken):**
+   - **Steg A (KLART, `gallra_r3_25pct.py`, `sha256: 73973f75...`):** Exakt **`25,00 %`** (`2 992,31M → 2 244,19M` byte kvar = `391 361` kompletta dokument) fasades ut ur de 9 R3-baslanesen baserat på längd, orsaks-/bisatsmarkörer, `rep8` och listbrus, så att befintliga experter känner igen sin grund (`~50 %` av R4).
+   - **Steg B:** Fylls på med `~2,27 miljarder` tecken nytt Åk 4–6-material fördelat över de uppgraderade baslanesen och de 7 nya ämneslanesen (`~4,55 miljarder` tecken totalt).
+2. **4 obligatoriska kvalitets- & hygienkrav över samtliga 19 lanes:**
+   - **Global tvär-lane- & inom-lane-deduplicering (`SHA256` + 200-teckens fönster):** Inget dokument som tagits in i en ämneslane (`SO`, `NO`, `Kod`) får ligga kvar duplicerat i baslanesen (`wiki`, `web`, `edu`).
+   - **Spam-, reklam-, e-handels- & cookie-skrubbning** över hela korpusen.
+   - **Uppmätt läroplansmatris (Lgr22 Åk 4–6 & US Grade 4–6 / UK KS2)** som bevisar att samtliga delmoment (inkl. alla 3 historieepokerna `800–1500`, `1500–1800`, `1800–1900`, de 5 nationella minoriteterna + samer som urfolk, källkritikens treklang *budskap/avsändare/syfte*, NO:s 4 ben inkl. Teknik, Kodens 6 moduler och Mattens 7 moduler) har full täckning i både träning och `cl_val`.
+   - **Källbredd (`>= 3–5` oberoende källor per ämneslane)** med redovisad källfördelningstabell i varje kvitto.
