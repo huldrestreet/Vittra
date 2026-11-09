@@ -275,7 +275,7 @@ class RecurCoder(nn.Module):
             if (targets is not None and cfg.bptt_window > 0
                     and n < n_steps - cfg.bptt_window):
                 h = h.detach()
-            active = (~halted).squeeze(-1) if freeze and n else None
+            active = (~halted).squeeze(-1) if freeze and n >= cfg.min_steps else None
             if active is not None:
                 # one read-back settles the row: nobody left, everybody, or
                 # some. Only "some" needs the mask below - everybody runs as

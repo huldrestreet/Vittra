@@ -1018,7 +1018,7 @@ def cmd_read(args):
         print(f"  optimiser moments restored ({t_seen:,.0f} steps of history)")
     except Exception as e:                     # never let this stop a run
         print(f"  [note] optimiser moments not restored: {e}")
-    grower = AutoGrow(grow_k=args.grow_k, max_experts=10_000_000,
+    grower = AutoGrow(grow_k=args.grow_k, max_experts=int(getattr(args, "max_experts", 10_000_000) or 10_000_000),
                       mem_frac_max=args.grow_mem_frac,
                       dying_frac_max=args.grow_dying_frac,
                       max_in_flight=args.max_in_flight,
@@ -1565,11 +1565,23 @@ def cmd_read(args):
                             _g = (yaml.safe_load(_cf) or {}).get("growth", {})
                             if "k" in _g:
                                 grower.grow_k = int(_g["k"])
+                            if "max_experts" in _g and _g["max_experts"]:
+                                grower.max_experts = int(_g["max_experts"])
+                            if "max_disk_gb" in _g and _g["max_disk_gb"] is not None:
+                                grower.max_disk_gb = float(_g["max_disk_gb"])
+                            if "birth_recombine" in _g and _g["birth_recombine"]:
+                                pool.birth_recombine = int(_g["birth_recombine"])
+                            if "birth_orth_weight" in _g and _g["birth_orth_weight"] is not None:
+                                pool.birth_orth_weight = float(_g["birth_orth_weight"])
+                            if "birth_energy_rescale" in _g and _g["birth_energy_rescale"] is not None:
+                                pool.birth_energy_rescale = bool(_g["birth_energy_rescale"])
                     except Exception:
                         pass
                     disk_fn = getattr(pool, "disk_bytes", None)
-                    at_ceiling = (bool(grower.grow_k > 0 and grower.max_disk_gb and disk_fn)
-                                  and disk_fn(grower.grow_k) / 1e9 > grower.max_disk_gb)
+                    at_ceiling = bool(grower.grow_k > 0 and (
+                        (grower.max_experts and pool.n_experts() + grower.grow_k > grower.max_experts)
+                        or (grower.max_disk_gb and disk_fn and disk_fn(grower.grow_k) / 1e9 > grower.max_disk_gb)
+                    ))
                     ct_mod = max(1, int(getattr(args, "ceiling_turn_mod", 3)))
                     ceiling_turn = ((step // max(1, grow_every_steps)) % ct_mod == 0)
                     gone = 0
@@ -2631,6 +2643,9 @@ def main():
                     help="hold growth when held-out minus train exceeds this; "
                          "0 disables. This is the real guard - a model that "
                          "generalises has earned more capacity")
+    rd.add_argument("--max-experts", type=int,
+                    default=int(_cfg(_c, "growth.max_experts", 10_000_000) or 10_000_000),
+                    help="maximum number of experts in the pool before ceiling consolidation")
     rd.add_argument("--max-disk-gb", type=float,
                     default=_cfg(_c, "growth.max_disk_gb", 16.0),
                     help="the pool may not grow past this many GB of expert "

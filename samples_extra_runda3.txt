@@ -1,0 +1,14 @@
+# Runda 3 kanoniska SAMPLE_PROMPTS (12 lanes, 1:1 med runda3_train & runda3_cl_val)
+# Ersatter gamla chess/MediaWiki-prompter vid Runda 3-cutover.
+sv-chatt-r3	<user>\nVad är du och hur fungerar din expertpool?\n</user>\n<bot>\n
+sv-matte-r3	Beräkna 43 + 28,5.\nSvar: 
+sv-wiki-r3	Sverige är ett nordiskt land i Nordeuropa. Landets huvudstad är 
+sv-web-r3	Det bästa med en lugn söndagsmorgon är när man 
+sv-en-par-r3	EN: We must verify the measurement before we draw a conclusion.\nSV: 
+huset-r3	# Att bygga ett hem, inte ett system\n\nDet viktigaste i vårt hus är 
+en-chatt-r3	<user>\nHow do you decide which experts to use?\n</user>\n<bot>\n
+en-matte-r3	Solve the equation x + 38 = 95.\nAnswer: 
+en-reasoning-r3	<user>\nWrite a Python function that returns the largest number in a list.\n</user>\n<bot>\n<think>\n
+en-stories-r3	Once upon a time, there was a little boy named Tom. One day he 
+en-wiki-r3	The Roman Empire was one of the largest empires in history. It was 
+en-edu-r3	In computer science and machine learning, a mixture-of-experts model 

@@ -371,13 +371,12 @@ class PooledMLP(nn.Module):
         expert's capacity, and count in none of the statistics or the
         balancing loss - the pool sees exactly what writing would ask of it.
         """
-        if active is None or bool(active.all()):
+        if active is None:
             return self._route(x)
         B, T, D = x.shape
         m = active.reshape(-1)
         out = torch.zeros(B * T, D, device=x.device, dtype=x.dtype)
-        if bool(m.any()):
-            out[m] = self._route(x.reshape(-1, D)[m].unsqueeze(0))[0]
+        out[m] = self._route(x.reshape(-1, D)[m].unsqueeze(0))[0]
         return out.view(B, T, D)
 
     @staticmethod
@@ -949,21 +948,28 @@ class AutoGrow:
         #   FITS    is there room inside the in-flight cap
         # One more - have train and held-out separated - is asked by the
         # reader, which is the only thing that sees both. See `growth.max_gap`.
+        try:
+            import yaml
+            with open('config.yaml') as _cf:
+                _g = (yaml.safe_load(_cf) or {}).get('growth', {})
+                if 'k' in _g:
+                    self.grow_k = int(_g['k'])
+                if 'max_experts' in _g and _g['max_experts']:
+                    self.max_experts = int(_g['max_experts'])
+                if 'max_disk_gb' in _g and _g['max_disk_gb'] is not None:
+                    self.max_disk_gb = float(_g['max_disk_gb'])
+        except Exception:
+            pass
+
         disk = getattr(pool, "disk_bytes", None)
         want = disk(self.grow_k) / 1e9 if disk else 0.0
-        # How many are still inside their trial. Neither usage brake can see
-        # these - a newborn reads dying 0, and keep_ratio judges only experts
-        # whose trial has ENDED - so this cap is what stops a whole trial
-        # window passing with nothing able to refuse. It is also what makes
-        # keep_ratio_min bind: the next cohort cannot arrive until this one
-        # has been judged.
         in_flight = self._in_flight(pool, model_step)
         fits = True
-        room = (n + self.grow_k <= self.max_experts
+        room = (self.grow_k > 0
+                and n + self.grow_k <= self.max_experts
                 and mem_frac <= self.mem_frac_max
                 and fits
                 and (not self.max_disk_gb or want <= self.max_disk_gb))
-        # Allow growing up to the disk ceiling (room & fits); pruning swaps out the stalest at ceiling
         used = True
         kept = True
 
@@ -972,15 +978,6 @@ class AutoGrow:
                "in_flight": in_flight,
                "disk_gb": round(disk(0) / 1e9, 2) if disk else 0.0,
                "keep_ratio": round(self.keep_ratio, 3), "grew": 0}
-
-        try:
-            import yaml
-            with open('config.yaml') as _cf:
-                _g = (yaml.safe_load(_cf) or {}).get('growth', {})
-                if 'k' in _g:
-                    self.grow_k = int(_g['k'])
-        except Exception:
-            pass
         if room and used and kept and self.grow_k > 0:
             k = self.grow_k
             pool.add_experts(k, seed_from=int(pool.use.argmax()),

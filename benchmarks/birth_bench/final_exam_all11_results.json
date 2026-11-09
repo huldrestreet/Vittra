@@ -1,0 +1,2197 @@
+{
+  "timestamp": "2026-11-09 06:05:00",
+  "description": "Complete 11-Arm Birth-Bench & Multi-Variable Combination Suite (Arm 0..6 + MV1..MV4)",
+  "winner_fas1_2_pioneer": "mv3_B1_C1_8p_orth085 (8 parents / 256 units + B1 energy_rescale=1 + C1 orth=0.85)",
+  "winner_fas4_5_strengthening": "mv4_B1_B2_C2_4p_orth030 & arm4_C2_orth_low030 (4 parents / 512 units + B1 energy_rescale=1 + C2 orth=0.30)",
+  "arms": {
+    "arm0_fork_v14": {
+      "label": "Arm 0 (Baslinje Fork v1.4)",
+      "exam_mean_11": 0.84013,
+      "exam_mean_12": 0.86328,
+      "per_lane": {
+        "en-chatt-r3": 1.02974,
+        "en-edu-r3": 0.9146,
+        "en-matte-r3": 0.29311,
+        "en-reasoning-r3": 0.96746,
+        "en-stories-r3": 1.08803,
+        "en-wiki-r3": 0.9304,
+        "huset-r3": 1.11797,
+        "sv-chatt-r3": 0.94641,
+        "sv-en-par-r3": 0.77688,
+        "sv-matte-r3": 0.3214,
+        "sv-web-r3": 0.95967,
+        "sv-wiki-r3": 1.01374
+      },
+      "part1_newborns": {
+        "count": 8,
+        "mean_recent_pct": 13.46,
+        "min_recent_pct": 0.413,
+        "sum_card_share_pct": 3.365,
+        "alive_ge_05pct": 7,
+        "alive_ge_10pct": 7,
+        "mean_admits": 256.5,
+        "min_admits": 95,
+        "mean_abs_gate": 0.01359,
+        "newborns": [
+          {
+            "uid": 767,
+            "born": 1432500,
+            "recent_pct": 2.264,
+            "admits": 579,
+            "gate": 0.02791,
+            "abs_gate": 0.02791,
+            "use_total": 35763344
+          },
+          {
+            "uid": 768,
+            "born": 1434000,
+            "recent_pct": 0.413,
+            "admits": 100,
+            "gate": 0.00782,
+            "abs_gate": 0.00782,
+            "use_total": 2055079
+          },
+          {
+            "uid": 769,
+            "born": 1435500,
+            "recent_pct": 3.075,
+            "admits": 415,
+            "gate": 0.03071,
+            "abs_gate": 0.03071,
+            "use_total": 26613620
+          },
+          {
+            "uid": 770,
+            "born": 1437000,
+            "recent_pct": 4.035,
+            "admits": 167,
+            "gate": 0.0059,
+            "abs_gate": 0.0059,
+            "use_total": 2641380
+          },
+          {
+            "uid": 771,
+            "born": 1438500,
+            "recent_pct": 5.658,
+            "admits": 177,
+            "gate": 0.01389,
+            "abs_gate": 0.01389,
+            "use_total": 6030079
+          },
+          {
+            "uid": 772,
+            "born": 1440000,
+            "recent_pct": 16.775,
+            "admits": 248,
+            "gate": 0.01155,
+            "abs_gate": 0.01155,
+            "use_total": 18822108
+          },
+          {
+            "uid": 773,
+            "born": 1441500,
+            "recent_pct": 57.091,
+            "admits": 271,
+            "gate": 0.01055,
+            "abs_gate": 0.01055,
+            "use_total": 43802212
+          },
+          {
+            "uid": 774,
+            "born": 1443000,
+            "recent_pct": 18.371,
+            "admits": 95,
+            "gate": -0.00043,
+            "abs_gate": 0.00043,
+            "use_total": 5483927
+          }
+        ]
+      },
+      "part2_adult_newborns": {
+        "count": 8,
+        "mean_recent_pct": 2.729,
+        "min_recent_pct": 0.277,
+        "sum_card_share_pct": 0.682,
+        "alive_ge_05pct": 7,
+        "alive_ge_10pct": 6,
+        "mean_admits": 522.6,
+        "min_admits": 212,
+        "mean_abs_gate": 0.01538,
+        "newborns": [
+          {
+            "uid": 767,
+            "born": 1432500,
+            "recent_pct": 1.467,
+            "admits": 749,
+            "gate": 0.0266,
+            "abs_gate": 0.0266,
+            "use_total": 39234972,
+            "part2_use_share_pct": 0.0886
+          },
+          {
+            "uid": 768,
+            "born": 1434000,
+            "recent_pct": 2.758,
+            "admits": 212,
+            "gate": 0.00829,
+            "abs_gate": 0.00829,
+            "use_total": 4154857,
+            "part2_use_share_pct": 0.0536
+          },
+          {
+            "uid": 769,
+            "born": 1435500,
+            "recent_pct": 0.277,
+            "admits": 623,
+            "gate": 0.03112,
+            "abs_gate": 0.03112,
+            "use_total": 32171640,
+            "part2_use_share_pct": 0.1418
+          },
+          {
+            "uid": 770,
+            "born": 1437000,
+            "recent_pct": 2.588,
+            "admits": 456,
+            "gate": 0.01375,
+            "abs_gate": 0.01375,
+            "use_total": 7419118,
+            "part2_use_share_pct": 0.1219
+          },
+          {
+            "uid": 771,
+            "born": 1438500,
+            "recent_pct": 4.861,
+            "admits": 383,
+            "gate": 0.01569,
+            "abs_gate": 0.01569,
+            "use_total": 12118437,
+            "part2_use_share_pct": 0.1554
+          },
+          {
+            "uid": 772,
+            "born": 1440000,
+            "recent_pct": 1.673,
+            "admits": 601,
+            "gate": 0.0087,
+            "abs_gate": 0.0087,
+            "use_total": 34199588,
+            "part2_use_share_pct": 0.3924
+          },
+          {
+            "uid": 773,
+            "born": 1441500,
+            "recent_pct": 0.504,
+            "admits": 548,
+            "gate": 0.00972,
+            "abs_gate": 0.00972,
+            "use_total": 54620360,
+            "part2_use_share_pct": 0.2761
+          },
+          {
+            "uid": 774,
+            "born": 1443000,
+            "recent_pct": 7.705,
+            "admits": 609,
+            "gate": 0.00916,
+            "abs_gate": 0.00916,
+            "use_total": 21746388,
+            "part2_use_share_pct": 0.415
+          }
+        ],
+        "part2_cohort_use_share_pct": 1.6448
+      },
+      "eval_sec": 138.7
+    },
+    "arm1_B1_energy_rescale": {
+      "label": "Arm 1 (B1: Energi-reskalning)",
+      "exam_mean_11": 0.84033,
+      "exam_mean_12": 0.85969,
+      "per_lane": {
+        "en-chatt-r3": 1.04085,
+        "en-edu-r3": 0.91549,
+        "en-matte-r3": 0.28931,
+        "en-reasoning-r3": 0.97,
+        "en-stories-r3": 1.08788,
+        "en-wiki-r3": 0.93208,
+        "huset-r3": 1.07266,
+        "sv-chatt-r3": 0.94747,
+        "sv-en-par-r3": 0.7786,
+        "sv-matte-r3": 0.31873,
+        "sv-web-r3": 0.9514,
+        "sv-wiki-r3": 1.01178
+      },
+      "part1_newborns": {
+        "count": 8,
+        "mean_recent_pct": 15.156,
+        "min_recent_pct": 1.44,
+        "sum_card_share_pct": 3.789,
+        "alive_ge_05pct": 8,
+        "alive_ge_10pct": 8,
+        "mean_admits": 286.5,
+        "min_admits": 106,
+        "mean_abs_gate": 0.01339,
+        "newborns": [
+          {
+            "uid": 767,
+            "born": 1432500,
+            "recent_pct": 1.44,
+            "admits": 522,
+            "gate": 0.02424,
+            "abs_gate": 0.02424,
+            "use_total": 27649364
+          },
+          {
+            "uid": 768,
+            "born": 1434000,
+            "recent_pct": 1.509,
+            "admits": 127,
+            "gate": 0.00154,
+            "abs_gate": 0.00154,
+            "use_total": 2475488
+          },
+          {
+            "uid": 769,
+            "born": 1435500,
+            "recent_pct": 7.315,
+            "admits": 593,
+            "gate": 0.03247,
+            "abs_gate": 0.03247,
+            "use_total": 41659140
+          },
+          {
+            "uid": 770,
+            "born": 1437000,
+            "recent_pct": 2.903,
+            "admits": 173,
+            "gate": 0.01171,
+            "abs_gate": 0.01171,
+            "use_total": 2523354
+          },
+          {
+            "uid": 771,
+            "born": 1438500,
+            "recent_pct": 7.682,
+            "admits": 252,
+            "gate": 0.01644,
+            "abs_gate": 0.01644,
+            "use_total": 7572681
+          },
+          {
+            "uid": 772,
+            "born": 1440000,
+            "recent_pct": 14.485,
+            "admits": 232,
+            "gate": 0.00914,
+            "abs_gate": 0.00914,
+            "use_total": 15354576
+          },
+          {
+            "uid": 773,
+            "born": 1441500,
+            "recent_pct": 66.677,
+            "admits": 287,
+            "gate": 0.01101,
+            "abs_gate": 0.01101,
+            "use_total": 45798792
+          },
+          {
+            "uid": 774,
+            "born": 1443000,
+            "recent_pct": 19.234,
+            "admits": 106,
+            "gate": -0.00057,
+            "abs_gate": 0.00057,
+            "use_total": 6890615
+          }
+        ]
+      },
+      "part2_adult_newborns": {
+        "count": 8,
+        "mean_recent_pct": 4.376,
+        "min_recent_pct": 0.636,
+        "sum_card_share_pct": 1.094,
+        "alive_ge_05pct": 8,
+        "alive_ge_10pct": 7,
+        "mean_admits": 640.4,
+        "min_admits": 312,
+        "mean_abs_gate": 0.01626,
+        "newborns": [
+          {
+            "uid": 767,
+            "born": 1432500,
+            "recent_pct": 3.231,
+            "admits": 769,
+            "gate": 0.02686,
+            "abs_gate": 0.02686,
+            "use_total": 33547700,
+            "part2_use_share_pct": 0.1505
+          },
+          {
+            "uid": 768,
+            "born": 1434000,
+            "recent_pct": 2.616,
+            "admits": 312,
+            "gate": 0.01382,
+            "abs_gate": 0.01382,
+            "use_total": 5658525,
+            "part2_use_share_pct": 0.0812
+          },
+          {
+            "uid": 769,
+            "born": 1435500,
+            "recent_pct": 0.636,
+            "admits": 847,
+            "gate": 0.03067,
+            "abs_gate": 0.03067,
+            "use_total": 48870056,
+            "part2_use_share_pct": 0.184
+          },
+          {
+            "uid": 770,
+            "born": 1437000,
+            "recent_pct": 4.736,
+            "admits": 446,
+            "gate": 0.01673,
+            "abs_gate": 0.01673,
+            "use_total": 5966175,
+            "part2_use_share_pct": 0.0879
+          },
+          {
+            "uid": 771,
+            "born": 1438500,
+            "recent_pct": 1.048,
+            "admits": 530,
+            "gate": 0.01246,
+            "abs_gate": 0.01246,
+            "use_total": 14600169,
+            "part2_use_share_pct": 0.1794
+          },
+          {
+            "uid": 772,
+            "born": 1440000,
+            "recent_pct": 2.54,
+            "admits": 576,
+            "gate": 0.00852,
+            "abs_gate": 0.00852,
+            "use_total": 28486700,
+            "part2_use_share_pct": 0.3352
+          },
+          {
+            "uid": 773,
+            "born": 1441500,
+            "recent_pct": 9.167,
+            "admits": 962,
+            "gate": 0.01337,
+            "abs_gate": 0.01337,
+            "use_total": 75459992,
+            "part2_use_share_pct": 0.7571
+          },
+          {
+            "uid": 774,
+            "born": 1443000,
+            "recent_pct": 11.034,
+            "admits": 681,
+            "gate": 0.00765,
+            "abs_gate": 0.00765,
+            "use_total": 29915088,
+            "part2_use_share_pct": 0.5877
+          }
+        ],
+        "part2_cohort_use_share_pct": 2.363
+      },
+      "eval_sec": 92.4
+    },
+    "arm2_B2_recomb4": {
+      "label": "Arm 2 (B2: 4 f\u00f6r\u00e4ldrar / 512 enh)",
+      "exam_mean_11": 0.84064,
+      "exam_mean_12": 0.86256,
+      "per_lane": {
+        "en-chatt-r3": 1.03789,
+        "en-edu-r3": 0.91658,
+        "en-matte-r3": 0.28131,
+        "en-reasoning-r3": 0.97422,
+        "en-stories-r3": 1.087,
+        "en-wiki-r3": 0.93933,
+        "huset-r3": 1.10369,
+        "sv-chatt-r3": 0.95098,
+        "sv-en-par-r3": 0.77001,
+        "sv-matte-r3": 0.31128,
+        "sv-web-r3": 0.96436,
+        "sv-wiki-r3": 1.01403
+      },
+      "part1_newborns": {
+        "count": 8,
+        "mean_recent_pct": 4.964,
+        "min_recent_pct": 0.967,
+        "sum_card_share_pct": 1.241,
+        "alive_ge_05pct": 8,
+        "alive_ge_10pct": 7,
+        "mean_admits": 200.6,
+        "min_admits": 47,
+        "mean_abs_gate": 0.0187,
+        "newborns": [
+          {
+            "uid": 767,
+            "born": 1432500,
+            "recent_pct": 9.134,
+            "admits": 483,
+            "gate": 0.03635,
+            "abs_gate": 0.03635,
+            "use_total": 34220032
+          },
+          {
+            "uid": 768,
+            "born": 1434000,
+            "recent_pct": 2.272,
+            "admits": 259,
+            "gate": 0.02099,
+            "abs_gate": 0.02099,
+            "use_total": 5372169
+          },
+          {
+            "uid": 769,
+            "born": 1435500,
+            "recent_pct": 3.856,
+            "admits": 281,
+            "gate": 0.02561,
+            "abs_gate": 0.02561,
+            "use_total": 6816301
+          },
+          {
+            "uid": 770,
+            "born": 1437000,
+            "recent_pct": 0.967,
+            "admits": 140,
+            "gate": 0.01688,
+            "abs_gate": 0.01688,
+            "use_total": 5109832
+          },
+          {
+            "uid": 771,
+            "born": 1438500,
+            "recent_pct": 3.391,
+            "admits": 127,
+            "gate": 0.01518,
+            "abs_gate": 0.01518,
+            "use_total": 5361287
+          },
+          {
+            "uid": 772,
+            "born": 1440000,
+            "recent_pct": 12.336,
+            "admits": 217,
+            "gate": 0.02135,
+            "abs_gate": 0.02135,
+            "use_total": 13769800
+          },
+          {
+            "uid": 773,
+            "born": 1441500,
+            "recent_pct": 2.497,
+            "admits": 51,
+            "gate": 0.01081,
+            "abs_gate": 0.01081,
+            "use_total": 782468
+          },
+          {
+            "uid": 774,
+            "born": 1443000,
+            "recent_pct": 5.262,
+            "admits": 47,
+            "gate": 0.00247,
+            "abs_gate": 0.00247,
+            "use_total": 945273
+          }
+        ]
+      },
+      "part2_adult_newborns": {
+        "count": 8,
+        "mean_recent_pct": 3.759,
+        "min_recent_pct": 0.282,
+        "sum_card_share_pct": 0.94,
+        "alive_ge_05pct": 7,
+        "alive_ge_10pct": 6,
+        "mean_admits": 411.4,
+        "min_admits": 216,
+        "mean_abs_gate": 0.02743,
+        "newborns": [
+          {
+            "uid": 767,
+            "born": 1432500,
+            "recent_pct": 9.42,
+            "admits": 753,
+            "gate": 0.05405,
+            "abs_gate": 0.05405,
+            "use_total": 55248136,
+            "part2_use_share_pct": 0.542
+          },
+          {
+            "uid": 768,
+            "born": 1434000,
+            "recent_pct": 1.656,
+            "admits": 450,
+            "gate": 0.02823,
+            "abs_gate": 0.02823,
+            "use_total": 9225099,
+            "part2_use_share_pct": 0.0993
+          },
+          {
+            "uid": 769,
+            "born": 1435500,
+            "recent_pct": 1.644,
+            "admits": 465,
+            "gate": 0.03643,
+            "abs_gate": 0.03643,
+            "use_total": 12135296,
+            "part2_use_share_pct": 0.1371
+          },
+          {
+            "uid": 770,
+            "born": 1437000,
+            "recent_pct": 0.282,
+            "admits": 280,
+            "gate": 0.0201,
+            "abs_gate": 0.0201,
+            "use_total": 7420587,
+            "part2_use_share_pct": 0.0596
+          },
+          {
+            "uid": 771,
+            "born": 1438500,
+            "recent_pct": 0.819,
+            "admits": 278,
+            "gate": 0.02533,
+            "abs_gate": 0.02533,
+            "use_total": 10328993,
+            "part2_use_share_pct": 0.128
+          },
+          {
+            "uid": 772,
+            "born": 1440000,
+            "recent_pct": 2.963,
+            "admits": 494,
+            "gate": 0.02144,
+            "abs_gate": 0.02144,
+            "use_total": 25128580,
+            "part2_use_share_pct": 0.2928
+          },
+          {
+            "uid": 773,
+            "born": 1441500,
+            "recent_pct": 2.814,
+            "admits": 216,
+            "gate": 0.01363,
+            "abs_gate": 0.01363,
+            "use_total": 3338276,
+            "part2_use_share_pct": 0.0659
+          },
+          {
+            "uid": 774,
+            "born": 1443000,
+            "recent_pct": 10.472,
+            "admits": 355,
+            "gate": 0.02022,
+            "abs_gate": 0.02022,
+            "use_total": 8431014,
+            "part2_use_share_pct": 0.1929
+          }
+        ],
+        "part2_cohort_use_share_pct": 1.5176
+      },
+      "eval_sec": 92.6
+    },
+    "arm3_C1_orth_high085": {
+      "label": "Arm 3 (C1: H\u00f6gre ortogonal 0.85)",
+      "exam_mean_11": 0.84154,
+      "exam_mean_12": 0.86328,
+      "per_lane": {
+        "en-chatt-r3": 1.03843,
+        "en-edu-r3": 0.91202,
+        "en-matte-r3": 0.27855,
+        "en-reasoning-r3": 0.97276,
+        "en-stories-r3": 1.08908,
+        "en-wiki-r3": 0.93425,
+        "huset-r3": 1.10242,
+        "sv-chatt-r3": 0.94909,
+        "sv-en-par-r3": 0.77672,
+        "sv-matte-r3": 0.3266,
+        "sv-web-r3": 0.96821,
+        "sv-wiki-r3": 1.01122
+      },
+      "part1_newborns": {
+        "count": 8,
+        "mean_recent_pct": 10.047,
+        "min_recent_pct": 0.107,
+        "sum_card_share_pct": 2.512,
+        "alive_ge_05pct": 7,
+        "alive_ge_10pct": 7,
+        "mean_admits": 246.6,
+        "min_admits": 105,
+        "mean_abs_gate": 0.0116,
+        "newborns": [
+          {
+            "uid": 767,
+            "born": 1432500,
+            "recent_pct": 1.919,
+            "admits": 623,
+            "gate": 0.01948,
+            "abs_gate": 0.01948,
+            "use_total": 29990612
+          },
+          {
+            "uid": 768,
+            "born": 1434000,
+            "recent_pct": 1.913,
+            "admits": 109,
+            "gate": 0.00517,
+            "abs_gate": 0.00517,
+            "use_total": 2525038
+          },
+          {
+            "uid": 769,
+            "born": 1435500,
+            "recent_pct": 0.107,
+            "admits": 273,
+            "gate": 0.02453,
+            "abs_gate": 0.02453,
+            "use_total": 21452344
+          },
+          {
+            "uid": 770,
+            "born": 1437000,
+            "recent_pct": 3.313,
+            "admits": 153,
+            "gate": 0.0055,
+            "abs_gate": 0.0055,
+            "use_total": 2968613
+          },
+          {
+            "uid": 771,
+            "born": 1438500,
+            "recent_pct": 3.587,
+            "admits": 159,
+            "gate": 0.01016,
+            "abs_gate": 0.01016,
+            "use_total": 5832369
+          },
+          {
+            "uid": 772,
+            "born": 1440000,
+            "recent_pct": 20.12,
+            "admits": 291,
+            "gate": 0.0098,
+            "abs_gate": 0.0098,
+            "use_total": 20069760
+          },
+          {
+            "uid": 773,
+            "born": 1441500,
+            "recent_pct": 35.381,
+            "admits": 260,
+            "gate": 0.01386,
+            "abs_gate": 0.01386,
+            "use_total": 30695360
+          },
+          {
+            "uid": 774,
+            "born": 1443000,
+            "recent_pct": 14.039,
+            "admits": 105,
+            "gate": 0.00431,
+            "abs_gate": 0.00431,
+            "use_total": 5532787
+          }
+        ]
+      },
+      "part2_adult_newborns": {
+        "count": 8,
+        "mean_recent_pct": 2.229,
+        "min_recent_pct": 0.0,
+        "sum_card_share_pct": 0.557,
+        "alive_ge_05pct": 6,
+        "alive_ge_10pct": 6,
+        "mean_admits": 464.6,
+        "min_admits": 187,
+        "mean_abs_gate": 0.01332,
+        "newborns": [
+          {
+            "uid": 767,
+            "born": 1432500,
+            "recent_pct": 2.301,
+            "admits": 831,
+            "gate": 0.02137,
+            "abs_gate": 0.02137,
+            "use_total": 34063268,
+            "part2_use_share_pct": 0.1039
+          },
+          {
+            "uid": 768,
+            "born": 1434000,
+            "recent_pct": 1.141,
+            "admits": 187,
+            "gate": 0.00819,
+            "abs_gate": 0.00819,
+            "use_total": 4322507,
+            "part2_use_share_pct": 0.0459
+          },
+          {
+            "uid": 769,
+            "born": 1435500,
+            "recent_pct": 0.0,
+            "admits": 273,
+            "gate": 0.02453,
+            "abs_gate": 0.02453,
+            "use_total": 21452344,
+            "part2_use_share_pct": 0.0
+          },
+          {
+            "uid": 770,
+            "born": 1437000,
+            "recent_pct": 3.857,
+            "admits": 414,
+            "gate": 0.01486,
+            "abs_gate": 0.01486,
+            "use_total": 7160523,
+            "part2_use_share_pct": 0.107
+          },
+          {
+            "uid": 771,
+            "born": 1438500,
+            "recent_pct": 2.078,
+            "admits": 308,
+            "gate": 0.00351,
+            "abs_gate": 0.00351,
+            "use_total": 9498492,
+            "part2_use_share_pct": 0.0935
+          },
+          {
+            "uid": 772,
+            "born": 1440000,
+            "recent_pct": 7.004,
+            "admits": 776,
+            "gate": 0.01194,
+            "abs_gate": 0.01194,
+            "use_total": 41667756,
+            "part2_use_share_pct": 0.5511
+          },
+          {
+            "uid": 773,
+            "born": 1441500,
+            "recent_pct": 0.009,
+            "admits": 505,
+            "gate": 0.01301,
+            "abs_gate": 0.01301,
+            "use_total": 37511912,
+            "part2_use_share_pct": 0.1739
+          },
+          {
+            "uid": 774,
+            "born": 1443000,
+            "recent_pct": 1.439,
+            "admits": 423,
+            "gate": 0.00916,
+            "abs_gate": 0.00916,
+            "use_total": 17860916,
+            "part2_use_share_pct": 0.3146
+          }
+        ],
+        "part2_cohort_use_share_pct": 1.3899
+      },
+      "eval_sec": 93.3
+    },
+    "arm4_C2_orth_low030": {
+      "label": "Arm 4 (C2: L\u00e4gre ortogonal 0.30)",
+      "exam_mean_11": 0.83787,
+      "exam_mean_12": 0.85817,
+      "per_lane": {
+        "en-chatt-r3": 1.04068,
+        "en-edu-r3": 0.91512,
+        "en-matte-r3": 0.2819,
+        "en-reasoning-r3": 0.96362,
+        "en-stories-r3": 1.08484,
+        "en-wiki-r3": 0.93061,
+        "huset-r3": 1.08152,
+        "sv-chatt-r3": 0.94063,
+        "sv-en-par-r3": 0.76767,
+        "sv-matte-r3": 0.32052,
+        "sv-web-r3": 0.96444,
+        "sv-wiki-r3": 1.0065
+      },
+      "part1_newborns": {
+        "count": 8,
+        "mean_recent_pct": 12.062,
+        "min_recent_pct": 0.088,
+        "sum_card_share_pct": 3.016,
+        "alive_ge_05pct": 7,
+        "alive_ge_10pct": 7,
+        "mean_admits": 244.6,
+        "min_admits": 122,
+        "mean_abs_gate": 0.01455,
+        "newborns": [
+          {
+            "uid": 767,
+            "born": 1432500,
+            "recent_pct": 2.014,
+            "admits": 489,
+            "gate": 0.02394,
+            "abs_gate": 0.02394,
+            "use_total": 25419760
+          },
+          {
+            "uid": 768,
+            "born": 1434000,
+            "recent_pct": 1.174,
+            "admits": 127,
+            "gate": 0.01462,
+            "abs_gate": 0.01462,
+            "use_total": 3199908
+          },
+          {
+            "uid": 769,
+            "born": 1435500,
+            "recent_pct": 0.088,
+            "admits": 244,
+            "gate": 0.01645,
+            "abs_gate": 0.01645,
+            "use_total": 19716384
+          },
+          {
+            "uid": 770,
+            "born": 1437000,
+            "recent_pct": 2.245,
+            "admits": 168,
+            "gate": 0.01218,
+            "abs_gate": 0.01218,
+            "use_total": 3177019
+          },
+          {
+            "uid": 771,
+            "born": 1438500,
+            "recent_pct": 6.582,
+            "admits": 222,
+            "gate": 0.02162,
+            "abs_gate": 0.02162,
+            "use_total": 6840970
+          },
+          {
+            "uid": 772,
+            "born": 1440000,
+            "recent_pct": 13.804,
+            "admits": 260,
+            "gate": 0.01107,
+            "abs_gate": 0.01107,
+            "use_total": 12800211
+          },
+          {
+            "uid": 773,
+            "born": 1441500,
+            "recent_pct": 49.536,
+            "admits": 325,
+            "gate": 0.0147,
+            "abs_gate": 0.0147,
+            "use_total": 36464464
+          },
+          {
+            "uid": 774,
+            "born": 1443000,
+            "recent_pct": 21.054,
+            "admits": 122,
+            "gate": 0.00184,
+            "abs_gate": 0.00184,
+            "use_total": 7394774
+          }
+        ]
+      },
+      "part2_adult_newborns": {
+        "count": 8,
+        "mean_recent_pct": 3.477,
+        "min_recent_pct": 0.006,
+        "sum_card_share_pct": 0.869,
+        "alive_ge_05pct": 7,
+        "alive_ge_10pct": 7,
+        "mean_admits": 511.5,
+        "min_admits": 231,
+        "mean_abs_gate": 0.01688,
+        "newborns": [
+          {
+            "uid": 767,
+            "born": 1432500,
+            "recent_pct": 1.581,
+            "admits": 661,
+            "gate": 0.02646,
+            "abs_gate": 0.02646,
+            "use_total": 28900404,
+            "part2_use_share_pct": 0.0897
+          },
+          {
+            "uid": 768,
+            "born": 1434000,
+            "recent_pct": 2.074,
+            "admits": 231,
+            "gate": 0.01755,
+            "abs_gate": 0.01755,
+            "use_total": 5018562,
+            "part2_use_share_pct": 0.0468
+          },
+          {
+            "uid": 769,
+            "born": 1435500,
+            "recent_pct": 0.006,
+            "admits": 247,
+            "gate": 0.0171,
+            "abs_gate": 0.0171,
+            "use_total": 19799518,
+            "part2_use_share_pct": 0.0021
+          },
+          {
+            "uid": 770,
+            "born": 1437000,
+            "recent_pct": 1.175,
+            "admits": 375,
+            "gate": 0.01237,
+            "abs_gate": 0.01237,
+            "use_total": 6912279,
+            "part2_use_share_pct": 0.0962
+          },
+          {
+            "uid": 771,
+            "born": 1438500,
+            "recent_pct": 2.202,
+            "admits": 487,
+            "gate": 0.02166,
+            "abs_gate": 0.02166,
+            "use_total": 12666194,
+            "part2_use_share_pct": 0.1501
+          },
+          {
+            "uid": 772,
+            "born": 1440000,
+            "recent_pct": 1.828,
+            "admits": 544,
+            "gate": 0.01252,
+            "abs_gate": 0.01252,
+            "use_total": 23961436,
+            "part2_use_share_pct": 0.2875
+          },
+          {
+            "uid": 773,
+            "born": 1441500,
+            "recent_pct": 5.0,
+            "admits": 863,
+            "gate": 0.01433,
+            "abs_gate": 0.01433,
+            "use_total": 56698880,
+            "part2_use_share_pct": 0.5212
+          },
+          {
+            "uid": 774,
+            "born": 1443000,
+            "recent_pct": 13.947,
+            "admits": 684,
+            "gate": 0.01306,
+            "abs_gate": 0.01306,
+            "use_total": 34744376,
+            "part2_use_share_pct": 0.7045
+          }
+        ],
+        "part2_cohort_use_share_pct": 1.8981
+      },
+      "eval_sec": 97.7
+    },
+    "arm5_D1_parent_gate015": {
+      "label": "Arm 5 (D1: \u00c4rvd gate 0.15)",
+      "exam_mean_11": 0.84735,
+      "exam_mean_12": 0.86977,
+      "per_lane": {
+        "en-chatt-r3": 1.04774,
+        "en-edu-r3": 0.91762,
+        "en-matte-r3": 0.28354,
+        "en-reasoning-r3": 0.96807,
+        "en-stories-r3": 1.09215,
+        "en-wiki-r3": 0.93198,
+        "huset-r3": 1.11635,
+        "sv-chatt-r3": 0.96016,
+        "sv-en-par-r3": 0.78121,
+        "sv-matte-r3": 0.34987,
+        "sv-web-r3": 0.97103,
+        "sv-wiki-r3": 1.01749
+      },
+      "part1_newborns": {
+        "count": 8,
+        "mean_recent_pct": 10.654,
+        "min_recent_pct": 0.71,
+        "sum_card_share_pct": 2.664,
+        "alive_ge_05pct": 8,
+        "alive_ge_10pct": 6,
+        "mean_admits": 245.0,
+        "min_admits": 82,
+        "mean_abs_gate": 0.01644,
+        "newborns": [
+          {
+            "uid": 767,
+            "born": 1432500,
+            "recent_pct": 0.938,
+            "admits": 472,
+            "gate": 0.02643,
+            "abs_gate": 0.02643,
+            "use_total": 26041596
+          },
+          {
+            "uid": 768,
+            "born": 1434000,
+            "recent_pct": 0.71,
+            "admits": 118,
+            "gate": 0.02108,
+            "abs_gate": 0.02108,
+            "use_total": 2011307
+          },
+          {
+            "uid": 769,
+            "born": 1435500,
+            "recent_pct": 3.551,
+            "admits": 437,
+            "gate": 0.0268,
+            "abs_gate": 0.0268,
+            "use_total": 25707592
+          },
+          {
+            "uid": 770,
+            "born": 1437000,
+            "recent_pct": 3.99,
+            "admits": 183,
+            "gate": 0.01247,
+            "abs_gate": 0.01247,
+            "use_total": 2496397
+          },
+          {
+            "uid": 771,
+            "born": 1438500,
+            "recent_pct": 6.643,
+            "admits": 196,
+            "gate": 0.017,
+            "abs_gate": 0.017,
+            "use_total": 7342163
+          },
+          {
+            "uid": 772,
+            "born": 1440000,
+            "recent_pct": 5.659,
+            "admits": 165,
+            "gate": 0.00992,
+            "abs_gate": 0.00992,
+            "use_total": 7758790
+          },
+          {
+            "uid": 773,
+            "born": 1441500,
+            "recent_pct": 50.791,
+            "admits": 307,
+            "gate": 0.01264,
+            "abs_gate": 0.01264,
+            "use_total": 39534152
+          },
+          {
+            "uid": 774,
+            "born": 1443000,
+            "recent_pct": 12.954,
+            "admits": 82,
+            "gate": 0.00521,
+            "abs_gate": 0.00521,
+            "use_total": 4099629
+          }
+        ]
+      },
+      "part2_adult_newborns": {
+        "count": 8,
+        "mean_recent_pct": 2.803,
+        "min_recent_pct": 1.285,
+        "sum_card_share_pct": 0.701,
+        "alive_ge_05pct": 8,
+        "alive_ge_10pct": 8,
+        "mean_admits": 496.8,
+        "min_admits": 207,
+        "mean_abs_gate": 0.0201,
+        "newborns": [
+          {
+            "uid": 767,
+            "born": 1432500,
+            "recent_pct": 1.625,
+            "admits": 596,
+            "gate": 0.02634,
+            "abs_gate": 0.02634,
+            "use_total": 28785660,
+            "part2_use_share_pct": 0.0708
+          },
+          {
+            "uid": 768,
+            "born": 1434000,
+            "recent_pct": 1.285,
+            "admits": 207,
+            "gate": 0.02403,
+            "abs_gate": 0.02403,
+            "use_total": 3676187,
+            "part2_use_share_pct": 0.0429
+          },
+          {
+            "uid": 769,
+            "born": 1435500,
+            "recent_pct": 1.713,
+            "admits": 683,
+            "gate": 0.03915,
+            "abs_gate": 0.03915,
+            "use_total": 32366324,
+            "part2_use_share_pct": 0.1717
+          },
+          {
+            "uid": 770,
+            "born": 1437000,
+            "recent_pct": 2.605,
+            "admits": 433,
+            "gate": 0.02016,
+            "abs_gate": 0.02016,
+            "use_total": 6053083,
+            "part2_use_share_pct": 0.0917
+          },
+          {
+            "uid": 771,
+            "born": 1438500,
+            "recent_pct": 1.613,
+            "admits": 385,
+            "gate": 0.01644,
+            "abs_gate": 0.01644,
+            "use_total": 11960614,
+            "part2_use_share_pct": 0.1191
+          },
+          {
+            "uid": 772,
+            "born": 1440000,
+            "recent_pct": 1.419,
+            "admits": 373,
+            "gate": 0.01094,
+            "abs_gate": 0.01094,
+            "use_total": 14687219,
+            "part2_use_share_pct": 0.1787
+          },
+          {
+            "uid": 773,
+            "born": 1441500,
+            "recent_pct": 5.311,
+            "admits": 799,
+            "gate": 0.01241,
+            "abs_gate": 0.01241,
+            "use_total": 58199624,
+            "part2_use_share_pct": 0.4814
+          },
+          {
+            "uid": 774,
+            "born": 1443000,
+            "recent_pct": 6.852,
+            "admits": 498,
+            "gate": 0.01136,
+            "abs_gate": 0.01136,
+            "use_total": 14071971,
+            "part2_use_share_pct": 0.2572
+          }
+        ],
+        "part2_cohort_use_share_pct": 1.4135
+      },
+      "eval_sec": 94.6
+    },
+    "arm6_D2_route_floor": {
+      "label": "Arm 6 (D2: \u00c4rvd gate 0.15 + route_floor 0.1)",
+      "exam_mean_11": 0.84163,
+      "exam_mean_12": 0.86424,
+      "per_lane": {
+        "en-chatt-r3": 1.03552,
+        "en-edu-r3": 0.91698,
+        "en-matte-r3": 0.28163,
+        "en-reasoning-r3": 0.97194,
+        "en-stories-r3": 1.08905,
+        "en-wiki-r3": 0.93757,
+        "huset-r3": 1.11292,
+        "sv-chatt-r3": 0.94557,
+        "sv-en-par-r3": 0.76293,
+        "sv-matte-r3": 0.33445,
+        "sv-web-r3": 0.96828,
+        "sv-wiki-r3": 1.014
+      },
+      "part1_newborns": {
+        "count": 8,
+        "mean_recent_pct": 2.698,
+        "min_recent_pct": 0.021,
+        "sum_card_share_pct": 0.674,
+        "alive_ge_05pct": 7,
+        "alive_ge_10pct": 6,
+        "mean_admits": 159.0,
+        "min_admits": 18,
+        "mean_abs_gate": 0.01574,
+        "newborns": [
+          {
+            "uid": 767,
+            "born": 1432500,
+            "recent_pct": 6.184,
+            "admits": 461,
+            "gate": 0.0308,
+            "abs_gate": 0.0308,
+            "use_total": 19690724
+          },
+          {
+            "uid": 768,
+            "born": 1434000,
+            "recent_pct": 0.021,
+            "admits": 132,
+            "gate": 0.01433,
+            "abs_gate": 0.01433,
+            "use_total": 8550640
+          },
+          {
+            "uid": 769,
+            "born": 1435500,
+            "recent_pct": 1.388,
+            "admits": 106,
+            "gate": 0.00819,
+            "abs_gate": 0.00819,
+            "use_total": 2348477
+          },
+          {
+            "uid": 770,
+            "born": 1437000,
+            "recent_pct": 3.052,
+            "admits": 126,
+            "gate": 0.0154,
+            "abs_gate": 0.0154,
+            "use_total": 3188694
+          },
+          {
+            "uid": 771,
+            "born": 1438500,
+            "recent_pct": 1.811,
+            "admits": 155,
+            "gate": 0.01333,
+            "abs_gate": 0.01333,
+            "use_total": 6398236
+          },
+          {
+            "uid": 772,
+            "born": 1440000,
+            "recent_pct": 5.127,
+            "admits": 197,
+            "gate": 0.01172,
+            "abs_gate": 0.01172,
+            "use_total": 12735497
+          },
+          {
+            "uid": 773,
+            "born": 1441500,
+            "recent_pct": 3.487,
+            "admits": 77,
+            "gate": 0.01558,
+            "abs_gate": 0.01558,
+            "use_total": 738931
+          },
+          {
+            "uid": 774,
+            "born": 1443000,
+            "recent_pct": 0.512,
+            "admits": 18,
+            "gate": 0.01657,
+            "abs_gate": 0.01657,
+            "use_total": 186341
+          }
+        ]
+      },
+      "part2_adult_newborns": {
+        "count": 8,
+        "mean_recent_pct": 1.836,
+        "min_recent_pct": 0.082,
+        "sum_card_share_pct": 0.459,
+        "alive_ge_05pct": 7,
+        "alive_ge_10pct": 6,
+        "mean_admits": 278.1,
+        "min_admits": 116,
+        "mean_abs_gate": 0.0163,
+        "newborns": [
+          {
+            "uid": 767,
+            "born": 1432500,
+            "recent_pct": 4.705,
+            "admits": 668,
+            "gate": 0.02309,
+            "abs_gate": 0.02309,
+            "use_total": 25006312,
+            "part2_use_share_pct": 0.141
+          },
+          {
+            "uid": 768,
+            "born": 1434000,
+            "recent_pct": 0.082,
+            "admits": 144,
+            "gate": 0.01339,
+            "abs_gate": 0.01339,
+            "use_total": 8662800,
+            "part2_use_share_pct": 0.003
+          },
+          {
+            "uid": 769,
+            "born": 1435500,
+            "recent_pct": 0.999,
+            "admits": 222,
+            "gate": 0.01503,
+            "abs_gate": 0.01503,
+            "use_total": 4944451,
+            "part2_use_share_pct": 0.0689
+          },
+          {
+            "uid": 770,
+            "born": 1437000,
+            "recent_pct": 1.289,
+            "admits": 224,
+            "gate": 0.01802,
+            "abs_gate": 0.01802,
+            "use_total": 5657966,
+            "part2_use_share_pct": 0.0655
+          },
+          {
+            "uid": 771,
+            "born": 1438500,
+            "recent_pct": 1.016,
+            "admits": 274,
+            "gate": 0.01066,
+            "abs_gate": 0.01066,
+            "use_total": 9066741,
+            "part2_use_share_pct": 0.0708
+          },
+          {
+            "uid": 772,
+            "born": 1440000,
+            "recent_pct": 2.895,
+            "admits": 340,
+            "gate": 0.01835,
+            "abs_gate": 0.01835,
+            "use_total": 17196300,
+            "part2_use_share_pct": 0.1183
+          },
+          {
+            "uid": 773,
+            "born": 1441500,
+            "recent_pct": 2.539,
+            "admits": 237,
+            "gate": 0.01949,
+            "abs_gate": 0.01949,
+            "use_total": 2929229,
+            "part2_use_share_pct": 0.0581
+          },
+          {
+            "uid": 774,
+            "born": 1443000,
+            "recent_pct": 1.161,
+            "admits": 116,
+            "gate": 0.01236,
+            "abs_gate": 0.01236,
+            "use_total": 1866619,
+            "part2_use_share_pct": 0.0446
+          }
+        ],
+        "part2_cohort_use_share_pct": 0.5702
+      },
+      "eval_sec": 91.0
+    },
+    "mv1_B1_C1_16p_orth085": {
+      "label": "MV1 (16p + B1_rescale + C1_orth085)",
+      "exam_mean_11": 0.84074,
+      "exam_mean_12": 0.86173,
+      "per_lane": {
+        "en-chatt-r3": 1.03868,
+        "en-edu-r3": 0.91602,
+        "en-matte-r3": 0.28017,
+        "en-reasoning-r3": 0.96912,
+        "en-stories-r3": 1.08466,
+        "en-wiki-r3": 0.93115,
+        "huset-r3": 1.0926,
+        "sv-chatt-r3": 0.94708,
+        "sv-en-par-r3": 0.77406,
+        "sv-matte-r3": 0.33159,
+        "sv-web-r3": 0.9684,
+        "sv-wiki-r3": 1.00722
+      },
+      "part1_newborns": {
+        "count": 8,
+        "mean_recent_pct": 5.011,
+        "min_recent_pct": 0.029,
+        "sum_card_share_pct": 1.253,
+        "alive_ge_05pct": 7,
+        "alive_ge_10pct": 6,
+        "mean_admits": 209.1,
+        "min_admits": 10,
+        "mean_abs_gate": 0.01274,
+        "newborns": [
+          {
+            "uid": 767,
+            "born": 1432500,
+            "recent_pct": 9.129,
+            "admits": 616,
+            "gate": 0.03119,
+            "abs_gate": 0.03119,
+            "use_total": 37116528
+          },
+          {
+            "uid": 768,
+            "born": 1434000,
+            "recent_pct": 0.029,
+            "admits": 113,
+            "gate": 0.00838,
+            "abs_gate": 0.00838,
+            "use_total": 10638761
+          },
+          {
+            "uid": 769,
+            "born": 1435500,
+            "recent_pct": 3.834,
+            "admits": 182,
+            "gate": 0.0026,
+            "abs_gate": 0.0026,
+            "use_total": 4592628
+          },
+          {
+            "uid": 770,
+            "born": 1437000,
+            "recent_pct": 4.833,
+            "admits": 230,
+            "gate": 0.01408,
+            "abs_gate": 0.01408,
+            "use_total": 7151624
+          },
+          {
+            "uid": 771,
+            "born": 1438500,
+            "recent_pct": 2.712,
+            "admits": 200,
+            "gate": 0.01627,
+            "abs_gate": 0.01627,
+            "use_total": 8188845
+          },
+          {
+            "uid": 772,
+            "born": 1440000,
+            "recent_pct": 5.07,
+            "admits": 119,
+            "gate": 0.00823,
+            "abs_gate": 0.00823,
+            "use_total": 5199215
+          },
+          {
+            "uid": 773,
+            "born": 1441500,
+            "recent_pct": 13.564,
+            "admits": 203,
+            "gate": 0.01641,
+            "abs_gate": 0.01641,
+            "use_total": 3000307
+          },
+          {
+            "uid": 774,
+            "born": 1443000,
+            "recent_pct": 0.921,
+            "admits": 10,
+            "gate": 0.00479,
+            "abs_gate": 0.00479,
+            "use_total": 54654
+          }
+        ]
+      },
+      "part2_adult_newborns": {
+        "count": 8,
+        "mean_recent_pct": 2.306,
+        "min_recent_pct": 0.275,
+        "sum_card_share_pct": 0.577,
+        "alive_ge_05pct": 7,
+        "alive_ge_10pct": 5,
+        "mean_admits": 374.9,
+        "min_admits": 170,
+        "mean_abs_gate": 0.01826,
+        "newborns": [
+          {
+            "uid": 767,
+            "born": 1432500,
+            "recent_pct": 7.521,
+            "admits": 892,
+            "gate": 0.03611,
+            "abs_gate": 0.03611,
+            "use_total": 46703256,
+            "part2_use_share_pct": 0.2544
+          },
+          {
+            "uid": 768,
+            "born": 1434000,
+            "recent_pct": 0.923,
+            "admits": 170,
+            "gate": 0.01473,
+            "abs_gate": 0.01473,
+            "use_total": 11572094,
+            "part2_use_share_pct": 0.0248
+          },
+          {
+            "uid": 769,
+            "born": 1435500,
+            "recent_pct": 2.952,
+            "admits": 355,
+            "gate": 0.01909,
+            "abs_gate": 0.01909,
+            "use_total": 8238893,
+            "part2_use_share_pct": 0.0968
+          },
+          {
+            "uid": 770,
+            "born": 1437000,
+            "recent_pct": 1.437,
+            "admits": 338,
+            "gate": 0.01977,
+            "abs_gate": 0.01977,
+            "use_total": 10239246,
+            "part2_use_share_pct": 0.0819
+          },
+          {
+            "uid": 771,
+            "born": 1438500,
+            "recent_pct": 0.275,
+            "admits": 258,
+            "gate": 0.0172,
+            "abs_gate": 0.0172,
+            "use_total": 8728508,
+            "part2_use_share_pct": 0.0143
+          },
+          {
+            "uid": 772,
+            "born": 1440000,
+            "recent_pct": 2.464,
+            "admits": 300,
+            "gate": 0.01461,
+            "abs_gate": 0.01461,
+            "use_total": 10274470,
+            "part2_use_share_pct": 0.1347
+          },
+          {
+            "uid": 773,
+            "born": 1441500,
+            "recent_pct": 0.96,
+            "admits": 515,
+            "gate": 0.00888,
+            "abs_gate": 0.00888,
+            "use_total": 6592236,
+            "part2_use_share_pct": 0.0953
+          },
+          {
+            "uid": 774,
+            "born": 1443000,
+            "recent_pct": 1.916,
+            "admits": 171,
+            "gate": 0.01565,
+            "abs_gate": 0.01565,
+            "use_total": 2447248,
+            "part2_use_share_pct": 0.0635
+          }
+        ],
+        "part2_cohort_use_share_pct": 0.7657
+      },
+      "eval_sec": 34.7
+    },
+    "mv2_B1_B2_C1_4p_orth085": {
+      "label": "MV2 (4p + B1_rescale + C1_orth085)",
+      "exam_mean_11": 0.84131,
+      "exam_mean_12": 0.86204,
+      "per_lane": {
+        "en-chatt-r3": 1.04077,
+        "en-edu-r3": 0.9146,
+        "en-matte-r3": 0.27995,
+        "en-reasoning-r3": 0.96273,
+        "en-stories-r3": 1.09058,
+        "en-wiki-r3": 0.93538,
+        "huset-r3": 1.09,
+        "sv-chatt-r3": 0.95141,
+        "sv-en-par-r3": 0.7691,
+        "sv-matte-r3": 0.33599,
+        "sv-web-r3": 0.96244,
+        "sv-wiki-r3": 1.01149
+      },
+      "part1_newborns": {
+        "count": 8,
+        "mean_recent_pct": 13.002,
+        "min_recent_pct": 2.466,
+        "sum_card_share_pct": 3.25,
+        "alive_ge_05pct": 8,
+        "alive_ge_10pct": 8,
+        "mean_admits": 348.5,
+        "min_admits": 81,
+        "mean_abs_gate": 0.02391,
+        "newborns": [
+          {
+            "uid": 767,
+            "born": 1432500,
+            "recent_pct": 15.112,
+            "admits": 793,
+            "gate": 0.03082,
+            "abs_gate": 0.03082,
+            "use_total": 67595264
+          },
+          {
+            "uid": 768,
+            "born": 1434000,
+            "recent_pct": 41.168,
+            "admits": 1001,
+            "gate": 0.03376,
+            "abs_gate": 0.03376,
+            "use_total": 44388480
+          },
+          {
+            "uid": 769,
+            "born": 1435500,
+            "recent_pct": 12.582,
+            "admits": 359,
+            "gate": 0.0405,
+            "abs_gate": 0.0405,
+            "use_total": 14818319
+          },
+          {
+            "uid": 770,
+            "born": 1437000,
+            "recent_pct": 5.926,
+            "admits": 172,
+            "gate": 0.02405,
+            "abs_gate": 0.02405,
+            "use_total": 8721448
+          },
+          {
+            "uid": 771,
+            "born": 1438500,
+            "recent_pct": 4.14,
+            "admits": 136,
+            "gate": 0.01962,
+            "abs_gate": 0.01962,
+            "use_total": 6185036
+          },
+          {
+            "uid": 772,
+            "born": 1440000,
+            "recent_pct": 2.466,
+            "admits": 81,
+            "gate": 0.01919,
+            "abs_gate": 0.01919,
+            "use_total": 5375131
+          },
+          {
+            "uid": 773,
+            "born": 1441500,
+            "recent_pct": 13.573,
+            "admits": 146,
+            "gate": 0.01379,
+            "abs_gate": 0.01379,
+            "use_total": 11771073
+          },
+          {
+            "uid": 774,
+            "born": 1443000,
+            "recent_pct": 9.045,
+            "admits": 100,
+            "gate": 0.00953,
+            "abs_gate": 0.00953,
+            "use_total": 3337606
+          }
+        ]
+      },
+      "part2_adult_newborns": {
+        "count": 8,
+        "mean_recent_pct": 7.355,
+        "min_recent_pct": 0.356,
+        "sum_card_share_pct": 1.839,
+        "alive_ge_05pct": 7,
+        "alive_ge_10pct": 7,
+        "mean_admits": 693.8,
+        "min_admits": 173,
+        "mean_abs_gate": 0.03078,
+        "newborns": [
+          {
+            "uid": 767,
+            "born": 1432500,
+            "recent_pct": 5.668,
+            "admits": 1181,
+            "gate": 0.04561,
+            "abs_gate": 0.04561,
+            "use_total": 85540272,
+            "part2_use_share_pct": 0.4767
+          },
+          {
+            "uid": 768,
+            "born": 1434000,
+            "recent_pct": 38.51,
+            "admits": 2022,
+            "gate": 0.04454,
+            "abs_gate": 0.04454,
+            "use_total": 71833392,
+            "part2_use_share_pct": 0.7291
+          },
+          {
+            "uid": 769,
+            "born": 1435500,
+            "recent_pct": 4.111,
+            "admits": 639,
+            "gate": 0.04874,
+            "abs_gate": 0.04874,
+            "use_total": 23549560,
+            "part2_use_share_pct": 0.2319
+          },
+          {
+            "uid": 770,
+            "born": 1437000,
+            "recent_pct": 1.892,
+            "admits": 321,
+            "gate": 0.01838,
+            "abs_gate": 0.01838,
+            "use_total": 15140919,
+            "part2_use_share_pct": 0.1705
+          },
+          {
+            "uid": 771,
+            "born": 1438500,
+            "recent_pct": 1.571,
+            "admits": 266,
+            "gate": 0.02988,
+            "abs_gate": 0.02988,
+            "use_total": 10941532,
+            "part2_use_share_pct": 0.1264
+          },
+          {
+            "uid": 772,
+            "born": 1440000,
+            "recent_pct": 0.356,
+            "admits": 173,
+            "gate": 0.0284,
+            "abs_gate": 0.0284,
+            "use_total": 7630570,
+            "part2_use_share_pct": 0.0599
+          },
+          {
+            "uid": 773,
+            "born": 1441500,
+            "recent_pct": 3.38,
+            "admits": 424,
+            "gate": 0.01777,
+            "abs_gate": 0.01777,
+            "use_total": 25238600,
+            "part2_use_share_pct": 0.3578
+          },
+          {
+            "uid": 774,
+            "born": 1443000,
+            "recent_pct": 3.353,
+            "admits": 524,
+            "gate": 0.01293,
+            "abs_gate": 0.01293,
+            "use_total": 19265252,
+            "part2_use_share_pct": 0.4231
+          }
+        ],
+        "part2_cohort_use_share_pct": 2.5754
+      },
+      "eval_sec": 32.1
+    },
+    "mv3_B1_C1_8p_orth085": {
+      "label": "MV3 (8p + B1_rescale + C1_orth085)",
+      "exam_mean_11": 0.83891,
+      "exam_mean_12": 0.8583,
+      "per_lane": {
+        "en-chatt-r3": 1.04486,
+        "en-edu-r3": 0.91136,
+        "en-matte-r3": 0.2865,
+        "en-reasoning-r3": 0.98187,
+        "en-stories-r3": 1.08571,
+        "en-wiki-r3": 0.92996,
+        "huset-r3": 1.07159,
+        "sv-chatt-r3": 0.94372,
+        "sv-en-par-r3": 0.76273,
+        "sv-matte-r3": 0.31136,
+        "sv-web-r3": 0.9591,
+        "sv-wiki-r3": 1.01083
+      },
+      "part1_newborns": {
+        "count": 8,
+        "mean_recent_pct": 8.179,
+        "min_recent_pct": 0.0,
+        "sum_card_share_pct": 2.045,
+        "alive_ge_05pct": 7,
+        "alive_ge_10pct": 7,
+        "mean_admits": 228.2,
+        "min_admits": 11,
+        "mean_abs_gate": 0.01863,
+        "newborns": [
+          {
+            "uid": 767,
+            "born": 1432500,
+            "recent_pct": 11.339,
+            "admits": 424,
+            "gate": 0.02061,
+            "abs_gate": 0.02061,
+            "use_total": 22991712
+          },
+          {
+            "uid": 768,
+            "born": 1434000,
+            "recent_pct": 11.936,
+            "admits": 331,
+            "gate": 0.02464,
+            "abs_gate": 0.02464,
+            "use_total": 9066591
+          },
+          {
+            "uid": 769,
+            "born": 1435500,
+            "recent_pct": 13.1,
+            "admits": 506,
+            "gate": 0.038,
+            "abs_gate": 0.038,
+            "use_total": 17232834
+          },
+          {
+            "uid": 770,
+            "born": 1437000,
+            "recent_pct": 5.874,
+            "admits": 213,
+            "gate": 0.01997,
+            "abs_gate": 0.01997,
+            "use_total": 7215175
+          },
+          {
+            "uid": 771,
+            "born": 1438500,
+            "recent_pct": 9.166,
+            "admits": 130,
+            "gate": 0.01778,
+            "abs_gate": 0.01778,
+            "use_total": 4038838
+          },
+          {
+            "uid": 772,
+            "born": 1440000,
+            "recent_pct": 12.538,
+            "admits": 179,
+            "gate": 0.02119,
+            "abs_gate": 0.02119,
+            "use_total": 11733921
+          },
+          {
+            "uid": 773,
+            "born": 1441500,
+            "recent_pct": 1.478,
+            "admits": 32,
+            "gate": 0.00586,
+            "abs_gate": 0.00586,
+            "use_total": 580344
+          },
+          {
+            "uid": 774,
+            "born": 1443000,
+            "recent_pct": 0.0,
+            "admits": 11,
+            "gate": 0.001,
+            "abs_gate": 0.001,
+            "use_total": 1674
+          }
+        ]
+      },
+      "part2_adult_newborns": {
+        "count": 8,
+        "mean_recent_pct": 4.899,
+        "min_recent_pct": 2.13,
+        "sum_card_share_pct": 1.225,
+        "alive_ge_05pct": 8,
+        "alive_ge_10pct": 8,
+        "mean_admits": 522.5,
+        "min_admits": 190,
+        "mean_abs_gate": 0.0266,
+        "newborns": [
+          {
+            "uid": 767,
+            "born": 1432500,
+            "recent_pct": 9.671,
+            "admits": 798,
+            "gate": 0.02398,
+            "abs_gate": 0.02398,
+            "use_total": 42748240,
+            "part2_use_share_pct": 0.5241
+          },
+          {
+            "uid": 768,
+            "born": 1434000,
+            "recent_pct": 11.121,
+            "admits": 669,
+            "gate": 0.03658,
+            "abs_gate": 0.03658,
+            "use_total": 18480924,
+            "part2_use_share_pct": 0.2497
+          },
+          {
+            "uid": 769,
+            "born": 1435500,
+            "recent_pct": 4.228,
+            "admits": 889,
+            "gate": 0.04166,
+            "abs_gate": 0.04166,
+            "use_total": 26331288,
+            "part2_use_share_pct": 0.2414
+          },
+          {
+            "uid": 770,
+            "born": 1437000,
+            "recent_pct": 2.284,
+            "admits": 420,
+            "gate": 0.0197,
+            "abs_gate": 0.0197,
+            "use_total": 13164705,
+            "part2_use_share_pct": 0.1578
+          },
+          {
+            "uid": 771,
+            "born": 1438500,
+            "recent_pct": 4.33,
+            "admits": 405,
+            "gate": 0.02789,
+            "abs_gate": 0.02789,
+            "use_total": 12482410,
+            "part2_use_share_pct": 0.224
+          },
+          {
+            "uid": 772,
+            "born": 1440000,
+            "recent_pct": 2.13,
+            "admits": 518,
+            "gate": 0.02576,
+            "abs_gate": 0.02576,
+            "use_total": 26503056,
+            "part2_use_share_pct": 0.3918
+          },
+          {
+            "uid": 773,
+            "born": 1441500,
+            "recent_pct": 3.204,
+            "admits": 291,
+            "gate": 0.01547,
+            "abs_gate": 0.01547,
+            "use_total": 11876892,
+            "part2_use_share_pct": 0.2997
+          },
+          {
+            "uid": 774,
+            "born": 1443000,
+            "recent_pct": 2.226,
+            "admits": 190,
+            "gate": 0.02179,
+            "abs_gate": 0.02179,
+            "use_total": 2386670,
+            "part2_use_share_pct": 0.0633
+          }
+        ],
+        "part2_cohort_use_share_pct": 2.1518
+      },
+      "eval_sec": 32.5
+    },
+    "mv4_B1_B2_C2_4p_orth030": {
+      "label": "MV4 (4p + B1_rescale + C2_orth030)",
+      "exam_mean_11": 0.84042,
+      "exam_mean_12": 0.85936,
+      "per_lane": {
+        "en-chatt-r3": 1.03828,
+        "en-edu-r3": 0.91699,
+        "en-matte-r3": 0.2872,
+        "en-reasoning-r3": 0.96339,
+        "en-stories-r3": 1.08895,
+        "en-wiki-r3": 0.93412,
+        "huset-r3": 1.06767,
+        "sv-chatt-r3": 0.94576,
+        "sv-en-par-r3": 0.77687,
+        "sv-matte-r3": 0.32173,
+        "sv-web-r3": 0.96358,
+        "sv-wiki-r3": 1.00778
+      },
+      "part1_newborns": {
+        "count": 8,
+        "mean_recent_pct": 5.484,
+        "min_recent_pct": 1.513,
+        "sum_card_share_pct": 1.371,
+        "alive_ge_05pct": 8,
+        "alive_ge_10pct": 8,
+        "mean_admits": 194.5,
+        "min_admits": 43,
+        "mean_abs_gate": 0.02242,
+        "newborns": [
+          {
+            "uid": 767,
+            "born": 1432500,
+            "recent_pct": 8.515,
+            "admits": 381,
+            "gate": 0.05395,
+            "abs_gate": 0.05395,
+            "use_total": 34800260
+          },
+          {
+            "uid": 768,
+            "born": 1434000,
+            "recent_pct": 1.733,
+            "admits": 278,
+            "gate": 0.02577,
+            "abs_gate": 0.02577,
+            "use_total": 8248950
+          },
+          {
+            "uid": 769,
+            "born": 1435500,
+            "recent_pct": 2.945,
+            "admits": 265,
+            "gate": 0.0264,
+            "abs_gate": 0.0264,
+            "use_total": 8017661
+          },
+          {
+            "uid": 770,
+            "born": 1437000,
+            "recent_pct": 1.513,
+            "admits": 149,
+            "gate": 0.01954,
+            "abs_gate": 0.01954,
+            "use_total": 6789841
+          },
+          {
+            "uid": 771,
+            "born": 1438500,
+            "recent_pct": 2.103,
+            "admits": 151,
+            "gate": 0.02168,
+            "abs_gate": 0.02168,
+            "use_total": 9449387
+          },
+          {
+            "uid": 772,
+            "born": 1440000,
+            "recent_pct": 18.628,
+            "admits": 246,
+            "gate": 0.01765,
+            "abs_gate": 0.01765,
+            "use_total": 22193924
+          },
+          {
+            "uid": 773,
+            "born": 1441500,
+            "recent_pct": 1.832,
+            "admits": 43,
+            "gate": 0.01046,
+            "abs_gate": 0.01046,
+            "use_total": 819988
+          },
+          {
+            "uid": 774,
+            "born": 1443000,
+            "recent_pct": 6.604,
+            "admits": 43,
+            "gate": 0.00394,
+            "abs_gate": 0.00394,
+            "use_total": 1497782
+          }
+        ]
+      },
+      "part2_adult_newborns": {
+        "count": 8,
+        "mean_recent_pct": 4.54,
+        "min_recent_pct": 1.053,
+        "sum_card_share_pct": 1.135,
+        "alive_ge_05pct": 8,
+        "alive_ge_10pct": 8,
+        "mean_admits": 415.6,
+        "min_admits": 290,
+        "mean_abs_gate": 0.03028,
+        "newborns": [
+          {
+            "uid": 767,
+            "born": 1432500,
+            "recent_pct": 8.109,
+            "admits": 581,
+            "gate": 0.07634,
+            "abs_gate": 0.07634,
+            "use_total": 52437516,
+            "part2_use_share_pct": 0.4541
+          },
+          {
+            "uid": 768,
+            "born": 1434000,
+            "recent_pct": 1.053,
+            "admits": 451,
+            "gate": 0.03213,
+            "abs_gate": 0.03213,
+            "use_total": 12197070,
+            "part2_use_share_pct": 0.1016
+          },
+          {
+            "uid": 769,
+            "born": 1435500,
+            "recent_pct": 1.993,
+            "admits": 440,
+            "gate": 0.03896,
+            "abs_gate": 0.03896,
+            "use_total": 14747815,
+            "part2_use_share_pct": 0.1733
+          },
+          {
+            "uid": 770,
+            "born": 1437000,
+            "recent_pct": 1.127,
+            "admits": 290,
+            "gate": 0.02382,
+            "abs_gate": 0.02382,
+            "use_total": 10904898,
+            "part2_use_share_pct": 0.1059
+          },
+          {
+            "uid": 771,
+            "born": 1438500,
+            "recent_pct": 1.854,
+            "admits": 300,
+            "gate": 0.01581,
+            "abs_gate": 0.01581,
+            "use_total": 16607077,
+            "part2_use_share_pct": 0.1843
+          },
+          {
+            "uid": 772,
+            "born": 1440000,
+            "recent_pct": 6.321,
+            "admits": 637,
+            "gate": 0.02269,
+            "abs_gate": 0.02269,
+            "use_total": 43985228,
+            "part2_use_share_pct": 0.561
+          },
+          {
+            "uid": 773,
+            "born": 1441500,
+            "recent_pct": 3.609,
+            "admits": 296,
+            "gate": 0.021,
+            "abs_gate": 0.021,
+            "use_total": 6445687,
+            "part2_use_share_pct": 0.1448
+          },
+          {
+            "uid": 774,
+            "born": 1443000,
+            "recent_pct": 12.252,
+            "admits": 330,
+            "gate": 0.01152,
+            "abs_gate": 0.01152,
+            "use_total": 10971870,
+            "part2_use_share_pct": 0.2439
+          }
+        ],
+        "part2_cohort_use_share_pct": 1.9689
+      },
+      "eval_sec": 51.7
+    }
+  }
+}
