@@ -83,4 +83,4 @@ Comparing every expert across those **`+529,648` steps (`+1,084.7M` characters)*
    - Running 88-block Per-Lane Slot-Exclusion (`run_steg2d_ablate_1961k.py`, `108.9s`) followed by 360-block cumulative `spread` verification on `Woody`'s sealed `step 1,961,489` checkpoint spared `uid 167, 592, 632` and locked **`SET_A` (`15` experts: `[45, 48, 64, 397, 474, 520, 521, 548, 553, 554, 579, 582, 587, 649, 706]`)**:
      * Baseline `step 1,961,489` (`496` experts) on 360-block R3 `spread`: **`1.16885 nats`** (`comp11 = 1.05742 nats`)
      * After removing `SET_A` (`481` experts) on 360-block R3 `spread`: **`1.16775 nats` (`-0.00110 nats` immediate step-0 improvement, `comp11 = 1.05623 nats`)**!
-   - `SET_A` was removed when building `/opt/mini-agi/weights-runda3/` (`496 → 481` experts) for the Round 3 production launch on `Woody` (`PID 230402`).
+   - `SET_A` was removed when building `/opt/mini-agi/weights-runda3/` (`496 → 481` experts) for the Round 3 production launch on `Woody` (`PID 233750`).

@@ -11,7 +11,7 @@ This directory holds the structured scientific, architectural, and philosophical
 2d. **[`pre_round_prune.md`](pre_round_prune.md)** — Complete methodology and code for surgical `Pre-R3 Prune` (`496 → 481`), 88-block Slot-Exclusion, `uid 45`, and the final `step 1,961,489` `SET_A` verification.
 2e. **[`expert_biography.md`](expert_biography.md)** — Genealogy of the 4 expert generations (`Gen 1–4`) and individual biographies of notable specialists (`uid 42, 45, 611, 641, 724, 772, 777`).
 2f. **[`voice_through_rounds.md`](voice_through_rounds.md)** — Swedish and English sample progression across five developmental ages (`step 399k → 1,961k`) + repetition metrics.
-3. **[`state.md`](state.md)** — Current live state of Round 3 (`Woody` `PID 230402`), completed Round 2 + `Mellantest-R2` (`PG19 frozen = 1.9189 BPB` beating upstream `1.9950 BPB`), and Round 4 curriculum construction.
+3. **[`state.md`](state.md)** — Current live state of Round 3 (`Woody` `PID 233750`), completed Round 2 + `Mellantest-R2` (`PG19 frozen = 1.9189 BPB` beating upstream `1.9950 BPB`), and Round 4 curriculum construction.
 4. **[`experiments.md`](experiments.md)** — Complete catalog of experiments **`H1–H22`** with exact metrics, hardware telemetry, and counterfactual controls.
 5. **[`decisions.md`](decisions.md)** — Settled rules and rejected hypotheses.
 6. **[`conventions.md`](conventions.md)** — How we measure speed, held-out loss, repetition, shard packing, and public repository hygiene.

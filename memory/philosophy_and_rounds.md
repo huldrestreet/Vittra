@@ -11,7 +11,7 @@ In **Husets mini-AGI**, training is organized into **Developmental Rounds (`Rund
 - **Runda 2 — Swedish Language Explosion & Family Grounding (`step 349,739 → 1,961,489`, `4.017B` R2 chars = `116.73%`, COMPLETED & SEALED):**
   * Introducing broad Swedish (`sv-wiki`, `sv-grund-wiki`, `sv-grund-web`), bilingual bridges (`sv-en-par`), educational English (`eng-edu`), reasoning, stories, and the House's own cultural texts (`huset`).
   * Growing and consolidating the pool to **`496 / 496` active adult experts** under `Muon` (`0.6935` total held-out / `0.8642` on the 4 real domains, and **`1.9189 bits/byte` on `PG19 frozen`**, beating upstream's `1.9950 BPB`).
-- **Runda 3 — Preschool / Early School (`Åk 1–3`): Swedish Dialogue, Translation & Foundational Mathematics (`3.033B` chars, 12 balanced lanes — LIVE ON `WOODY`, `PID 230402`):**
+- **Runda 3 — Preschool / Early School (`Åk 1–3`): Swedish Dialogue, Translation & Foundational Mathematics (`3.033B` chars, 12 balanced lanes — LIVE ON `WOODY`, `PID 233750`):**
   * Shifting from encyclopedic reading to **active Swedish & English dialogue (`sv-chatt-r3`, `en-chatt-r3`, `huset-r3`)**, **bilingual translation (`sv-en-par-r3`)**, and **foundational arithmetic & reasoning (`sv-matte-r3`, `en-matte-r3`, `en-reasoning-r3`)** alongside curated prose and encyclopedia lanes.
   * Every single shard (`103,605` training shards + `7,292` whole 4,096-character held-out blocks) is three-eye verified (`Linnea + Saga + Mimir`) with zero mid-word cuts and zero held-out leakage. Runs across 6 equal `~500M`-character phases growing **`481 → 552` (`MV3`) → `600` (`MV4`)** experts.
 - **Runda 4 — Middle School (`Mellanstadiet, Årskurs 4–6`, 19 Symmetric Lanes — IN CONSTRUCTION):**

@@ -64,7 +64,7 @@ This model does not grow in a sterile lab. She grows inside **Huset** (*The Hous
 
 ## 🔬 4. Complete 11-Arm `Birth-Bench` + Multi-Variable Suite (`Arm 0..6` + `mv1..mv4`) & Round 3 Launch
 
-Before launching Round 3 on `Woody` (`PID 230402`), we completed all **7 single-variable arms (`Arm 0..6`)** and **4 multi-variable combination arms (`mv1..mv4`, Step 2c)** across `Woody` and `Labb` ([`benchmarks/birth_bench/final_exam_all11_results.json`](benchmarks/birth_bench/final_exam_all11_results.json)):
+Before launching Round 3 on `Woody` (`PID 233750`), we completed all **7 single-variable arms (`Arm 0..6`)** and **4 multi-variable combination arms (`mv1..mv4`, Step 2c)** across `Woody` and `Labb` ([`benchmarks/birth_bench/final_exam_all11_results.json`](benchmarks/birth_bench/final_exam_all11_results.json)):
 
 | Arm (`481 → 489` in Part 1, `k=0` in Part 2) | Part 1 Exit (`step 1,443,844`, 360 blk) | Part 1 `comp11` | Part 1 `Cohort 3` (New R3 Lanes) | Disjoint Final Exam (`Exam11`) | Adult Survivors (`>=0.5%` rec) | Lowest Child `min_rec` | Mean Adult Gate |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -80,7 +80,7 @@ Before launching Round 3 on `Woody` (`PID 230402`), we completed all **7 single-
 | **`Arm 6` (`gate=0.15 + floor=0.1`)** | `0.8609 ± 0.0161` | `0.8389` | `0.5877` | `0.8416` | `7 / 8` (`87.5%`) | `0.00%` | `+0.0180` |
 | **`Arm 5` (`parent_gate=0.15`)** | `0.8593 ± 0.0162` | `0.8376` | `0.5858` | `0.8474` | `7 / 8` (`87.5%`) | `0.10%` | `+0.0221` |
 
-### 4.3 Production Launch of Round 3 on `Woody` (`PID 230402`, 6 Equal Phases × `~500M` Chars, `481 → 552 → 600` Experts)
+### 4.3 Production Launch of Round 3 on `Woody` (`PID 233750`, 6 Equal Phases × `~500M` Chars, `481 → 552 → 600` Experts)
 1. **Surgical `Pre-R3 Prune` on `step 1,961,489` (`SET_A`, `496 → 481` experts):** Saved the 3 late-blooming Maturation stars (`uid 167, 592, 632`) and removed the 15 verified `step 1,961,489` brakes/deadweights (`[45, 48, 64, 397, 474, 520, 521, 548, 553, 554, 579, 582, 587, 649, 706]`), lowering step-0 360-block R3 loss by `-0.00110 nats` (`1.16885 → 1.16775`).
 2. **`Fork v1.5 LaneSchedule` (`minagi/lanes.py`) & `growth.max_experts` (`minagi/pool.py`, `train.py`):**
    - Reset `read[k] = 0.0` for new round lanes, granted `FREE_EPOCHS = 3.0` free exploration passes (`reread = 1.0`) in Phases 1–2 before gently shifting reading shares to large lanes, and added an anti-overfitting guard (`al = max(0.0, al)` when `epochs >= 2.0`) for small lanes (`huset-r3 = 2.28M`).
