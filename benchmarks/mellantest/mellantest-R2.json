@@ -1,0 +1,75 @@
+{
+  "round": "Runda 2 Final (Sealed)",
+  "step": 1961489,
+  "r2_read_chars": 4017131520,
+  "total_r1_r2_chars": 4720531520,
+  "n_experts": 496,
+  "r2_heldout_best_nats": 0.6935,
+  "r2_4real_best_nats": 0.8642,
+  "upstream_reference": {
+    "pg19_frozen_bpb": 1.995,
+    "enwik9_frozen_bpb": 1.29,
+    "note": "volotat/mini-AGI published README numbers (context 4096 / 2048)"
+  },
+  "lanes_12_frozen": {
+    "comp11_nats": 1.05458,
+    "comp11_bpb": 1.52143,
+    "all12_nats": 1.16573,
+    "all12_bpb": 1.68179,
+    "per_lane_nats": {
+      "en-chatt-r3": 1.13218,
+      "en-edu-r3": 0.96004,
+      "en-matte-r3": 1.09488,
+      "en-reasoning-r3": 1.26358,
+      "en-stories-r3": 1.13544,
+      "en-wiki-r3": 0.93999,
+      "huset-r3": 2.3884,
+      "sv-chatt-r3": 1.0095,
+      "sv-en-par-r3": 1.04581,
+      "sv-matte-r3": 1.13342,
+      "sv-web-r3": 0.90393,
+      "sv-wiki-r3": 0.98158
+    },
+    "per_lane_bpb": {
+      "en-chatt-r3": 1.63339,
+      "en-edu-r3": 1.38504,
+      "en-matte-r3": 1.57958,
+      "en-reasoning-r3": 1.82296,
+      "en-stories-r3": 1.6381,
+      "en-wiki-r3": 1.35612,
+      "huset-r3": 3.44573,
+      "sv-chatt-r3": 1.45641,
+      "sv-en-par-r3": 1.50878,
+      "sv-matte-r3": 1.63518,
+      "sv-web-r3": 1.3041,
+      "sv-wiki-r3": 1.41612
+    },
+    "seconds": 94.4
+  },
+  "enwik9_frozen": {
+    "step": 1961489,
+    "chars": 4017131520,
+    "experts": 496,
+    "bpb": 2.0714494490701543,
+    "se": 0.008506620068921254,
+    "pieces": 2000,
+    "piece_bytes": 2048,
+    "slice_bytes": 50000000,
+    "weights": "../weights_R2_final_1961489",
+    "date": "2026-11-09 11:26",
+    "seconds": 402
+  },
+  "pg19_frozen": {
+    "bpb": 1.9189021008762734,
+    "nats": 1.3300815809929447,
+    "bytes_scored": 41289001,
+    "books": 100,
+    "window": 4096,
+    "fraction": 1.0,
+    "chars_read": 4017131520.0,
+    "step": 1961489,
+    "experts": 496,
+    "weights": "weights_R2_final_1961489",
+    "date": "2026-11-09"
+  }
+}

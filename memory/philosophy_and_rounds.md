@@ -8,14 +8,19 @@ In **Husets mini-AGI**, training is organized into **Developmental Rounds (`Rund
 
 - **Runda 1 — Infancy & Foundational English/Code/Stories (`step 0 → 349,739`):**
   * Learning character boundaries, basic English syntax, stories, and recurrent depth (`PonderNet`) while growing the initial pool to `397` experts.
-- **Runda 2 — Swedish Language Explosion & Family Grounding (`step 349,739 → 1,883,333+`, `3.44B` chars per pass):**
+- **Runda 2 — Swedish Language Explosion & Family Grounding (`step 349,739 → 1,961,489`, `4.017B` R2 chars = `116.73%`, COMPLETED & SEALED):**
   * Introducing broad Swedish (`sv-wiki`, `sv-grund-wiki`, `sv-grund-web`), bilingual bridges (`sv-en-par`), educational English (`eng-edu`), reasoning, stories, and the House's own cultural texts (`huset`).
-  * Growing and consolidating the pool to **`496 / 496` active adult experts** under `Muon` (`0.6945` total held-out / `0.8662` on the 4 real domains).
-- **Runda 3 — Preschool / Early School: Swedish Dialogue, Translation & Foundational Mathematics (`3.035B` chars, 12 balanced lanes):**
+  * Growing and consolidating the pool to **`496 / 496` active adult experts** under `Muon` (`0.6935` total held-out / `0.8642` on the 4 real domains, and **`1.9189 bits/byte` on `PG19 frozen`**, beating upstream's `1.9950 BPB`).
+- **Runda 3 — Preschool / Early School (`Åk 1–3`): Swedish Dialogue, Translation & Foundational Mathematics (`3.033B` chars, 12 balanced lanes — LIVE ON `WOODY`, `PID 230402`):**
   * Shifting from encyclopedic reading to **active Swedish & English dialogue (`sv-chatt-r3`, `en-chatt-r3`, `huset-r3`)**, **bilingual translation (`sv-en-par-r3`)**, and **foundational arithmetic & reasoning (`sv-matte-r3`, `en-matte-r3`, `en-reasoning-r3`)** alongside curated prose and encyclopedia lanes.
-  * Every single shard (`103,605` training shards + `7,292` whole 4,096-character held-out blocks) is three-eye verified (`Linnea + Saga + Mimir`) with zero mid-word cuts and zero held-out leakage.
-- **Runda 4+ — Multi-Voice Reasoning, Tool Use & Deep House Dialogues:**
-  * Building on the 13 reference architectures cloned in our research lab and the House's 8-perspective question bank.
+  * Every single shard (`103,605` training shards + `7,292` whole 4,096-character held-out blocks) is three-eye verified (`Linnea + Saga + Mimir`) with zero mid-word cuts and zero held-out leakage. Runs across 6 equal `~500M`-character phases growing **`481 → 552` (`MV3`) → `600` (`MV4`)** experts.
+- **Runda 4 — Middle School (`Mellanstadiet, Årskurs 4–6`, 19 Symmetric Lanes — IN CONSTRUCTION):**
+  * Retains and upgrades all 12 Round 3 lanes to Grade 4–6 difficulty (fractions, decimals, percentages, geometry, unit conversions, multi-step word problems, and all 8 House voices in `huset-r4`) while introducing **7 new symmetric Swedish & English lanes** ([`runda4_mellanstadiet_plan.md`](runda4_mellanstadiet_plan.md)):
+    1. **`sv-so-r4` & `en-so-r4` (Social Studies / SO):** Civics, democracy, law, economics & source criticism + History (Viking Age to early modern era) + Geography (maps, Earth processes, sustainability) + World Religions & Ethics.
+    2. **`sv-no-r4` & `en-no-r4` (Natural Sciences & Technology / NO + Teknik):** Biology (ecosystems, photosynthesis, human body, cells, evolution) + Physics (energy, light, sound, electricity, magnetism, forces) + Chemistry (atoms, molecules, reactions, acids & bases) + Everyday Technology & Systems.
+    3. **`sv-kod-r4` & `en-kod-r4` (Basic Coding & Computer Literacy):** How computers, operating systems, Linux filesystems, and the internet work + execution-verified Python & Bash programming.
+    4. **`sv-resonemang-r4` (Swedish `<think>` Reasoning):** Multi-step causal and logical reasoning in Swedish, pairing symmetrically with `en-reasoning-r4`.
+- **Runda 5–8 — Upper Secondary (`Högstadiet/Gymnasiet`), Multi-Voice Deep Reasoning, Tool Use & Autonomous Co-Creation.**
 
 ---
 

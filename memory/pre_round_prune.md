@@ -79,6 +79,8 @@ Comparing every expert across those **`+529,648` steps (`+1,084.7M` characters)*
 2. **Meanwhile, the true brakes confirmed their collapse (`uid 45` `25.36% → 0.06%`, `uid 48` `1.24% → 0.09%` with pool-lowest `1,274` admits), and 14 new bottom/negative-gate candidates emerged at `step 1,961,489`:**
    - **`uid 64` (`born 0`):** Dropped to pool-lowest `recent = 0.025%` and the **only negative gate in the entire 496-expert pool (`gate = -0.0287`)**!
    - **Lowest token/admission experts over the last `530k` steps:** `uid 641` (`5.0M` tokens), `uid 523` (`8.1M`), `uid 605` (`8.7M`, `1,823` admits), `uid 624` (`9.4M`), `uid 665` (`9.8M`), `uid 633` (`10.5M`, `1,629` admits), `uid 579` (`10.7M`, `rec 0.132%`), `uid 108` (`13.2M`, `rec 0.184%`), `uid 554` (`13.9M`, `rec 0.056%`), `uid 674` (`15.3M`, `rec 0.141%`), `uid 521` (`21.1M`, `rec 0.035%`), `uid 679` (`21.5M`, `1,652` admits, `rec 0.104%`), `uid 728` (`rec 0.034%`), and `uid 768` (`rec 0.181%`).
-3. **Protocol Before Round 3 Production Launch on `Woody` (Step 2d):**
-   - Keep `base_weights_481` (`step 1,431,841`) fixed for all `Birth-Bench` and `Steg 2c` benchmark arms so every arm shares an identical baseline.
-   - Before cutting over `Woody`'s sealed `step 1,961,489` checkpoint to Round 3, run `rank_experts_r3.py` + `ablate_sets.py` directly on `step 1,961,489` (~12–15 min on `Woody`) to spare `uid 632, 592, 167` and lock the updated `step 1,961,489` `Pre-R3 Prune` set!
+3. **Verified Execution on `step 1,961,489` (`SET_A`, `496 → 481` Experts in `/opt/mini-agi/weights-runda3/`, 2026-11-09):**
+   - Running 88-block Per-Lane Slot-Exclusion (`run_steg2d_ablate_1961k.py`, `108.9s`) followed by 360-block cumulative `spread` verification on `Woody`'s sealed `step 1,961,489` checkpoint spared `uid 167, 592, 632` and locked **`SET_A` (`15` experts: `[45, 48, 64, 397, 474, 520, 521, 548, 553, 554, 579, 582, 587, 649, 706]`)**:
+     * Baseline `step 1,961,489` (`496` experts) on 360-block R3 `spread`: **`1.16885 nats`** (`comp11 = 1.05742 nats`)
+     * After removing `SET_A` (`481` experts) on 360-block R3 `spread`: **`1.16775 nats` (`-0.00110 nats` immediate step-0 improvement, `comp11 = 1.05623 nats`)**!
+   - `SET_A` was removed when building `/opt/mini-agi/weights-runda3/` (`496 → 481` experts) for the Round 3 production launch on `Woody` (`PID 230402`).

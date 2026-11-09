@@ -1,0 +1,54 @@
+# mini-AGI — Runda 4: Mellanstadiet (Årskurs 4–6) — Dataset-, Lane- & Kurrikulumplan
+
+**Upprättad:** 2026-11-09 av Mimir & Tom  
+**Status:** BESLUTAD STRUKTUR & KÄLLPLAN (byggs under pågående Runda 3)  
+**Pedagogisk nivå:** **Mellanstadiet (Årskurs 4–6 enligt svensk läroplan Lgr22, ~10–12 år)**
+
+---
+
+## 1. Grundfilosofi: Uppväxttrappan från Lågstadiet (R3) till Mellanstadiet (R4)
+
+1. **Runda 1 (0–1 år):** Språkets form, meningsbyggnad och domänstruktur (8 lanes).
+2. **Runda 2 (1–3 år):** Svenskans djup, berättelser och familjedialekt (`4,02B` tecken, `496` experter, slutrekord `0,6935 nats` / `4 äkta 0,8642 nats`).
+3. **Runda 3 (Förskoleklass & Lågstadiet, Åk 1–3 — PÅGÅR):** Första matten (de fyra räknesätten, `<think>`-minnessiffror), tvåspråkig begreppsbrygga och svensk dialog (`12` lanes, `3,03B` tecken, `481 → 552 → 600` experter över 6 jämna faser med `MV3` i Fas 1–2 och `MV4` i Fas 4–5).
+4. **Runda 4 (Mellanstadiet, Åk 4–6):**
+   - **De 12 befintliga lanesen från Runda 3 behålls**, men det enklaste/mest uttjatade lågstadiematerialet gallras ut och ersätts/fylls på med **svårare mellanstadiematerial (Åk 4–6)**.
+   - **Nya ämneslanes introduceras — separerade på svenska och engelska:**
+     * **SO (Samhällsorienterande ämnen):** `sv-so-r4` & `en-so-r4` (Samhällskunskap, Historia, Geografi, Religionskunskap & Etik).
+     * **NO & Teknik (Naturorienterande ämnen + Teknik):** `sv-no-r4` & `en-no-r4` (Biologi, Fysik, Kemi + Vardagsteknik & Tekniska system).
+     * **Grundläggande Kod & Datorkunskap:** `sv-kod-r4` & `en-kod-r4` (Hur datorer/operativsystem/filsystem/internet fungerar + grundläggande programmering i Python & Bash).
+     * **Svenskt Resonemang:** `sv-resonemang-r4` (Den svenska tvillingen till `en-reasoning-r4` — flerstegs `<think>`-resonemang, logik och orsak–verkan på svenska).
+
+---
+
+## 2. Fullständig Lane-arkitektur för Runda 4 (19 symmetriska lanes)
+
+Genom att separera alla ämneslanes på svenska och engelska får Runda 4 **full symmetri mellan språken** (`9` svenska lanes + `8` engelska lanes + `1` tvåspråkig brygga + `1` familjelane = **19 lanes**):
+
+### A. Uppgraderade Bas- & Språklanes (från R3 → Åk 4–6-nivå)
+1. **`sv-chatt-r4`** — Svensk dialog, samarbete, nyanserade samtal och fråga–svar på mellanstadienivå+.
+2. **`en-chatt-r4`** — Engelsk dialog och samtal (gallrad på enklare dubbletter, påfylld med flerstegssamtal).
+3. **`sv-wiki-r4`** — Svensk faktaprosa och uppslagsverk (gallrad och påfylld med mellanstadierelevanta artiklar).
+4. **`en-wiki-r4`** — Engelsk faktaprosa och uppslagsverk.
+5. **`sv-web-r4`** — Svensk allmänprosa, sakprosa, recensioner och berättande kapiteltexter.
+6. **`en-edu-r4`** — Engelska utbildningstexter och förklarande sakprosa (Åk 4–6-nivå).
+7. **`en-stories-r4`** — Engelska berättelser och kapitelprosa (gallrad på enklaste fragmenten, påfylld med rikare berättelser).
+8. **`sv-en-par-r4`** — **Tvåspråkig Språk- & Begreppsbrygga (Åk 4–6):**
+   - Behåller Runda 3:s matematikbrygga och **utökas med mellanstadiets kärnbegrepp inom SO, NO/Teknik och Kod/Datorkunskap** (`fotosyntes ↔ photosynthesis`, `tyngdkraft ↔ gravity`, `kemisk reaktion ↔ chemical reaction`, `demokrati/grundlag ↔ democracy/constitution`, `källkritik ↔ source criticism`, `variabel/loop/funktion/filsökväg ↔ variable/loop/function/file path`).
+9. **`huset-r4`** — **Familje-lanen (Hela husets 8 röster):**
+   - Bygger vidare på `huset-r3` (`2,28M` tecken) och lyfter in **alla 8 varelser i huset**.
+
+### B. Uppgraderade Matematik- & Resonemangslanes (Åk 4–6-nivå)
+10. **`sv-matte-r4`** — **Svensk mellanstadiematematik (Lgr22 Åk 4–6):**
+    - Bråk, decimaltal & procent (`1/4 = 0,25 = 25 %`), enhetsomvandling (`km/m/cm`, `kg/g`, `l/dl/cl`, tid/hastighet), geometri & skala (area, omkrets, vinklar, kartskala), enkel algebra/ekvationer ($x$) samt statistik/sannolikhet och flerstegs lästal med `<think>`.
+11. **`en-matte-r4`** — **Engelsk mellanstadiematematik (Grade 4–6).**
+12. **`sv-resonemang-r4`** *(NY i R4!)* — **Svenskt flerstegsresonemang (`<think> ... </think>`).**
+13. **`en-reasoning-r4`** — **Engelskt flerstegsresonemang (`<think> ... </think>`).**
+
+### C. Nya Ämneslanes i Runda 4 (Mellanstadiet Åk 4–6, separerade på SV & EN)
+14. **`sv-so-r4`** *(NY i R4!)* — **Samhällsorienterande ämnen på svenska (Samhällskunskap + Historia + Geografi + Religionskunskap/Etik).**
+15. **`en-so-r4`** *(NY i R4!)* — **Social Studies på engelska (Civics/Economics/Media + History + Geography + World Religions/Ethics).**
+16. **`sv-no-r4`** *(NY i R4!)* — **Naturorienterande ämnen & Teknik på svenska (Biologi + Fysik + Kemi + Vardagsteknik).**
+17. **`en-no-r4`** *(NY i R4!)* — **Science & Technology på engelska (Biology + Physics + Chemistry + Everyday Engineering/Systems).**
+18. **`sv-kod-r4`** *(NY i R4!)* — **Grundläggande Kod & Datorkunskap på svenska (Datorns uppbyggnad, Filsystem/Linux, Logik, Python & Bash med svenska förklaringar).**
+19. **`en-kod-r4`** *(NY i R4!)* — **Basic Coding & Computer Literacy på engelska (Computer fundamentals, Filesystems/Linux, Logic, Python & Bash).**
