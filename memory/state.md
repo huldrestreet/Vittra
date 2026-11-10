@@ -13,11 +13,12 @@
   4. **Phase 4 (`1,517M → 2,017M` chars, `50.0–66.5%`):** Directed Growth 2 **`552 → 600` experts (`+48` specialists)** at `every_chars: 10,400,000`, `max_experts: 600` using **`MV4` (`4` parents / `512` units + `B1` energy rescaling + `C2` `orth = 0.30`)**.
   5. **Phase 5 (`2,017M → 2,517M` chars, `66.5–83.0%`):** Consolidation 2 at the `600` ceiling (`~16` `+1/-1` swaps with `Arm 2 live` + `MV4`).
   6. **Phase 6 (`2,517M → 3,033M` chars, `83.0–100.0%`):** Final Maturation (`growth.k: 0` over `516M` chars so all `600 / 600` experts are 100% mature adults at Round 3 exit).
-- **Live Telemetry in Phase 1 of Round 3 (`Woody`, `PID 233750` at `step 2,026,874`, `133.0M` chars = `26.6%` of Phase 1 / `4.38%` of R3):**
-  * Speed: **`3,440–3,454 char/s` reading**, **`60.5–63.5 char/s` writing**, `RAM hit rate = 0.99–1.00`, `VRAM = 4,796 MB`.
-  * Pool: **`481 → 501 / 552` experts** (`+20` `MV3` pioneers born; `18` graduated to adulthood carrying `98.29%` combined `recent`, `5.46%` mean; spared specialist `uid 418` climbed from `0.37%` in R2 to **`29.39%` recent**, rank #14 in the pool!).
-  * Held-Out Loss (`Chk 22`, `129.8M` chars): **`comp11 = 0.8409 nats` (new all-time record, down from `1.0546` at start!)**, total `HO12 = 0.8653` best (`Chk 15`), with **`sv-matte-r3 = 0.279 nats`** (`43+28,5=71,5`), **`en-matte-r3 = 0.250 nats`** (`x+38=95->57`), **`sv-en-par-r3 = 0.748 nats`**, **`sv-chatt-r3 = 0.945 nats`**, and **`en-reasoning-r3 = 0.921 nats`** (`-0.463 nats` improvement!).
-  * Phase 1 reaches the `552`-expert ceiling (`~491M` chars) and transitions automatically into **Phase 2 (`24` live-ablation `+1/-1` swaps at `552` experts under `--prune-policy live --ceiling-turn-mod 3`)** in `~31 hours`.
+- **Live Telemetry in Phase 1 of Round 3 (`Woody`, `PID 233750` at `step 2,047,382`, `175.0M` chars = `35.0%` of Phase 1 / `5.77%` of R3):**
+  * Speed: **`3,429–3,454 char/s` reading**, **`60.5–63.5 char/s` writing**, `RAM hit rate = 0.99–1.00`, `VRAM = 4,796 MB`.
+  * Pool: **`481 → 507 / 552` experts** (`+26` `MV3` pioneers born; `24` graduated to adulthood carrying `139.2%` combined `recent` = `1.39` VRAM slots).
+  * `LaneSchedule v1.5` (`w = 8.17`): Boosted `en-reasoning-r3`, `sv-en-par-r3`, `en-chatt-r3`, `en-stories-r3` to `9.33%` and `sv-chatt-r3`/`en-edu-r3` to `8.44%`/`8.43%`, while throttling `huset-r3` to `7.64%`.
+  * Held-Out Loss (`Chk 27–29`): **`comp11 = 0.8304 nats` (`Chk 27` all-time record!)**, **`HO12 = 0.8637 nats` (`Chk 29` all-time record, `perplexity 2.37`)**, Cohort 1 `< 1.00` (`0.9905 nats`), **`sv-matte-r3 = 0.279 nats`**, **`en-matte-r3 = 0.250 nats`**, **`sv-en-par-r3 = 0.727 nats`**, **`sv-chatt-r3 = 0.927 nats`**, **`en-reasoning-r3 = 0.914 nats`**, answering `"Stockholm."` on `sv-wiki-r3` and solving 4 decimal additions and 3 algebra equations in a row.
+  * Phase 1 reaches the `552`-expert ceiling (`~491M` chars) and transitions automatically into **Phase 2 (`24` live-ablation `+1/-1` swaps at `552` experts under `--prune-policy live --ceiling-turn-mod 3`)** in `~26 hours`.
 
 ---
 
@@ -48,9 +49,10 @@
 ## 4. Next Up: Building Round 4 ("Mellanstadiet / Grade 4–6", 19 Symmetric Lanes, `~4.55B` Chars) & `Fork v1.6` Code Benchmark (`H23`)
 
 While `Woody` trains Round 3 over the next ~9 days, we are running two parallel Round 4 streams on `Labb`:
-1. **Round 4 Dataset & Hygiene Build (`runda4_mellanstadiet_plan.md`):**
-   - Pruned `-25.00%` of the simplest documents from the 9 R3 base lanes (`2,992.3M → 2,244.2M` bytes retained = `391,361` whole documents, `sha256: 73973f75...`) and built the new Grade 4–6 subject lanes (`sv-matte-r4` `30.3M`, `en-matte-r4` `46.1M`, `sv-so-r4` `7.95 MB`, `en-so-r4` `30.43 MB`, `sv-no-r4` `31.15 MB`, `en-no-r4` `22.76 MB`, `sv-en-par-r4` `9.03 MB`, `sv-resonemang-r4`, `en-stories-r4` `129 MB`, `sv-kod-r4` `24 MB`, `en-kod-r4` `26 MB`, `huset-r4`).
-   - Enforcing global cross-lane & intra-lane deduplication (`SHA256` + 200-char sliding windows), spam/ad/cookie scrubbing, measured Lgr22/NCSS/NGSS curriculum matrices, and multi-source diversity (`>= 3–5` independent sources per lane).
+1. **Round 4 Dataset & Hygiene Build (`runda4_mellanstadiet_plan.md` — 19/19 LANES PACKED & GREEN IN STAGING):**
+   - All **19 of 19 symmetric Round 4 lanes (`87,549` shards = `2,454.95 MB` train + `561` shards = `15.65 MB` / `3,821.7` blocks `cl_val`)** are now packed and verified GREEN (`verifiera_lane_r4.py --grind`, `0` missing index entries, `0` train/val overlap, cross-lane deduped and spam/ad/cookie-scrubbed).
 2. **`H23` — Two-Stage `Husets Fork v1.6` Code Benchmark on `Labb` GPU (`RTX 3060 12GB`):**
-   - Measured Step-0 self-reinforcement (`feeding` in `loop_meter.py` on the 481 R3 start weights): repeating a real sentence 6 times raises character probability monotonically **`0.625 → 0.727 → 0.836 → 0.894 → 0.920 → 0.933`** (`WR: 70.8% → 97.7%`).
-   - Testing Swedish/UTF-8-adapted **Loop Practice** (`minagi/practice.py`, `every ∈ {8, 12}`), **`context: 4096 → 8192`**, and **`_maturation_locked`** in two stages against the `Fork v1.5` baseline: **Stage 1 (`k: 0`, `3,000` steps/arm)** → **Stage 2 (`18,000` steps/arm 3-Phase Lifecycle: `6,000` Grow `481→485` + `6,000` Phase-2 Live Swap at `485` + `6,000` Maturation `k: 0`)**.
+   - **First completed comparison (`s1_arm1_loop_practice_8` vs `s1_arm0_baseline_v15`, `3,000` steps with `k: 0`):**
+     * **Openings Test (`72` real openings across all 12 R3 lanes, `[raw]`):** Cut hard loops by **`-90%`** from **`29 / 72` (`40.3%`, `rep8 = 52.8%`)** in `s1_arm0` down to **`3 / 72` (`4.2%`, `rep8 = 36.0%`)** in `s1_arm1`!
+     * **Self-Reinforcement Curve (`feeding_all`, 6 repetitions):** Reversed the probability slope from increasing (**`0.673 → 0.943`**, `WR: 74.7% → 98.0%`) in `s1_arm0` to decreasing (**`0.671 → 0.667 → 0.652 → 0.628 → 0.610 → 0.597`**, `WR: 74.0% → 68.1%`) in `s1_arm1`!
+     * Now running `s1_arm2_loop_practice_12` (`every = 12`) → `s1_arm3_ctx8192` → Stage 2 (`18,000` steps 3-Phase Lifecycle).
