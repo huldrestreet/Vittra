@@ -85,18 +85,23 @@ Before launching Round 3 on `Woody` (`PID 233750`), we completed all **7 single-
 2. **`Fork v1.5 LaneSchedule` (`minagi/lanes.py`) & `growth.max_experts` (`minagi/pool.py`, `train.py`):**
    - Reset `read[k] = 0.0` for new round lanes, granted `FREE_EPOCHS = 3.0` free exploration passes (`reread = 1.0`) in Phases 1–2 before gently shifting reading shares to large lanes, and added an anti-overfitting guard (`al = max(0.0, al)` when `epochs >= 2.0`) for small lanes (`huset-r3 = 2.28M`).
    - Added explicit `growth.max_experts` (`552` in Phases 1–2 → `600` in Phases 4–5) across 6 equal `~500M`-character phases (`3,033.27M` chars total ≈ `10.5` days on `Woody`).
-3. **Round 3 Phase 1 Live Telemetry on `Woody` (`PID 233750`, `step 2,047,382`, `175.0M` chars = `35.0%` of Phase 1 / `5.77%` of R3):**
-   - **Expert Pool (`481 → 507 / 552`, `+26` `MV3` pioneers born):** `24` of `26` pioneers have graduated past the `4,500`-step trial window (`139.2%` combined `recent` compute share = `1.39` full VRAM slots!).
-   - **`LaneSchedule v1.5` Activated at `w = 8.17`:** Boosted `en-reasoning-r3` (`alpha = +0.0985`), `sv-en-par-r3` (`+0.0516`), `en-chatt-r3` (`+0.0494`), and `en-stories-r3` (`+0.0445`) to **`9.33%`** while throttling `huset-r3` (`alpha = -0.0877`, >6 epochs) down to **`7.64%`**, immediately dropping `huset-r3` held-out back to `1.166 nats` and setting a **new All-Time Total Held-Out Record (`HO12 = 0.8637 nats`, `perplexity 2.37`)** at `Chk 29`!
-   - **New All-Time Competence Record (`comp11 = 0.8304 nats` at `Chk 27`):**
-     * **Cohort 1 (`R1` English Base):** Broke `1.00` for the first time (`1.148 → 0.9905 nats`, `en-reasoning-r3 = 0.914`, `en-chatt-r3 = 1.019`, `en-stories-r3 = 1.054`, `en-wiki-r3 = 0.975`).
-     * **Cohort 2 (`R2` Swedish/Edu):** **`0.9780 nats`** (`en-edu-r3 = 0.852`).
-     * **Cohort 3 (`New R3 Lanes`):** **`1.054 → 0.5537 nats`** (**`sv-matte-r3 0.279`**, **`en-matte-r3 0.250`**, **`sv-en-par-r3 0.727`**, **`sv-chatt-r3 0.927`**), answering **`Stockholm.`** on the Swedish capital prompt and solving 4 decimal additions (`71,5`, `64,4`, `66,5`, `62,7`) and 3 algebra equations (`57`, `65`, `64`) in a row!
-4. **First `Fork v1.6` `Loop Practice` Benchmark Result (`H23`, `s1_arm1_loop_practice_8` vs `s1_arm0_baseline_v15`):**
-   - **Openings Test (`72` real openings across all 12 R3 lanes, `[raw]` greedy):** Cut hard loops by **`-90%`** from **`29 / 72` (`40.3%`, `rep8 = 52.8%`)** in `s1_arm0` down to **`3 / 72` (`4.2%`, `rep8 = 36.0%`)** in `s1_arm1`!
-   - **Self-Reinforcement Curve (`feeding_all`, 6 repetitions):** Reversed the probability slope from monotonically increasing (**`0.673 → 0.745 → 0.844 → 0.900 → 0.930 → 0.943`**) in `s1_arm0` to monotonically decreasing (**`0.671 → 0.667 → 0.652 → 0.628 → 0.610 → 0.597`**) in `s1_arm1`!
+3. **Round 3 Phase 1 Live Telemetry & 5-Generation Router Forensics on `Woody` (`PID 233750`, `step 2,146,504+`, `378.0M / 500M` chars = `75.6%` of Phase 1 / `12.46%` of R3):**
+   - **Expert Pool (`481 → 536 / 552`, `+55` `MV3` pioneers born):** **`50 / 50` (`100%`) graduated pioneers survive as active adults!** Across all 5 historical generations (`Gen 1` R1 `26.5%`, `Gen 2` early R2 `15.7%`, `Gen 3` Muon regrowth `36.1%`, `Gen 4` R2 consolidation stars `8.5%` = `2.38×` parity, `Gen 5` R3 `MV3` pioneers `13.3%` = `1.34×` parity), **Shannon effective pool breadth is `N_eff = exp(H) = 264.5` active experts** (`Top-31` carry only `21.6%` vs `54%` oligarchy in upstream).
+   - **`512D` Router Geometry (`H24`):** `MV3` pioneers land in a clean orthogonal frontier sector (`mean nearest-neighbor cos = 0.213`, `0` clones `> 0.70`) at full adult L2 norm (`0.582` vs `0.570` via `B1`) while their output `gate` matures smoothly with age (`0.019 → 0.040+`).
+   - **New All-Time Competence & Total Held-Out Records (`comp11 = 0.8048 nats` at `Chk 46`, `0.8272` at `Chk 61`, `HO12 = 0.8287 nats`):**
+     * **`en-reasoning-r3 = 0.737 nats`**, **`sv-en-par-r3 = 0.691 nats`**, **`en-edu-r3 = 0.839 nats`** (beating Round 2 exit despite halved English share!), narrowing the `en-wiki` vs `sv-wiki` gap to `0.020 nats`.
+4. **Round 4 Single-Variable Benchmark Suite (`H23–H25`, [`benchmarks/r4_code_bench/`](benchmarks/r4_code_bench/)):**
+   - **Stage 1 (`3,000` steps, `k=0`):** `every=8` cut hard loops by **`-90%` (`29/72 → 3/72`)** and reversed the 6-rep self-reinforcement slope (`0.673 → 0.943` became **`0.671 → 0.597`**); **`every=12` cut hard loops by `-76%` (`29/72 → 7/72`, Swedish `-85%`), preserved `99.5%` / `99.0%` legitimate variable copying in math, and beat baseline on Cohort 3 New R3 Lanes (`0.6024` vs `0.6083`)!**
+   - **Stage 2 (`18,000` steps 3-Phase Lifecycle):** `s2_arm0` finished at **`comp11 = 0.8279`** with **`7/8` (`87.5%`) adult survivors** (`4/4` Phase 2 swap replacements surviving).
+   - **Stages 3 & 4 (`repo_v17` & `repo_v18`, 14 Auto-Chained Isolated Research Arms):** Fixed `FolderEvaluator(ctx_now)` (`train.py:929`) + repacked `128 KB` shards (`ctx8192`), discovered and replaced the static `(512,)` `depth_emb` with a zero-initialized **Per-Step Recurrence Clock `[24, 512]`**, and chained `MoEUT` (`cross_depth_balance`, `sel_o`), `DynMoE` (`orphan_guided`, `nucleus_routing`), `OpenFable` (`loop_lora`), `Trunk Anchor`, `Value Residual`, `grad_accum=2`, and **`Titans-MAG` episodic fast-weight memory with `newtonschulz5` surprise across `4k` windows** (`max_logit_diff = 0.00000000` at step 0).
 
-![Round 3 Phase 1 Live Deep-Dive & Loop Practice](assets/runda3_fas1_live.png)
+![5-Generation Router Forensics & 512D PCA Map](assets/runda3_carbon_forensik.png)
+
+![Round 3 Phase 1 vs Sealed Round 2 Comparison](assets/runda3_vs_runda2_comparison.png)
+
+![Round 3 Phase 1 Live Telemetry](assets/runda3_fas1_live.png)
+
+![Round 4 Code Benchmark Stage 1 — Loop Practice](assets/r4_code_bench_stage1.png)
 
 ![11-Arm Birth-Bench & Mellantest-R2 Overview](assets/birth_bench_11arms_mellantest.png)
 
@@ -112,7 +117,7 @@ Before launching Round 3 on `Woody` (`PID 233750`), we completed all **7 single-
 - **[`memory/pre_round_prune.md`](memory/pre_round_prune.md)** — Complete methodology and code for surgical `Pre-R3 Prune` (`496 → 481`), 88-block Slot-Exclusion, `uid 45`, and the final `step 1,961,489` `SET_A` verification.
 - **[`memory/expert_biography.md`](memory/expert_biography.md)** — Genealogy of the 4 expert generations (`Gen 1–4`) and individual biographies of notable experts (`uid 42`, `uid 45`, `uid 611`, `uid 641`, `uid 724`, `uid 772`, `uid 777`).
 - **[`memory/voice_through_rounds.md`](memory/voice_through_rounds.md)** — Her voice through the ages: unaltered Swedish & English generation excerpts from `step 399k` (`166` experts) to `step 1,961k` (`496/496` adults).
-- **[`memory/experiments.md`](memory/experiments.md)** — Numbered experiments **`H1–H22`** (hardware/kernel baselines `B0–B9b`, Lifecycle Fork `v1.1–v1.5`, `Prune-Bench`, `Pre-R3 Prune`, 11-Arm `Birth-Bench` + `Steg 2c`, and `Mellantest-R2`).
+- **[`memory/experiments.md`](memory/experiments.md)** — Numbered experiments **`H1–H25`** (hardware/kernel baselines `B0–B9b`, Lifecycle Fork `v1.1–v1.5`, `Prune-Bench`, `Pre-R3 Prune`, 11-Arm `Birth-Bench` + `Steg 2c`, `Mellantest-R2`, 5-Generation Router Forensics, and the Round 4 Single-Variable Architectural Suite).
 - **[`memory/decisions.md`](memory/decisions.md)** — Settled architectural, lifecycle, curriculum, and measurement decisions.
 - **[`memory/conventions.md`](memory/conventions.md)** — Measurement discipline, shard-packing invariants, three-eye corpus hygiene, and public safety rules.
 - **[`memory/history.md`](memory/history.md)** — Chronological log of the run and discoveries.

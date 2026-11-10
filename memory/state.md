@@ -1,6 +1,6 @@
 # 📍 Current Model & Project State (`state.md`)
 
-*Last updated: 2026-11-09*
+*Last updated: 2026-11-10*
 
 ## 1. Production Model (`Woody` — Round 3 Phase 1 LIVE under `PID 233750`, `Husets Fork v1.5`)
 
@@ -13,12 +13,12 @@
   4. **Phase 4 (`1,517M → 2,017M` chars, `50.0–66.5%`):** Directed Growth 2 **`552 → 600` experts (`+48` specialists)** at `every_chars: 10,400,000`, `max_experts: 600` using **`MV4` (`4` parents / `512` units + `B1` energy rescaling + `C2` `orth = 0.30`)**.
   5. **Phase 5 (`2,017M → 2,517M` chars, `66.5–83.0%`):** Consolidation 2 at the `600` ceiling (`~16` `+1/-1` swaps with `Arm 2 live` + `MV4`).
   6. **Phase 6 (`2,517M → 3,033M` chars, `83.0–100.0%`):** Final Maturation (`growth.k: 0` over `516M` chars so all `600 / 600` experts are 100% mature adults at Round 3 exit).
-- **Live Telemetry in Phase 1 of Round 3 (`Woody`, `PID 233750` at `step 2,047,382`, `175.0M` chars = `35.0%` of Phase 1 / `5.77%` of R3):**
-  * Speed: **`3,429–3,454 char/s` reading**, **`60.5–63.5 char/s` writing**, `RAM hit rate = 0.99–1.00`, `VRAM = 4,796 MB`.
-  * Pool: **`481 → 507 / 552` experts** (`+26` `MV3` pioneers born; `24` graduated to adulthood carrying `139.2%` combined `recent` = `1.39` VRAM slots).
-  * `LaneSchedule v1.5` (`w = 8.17`): Boosted `en-reasoning-r3`, `sv-en-par-r3`, `en-chatt-r3`, `en-stories-r3` to `9.33%` and `sv-chatt-r3`/`en-edu-r3` to `8.44%`/`8.43%`, while throttling `huset-r3` to `7.64%`.
-  * Held-Out Loss (`Chk 27–29`): **`comp11 = 0.8304 nats` (`Chk 27` all-time record!)**, **`HO12 = 0.8637 nats` (`Chk 29` all-time record, `perplexity 2.37`)**, Cohort 1 `< 1.00` (`0.9905 nats`), **`sv-matte-r3 = 0.279 nats`**, **`en-matte-r3 = 0.250 nats`**, **`sv-en-par-r3 = 0.727 nats`**, **`sv-chatt-r3 = 0.927 nats`**, **`en-reasoning-r3 = 0.914 nats`**, answering `"Stockholm."` on `sv-wiki-r3` and solving 4 decimal additions and 3 algebra equations in a row.
-  * Phase 1 reaches the `552`-expert ceiling (`~491M` chars) and transitions automatically into **Phase 2 (`24` live-ablation `+1/-1` swaps at `552` experts under `--prune-policy live --ceiling-turn-mod 3`)** in `~26 hours`.
+- **Live Telemetry in Phase 1 of Round 3 (`Woody`, `PID 233750` at `step 2,146,504+`, `378.0M` chars = `75.6%` of Phase 1 / `12.46%` of R3):**
+  * Speed: **`3,430–3,454 char/s` reading**, **`60.5–63.5 char/s` writing**, `RAM hit rate = 0.99–1.00`, `VRAM = 4,796 MB`.
+  * Pool & 5-Generation Ecology (`Chk 61`, `534 → 536 / 552` experts): **`+55` `MV3` pioneers born; `50 / 50` (`100%`) graduated pioneers survive as active adults!** All 5 historical generations carry balanced load (`Gen 1` R1 `26.5%`, `Gen 2` early R2 `15.7%`, `Gen 3` Muon regrowth `36.1%`, `Gen 4` R2 consolidation stars `8.5%` = `2.38×` parity, `Gen 5` R3 `MV3` pioneers `13.3%` = `1.34×` parity), with **Shannon effective pool breadth `N_eff = exp(H) = 264.5` active experts** (`Top-31` carry only `21.6%` vs `54%` oligarchy in upstream).
+  * `512D` Router Geometry: `MV3` pioneers land in an unoccupied PCA frontier sector (`mean nearest-neighbor cos = 0.213`, `0` clones `> 0.70`) at full adult L2 norm (`0.582` vs `0.570`) while their output `gate` matures smoothly with age (`0.019 → 0.040+`).
+  * Held-Out Loss (`Chk 46–61`): **`comp11 = 0.8048 nats` (`Chk 46` all-time record!)** and **`0.8272 nats` (`Chk 61`)**, **`HO12 = 0.8287 nats` (`Chk 46` all-time record)**, **`en-reasoning-r3 = 0.737 nats`**, **`sv-en-par-r3 = 0.691 nats`**, **`en-edu-r3 = 0.839 nats`** (beating Round 2 exit despite halved English share!), narrowing the `en-wiki` vs `sv-wiki` gap to just `0.020 nats`.
+  * Phase 1 reaches the `552`-expert ceiling (`~500M` chars) tonight and transitions automatically into **Phase 2 (`24` live-ablation `+1/-1` swaps at `552` experts under `--prune-policy live --ceiling-turn-mod 3`)**.
 
 ---
 
@@ -51,8 +51,13 @@
 While `Woody` trains Round 3 over the next ~9 days, we are running two parallel Round 4 streams on `Labb`:
 1. **Round 4 Dataset & Hygiene Build (`runda4_mellanstadiet_plan.md` — 19/19 LANES PACKED & GREEN IN STAGING):**
    - All **19 of 19 symmetric Round 4 lanes (`87,549` shards = `2,454.95 MB` train + `561` shards = `15.65 MB` / `3,821.7` blocks `cl_val`)** are now packed and verified GREEN (`verifiera_lane_r4.py --grind`, `0` missing index entries, `0` train/val overlap, cross-lane deduped and spam/ad/cookie-scrubbed).
-2. **`H23` — Two-Stage `Husets Fork v1.6` Code Benchmark on `Labb` GPU (`RTX 3060 12GB`):**
-   - **First completed comparison (`s1_arm1_loop_practice_8` vs `s1_arm0_baseline_v15`, `3,000` steps with `k: 0`):**
-     * **Openings Test (`72` real openings across all 12 R3 lanes, `[raw]`):** Cut hard loops by **`-90%`** from **`29 / 72` (`40.3%`, `rep8 = 52.8%`)** in `s1_arm0` down to **`3 / 72` (`4.2%`, `rep8 = 36.0%`)** in `s1_arm1`!
-     * **Self-Reinforcement Curve (`feeding_all`, 6 repetitions):** Reversed the probability slope from increasing (**`0.673 → 0.943`**, `WR: 74.7% → 98.0%`) in `s1_arm0` to decreasing (**`0.671 → 0.667 → 0.652 → 0.628 → 0.610 → 0.597`**, `WR: 74.0% → 68.1%`) in `s1_arm1`!
-     * Now running `s1_arm2_loop_practice_12` (`every = 12`) → `s1_arm3_ctx8192` → Stage 2 (`18,000` steps 3-Phase Lifecycle).
+2. **`H23–H25` — Multi-Wave Single-Variable Architectural Benchmark Suite on `Labb` GPU (`benchmarks/r4_code_bench/`):**
+   - **Stage 1 (`k: 0`, `3,000` steps/arm, COMPLETE):**
+     * `s1_arm0_baseline_v15`: `comp11 = 0.8636`, `K3 = 0.6083`, `29 / 72` hard loops (`13/36` sv, `16/36` en).
+     * `s1_arm1_loop_practice_8` (`every=8, lam=0.50`): `comp11 = 0.8746`, **`3 / 72` loops (`-90%`)**, reversed self-reinforcement slope `0.671 → 0.597`.
+     * `s1_arm2_loop_practice_12` (`every=12, lam=0.50`): **`comp11 = 0.8655`, beats baseline on Cohort 3 New R3 Lanes (`0.6024` vs `0.6083`)**, cuts hard loops by **`-76%` (`29/72 → 7/72`, Swedish `-85%` `13→2`)**, and preserves `99.5%` / `99.0%` legitimate variable copying in math!
+   - **Stage 2 (`18,000` steps 3-Phase Lifecycle, COMPLETE):**
+     * `s2_arm0_lifecycle_v15` (`lp=0`): **`comp11 = 0.8279`**, **`7 / 8` (`87.5%`) adult survivors** (`4/4` Phase 2 replacements survived), `23 / 72` loops.
+     * `s2_arm1_lifecycle_v16` (`every=12, lam=0.50`): **`8 / 8` (`100%`) adult survivors (`min_rec = 1.60%`, `gate = +0.0313`)** and **`2 / 72` loops (`-91.3%`)**, while `comp11 = 0.8853` proved that `lambda=0.50`'s raw `~55` gradient norm accumulates over `18,000` steps (invisible at `3,000` steps `+0.0019`!).
+   - **Stage 3 (`repo_v17`, LIVE NOW under `PID 9113` — started automatically at `19:17:18`): 7 Isolated Tests** — Fixed `FolderEvaluator(ctx_now)` bug (`train.py:929`) + repacked `128 KB` shards (`s3_arm1_ctx8192_128k`), gentler `Loop Practice` lambdas (`0.25`, `0.35`), `MoEUT` cross-depth balance (`s3_arm4`), `Trunk Anchor` L2 regularization (`s3_arm5`), and `DynMoE` orphan-guided birth (`s3_arm6`).
+   - **Stage 4 (`repo_v18`, Auto-Chained): 7 Zero-Initialized Research Library Arms (`max_logit_diff = 0.00000000` at step 0)** — True Per-Step Recurrence Clock `[24, 512]` (`s4_arm1`), `OpenFable` Per-Loop `LoRA(r=8)` (`s4_arm2`), `DynMoE` Nucleus Routing `0.90` (`s4_arm3`), Value/Prelude Input Anchor (`s4_arm4`), `MoEUT` Sigmoid Attention Output Gate `sel_o` (`s4_arm5`), Streaming `grad_accum=2` + train halt-sync elimination (`s4_arm6`), and **`Titans-MAG` Episodic Fast-Weight Memory with `newtonschulz5` surprise across `4k` window boundaries (`s4_arm7`, `benchmarks/r4_code_bench/titans.py`)**.

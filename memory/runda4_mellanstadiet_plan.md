@@ -65,3 +65,12 @@ Genom att separera alla ämneslanes på svenska och engelska får Runda 4 **full
    - **Spam-, reklam-, e-handels- & cookie-skrubbning** över hela korpusen.
    - **Uppmätt läroplansmatris (Lgr22 Åk 4–6 & US Grade 4–6 / UK KS2)** som bevisar att samtliga delmoment (inkl. alla 3 historieepokerna `800–1500`, `1500–1800`, `1800–1900`, de 5 nationella minoriteterna + samer som urfolk, källkritikens treklang *budskap/avsändare/syfte*, NO:s 4 ben inkl. Teknik, Kodens 6 moduler och Mattens 7 moduler) har full täckning i både träning och `cl_val`.
    - **Källbredd (`>= 3–5` oberoende källor per ämneslane)** med redovisad källfördelningstabell i varje kvitto.
+
+---
+
+## 4. Vetenskaplig 3-Etapps Kodbänk på Labbet (`Etapp A → Etapp B → Etapp C`, Beslutat 2026-11-10)
+
+Medan `Woody` tränar Runda 3 utvärderas samtliga kandidater till Runda 4-koden i tre strikta etapper:
+1. **Etapp A (En-variabel-isolering, Steg 1–4 = 18+ isolerade armar):** Varje arm ändrar exakt **en (1)** kodmekanism eller parameter mot en gemensam fryst baslinje (`s1_arm0` vid `3 000` steg / `s2_arm0` vid `18 000` steg 3-fasers livscykel), inklusive `Loop Practice`, `ctx8192` på `128 KB`-shards med fixad `FolderEvaluator(ctx_now)`, `MoEUT` (`cross_depth_balance` & `sel_o`), `Trunk Anchor`, `DynMoE` (`orphan_guided` & `nucleus_routing`), `Per-Step Clock [24, 512]`, `OpenFable Loop-LoRA`, `Value Residual`, `grad_accum=2` och `Titans-MAG` episodiskt minne över `4k`-fönster.
+2. **Etapp B (Multiparameter-synergi):** Kombinerar enbart de verifierade vinnarna ur Etapp A för att mäta samverkan.
+3. **Etapp C (Sammanhängande R4-förkörning):** Testkör den slutliga Runda 4-konfigurationen över längre horisont före skarpt Runda 4-påsläpp.
