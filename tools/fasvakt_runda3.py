@@ -73,11 +73,16 @@ def log(msg: str) -> None:
 def acquire_lock():
     """Förhindra dubbelinstanser (t.ex. om både manuell start och @reboot-guard kör)."""
     import fcntl
-    fh = open("/opt/mini-agi/.fasvakt_runda3.lock", "w")
+    # O_RDWR utan O_TRUNC: en misslyckad andrainstans får ALDRIG tömma låsfilen.
+    fd = os.open("/opt/mini-agi/.fasvakt_runda3.lock", os.O_RDWR | os.O_CREAT, 0o644)
+    fh = os.fdopen(fd, "r+")
     try:
         fcntl.flock(fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except BlockingIOError:
+        fh.close()
         return None
+    fh.seek(0)
+    fh.truncate()
     fh.write(str(os.getpid()) + "\n")
     fh.flush()
     return fh
@@ -361,6 +366,11 @@ def main() -> int:
             })
             save_state(st)
             log(f"✅ {name} AKTIV: {desc} | step {step:,} | {rc:,} tecken | PID {pid}")
+            try:
+                with open("/opt/mini-agi/fasvakt_runda3.DONE.json", "w") as fh:
+                    json.dump(st["history"][-1], fh, indent=2)
+            except Exception as e:
+                log(f"WARN: kunde inte skriva kvittofil: {e}")
             if args.once:
                 return 0
         except Exception as e:
