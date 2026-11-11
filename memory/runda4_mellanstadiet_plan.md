@@ -81,3 +81,20 @@ Medan `Woody` tränar Runda 3 utvärderas samtliga kandidater till Runda 4-koden
 - **Kostar på `3 000` steg:** `step_clock`, `nucleus_routing`, `trunk_anchor`, `cross_depth_balance`.
 - **Före Etapp B:** kontrollarm med flaggorna av på samma repo-version i varje våg · lika inlärningstakt i alla armar och kontroll att ingen arm loggat regimbyte · omkörning av livscykelparet · kontroll för `Titans` på `128 KB`-shards · ett mål eller schema för `Loop Practice`-dosen.
 
+**Steg 5 (Våg 4) köad 2026-11-11 21:41 CET — `run_r4_stage5_wave4.py`, PID `22894`, startar när Steg 4 slutat:**
+1. `s5_arm0_v18_control` — `repo_v18`, alla flaggor av, `3 000` steg. Formell kontroll/replik för Steg 4.
+2. `s5_arm1_128k_control` — `128 KB`-shards + `--passage 65536`, utan `Titans`. Kontroll för `s4_arm7_titans_mag`.
+3. `s5_arm2_lifecycle_ctrl_lr1` — `18 000` steg livscykel, flaggor av, `--lr-reset`.
+4. `s5_arm3_lifecycle_lp12_lr1` — som 3 + `Loop Practice` var 12:e, `lambda 0.5`.
+5. `s5_arm4_lifecycle_orphan_lr1` — som 3 + `--birth-orphan-guided 1`.
+
+Alla livscykelarmar går på `repo_v18` med `--lr-reset` (takt `x1,000` från start), så regimregeln kan inte ge armarna olika takt. Ett fel i en arm stoppar inte nästa. Beräknat klart natten mot lördag ca `01:30 CET`.
+
+**Beslutsregler, skrivna före körningen:**
+- **`s5_arm0` mot `s1_arm0`:** väntat `|Δcomp11| < 0,004`. Större skillnad = kodversionen själv flyttar baslinjen, och Steg 4 läses då om mot `s5_arm0`.
+- **`Titans`:** döms mot `s5_arm1`, inte mot `s1_arm0`.
+- **`Loop Practice` på lång horisont:** kostnad = `s5_arm3` − `s5_arm2`. Över `+0,030` faller `H29`-hypotesen; under `+0,015` är kostnaden av samma storlek som på `3 000` steg.
+- **Orphan-födsel:** `s5_arm4` − `s5_arm2`. Kandidat kvar om `≤ +0,004` och minst lika många vuxna överlevare som `s5_arm2`; struken om `> +0,015`.
+- **Takten i sig:** `s5_arm2` (`x1,0`) mot gamla `s2_arm0` (`x0,50`, `0,8279`). Är `s5_arm2` mer än `0,020` sämre kostar den högre takten något på den här punkten — då tas rundstartens takt upp som egen fråga.
+- **Giltighet:** varje arm kontrolleras på `new regime` i loggen och på `read_chars`/`step` i slutmanifestet innan något tal jämförs.
+
