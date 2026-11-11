@@ -91,6 +91,7 @@ Before launching Round 3 on `Woody` (`PID 233750`), we completed all **7 single-
    - **Pool:** `75 / 75` R3-born experts retained (`uid 778..852`), `74` adults, `63` active. Four Phase 2 swaps completed with **all four children alive** (`uid 849` `3.96%`, `850` `2.23%`, `851` `6.17%`, `852` `0.71%` on trial). 5-generation ecology at `Chk 61` had `50 / 50` pioneers alive with `N_eff = 264.5`.
    - **Phase 2 diagnostics (`H26`):** `comp11` is the primary signal (`HO12` is polluted by the over-read `huset-r3` lane); cold-start first answers trail self-generated continuations; math share bleeds word-problem format into `sv-chatt`; gate magnitude ≠ usage (a `+0.3525`-gate expert was pruned at `0.000%` recent).
    - **Phase 2 deep dive (`H27–H28`):** the apparent plateau at `~0.787` sits exactly on a power law fitted on `150–600M` (`z = −0.07`); characters read is not corpus covered (sampling with replacement: `~15%` seen at `670.8M` read, `~48%` projected at `3,033M`); math-lane loss cannot see arithmetic (answer digits are `~2.3%` of the characters); the pool keeps broadening (interval `N_eff 265 → 365`).
+   - **Bench audit (`H29`):** the three `18,000`-step lifecycle arms ran at two learning rates (the governor's regime rule fired in two of them), so the long-horizon cost of `Loop Practice` and the orphan-birth verdict are open; four de-facto replica arms put the `3,000`-step noise floor at `~0.004` `comp11` and `29–35` loops; zero-initialised add-ons do not develop in `3,000` steps.
 4. **Round 4 Single-Variable Benchmark Suite (`H23–H25`, [`benchmarks/r4_code_bench/`](benchmarks/r4_code_bench/)):**
    - **Stage 1 (`3,000` steps, `k=0`):** `every=8` cut hard loops by **`-90%` (`29/72 → 3/72`)** and reversed the 6-rep self-reinforcement slope (`0.673 → 0.943` became **`0.671 → 0.597`**); **`every=12` cut hard loops by `-76%` (`29/72 → 7/72`, Swedish `-85%`), preserved `99.5%` / `99.0%` legitimate variable copying in math, and beat baseline on Cohort 3 New R3 Lanes (`0.6024` vs `0.6083`)!**
    - **Stage 2 (`18,000` steps 3-Phase Lifecycle):** `s2_arm0` finished at **`comp11 = 0.8279`** with **`7/8` (`87.5%`) adult survivors** (`4/4` Phase 2 swap replacements surviving).
@@ -108,6 +109,8 @@ Before launching Round 3 on `Woody` (`PID 233750`), we completed all **7 single-
 
 ![Round 3 Deep Dive (H27–H28) — power-law fit, unique coverage per lane, lane trends, math vs key, pool breadth, fixed-prompt generation](assets/runda3_fas2_h27_h28.png)
 
+![Round 4 Code Bench Audit (H29) — arm deltas against the replica noise band, loops, lifecycle arms at two learning rates, practice dose](assets/r4_bench_audit_h29.png)
+
 ![11-Arm Birth-Bench & Mellantest-R2 Overview](assets/birth_bench_11arms_mellantest.png)
 
 ---
@@ -122,7 +125,7 @@ Before launching Round 3 on `Woody` (`PID 233750`), we completed all **7 single-
 - **[`memory/pre_round_prune.md`](memory/pre_round_prune.md)** — Complete methodology and code for surgical `Pre-R3 Prune` (`496 → 481`), 88-block Slot-Exclusion, `uid 45`, and the final `step 1,961,489` `SET_A` verification.
 - **[`memory/expert_biography.md`](memory/expert_biography.md)** — Genealogy of the 4 expert generations (`Gen 1–4`) and individual biographies of notable experts (`uid 42`, `uid 45`, `uid 611`, `uid 641`, `uid 724`, `uid 772`, `uid 777`).
 - **[`memory/voice_through_rounds.md`](memory/voice_through_rounds.md)** — Her voice through the ages: unaltered Swedish & English generation excerpts from `step 399k` (`166` experts) to `step 1,961k` (`496/496` adults).
-- **[`memory/experiments.md`](memory/experiments.md)** — Numbered experiments **`H1–H28`** (hardware/kernel baselines `B0–B9b`, Lifecycle Fork `v1.1–v1.5`, `Prune-Bench`, `Pre-R3 Prune`, 11-Arm `Birth-Bench` + `Steg 2c`, `Mellantest-R2`, 5-Generation Router Forensics, the Round 4 Single-Variable Architectural Suite, and Phase 2 diagnostics: cold-start vs continuation accuracy, lane bleed, `HO12` pollution, gate-vs-usage).
+- **[`memory/experiments.md`](memory/experiments.md)** — Numbered experiments **`H1–H29`** (hardware/kernel baselines `B0–B9b`, Lifecycle Fork `v1.1–v1.5`, `Prune-Bench`, `Pre-R3 Prune`, 11-Arm `Birth-Bench` + `Steg 2c`, `Mellantest-R2`, 5-Generation Router Forensics, the Round 4 Single-Variable Architectural Suite, and Phase 2 diagnostics: cold-start vs continuation accuracy, lane bleed, `HO12` pollution, gate-vs-usage).
 - **[`memory/decisions.md`](memory/decisions.md)** — Settled architectural, lifecycle, curriculum, and measurement decisions.
 - **[`memory/conventions.md`](memory/conventions.md)** — Measurement discipline, shard-packing invariants, three-eye corpus hygiene, and public safety rules.
 - **[`memory/history.md`](memory/history.md)** — Chronological log of the run and discoveries.

@@ -74,3 +74,10 @@ Medan `Woody` tränar Runda 3 utvärderas samtliga kandidater till Runda 4-koden
 1. **Etapp A (En-variabel-isolering, Steg 1–4 = 18+ isolerade armar):** Varje arm ändrar exakt **en (1)** kodmekanism eller parameter mot en gemensam fryst baslinje (`s1_arm0` vid `3 000` steg / `s2_arm0` vid `18 000` steg 3-fasers livscykel), inklusive `Loop Practice`, `ctx8192` på `128 KB`-shards med fixad `FolderEvaluator(ctx_now)`, `MoEUT` (`cross_depth_balance` & `sel_o`), `Trunk Anchor`, `DynMoE` (`orphan_guided` & `nucleus_routing`), `Per-Step Clock [24, 512]`, `OpenFable Loop-LoRA`, `Value Residual`, `grad_accum=2` och `Titans-MAG` episodiskt minne över `4k`-fönster.
 2. **Etapp B (Multiparameter-synergi):** Kombinerar enbart de verifierade vinnarna ur Etapp A för att mäta samverkan.
 3. **Etapp C (Sammanhängande R4-förkörning):** Testkör den slutliga Runda 4-konfigurationen över längre horisont före skarpt Runda 4-påsläpp.
+
+**Granskning av Etapp A 2026-11-11 (`H29`) — lägesnot, inget beslut:**
+- **Bär:** `Loop Practice` minskar skrivna loopar utanför bruset i alla inställningar (`3 / 9 / 14` av 72 mot `29–35`). Kontextfönstret går att växa och används.
+- **Bär inte ännu:** livscykeltalen (Steg 2 och orphan-armen) — två av tre armar gick på dubbel inlärningstakt; nettovärdet av `ctx8192`; alla noll-initierade tillägg (`loop_lora`, `sel_o`, `value_residual`), som inte hann lämna noll på `3 000` steg.
+- **Kostar på `3 000` steg:** `step_clock`, `nucleus_routing`, `trunk_anchor`, `cross_depth_balance`.
+- **Före Etapp B:** kontrollarm med flaggorna av på samma repo-version i varje våg · lika inlärningstakt i alla armar och kontroll att ingen arm loggat regimbyte · omkörning av livscykelparet · kontroll för `Titans` på `128 KB`-shards · ett mål eller schema för `Loop Practice`-dosen.
+

@@ -33,4 +33,8 @@
   * **`H28a` Read ≠ covered:** reading samples with replacement, so `670.8M` read is `~15%` of the corpus seen once; `~30%` at the freeze and `~48%` at `3,033M` with today's shares (`sv-web` `26%`, `huset` `~52` passes).
   * **`H28b–d` What the mean hides:** Swedish bulk lanes still fall (`t ≈ −3 … −3.8`), multi-pass lanes are past their minima; math loss cannot see arithmetic (fixed-prompt first answers `17–25%` right in the latest band); fixed-prompt generation does not follow loss.
   * **`H28e` Pool:** interval `N_eff 265 → 365`, eight of nine ceiling-turn victims were dead pre-R3 experts, about half the replacements take.
+- **2026-11-11 (`H29`, audit of the Round 4 code bench on `Labb`, 16 arms finished, `s4_arm6` running, `s4_arm7` queued):**
+  * **Lifecycle arms confounded:** the governor's regime rule doubled the rate (`x0.504 → x1.000`) in the practice arm and the orphan-birth arm but not in the baseline; the `+0.0574` practice cost, the `~30×` horizon claim and the orphan verdict are withdrawn pending a rate-matched rerun.
+  * **Noise floor from four de-facto replicas:** `comp11` rms `0.0019`, loops `29–35`. Only `Loop Practice` moves loops outside noise; `step_clock`, `nucleus_routing`, `trunk_anchor` and `cross_depth_balance` cost `+0.006 … +0.024`; `loop_lora`, `sel_o`, `value_residual` are untested rather than neutral (their tensors did not leave zero).
+  * **Long context:** `+0.075` worse at `4096` than the trained baseline; the `−0.41` figure compared against untrained positions.
 
