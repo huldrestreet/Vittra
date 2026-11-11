@@ -47,13 +47,13 @@ CEILING_TURN_MOD = 3
 CHUNK = 2048
 POLL_SECONDS = 60
 
-# (namn, tröskel_tecken, {nyckel: värde}, beskrivning)
+# (namn, tröskel_tecken, {nyckel: värde}, beskrivning, armed_som_standard)
 PHASES = [
-    ("fas3", 1_000_000_000, {"k": 0}, "Fas 3 Mognadsfas 1 (inga födslar)"),
+    ("fas3", 1_000_000_000, {"k": 0}, "Fas 3 Mognadsfas 1 (inga födslar)", True),
     ("fas4", 1_517_000_000,
      {"k": 1, "max_experts": 600, "birth_recombine": 4, "birth_orth_weight": 0.30},
-     "Fas 4 Dirigerad tillväxt 2 -> 600 experter (MV4: 4 föräldrar, orth 0.30)"),
-    ("fas6", 2_517_000_000, {"k": 0}, "Fas 6 Slutmognad före försegling"),
+     "Fas 4 Dirigerad tillväxt 2 -> 600 experter (MV4: 4 föräldrar, orth 0.30)", False),
+    ("fas6", 2_517_000_000, {"k": 0}, "Fas 6 Slutmognad före försegling", False),
 ]
 
 
@@ -219,17 +219,27 @@ def next_turn_info(step: int) -> tuple[int, bool, int]:
     return idx, (idx % CEILING_TURN_MOD == 0), interval - (step % interval)
 
 
-def describe(man: dict) -> str:
+def describe(man: dict, armed: set[str] | None = None) -> str:
     step = int(man.get("step", 0))
     rc = int(man.get("read_chars", 0))
     idx, is_turn, left = next_turn_info(step)
     g = read_growth()
-    nxt = next((p for p in PHASES if p[0] not in load_state()["applied"]), None)
+    armed = armed if armed is not None else {p[0] for p in PHASES if p[4]}
+    nxt = next((p for p in PHASES
+                if p[0] in armed and p[0] not in load_state()["applied"]), None)
     eta = ""
     if nxt:
         remaining = max(0, nxt[1] - rc)
         # 3 389 char/s uppmätt 2026-11-11; ETA är en grov uppskattning
         eta = f" | nästa: {nxt[0]} vid {nxt[1]/1e6:.0f}M ({remaining/1e6:.1f}M kvar ~{remaining/3389/3600:.1f} h)"
+    else:
+        # Inga beväpnade faser kvar: visa i stället avståndet till Fas 3-slutet,
+        # där vi ska stoppa träningen och köra Fas 3b-analysen. Fas 3 slutar där
+        # Fas 4 börjar (1 517M).
+        fas3_end = next(p[1] for p in PHASES if p[0] == "fas4")
+        remaining = max(0, fas3_end - rc)
+        eta = (f" | Fas 3 slut (Fas 3b-fönster) vid {fas3_end/1e6:.0f}M: "
+               f"{remaining/1e6:.1f}M kvar ~{remaining/3389/3600:.1f} h")
     return (f"step {step:,} | {rc/1e6:.2f}M ({rc/3_033_271_019*100:.2f}% av R3) | "
             f"exp {man.get('n_experts')} | k={g.get('k')} max_experts={g.get('max_experts')} | "
             f"nästa intervall #{idx} (ceiling_turn={is_turn}, {left*CHUNK/1e6:.1f}M till)" + eta)
@@ -240,7 +250,19 @@ def main() -> int:
     ap.add_argument("--dry-run", action="store_true", help="visa planen, skriv ingenting")
     ap.add_argument("--once", action="store_true", help="en kontrollcykel, sedan avsluta")
     ap.add_argument("--status", action="store_true", help="skriv status och avsluta")
+    ap.add_argument("--arm", default="",
+                    help="kommaseparerade extra faser att beväpna, t.ex. 'fas4' eller 'fas4,fas6'. "
+                         "Standard: bara fas3 (Fas 3). Fas 4 startas ALDRIG automatiskt — "
+                         "Fas 3b-analysen ska köras först.")
     args = ap.parse_args()
+
+    armed = {p[0] for p in PHASES if p[4]}
+    extra = [x.strip() for x in (args.arm or "").split(",") if x.strip()]
+    unknown = [x for x in extra if x not in {p[0] for p in PHASES}]
+    if unknown:
+        log(f"FATAL: okänd fas i --arm: {unknown} (giltiga: {[p[0] for p in PHASES]})")
+        return 2
+    armed |= set(extra)
 
     man = read_manifest()
     if man is None:
@@ -248,16 +270,23 @@ def main() -> int:
         return 2
 
     if args.status:
-        log("STATUS " + describe(man))
+        log("STATUS " + describe(man, armed))
         return 0
 
     if args.dry_run:
         st = load_state()
-        log("DRY-RUN — ingen fil skrivs. Nuvarande: " + describe(man))
+        log("DRY-RUN — ingen fil skrivs. Nuvarande: " + describe(man, armed))
+        log(f"BEVÄPNADE FASER: {sorted(armed)} (övriga är avsäkrade och kräver --arm)")
         sim_chars = int(man.get("read_chars", 0))
-        for name, threshold, changes, desc in PHASES:
-            status = "redan applicerad" if name in st["applied"] else (
-                "SKULLE SLÅ OM NU" if sim_chars >= threshold else "väntar")
+        for name, threshold, changes, desc, _default in PHASES:
+            if name in st["applied"]:
+                status = "redan applicerad"
+            elif name not in armed:
+                status = "AVSÄKRAD (körs ej)"
+            elif sim_chars >= threshold:
+                status = "SKULLE SLÅ OM NU"
+            else:
+                status = "väntar"
             log(f"  {name:5s} @ {threshold/1e6:7.0f}M  {desc:58s} -> {changes}  [{status}]")
             sim_chars = max(sim_chars, threshold)
         return 0
@@ -275,14 +304,21 @@ def main() -> int:
             idx, is_turn, left = next_turn_info(step)
 
             pending = next((p for p in PHASES
-                            if p[0] not in st["applied"] and rc >= p[1]), None)
+                            if p[0] in armed and p[0] not in st["applied"] and rc >= p[1]), None)
             if pending is None:
+                remaining_armed = [p[0] for p in PHASES
+                                   if p[0] in armed and p[0] not in st["applied"]]
+                if not remaining_armed:
+                    log("Alla beväpnade faser är applicerade — inget mer att göra. "
+                        f"Beväpnade: {sorted(armed)}. Avslutar (exit 0).")
+                    return 0
                 if int(time.time()) % 3600 < POLL_SECONDS:
-                    log("STATUS " + describe(man))
+                    log("STATUS " + describe(man, armed)
+                        + f" | väntar på: {remaining_armed}")
                 time.sleep(POLL_SECONDS)
                 continue
 
-            name, threshold, changes, desc = pending
+            name, threshold, changes, desc, _default = pending
             if is_turn:
                 log(f"{name} nådd ({rc/1e6:.1f}M) men intervall #{idx} är ceiling_turn "
                     f"(%{CEILING_TURN_MOD}==0). Väntar {left*CHUNK/1e6:.1f}M till nästa mellansteg.")
