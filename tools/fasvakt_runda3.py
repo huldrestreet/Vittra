@@ -70,6 +70,19 @@ def log(msg: str) -> None:
         pass
 
 
+def acquire_lock():
+    """Förhindra dubbelinstanser (t.ex. om både manuell start och @reboot-guard kör)."""
+    import fcntl
+    fh = open("/opt/mini-agi/.fasvakt_runda3.lock", "w")
+    try:
+        fcntl.flock(fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        return None
+    fh.write(str(os.getpid()) + "\n")
+    fh.flush()
+    return fh
+
+
 def read_manifest() -> dict | None:
     try:
         with open(MANIFEST) as f:
@@ -265,6 +278,12 @@ def main() -> int:
         log(f"FATAL: okänd fas i --arm: {unknown} (giltiga: {[p[0] for p in PHASES]})")
         return 2
     armed |= set(extra)
+
+    if not args.status and not args.dry_run:
+        lock = acquire_lock()
+        if lock is None:
+            log("En annan fasvakt kör redan (lås finns) — avslutar utan åtgärd.")
+            return 3
 
     man = read_manifest()
     if man is None:
