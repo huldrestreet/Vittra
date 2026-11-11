@@ -28,3 +28,9 @@
   * **`H26b` Lane bleed follows reading share:** with `sv-matte-r3` at `6.24%`, `sv-chatt-r3` answered an identity prompt with a math word problem. Measurable format colouring of small lanes by a large neighbour.
   * **`H26c` Two measurement traps:** `HO12` is polluted by the tiny over-read `huset-r3` lane (use `comp11` as primary), and per-lane minimums from `Chk 1` are thin-window artifacts, not records.
   * **`H26d` Gate magnitude ≠ usage:** `uid 118` was pruned with gate `+0.3525` but `0.000%` recent admissions — rank prune candidates by admissions, never by gate.
+- **2026-11-11 (`H27–H28`, Round 3 deep dive on `Woody` at `step 2,289,484` / `670.8M` chars / `552` experts):**
+  * **`H27` No plateau:** a power law fitted on `150–600M` (`α = 0.0462`) predicts `0.7873` for the `600M+` checks; observed `0.7872` (`z = −0.07`). Forecast `0.771` at `1,000M`, `0.757` at `1,500M`. A same-day first draft that read the curve as stalled, read `K1–K3` as age cohorts and claimed a loss/repetition anticorrelation was withdrawn after re-measurement.
+  * **`H28a` Read ≠ covered:** reading samples with replacement, so `670.8M` read is `~15%` of the corpus seen once; `~30%` at the freeze and `~48%` at `3,033M` with today's shares (`sv-web` `26%`, `huset` `~52` passes).
+  * **`H28b–d` What the mean hides:** Swedish bulk lanes still fall (`t ≈ −3 … −3.8`), multi-pass lanes are past their minima; math loss cannot see arithmetic (fixed-prompt first answers `17–25%` right in the latest band); fixed-prompt generation does not follow loss.
+  * **`H28e` Pool:** interval `N_eff 265 → 365`, eight of nine ceiling-turn victims were dead pre-R3 experts, about half the replacements take.
+
