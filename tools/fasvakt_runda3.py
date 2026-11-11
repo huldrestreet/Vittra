@@ -46,6 +46,9 @@ GROW_EVERY_CHARS = 7_000_000
 CEILING_TURN_MOD = 3
 CHUNK = 2048
 POLL_SECONDS = 60
+# Stoppunkten för Fas 3 (Toms beslut 2026-11-11): 1 500M — medveten marginal
+# före den planerade Fas 3-gränsen 1 517M. Där stoppas träningen och fryses.
+STOP_CHARS = 1_500_000_000
 
 # (namn, tröskel_tecken, {nyckel: värde}, beskrivning, armed_som_standard)
 PHASES = [
@@ -233,12 +236,11 @@ def describe(man: dict, armed: set[str] | None = None) -> str:
         # 3 389 char/s uppmätt 2026-11-11; ETA är en grov uppskattning
         eta = f" | nästa: {nxt[0]} vid {nxt[1]/1e6:.0f}M ({remaining/1e6:.1f}M kvar ~{remaining/3389/3600:.1f} h)"
     else:
-        # Inga beväpnade faser kvar: visa i stället avståndet till Fas 3-slutet,
-        # där vi ska stoppa träningen och köra Fas 3b-analysen. Fas 3 slutar där
-        # Fas 4 börjar (1 517M).
-        fas3_end = next(p[1] for p in PHASES if p[0] == "fas4")
+        # Inga beväpnade faser kvar: visa i stället avståndet till stoppunkten
+        # (1 500M), där vi stoppar träningen och fryser checkpointet (Fas 3b).
+        fas3_end = STOP_CHARS
         remaining = max(0, fas3_end - rc)
-        eta = (f" | Fas 3 slut (Fas 3b-fönster) vid {fas3_end/1e6:.0f}M: "
+        eta = (f" | Fas 3-stopp (frys + Fas 3b) vid {fas3_end/1e6:.0f}M: "
                f"{remaining/1e6:.1f}M kvar ~{remaining/3389/3600:.1f} h")
     return (f"step {step:,} | {rc/1e6:.2f}M ({rc/3_033_271_019*100:.2f}% av R3) | "
             f"exp {man.get('n_experts')} | k={g.get('k')} max_experts={g.get('max_experts')} | "
