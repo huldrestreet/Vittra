@@ -85,11 +85,11 @@ Before launching Round 3 on `Woody` (`PID 233750`), we completed all **7 single-
 2. **`Fork v1.5 LaneSchedule` (`minagi/lanes.py`) & `growth.max_experts` (`minagi/pool.py`, `train.py`):**
    - Reset `read[k] = 0.0` for new round lanes, granted `FREE_EPOCHS = 3.0` free exploration passes (`reread = 1.0`) in Phases 1–2 before gently shifting reading shares to large lanes, and added an anti-overfitting guard (`al = max(0.0, al)` when `epochs >= 2.0`) for small lanes (`huset-r3 = 2.28M`).
    - Added explicit `growth.max_experts` (`552` in Phases 1–2 → `600` in Phases 4–5) across 6 equal `~500M`-character phases (`3,033.27M` chars total ≈ `10.5` days on `Woody`).
-3. **Round 3 Phase 1 Live Telemetry & 5-Generation Router Forensics on `Woody` (`PID 233750`, `step 2,146,504+`, `378.0M / 500M` chars = `75.6%` of Phase 1 / `12.46%` of R3):**
-   - **Expert Pool (`481 → 536 / 552`, `+55` `MV3` pioneers born):** **`50 / 50` (`100%`) graduated pioneers survive as active adults!** Across all 5 historical generations (`Gen 1` R1 `26.5%`, `Gen 2` early R2 `15.7%`, `Gen 3` Muon regrowth `36.1%`, `Gen 4` R2 consolidation stars `8.5%` = `2.38×` parity, `Gen 5` R3 `MV3` pioneers `13.3%` = `1.34×` parity), **Shannon effective pool breadth is `N_eff = exp(H) = 264.5` active experts** (`Top-31` carry only `21.6%` vs `54%` oligarchy in upstream).
-   - **`512D` Router Geometry (`H24`):** `MV3` pioneers land in a clean orthogonal frontier sector (`mean nearest-neighbor cos = 0.213`, `0` clones `> 0.70`) at full adult L2 norm (`0.582` vs `0.570` via `B1`) while their output `gate` matures smoothly with age (`0.019 → 0.040+`).
-   - **New All-Time Competence & Total Held-Out Records (`comp11 = 0.8048 nats` at `Chk 46`, `0.8272` at `Chk 61`, `HO12 = 0.8287 nats`):**
-     * **`en-reasoning-r3 = 0.737 nats`**, **`sv-en-par-r3 = 0.691 nats`**, **`en-edu-r3 = 0.839 nats`** (beating Round 2 exit despite halved English share!), narrowing the `en-wiki` vs `sv-wiki` gap to `0.020 nats`.
+3. **Round 3 Phase 1 & Phase 2 Live Telemetry on `Woody` (`PID 233750`, `step 2,235,679`, `560.6M / 3,033M` chars = `12.1%` of Phase 2 / `18.48%` of R3, `552/552` experts):**
+   - **Phase 1 → Phase 2 transition:** Reached the `552`-expert ceiling at `~493M` chars and switched automatically into live-ablation consolidation (`--prune-policy live --ceiling-turn-mod 3`, one `+1/-1` swap per `~21M` chars).
+   - **Held-Out:** **best `comp11 = 0.7821 nats`** (`Chk 90`, `548.4M`); `Chk 92` = `0.7878` (inside the `±0.035` band). New lane record **`en-wiki-r3 = 0.930`**. Cohorts at `Chk 92`: `K1 0.8920`, `K2 0.9587`, `K3 0.5555`.
+   - **Pool:** `75 / 75` R3-born experts retained (`uid 778..852`), `74` adults, `63` active. Four Phase 2 swaps completed with **all four children alive** (`uid 849` `3.96%`, `850` `2.23%`, `851` `6.17%`, `852` `0.71%` on trial). 5-generation ecology at `Chk 61` had `50 / 50` pioneers alive with `N_eff = 264.5`.
+   - **Phase 2 diagnostics (`H26`):** `comp11` is the primary signal (`HO12` is polluted by the over-read `huset-r3` lane); cold-start first answers trail self-generated continuations; math share bleeds word-problem format into `sv-chatt`; gate magnitude ≠ usage (a `+0.3525`-gate expert was pruned at `0.000%` recent).
 4. **Round 4 Single-Variable Benchmark Suite (`H23–H25`, [`benchmarks/r4_code_bench/`](benchmarks/r4_code_bench/)):**
    - **Stage 1 (`3,000` steps, `k=0`):** `every=8` cut hard loops by **`-90%` (`29/72 → 3/72`)** and reversed the 6-rep self-reinforcement slope (`0.673 → 0.943` became **`0.671 → 0.597`**); **`every=12` cut hard loops by `-76%` (`29/72 → 7/72`, Swedish `-85%`), preserved `99.5%` / `99.0%` legitimate variable copying in math, and beat baseline on Cohort 3 New R3 Lanes (`0.6024` vs `0.6083`)!**
    - **Stage 2 (`18,000` steps 3-Phase Lifecycle):** `s2_arm0` finished at **`comp11 = 0.8279`** with **`7/8` (`87.5%`) adult survivors** (`4/4` Phase 2 swap replacements surviving).
@@ -102,6 +102,8 @@ Before launching Round 3 on `Woody` (`PID 233750`), we completed all **7 single-
 ![Round 3 Phase 1 Live Telemetry](assets/runda3_fas1_live.png)
 
 ![Round 4 Code Benchmark Stage 1 — Loop Practice](assets/r4_code_bench_stage1.png)
+
+![Round 3 Phase 2 Diagnostics (H26) — comp11 vs HO12, huset-r3 noise, pool breadth](assets/runda3_fas2_h26.png)
 
 ![11-Arm Birth-Bench & Mellantest-R2 Overview](assets/birth_bench_11arms_mellantest.png)
 
@@ -117,7 +119,7 @@ Before launching Round 3 on `Woody` (`PID 233750`), we completed all **7 single-
 - **[`memory/pre_round_prune.md`](memory/pre_round_prune.md)** — Complete methodology and code for surgical `Pre-R3 Prune` (`496 → 481`), 88-block Slot-Exclusion, `uid 45`, and the final `step 1,961,489` `SET_A` verification.
 - **[`memory/expert_biography.md`](memory/expert_biography.md)** — Genealogy of the 4 expert generations (`Gen 1–4`) and individual biographies of notable experts (`uid 42`, `uid 45`, `uid 611`, `uid 641`, `uid 724`, `uid 772`, `uid 777`).
 - **[`memory/voice_through_rounds.md`](memory/voice_through_rounds.md)** — Her voice through the ages: unaltered Swedish & English generation excerpts from `step 399k` (`166` experts) to `step 1,961k` (`496/496` adults).
-- **[`memory/experiments.md`](memory/experiments.md)** — Numbered experiments **`H1–H25`** (hardware/kernel baselines `B0–B9b`, Lifecycle Fork `v1.1–v1.5`, `Prune-Bench`, `Pre-R3 Prune`, 11-Arm `Birth-Bench` + `Steg 2c`, `Mellantest-R2`, 5-Generation Router Forensics, and the Round 4 Single-Variable Architectural Suite).
+- **[`memory/experiments.md`](memory/experiments.md)** — Numbered experiments **`H1–H26`** (hardware/kernel baselines `B0–B9b`, Lifecycle Fork `v1.1–v1.5`, `Prune-Bench`, `Pre-R3 Prune`, 11-Arm `Birth-Bench` + `Steg 2c`, `Mellantest-R2`, 5-Generation Router Forensics, the Round 4 Single-Variable Architectural Suite, and Phase 2 diagnostics: cold-start vs continuation accuracy, lane bleed, `HO12` pollution, gate-vs-usage).
 - **[`memory/decisions.md`](memory/decisions.md)** — Settled architectural, lifecycle, curriculum, and measurement decisions.
 - **[`memory/conventions.md`](memory/conventions.md)** — Measurement discipline, shard-packing invariants, three-eye corpus hygiene, and public safety rules.
 - **[`memory/history.md`](memory/history.md)** — Chronological log of the run and discoveries.
