@@ -95,7 +95,7 @@ Before launching Round 3 on `Woody` (`PID 233750`), we completed all **7 single-
 4. **Round 4 Single-Variable Benchmark Suite (`H23–H25`, [`benchmarks/r4_code_bench/`](benchmarks/r4_code_bench/)):**
    - **Stage 1 (`3,000` steps, `k=0`):** `every=8` cut hard loops by **`-90%` (`29/72 → 3/72`)** and reversed the 6-rep self-reinforcement slope (`0.673 → 0.943` became **`0.671 → 0.597`**); **`every=12` cut hard loops by `-76%` (`29/72 → 7/72`, Swedish `-85%`), preserved `99.5%` / `99.0%` legitimate variable copying in math, and beat baseline on Cohort 3 New R3 Lanes (`0.6024` vs `0.6083`)!**
    - **Stage 2 (`18,000` steps 3-Phase Lifecycle):** `s2_arm0` finished at **`comp11 = 0.8279`** with **`7/8` (`87.5%`) adult survivors** (`4/4` Phase 2 swap replacements surviving).
-   - **Stages 3 & 4 (`repo_v17` & `repo_v18`, 14 Auto-Chained Isolated Research Arms):** Fixed `FolderEvaluator(ctx_now)` (`train.py:929`) + repacked `128 KB` shards (`ctx8192`), discovered and replaced the static `(512,)` `depth_emb` with a zero-initialized **Per-Step Recurrence Clock `[24, 512]`**, and chained `MoEUT` (`cross_depth_balance`, `sel_o`), `DynMoE` (`orphan_guided`, `nucleus_routing`), `OpenFable` (`loop_lora`), `Trunk Anchor`, `Value Residual`, `grad_accum=2`, and **`Titans-MAG` episodic fast-weight memory with `newtonschulz5` surprise across `4k` windows** (`max_logit_diff = 0.00000000` at step 0).
+   - **Stages 3–5 (`repo_v17` & `repo_v18`, `22` arms total, Stage 5 COMPLETE `2026-11-12`):** Fixed `FolderEvaluator(ctx_now)` (`train.py:929`), repacked `128 KB` shards (`ctx8192`), and completed rate-matched `--lr-reset` Stage 5 (`5/5` arms): proved `Loop Practice` carries zero net `comp11` cost at matched LR (`+0.0031 nats` at `18k`, `4/72` loops; Stage B uses milder `every=16, lam=0.35` to avoid `TP6` over-dosing), proved `s4_arm7_titans_mag` is zero-effect on `3k` steps against its `128 KB` control (`0.8962` vs `0.8970`), and confirmed **`DynMoE` orphan-guided birth (`s5_arm4`, `0.8738` vs `0.8832` = `−0.0093 nats` across 10/11 competence lanes)** as a reproduced lifecycle winner for Stage B.
 
 ![5-Generation Router Forensics & 512D PCA Map](assets/runda3_carbon_forensik.png)
 
@@ -110,6 +110,8 @@ Before launching Round 3 on `Woody` (`PID 233750`), we completed all **7 single-
 ![Round 3 Deep Dive (H27–H28) — power-law fit, unique coverage per lane, lane trends, math vs key, pool breadth, fixed-prompt generation](assets/runda3_fas2_h27_h28.png)
 
 ![Round 4 Code Bench Audit (H29) — arm deltas against the replica noise band, loops, lifecycle arms at two learning rates, practice dose](assets/r4_bench_audit_h29.png)
+
+![Round 4 Code Bench Stages 1–5 Complete (22 Arms, H29 Confirmed) — Loop Practice, Orphan-Guided Birth (-0.0093 nats), and 128k Titans Control](assets/r4_bench_steg1_5_2026-11-12.png)
 
 ![11-Arm Birth-Bench & Mellantest-R2 Overview](assets/birth_bench_11arms_mellantest.png)
 
