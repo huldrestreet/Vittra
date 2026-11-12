@@ -98,3 +98,6 @@ Alla livscykelarmar går på `repo_v18` med `--lr-reset` (takt `x1,000` från st
 - **Takten i sig:** `s5_arm2` (`x1,0`) mot gamla `s2_arm0` (`x0,50`, `0,8279`). Är `s5_arm2` mer än `0,020` sämre kostar den högre takten något på den här punkten — då tas rundstartens takt upp som egen fråga.
 - **Giltighet:** varje arm kontrolleras på `new regime` i loggen och på `read_chars`/`step` i slutmanifestet innan något tal jämförs.
 
+**Läget 2026-11-12 01:30 (Steg 5 pågår):** `s5_arm0_v18_control` (repo_v18, alla flaggor av, 3 000 steg) gav **comp11 0,8674** mot `s1_arm0` (v15) **0,8636** — en skillnad på **+0,0038**, alltså i kanten av brusgolvet (~0,004). Det betyder att kodversionen själv flyttar baslinjen marginellt; Steg 4:s armar ska läsas med det i minnet. `s5_arm1_128k_control` tränar sedan 00:07. Alla fem armar går på `x0,504` med `--lr-reset`-flaggan tillgänglig men **inte** aktiverad i den här vågen — kontrollera i `rate_report` per arm innan livscykelarmarna jämförs.
+
+**Samlad steglista för lane-arbetet:** `/vault/01-Projekt/personliga/Lane-arbete-R4-steglista-2026-11-11.md` (elva gransknings- och tvättrundor, kända defekter, frågebank, öppna frågor).
