@@ -5,7 +5,8 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Fork: v1.5](https://img.shields.io/badge/Lifecycle_Fork-v1.5-blue.svg)](memory/experiments.md)
-[![Round 3 Live: 481->552->600](https://img.shields.io/badge/Round_3_Live-481→552→600_Experts_(6_Phases)-brightgreen.svg)](memory/state.md)
+[![Round 3 Live: 481->552->600](https://img.shields.io/badge/Round_3_Live-Phase_3_(k=0)_552_Experts-552.0M_1%2C007M_chars-brightgreen.svg)](memory/state.md)
+[![H30 Hidden-State CKA](https://img.shields.io/badge/H30_Cross--Lineage_CKA-0.8587_|_Procrustes_R²_0.7052-blue.svg)](memory/experiments.md)
 [![Round 2 Held-Out: 0.6935](https://img.shields.io/badge/Round_2_Final-0.6935_nats_|_PG19_1.9189_BPB-gold.svg)](memory/state.md)
 
 ---
@@ -112,6 +113,8 @@ Before launching Round 3 on `Woody` (`PID 233750`), we completed all **7 single-
 ![Round 4 Code Bench Audit (H29) — arm deltas against the replica noise band, loops, lifecycle arms at two learning rates, practice dose](assets/r4_bench_audit_h29.png)
 
 ![Round 4 Code Bench Stages 1–5 Complete (22 Arms, H29 Confirmed) — Loop Practice, Orphan-Guided Birth (-0.0093 nats), and 128k Titans Control](assets/r4_bench_steg1_5_2026-11-12.png)
+
+![Round 3 Phase 3 Entry (H31) — power law, lane trends, LaneSchedule ceiling for huset-r3, pool breadth, Phase-2 replacements, plasticity rate](assets/runda3_fas3_intrade_2026-11-13.png)
 
 ![11-Arm Birth-Bench & Mellantest-R2 Overview](assets/birth_bench_11arms_mellantest.png)
 

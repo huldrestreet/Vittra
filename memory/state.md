@@ -1,8 +1,8 @@
 # 📍 Current Model & Project State (`state.md`)
 
-*Last updated: 2026-11-12 23:45 CET*
+*Last updated: 2026-11-13 01:30 CET*
 
-## 1. Production Model (`Woody` — Round 3 Phase 2 LIVE, `Husets Fork v1.5`)
+## 1. Production Model (`Woody` — Round 3 **Phase 3 LIVE** (`k: 0`, maturation 1), `Husets Fork v1.5`)
 
 - **Architecture:** Byte-level (`vocab_size=265`) Recurrent PonderNet + Paged Mixture-of-Experts (`d_model=512`, `n_head=8`, `2` dense prelude blocks `d_ff=1408`, `1` weight-shared recurrent block up to `24` steps with mean `12.8`, routed SwiGLU experts `d_ff=2048` growing **`481 → 552` in Phases 1–2 → `600` in Phases 4–5**, `resident=32` VRAM slots, `ram_capacity=640`, `top_k=8`).
 - **Round 3 Corpus (`runda3_train` + `runda3_cl_val`):** **`3,033,271,019` characters across `103,605` shards in 12 balanced lanes** (`huset-r3`, `sv-matte-r3`, `sv-en-par-r3`, `en-matte-r3`, `en-wiki-r3`, `en-stories-r3`, `sv-wiki-r3`, `en-reasoning-r3`, `en-chatt-r3`, `en-edu-r3`, `sv-chatt-r3`, `sv-web-r3`).
@@ -13,12 +13,15 @@
   4. **Phase 4 (`1,517M → 2,017M` chars, `50.0–66.5%`):** Directed Growth 2 **`552 → 600` experts (`+48` specialists)** at `every_chars: 10,400,000`, `max_experts: 600` using **`MV4` (`4` parents / `512` units + `B1` energy rescaling + `C2` `orth = 0.30`)**.
   5. **Phase 5 (`2,017M → 2,517M` chars, `66.5–83.0%`):** Consolidation 2 at the `600` ceiling (`~16` `+1/-1` swaps with `Arm 2 live` + `MV4`).
   6. **Phase 6 (`2,517M → 3,033M` chars, `83.0–100.0%`):** Final Maturation (`growth.k: 0` over `516M` chars so all `600 / 600` experts are 100% mature adults at Round 3 exit).
-- **Live Telemetry in Phase 2 of Round 3 (`Woody` at `step 2,441,709`, `Chk 161`, `982.6M` chars = `32.39%` of R3, read 2026-11-12 23:43 CET):**
-  * Speed: **`~11.90M` chars/hour** (`~3,305–3,440 char/s`), `RAM hit rate = 1.00`, `VRAM = 4,783 MB`, GPU `99%`, `woody-performance.service` active (`CPU performance`, `GPU manual | COMPUTE*`).
-  * Held-Out: **new all-time best `comp11 = 0.7654` at `Chk 149` (`908.9M`)**; `Chk 161` = `0.7699` (`HO12 = 0.8050`). New late-window lane records: `en-reasoning-r3 0.629` (`927.4M`), `en-stories-r3 0.980` (`933.5M`), `sv-wiki-r3 0.950` (`982.6M`). **On the power law** (`H27`).
-  * Pool: **`552 / 552`**, live-ablation ceiling swaps active (`pool 552 (+1-1)`).
-  * **Phase 2 ETA:** `17.4M` chars remaining → **Friday 2026-11-13 ~01:10 CET** (`fasvakt_runda3.py` armed for Phase 3 only, `k: 0`); planned soft Windows pause Friday afternoon; freeze at `1,500M` Saturday evening.
-  * **Archived telemetry (`Chk 110`, `670.83M` chars, 2026-11-11):** `comp11 = 0.7777` at `Chk 100`, `N_eff 365`, `Top-31 20.4%`, estimated unique coverage `~15%` (`~48%` at `3,033M`).
+- **Live Telemetry in Round 3 Phase 3 (`Woody` at `step 2,453,613`, `Chk 165`, `1,007.0M` chars = `33.20%` of R3, read 2026-11-13 01:57 CET):**
+  * **Phase 3 switched at `00:58:27 CET` (step `2,450,664`, `1,000.92M` chars):** `fasvakt_runda3.py` wrote `k: 1 -> 0` atomically (backup `config.yaml.bak-fasvakt-20261113-005827`), verified two consecutive checks with `0` swaps, then exited 0 (only `fas3` was armed). Phase 4/6 remain unarmed by design.
+  * Speed: **`~3,355 char/s` reading** (`~11.6M` chars/hour), `RAM hit rate = 1.00`, `VRAM ~4.8 GB`, GPU `99%`.
+  * Held-Out: **all-time best `comp11 = 0.7654` at `Chk 149` (`908.9M`)**; last two checks `0.7744` (`Chk 164`) and `0.7815` (`Chk 165`, `HO12 0.8574` lifted by a `huset-r3` swing to `1.692`). Power-law check over all 67 checks since `600M`: observed `0.7806` vs predicted `0.7793` (`z = +1.35`) — **on the law** (`H27`). Forecast `0.771` at `1,000M` (actual five-check mean `0.7718`), `0.757` at `1,500M`.
+  * Phase 2 close-out (`497M → 1,000M`, 84 checks): **8 of 11 competence lanes fell significantly** (`en-stories t -13.2`, `sv-wiki -11.2`, `sv-web -8.5`, `en-chatt -7.3`, `sv-chatt -6.2`, `sv-en-par -4.6`, `en-edu -4.5`, `en-wiki -2.2`); only the two saturated math lanes drifted up. The `farska8` group is *faster* than the power law (`z = -2.81`).
+  * Pool: **`552 / 552`, all adults, `k: 0` means the pool is frozen** (no births, no ceiling swaps). Interval `N_eff(use) = 367.4`, cumulative `N_eff(admits) = 430.0`, `Top-31 21.17%`, `zero-recent = 0`. **`91/95` R3-born survive and carry `17.61%` of the work** (parity `16.49%`). All **24** Phase-2 ceiling replacements (`uid 849–872`) survived; the last two born (`u871`, `u872`) are already **`4.77×`** and **`4.99×`** an even share (top-4 in the pool).
+  * **Phase 3 window:** `1,000.9M → 1,500M` chars (`~499M` left) → freeze **Saturday 2026-11-14 evening**, before any growth to 600. Planned soft Windows pause Friday afternoon (see `woody-paus-och-aterupptagning.md`).
+  * **Open finding for Phase 3b (`H31`):** `LaneSchedule` currently puts `huset-r3` at the **`25%` ceiling** while `en-edu-r3` (`443M` chars, only `18.9%` seen) sits at the **`2.08%` floor**. Cause: the `40 KB` held-out file's swing since the `736M` restart produced a spurious positive slope (`α = +0.3608`), and `worth()` only clamps *negative* slopes. No change has been made to the running process.
+  * **Archived (`Chk 110`, `670.83M`, 2026-11-11):** `comp11 0.7777`, `N_eff 365`, `Top-31 20.4%`, unique coverage `~15%` (`~48%` at `3,033M`).
   * **Diagnostics (`H26–H28`):** `comp11` is the primary signal but cannot see coverage, arithmetic or generation (`H28`); `K1–K3` in the telemetry script are lane groups, not age cohorts; math-lane loss is blind to answer correctness (`H28c`).
   * **Open proposals for Phase 3b (not settled, from `H27–H28`):** (1) judge `comp11` at the freeze against the forecast `0.757` (`> 0.767` regime limit, `< 0.747` Phase 3 gain); (2) keyed arithmetic suite, `≥ 50` unseen items per language, cold prompt; (3) owner's call on coverage (`~30%` seen at the freeze, `~48%` at `3,033M`) before Phase 4 starts as a new process; (4) `huset-r3` passes and a larger held-out set for it; (5) `≥ 20` prompts per lane for language mixing and task-following; (6) rank `Pre-Phase 4 Prune` candidates on `use`-delta share and follow up the ceiling replacements `uid 849–856`; (7) re-run the governor's evidence with and without `huset`, and check the `4.2` gradient norm against the clip of `1`. Full Swedish text: section "Fas 3b — förslag från djupdyket 2026-11-11" in the R3 expert plan.
   * **Archived telemetry (`560.6M`, `Chk 92`):** best `comp11 0.7821` at `Chk 90`, `75/75` R3-born retained, shares then led by `en-wiki 15.40%` / `en-reasoning 14.97%` / `en-edu 14.01%` (`H26`).
