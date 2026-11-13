@@ -116,6 +116,8 @@ Before launching Round 3 on `Woody` (`PID 233750`), we completed all **7 single-
 
 ![Round 3 Phase 3 Entry (H31) — power law, lane trends, LaneSchedule ceiling for huset-r3, pool breadth, Phase-2 replacements, plasticity rate](assets/runda3_fas3_intrade_2026-11-13.png)
 
+![Round 3 Phase 3 Deep Dive at 1,037M (H27–H31) — power-law audit in Phase 3, LaneSchedule target vs share, Plasticity rate on HO12 vs comp11, lane slopes, all 24 Phase-2 replacements as adults, math accuracy](assets/mimir_r3_fas3_djupdyk_1031M_2026-11-13.png)
+
 ![11-Arm Birth-Bench & Mellantest-R2 Overview](assets/birth_bench_11arms_mellantest.png)
 
 ---
