@@ -118,6 +118,10 @@ Before launching Round 3 on `Woody` (`PID 233750`), we completed all **7 single-
 
 ![Round 3 Phase 3 Deep Dive at 1,037M (H27–H31) — power-law audit in Phase 3, LaneSchedule target vs share, Plasticity rate on HO12 vs comp11, lane slopes, all 24 Phase-2 replacements as adults, math accuracy](assets/mimir_r3_fas3_djupdyk_1031M_2026-11-13.png)
 
+![Round 3 Phase 3 Deep Dive at 1,169M (Chk 192, H33) — comp11 breaks 0.760 (0.7594), LaneSchedule self-resolves huset-r3, 6 bulk lanes at record lows, N_eff crosses 400 (401.6), 5-generation tree rings, sample & RLHF audit](assets/mimir_r3_fas3_djupdyk_1169M_2026-11-13.png)
+
+![Round 3 (ongoing 38.6%, 1,169M) vs Sealed Round 2 (4,017M) — held-out trajectory, 0-1,500M window, expert pool growth, greedy repetition](assets/mimir_r3_vs_r2_fas3_1169M_2026-11-13.png)
+
 ![11-Arm Birth-Bench & Mellantest-R2 Overview](assets/birth_bench_11arms_mellantest.png)
 
 ---
