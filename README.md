@@ -122,6 +122,8 @@ Before launching Round 3 on `Woody` (`PID 233750`), we completed all **7 single-
 
 ![Round 3 (ongoing 38.6%, 1,169M) vs Sealed Round 2 (4,017M) — held-out trajectory, 0-1,500M window, expert pool growth, greedy repetition](assets/mimir_r3_vs_r2_fas3_1169M_2026-11-13.png)
 
+![Labb R4 Code Bench Complete Audit (25 Finished Arms + Stage B Live) & H30 Hidden-State Geometry (H34)](assets/mimir_labb_r4_djupdyk_2026-11-13.png)
+
 ![11-Arm Birth-Bench & Mellantest-R2 Overview](assets/birth_bench_11arms_mellantest.png)
 
 ---
