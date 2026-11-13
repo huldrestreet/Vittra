@@ -405,6 +405,10 @@ class PooledMLP(nn.Module):
     def _route(self, x):
         # see capture_routes() at the bottom of this file
         B, T, D = x.shape
+        if B * T == 0:
+            if not hasattr(self, "aux") or self.aux is None:
+                self.aux = x.sum() * 0.0
+            return torch.zeros_like(x)
         p = self.pool
         # how many this token may choose between. For a resident pool that is
         # every expert; for a paged one it is the slots of the card, and the
@@ -528,7 +532,7 @@ class PooledMLP(nn.Module):
         with torch.no_grad():
             # kept on the device: a float() here would make every row wait for
             # the GPU, for a number that is only ever reported
-            kept = w.sum(-1).mean()
+            kept = w.sum(-1).mean() if w.numel() > 0 else torch.zeros((), device=w.device, dtype=w.dtype)
             # How many experts the router actually wants: the smallest number
             # covering 90% of its probability mass. If that exceeds k, the
             # router is being forced to discard experts it would have used, and
@@ -538,7 +542,7 @@ class PooledMLP(nn.Module):
             # that needs them, and the demand is what matters.
             srt = torch.sort(probs, dim=-1, descending=True).values
             cum = srt.cumsum(-1)
-            want = (cum < 0.90).sum(-1).float().mean() + 1
+            want = ((cum < 0.90).sum(-1).float().mean() + 1) if probs.numel() > 0 else torch.zeros((), device=w.device)
         g = p.routable_gate() if hasattr(p, "routable_gate") else p.gate
         gi = g[idx].to(w.dtype)
         after = getattr(p, "gate_after", False)
