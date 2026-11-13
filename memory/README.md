@@ -1,6 +1,6 @@
 # 🧠 `memory/` — Husets Research & Developmental Memory
 
-This directory holds the structured scientific, architectural, and philosophical memory of **Husets mini-AGI**. Inspired by the layout of upstream `volotat/mini-AGI/memory/`, every claim in our `README.md` points to a numbered experiment (`H1–H31`) or decision recorded here.
+This directory holds the structured scientific, architectural, and philosophical memory of **Husets mini-AGI**. Inspired by the layout of upstream `volotat/mini-AGI/memory/`, every claim in our `README.md` points to a numbered experiment (`H1–H34`) or decision recorded here.
 
 ## Reading Order
 
@@ -12,7 +12,7 @@ This directory holds the structured scientific, architectural, and philosophical
 2e. **[`expert_biography.md`](expert_biography.md)** — Genealogy of the 4 expert generations (`Gen 1–4`) and individual biographies of notable specialists (`uid 42, 45, 611, 641, 724, 772, 777`).
 2f. **[`voice_through_rounds.md`](voice_through_rounds.md)** — Swedish and English sample progression across five developmental ages (`step 399k → 1,961k`) + repetition metrics.
 3. **[`state.md`](state.md)** — Current live state of Round 3 (`Woody`, Phase 3 `k: 0` since 2026-11-13 `01:00` CET), completed Round 2 + `Mellantest-R2` (`PG19 frozen = 1.9189 BPB` beating upstream `1.9950 BPB`), and Round 4 curriculum construction.
-4. **[`experiments.md`](experiments.md)** — Complete catalog of experiments **`H1–H31`** with exact metrics, hardware telemetry, and counterfactual controls.
+4. **[`experiments.md`](experiments.md)** — Complete catalog of experiments **`H1–H34`** with exact metrics, hardware telemetry, and counterfactual controls.
 5. **[`decisions.md`](decisions.md)** — Settled rules and rejected hypotheses.
 6. **[`conventions.md`](conventions.md)** — How we measure speed, held-out loss, repetition, shard packing, and public repository hygiene.
 7. **[`history.md`](history.md)** — Chronological narrative of the model's growth and annual rings (*årsringar*).

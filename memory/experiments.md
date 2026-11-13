@@ -1,6 +1,6 @@
-# 🔬 Experiments Catalog (`H1–H29`)
+# 🔬 Experiments Catalog (`H1–H34`)
 
-Every architectural change, hardware optimization, and lifecycle policy in **Husets mini-AGI** is backed by controlled measurements. We number our house experiments **`H1–H29`** to distinguish them clearly from upstream's `E1–E59`.
+Every architectural change, hardware optimization, and lifecycle policy in **Husets mini-AGI** is backed by controlled measurements. We number our house experiments **`H1–H34`** to distinguish them clearly from upstream's `E1–E59`.
 
 ---
 
