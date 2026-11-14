@@ -379,7 +379,7 @@ def sjalvtest() -> int:
 
 
 # ------------------------------------------------------------------- lane-läsning
-def las_lane(path: str) -> list[tuple[str, str]]:
+def las_lane(path: str, max_dok: int = 0) -> list[tuple[str, str]]:
     """Läs en lane som en sammanhängande EOT-ström.
 
     VIKTIGT: dokumentgränsen är EOT-markören i den konkatenerade strömmen,
@@ -399,21 +399,24 @@ def las_lane(path: str) -> list[tuple[str, str]]:
             if d.strip():
                 out.append((d.strip(), f"{base}#{i}"))
         buf = delar[-1]
+        if max_dok and len(out) >= max_dok:
+            return out[:max_dok]
     if buf.strip():
         out.append((buf.strip(), f"{base}#final"))
-    return out
+    return out[:max_dok] if max_dok else out
 
 
-def mat_lane_kort(path: str, lang: str) -> dict:
-    """Snabb sammanfattning av en lane: antal, tecken, nivåfördelning, acceptans."""
+def mat_lane_kort(path: str, lang: str, max_dok: int = 0) -> dict:
+    """Lane-sammanfattning: rätt dokumentantal, nivå mätt på urval om max_dok satts."""
     docs = las_lane(path)
+    tot = len(docs)
+    urval = docs[:max_dok] if max_dok else docs
     varden = []
-    tecken = 0
-    for text, _ in docs:
+    tecken = sum(len(t) for t, _ in docs)
+    for text, _ in urval:
         d = analysera(text, lang)
         if "fel" in d:
             continue
-        tecken += len(text)
         varden.append(d["lix"] if lang == "sv" else d["fk_grade"])
     if not varden:
         return {"dok": 0, "tecken": 0}
@@ -422,7 +425,8 @@ def mat_lane_kort(path: str, lang: str) -> dict:
     lo, hi = r["lix"] if lang == "sv" else r["fk"]
     varden.sort()
     return {
-        "dok": len(varden),
+        "dok": tot,
+        "dok_mat": len(varden),
         "tecken": tecken,
         "median": varden[len(varden) // 2],
         "inom_riktmarke": sum(1 for v in varden if lo <= v <= hi) / len(varden),
@@ -430,7 +434,7 @@ def mat_lane_kort(path: str, lang: str) -> dict:
     }
 
 
-def balans_rapport(katalog: str) -> None:
+def balans_rapport(katalog: str, max_dok: int = 0) -> None:
     """Jämför sv- och en-lanes parvis. Tom 2026-11-14: 'Vi ska också försöka ha
     liknande mängd sv och en på mellanstadie lanes för att se så att vi har balans.'"""
     import glob as _glob
@@ -443,23 +447,22 @@ def balans_rapport(katalog: str) -> None:
                    {n[3:-3] for n in lanes if n.startswith("en-") and n.endswith("-r4")})
 
     print(f"\n{'='*86}\nSV/EN-BALANS — {katalog}\n{'='*86}")
-    print("%-14s %9s %9s %8s %9s %9s %8s" %
-          ("ämne", "sv dok", "en dok", "balans", "sv acc%", "en acc%", "acc-diff"))
+    print(f"{'ämne':<14} {'sv dok':>9} {'en dok':>9} {'balans':>8} "
+          f"{'sv acc%':>9} {'en acc%':>9} {'acc-diff':>8}")
     print("-" * 78)
     for amne in amnen:
         sv, en = f"sv-{amne}-r4", f"en-{amne}-r4"
         if sv not in lanes or en not in lanes:
             continue
-        a = mat_lane_kort(lanes[sv], "sv")
-        b = mat_lane_kort(lanes[en], "en")
+        a = mat_lane_kort(lanes[sv], "sv", max_dok)
+        b = mat_lane_kort(lanes[en], "en", max_dok)
         if not a["dok"] or not b["dok"]:
             continue
         bal = a["dok"] / b["dok"]
         flagga = "" if 0.67 <= bal <= 1.5 else ("  ⚠ sv tung" if bal > 1.5 else "  ⚠ en tung")
-        print("%-14s %9,d %9,d %8.2f %8.1f%% %8.1f%% %7.1f%s" %
-              (amne, a["dok"], b["dok"], bal,
-               100 * a["inom_acceptans"], 100 * b["inom_acceptans"],
-               100 * (a["inom_acceptans"] - b["inom_acceptans"]), flagga))
+        print(f"{amne:<14} {a['dok']:>9,} {b['dok']:>9,} {bal:>8.2f} "
+              f"{100*a['inom_acceptans']:>8.1f}% {100*b['inom_acceptans']:>8.1f}% "
+              f"{100*(a['inom_acceptans']-b['inom_acceptans']):>7.1f}{flagga}")
     print("-" * 78)
     print("balans = sv dok / en dok (1,00 = jämnt; 0,67–1,50 utan anmärkning)")
     print("acc%   = andel dokument inom acceptansbandet (mellanstadiet ±1 steg)")
@@ -532,6 +535,8 @@ def main() -> int:
     ap.add_argument("--lang", choices=("sv", "en"))
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--svara", type=int, default=0)
+    ap.add_argument("--max-dok", type=int, default=0,
+                    help="mät nivå på ett urval (antal dokument); antalet räknas ändå rätt")
     ap.add_argument("--balans", metavar="KATALOG",
                     help="jämför sv/en-lanes parvis i en staging-katalog")
     ap.add_argument("--mal-kvot", type=float, default=0.0,
@@ -543,7 +548,7 @@ def main() -> int:
         return sjalvtest()
 
     if a.balans:
-        balans_rapport(a.balans)
+        balans_rapport(a.balans, a.max_dok)
         return 0
 
     if a.fil:
