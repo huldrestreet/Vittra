@@ -265,6 +265,17 @@ RIKTMARKE = {
            "kalla": "Flesch-Kincaid grade 5-6"},
 }
 
+# Acceptansband = riktmärket ± ett steg (Tom 2026-11-14):
+#   "språknivån ska hålla sig nära det utvecklingssteg vi är på men kan till viss
+#    del också ligga ett steg under eller ett steg över. Det beror lite på ämnet."
+# LIX är alltså ett RIKTMÄRKE, inte en grind: en ämnestext som lär det läroplanen
+# föreskriver får ligga utanför bandet och ändå räknas som godkänd, om den tillför
+# något. Det mäts separat (se amnesrelevans()).
+ACCEPTANS = {
+    "sv": {"lo": 20.0, "hi": 48.0, "text": "LIX 20–48 (mellanstadiet ±1 steg)"},
+    "en": {"lo": 2.0, "hi": 12.0, "text": "FK-grade 2–12 (mellanstadiet ±1 steg)"},
+}
+
 
 def riktmarke_jamfor(per: list[dict], lang: str, mal_kvot: float = 0.0) -> None:
     """Jämför en lane mot riktmärket. Visar hur stor andel som redan ligger
@@ -289,9 +300,19 @@ def riktmarke_jamfor(per: list[dict], lang: str, mal_kvot: float = 0.0) -> None:
     om = f"{sorted(over)[len(over)//2]:.1f}" if over else "—"
     print(f"  över bandet   {len(over):8,d}  {100*len(over)/n:5.1f}%  (median {om})")
     print(f"  under bandet  {len(under):8,d}  {100*len(under)/n:5.1f}%")
+
+    # Acceptansbandet = riktmärket ±1 steg. LIX är riktmärke, inte grind.
+    a = ACCEPTANS[lang]
+    ok = [v for v in varden if a["lo"] <= v <= a["hi"]]
+    print(f"  ACCEPTANS {a['text']}: {len(ok):,d} / {n:,d} = {100*len(ok)/n:.1f}%")
+    utanfor = [v for v in varden if v > a["hi"]]
+    if utanfor:
+        print(f"    över acceptansen: {len(utanfor):,d} ({100*len(utanfor)/n:.1f}%) — "
+              f"godkänns endast om ämnet kräver det")
+
     if mal_kvot:
         behov = max(0, int(math.ceil(mal_kvot * n)) - len(inne))
-        print(f"  målkvot {mal_kvot:.0%} → behöver {behov:,d} nya dokument i bandet "
+        print(f"  målkvot {mal_kvot:.0%} inom riktmärket → behöver {behov:,d} nya dokument "
               f"(påfyllnad, inget rivs)")
 
 
@@ -368,6 +389,67 @@ def las_lane(path: str) -> list[tuple[str, str]]:
     return out
 
 
+def mat_lane_kort(path: str, lang: str) -> dict:
+    """Snabb sammanfattning av en lane: antal, tecken, nivåfördelning, acceptans."""
+    docs = las_lane(path)
+    varden = []
+    tecken = 0
+    for text, _ in docs:
+        d = analysera(text, lang)
+        if "fel" in d:
+            continue
+        tecken += len(text)
+        varden.append(d["lix"] if lang == "sv" else d["fk_grade"])
+    if not varden:
+        return {"dok": 0, "tecken": 0}
+    a = ACCEPTANS[lang]
+    r = RIKTMARKE[lang]
+    lo, hi = r["lix"] if lang == "sv" else r["fk"]
+    varden.sort()
+    return {
+        "dok": len(varden),
+        "tecken": tecken,
+        "median": varden[len(varden) // 2],
+        "inom_riktmarke": sum(1 for v in varden if lo <= v <= hi) / len(varden),
+        "inom_acceptans": sum(1 for v in varden if a["lo"] <= v <= a["hi"]) / len(varden),
+    }
+
+
+def balans_rapport(katalog: str) -> None:
+    """Jämför sv- och en-lanes parvis. Tom 2026-11-14: 'Vi ska också försöka ha
+    liknande mängd sv och en på mellanstadie lanes för att se så att vi har balans.'"""
+    import glob as _glob
+    lanes = {}
+    for p in _glob.glob(os.path.join(katalog, "*")):
+        namn = os.path.basename(p.rstrip("/"))
+        if os.path.isdir(p) and _glob.glob(p + "/shard-*.txt") and not namn.startswith("_"):
+            lanes[namn] = p
+    amnen = sorted({n[3:-3] for n in lanes if n.startswith("sv-") and n.endswith("-r4")} |
+                   {n[3:-3] for n in lanes if n.startswith("en-") and n.endswith("-r4")})
+
+    print(f"\n{'='*86}\nSV/EN-BALANS — {katalog}\n{'='*86}")
+    print("%-14s %9s %9s %8s %9s %9s %8s" %
+          ("ämne", "sv dok", "en dok", "balans", "sv acc%", "en acc%", "acc-diff"))
+    print("-" * 78)
+    for amne in amnen:
+        sv, en = f"sv-{amne}-r4", f"en-{amne}-r4"
+        if sv not in lanes or en not in lanes:
+            continue
+        a = mat_lane_kort(lanes[sv], "sv")
+        b = mat_lane_kort(lanes[en], "en")
+        if not a["dok"] or not b["dok"]:
+            continue
+        bal = a["dok"] / b["dok"]
+        flagga = "" if 0.67 <= bal <= 1.5 else ("  ⚠ sv tung" if bal > 1.5 else "  ⚠ en tung")
+        print("%-14s %9,d %9,d %8.2f %8.1f%% %8.1f%% %7.1f%s" %
+              (amne, a["dok"], b["dok"], bal,
+               100 * a["inom_acceptans"], 100 * b["inom_acceptans"],
+               100 * (a["inom_acceptans"] - b["inom_acceptans"]), flagga))
+    print("-" * 78)
+    print("balans = sv dok / en dok (1,00 = jämnt; 0,67–1,50 utan anmärkning)")
+    print("acc%   = andel dokument inom acceptansbandet (mellanstadiet ±1 steg)")
+
+
 def summera(docs, lang, svar=0, mal_kvot=0.0):
     per = []
     fel = 0
@@ -435,6 +517,8 @@ def main() -> int:
     ap.add_argument("--lang", choices=("sv", "en"))
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--svara", type=int, default=0)
+    ap.add_argument("--balans", metavar="KATALOG",
+                    help="jämför sv/en-lanes parvis i en staging-katalog")
     ap.add_argument("--mal-kvot", type=float, default=0.0,
                     help="målkvot inom riktmärket, t.ex. 0.6 (påfyllnadsbehov)")
     ap.add_argument("--sjalvtest", action="store_true")
@@ -442,6 +526,10 @@ def main() -> int:
 
     if a.sjalvtest:
         return sjalvtest()
+
+    if a.balans:
+        balans_rapport(a.balans)
+        return 0
 
     if a.fil:
         text = open(a.fil, encoding="utf-8").read()
