@@ -380,12 +380,27 @@ def sjalvtest() -> int:
 
 # ------------------------------------------------------------------- lane-läsning
 def las_lane(path: str) -> list[tuple[str, str]]:
+    """Läs en lane som en sammanhängande EOT-ström.
+
+    VIKTIGT: dokumentgränsen är EOT-markören i den konkatenerade strömmen,
+    aldrig shard-gränsen. En shard som börjar mitt i ett dokument får annars
+    sitt fragment räknat som ett eget dokument — det blåser upp antalet
+    (sv-wiki: 15 233 i stället för 14 529) och drar ned LIX, eftersom
+    fragmentet har färre och kortare meningar.
+    """
     out = []
+    buf = ""
     for f in sorted(glob.glob(os.path.join(path, "shard-*.txt"))):
-        raw = open(f, encoding="utf-8", errors="replace").read()
         base = os.path.basename(f)
-        for i, d in enumerate(x for x in raw.split(EOT) if x.strip()):
-            out.append((d.strip(), f"{base}#{i}"))
+        buf += open(f, encoding="utf-8", errors="replace").read()
+        delar = buf.split(EOT)
+        # alla utom den sista delen är kompletta dokument
+        for i, d in enumerate(delar[:-1]):
+            if d.strip():
+                out.append((d.strip(), f"{base}#{i}"))
+        buf = delar[-1]
+    if buf.strip():
+        out.append((buf.strip(), f"{base}#final"))
     return out
 
 
