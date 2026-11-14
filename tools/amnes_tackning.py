@@ -159,14 +159,15 @@ def jamfor(lane_texter: list[str], omrade_texter: list[str], sprak: str,
     traffar = {k: 0 for k in kandidat}
     dok_med_omrade = 0
     troskel_omrade = max(3, min(10, len(kandidat) // 8))
+    ORD = re.compile(r"[a-zA-ZåäöÅÄÖéèü]{4,}")
     for d in lane_texter:
-        dl = normalisera(d)
-        traffar_har = 0
-        for k in kandidat:
-            if k in dl:
-                traffar[k] += 1
-                traffar_har += 1
-        if traffar_har >= troskel_omrade:
+        # mängdmedlemskap i stället för delsträngssökning per nyckelord:
+        # O(ord i dokumentet) i stället för O(nyckelord × textlängd)
+        ord_i_dok = set(ORD.findall(normalisera(d)))
+        gemensamma = kandidat & ord_i_dok
+        for k in gemensamma:
+            traffar[k] += 1
+        if len(gemensamma) >= troskel_omrade:
             dok_med_omrade += 1
 
     tackta = [k for k, v in traffar.items() if v >= min_dok]
