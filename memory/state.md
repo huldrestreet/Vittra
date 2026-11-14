@@ -104,4 +104,4 @@ While `Woody` trains Round 3 over the next ~9 days, we are running two parallel 
 - Frozen corpus: `r4_frozen19_train` (`87 114` files, `2,426 GB`) + `r4_frozen19_val` (`558` files, `15,65 MB`), `0` shared shard hashes, manifest `sha256 67198796…`.
 - Zero-shot anchors on `base_weights_r3fas3_552`: `r4_comp18@4096 = 0,8414`, `@8192 = 1,2439` (cold), `r3_retention = 0,6966`, `N_eff = 340,84`.
 - Arm ladder: `f0a`/`f0b` (`2 × 4 500` steps, locks `--passage-joint`) → `f1` 4096 control → `f2` 8192 baseline → `f3` synergy → `f4` `Titans-MAG` → `f5` `Loop-LoRA`, each `54 000` steps (`110,592M` chars, `21–24 h`).
-- Documents: `KVITTO-repo-v20-R4-slutkandidater-2026-11-15.md` and `PLAN-och-Beslutsregler-R4-Slutkandidater-2026-11-14.md` (vault), plus `H36` in `experiments.md` and four `SETTLED` entries in `decisions.md`.
+- Documents: `KVITTO-repo-v20-R4-slutkandidater-2026-11-15.md` and `PLAN-och-Beslutsregler-R4-Slutkandidater-2026-11-14.md` (vault), plus `H36` in `experiments.md` and three `SETTLED` entries in `decisions.md`.
