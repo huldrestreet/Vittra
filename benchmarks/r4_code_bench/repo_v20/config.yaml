@@ -1,0 +1,100 @@
+# mini-AGI — Runda 3 Produktionskonfiguration (Husets Fork v1.5)
+# Fas 1 & Fas 2 (0 -> 1 000M tecken): Pionjär-växeln MV3 (8p + B1 + orth=0.85, 481 -> 552 exp)
+# Fas 3 (1 000M -> 1 517M tecken): Mognadsfas 1 (k: 0 vid 552 exp)
+# Fas 4 & Fas 5 (1 517M -> 2 517M tecken): Förstärknings-växeln MV4 (4p + B1 + orth=0.30, 552 -> 600 exp)
+# Fas 6 (2 517M -> 3 033M tecken): Slutmognad (k: 0 vid 600 exp)
+
+model:
+  d_model: 512
+  n_head: 8
+  d_ff: 1408
+  n_prelude: 2
+  n_recur: 1
+  n_coda: 0
+
+  max_steps: 24
+  min_steps: 1
+
+  halt_prior: 0.072
+  halt_thresh: 0.9
+  halt_freeze: true
+  ponder_beta: 0.01
+
+  bptt_window: 24
+  train_steps_mean: 12.8
+
+  context_start: 2048
+  context_end: 4096
+  context_step: 1
+  context_grow_every_chars: 100_000
+  context_gain_min: 0.015
+  context_every_chars: 65536
+
+pool:
+  experts: 64
+  width: 2048
+  depth: 1
+  top_k: 8
+
+  resident: 32
+  ram_cache: 640
+  capacity_factor: 0
+
+  balance: 2.5e-5
+  select_temperature: 0
+  gate_after: scaled
+  route_bias: 0.0
+  route_bias_offset: 25
+  route_floor: 0.0
+
+training:
+  save_every: 30
+  precision: bf16
+  chunk: 2048
+  lr: 3.0e-4
+  trunk_lr_mult: 0.1
+  weight_decay: 0.1
+  clip: 1.0
+  optimizer: muon
+  muon_params: all
+
+growth:
+  every_chars: 7_000_000
+  k: 1
+  max_experts: 552
+  max_disk_gb: 10.42
+  max_gap: 0.4
+  dying_frac_max: 0.35
+  max_in_flight: 0
+  keep_ratio_min: 0.35
+  recent_mult: 4.0
+  mem_frac: 0.95
+  birth_gate: 0.001
+  birth_gate_parents: 0.0
+  birth_mode: fork_v14
+  birth_recombine: 8
+  birth_energy_rescale: true
+  birth_orth_weight: 0.85
+  birth_trial_steps: 4500
+
+prune:
+  survival_chars: 150_000_000
+  dying_at: 0.75
+
+data:
+  train: /opt/mini-agi/runda3_train
+  held_out: /opt/mini-agi/runda3_cl_val
+  weights: /opt/mini-agi/weights-runda3
+  shuffle_seed: 0
+  passage: 32768
+  lane_schedule: auto
+  lane_weights: {}
+
+decoding:
+  adapt_strength: 2.5
+  adapt_decay: 0.88
+  rep_penalty: 1.0
+
+plots:
+  enabled: true
+  last: 100

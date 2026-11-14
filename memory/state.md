@@ -88,3 +88,20 @@ While `Woody` trains Round 3 over the next ~9 days, we are running two parallel 
     2. `c_arm0_v19_control` (`3k`, `x1.000`, COMPLETE): verified `repo_v19` clean (`comp11 = 0.9290` at `x1.000` vs `0.8674` at `x0.504` noise floor).
     3. `c_arm1_synergy_adaptive_lp16` (`18k` lifecycle with `--loop-practice-adaptive 1` self-brake & recurring-window guard, LIVE at `485` experts), followed by paired R4 19-lane `E63` `<|endoftext|>`-joining arms (`c_arm2_r4_unjoined` vs `c_arm3_r4_passage_joint`), and then **24-hour (`~150M`-char) finalist runs** on the frozen `1,500M` R3 baseline with fresh `Plasticity` state.
   * `H30` Part 1 (hidden-state geometric convergence / CKA across lineages) complete; Part 2 awaits the `1,500M` Woody freeze.
+
+---
+
+## 5. Live just nu (2026-11-15 `~01:00 CET`) — Woody i Fas 4 och Labbet på Runda 4-slutkandidaterna
+
+**Woody (`192.168.50.199`), Runda 3 Fas 4 → 5 → 6 (`H36` not needed here — production runs unchanged `repo`):**
+- `train.py` `PID 174533`, `fasvakt_runda3.py` `PID 174531` (both up `01:30` at `00:40 CET`).
+- `before: 0.8299 ±0.0170` on the frozen `542`-expert pool (`optimiser moments restored (2,697,010 steps)`), i.e. **`-0,0066 nats` better than the `552` stop value `0.8365`** — the `Pre-Fas4 Prune 1A` gain reproduced live.
+- Pool now **`544` experts (`542 + 2` of `58`)**, `held-out 0.7865`, `3 372 char/s`, `4 576 MB` VRAM, RAM hit rate `0.99`, context `4 096`, `rate x1.000`.
+- Growth: `--grow-every 8 600 000` (≈ `4 199` steps/birth), `MV4` (`4` parents, `B1`, `orth 0.30`), `max_experts 600`, `max_disk_gb 11.50`. `600/600` is reached at ~`2 001,7M` chars (≈ `1,8` days), then Fas 5 (`+1/-1` live swaps every 3rd interval) until `2 517M`, where the watcher flips `k: 0` for Fas 6.
+
+**Labb (`192.168.50.125`), `repo_v20` Runda 4 finalist suite (`H36`):**
+- Orchestrator `run_r4_finalists_v20.py` `PID 87495` (started `2026-11-14 23:23:32 CET`); first arm `f0a_r4_unjoined` `PID 87506`, GPU `86–99 %`, `~4,5 GiB` of `11,63 GiB`.
+- Frozen corpus: `r4_frozen19_train` (`87 114` files, `2,426 GB`) + `r4_frozen19_val` (`558` files, `15,65 MB`), `0` shared shard hashes, manifest `sha256 67198796…`.
+- Zero-shot anchors on `base_weights_r3fas3_552`: `r4_comp18@4096 = 0,8414`, `@8192 = 1,2439` (cold), `r3_retention = 0,6966`, `N_eff = 340,84`.
+- Arm ladder: `f0a`/`f0b` (`2 × 4 500` steps, locks `--passage-joint`) → `f1` 4096 control → `f2` 8192 baseline → `f3` synergy → `f4` `Titans-MAG` → `f5` `Loop-LoRA`, each `54 000` steps (`110,592M` chars, `21–24 h`).
+- Documents: `KVITTO-repo-v20-R4-slutkandidater-2026-11-15.md` and `PLAN-och-Beslutsregler-R4-Slutkandidater-2026-11-14.md` (vault), plus `H36` in `experiments.md` and four `SETTLED` entries in `decisions.md`.

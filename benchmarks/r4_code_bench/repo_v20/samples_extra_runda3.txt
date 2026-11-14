@@ -1,0 +1,17 @@
+# Runda 3 + Runda 4 gemensamma SAMPLE_PROMPTS för repo_v20 Slutkandidat-sviten
+sv-chatt-r3	<user>\nVad är du och hur fungerar din expertpool?\n</user>\n<bot>\n
+sv-matte-r3	Beräkna 43 + 28,5.\nSvar: 
+sv-wiki-r3	Sverige är ett nordiskt land i Nordeuropa. Landets huvudstad är 
+sv-web-r3	Det bästa med en lugn söndagsmorgon är när man 
+sv-en-par-r3	EN: We must verify the measurement before we draw a conclusion.\nSV: 
+sv-matte-think-r4	<user>\nAlma har 4 lådor med 18 äpplen i varje. Hon ger bort 15 äpplen. Hur många äpplen har hon kvar?\n</user>\n<bot>\n<think>\n
+sv-kod-r4	def summera_jamna(tal_lista):\n    """Returnerar summan av alla jämna tal i listan."""\n    
+sv-no-r4	Fotosyntesen är den process där gröna växter använder solljus för att omvandla 
+sv-so-r4	Sveriges riksdag stiftar lagar och består av 
+en-chatt-r3	<user>\nHow do you decide which experts to use?\n</user>\n<bot>\n
+en-matte-r3	Solve the equation x + 38 = 95.\nAnswer: 
+en-reasoning-r3	<user>\nWrite a Python function that returns the largest number in a list.\n</user>\n<bot>\n<think>\n
+en-kod-r4	def binary_search(arr, target):\n    left, right = 0, len(arr) - 1\n    
+en-stories-r3	Once upon a time, there was a little boy named Tom. One day he 
+en-wiki-r3	The Roman Empire was one of the largest empires in history. It was 
+en-edu-r3	In computer science and machine learning, a mixture-of-experts model 
