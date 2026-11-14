@@ -1,0 +1,1841 @@
+{
+  "b_arm1_lp16_lam035_lr1": {
+    "arm": "b_arm1_lp16_lam035_lr1",
+    "step": 1979504,
+    "n_experts": 485,
+    "read_chars": 36894720,
+    "context_now": 4096,
+    "exam_all12": 0.913356,
+    "exam_comp11": 0.878843,
+    "cohort1_r1": 1.064661,
+    "cohort2_r2": 1.003906,
+    "cohort3_new_r3": 0.599227,
+    "per_lane": {
+      "en-chatt-r3": 1.080538,
+      "en-edu-r3": 0.952577,
+      "en-matte-r3": 0.276031,
+      "en-reasoning-r3": 1.066833,
+      "en-stories-r3": 1.118101,
+      "en-wiki-r3": 0.993174,
+      "huset-r3": 1.292997,
+      "sv-chatt-r3": 0.994067,
+      "sv-en-par-r3": 0.806931,
+      "sv-matte-r3": 0.319878,
+      "sv-web-r3": 0.995557,
+      "sv-wiki-r3": 1.063583
+    },
+    "newborns_count": 8,
+    "adults_count": 8,
+    "adults_surviving_05pct": 8,
+    "adults_min_rec_pct": 1.156,
+    "adults_mean_rec_pct": 5.398,
+    "adults_mean_gate": 0.02645,
+    "newborns": [
+      {
+        "uid": 778,
+        "born": 1962000.0,
+        "age": 17504.0,
+        "recent_pct": 1.156,
+        "gate": 0.0246
+      },
+      {
+        "uid": 779,
+        "born": 1963500.0,
+        "age": 16004.0,
+        "recent_pct": 3.766,
+        "gate": 0.02751
+      },
+      {
+        "uid": 780,
+        "born": 1965000.0,
+        "age": 14504.0,
+        "recent_pct": 6.784,
+        "gate": 0.01896
+      },
+      {
+        "uid": 781,
+        "born": 1966500.0,
+        "age": 13004.0,
+        "recent_pct": 4.625,
+        "gate": 0.02442
+      },
+      {
+        "uid": 782,
+        "born": 1968000.0,
+        "age": 11504.0,
+        "recent_pct": 2.412,
+        "gate": 0.02968
+      },
+      {
+        "uid": 783,
+        "born": 1969500.0,
+        "age": 10004.0,
+        "recent_pct": 4.489,
+        "gate": 0.02129
+      },
+      {
+        "uid": 784,
+        "born": 1971000.0,
+        "age": 8504.0,
+        "recent_pct": 12.464,
+        "gate": 0.0496
+      },
+      {
+        "uid": 785,
+        "born": 1972500.0,
+        "age": 7004.0,
+        "recent_pct": 7.49,
+        "gate": 0.01553
+      }
+    ],
+    "ctx8192_all12": 1.30877,
+    "ctx8192_comp11": 1.288636,
+    "ctx8192_k1": 1.420724,
+    "ctx8192_k2": 1.384806,
+    "ctx8192_k3": 1.084421,
+    "ctx8192_per_lane": {
+      "en-chatt-r3": 1.345263,
+      "en-edu-r3": 1.292223,
+      "en-matte-r3": 0.779558,
+      "en-reasoning-r3": 1.567465,
+      "en-stories-r3": 1.43273,
+      "en-wiki-r3": 1.337439,
+      "huset-r3": 1.530242,
+      "sv-chatt-r3": 1.331542,
+      "sv-en-par-r3": 1.300331,
+      "sv-matte-r3": 0.926251,
+      "sv-web-r3": 1.444347,
+      "sv-wiki-r3": 1.417849
+    },
+    "loop_meter": {
+      "weights": "/opt/mini-agi/r4_code_bench/b_arm1_lp16_lam035_lr1/weights",
+      "step": 1979504,
+      "experts": 485,
+      "device": "cuda",
+      "samples": {
+        "stories": {
+          "rep8": 0.4737,
+          "loop": null
+        },
+        "code": {
+          "rep8": 0.1634,
+          "loop": null
+        },
+        "arithmetic": {
+          "rep8": 0.9549,
+          "loop": [
+            6,
+            140
+          ]
+        },
+        "chat": {
+          "rep8": 0.3158,
+          "loop": null
+        },
+        "chat_hermes": {
+          "rep8": 0.0483,
+          "loop": null
+        },
+        "reasoning": {
+          "rep8": 0.3158,
+          "loop": null
+        },
+        "wikipedia": {
+          "rep8": 0.1955,
+          "loop": null
+        },
+        "chess": {
+          "rep8": 0.2256,
+          "loop": null
+        },
+        "self-knowledge": {
+          "rep8": 0.1056,
+          "loop": null
+        }
+      },
+      "samples_rep8": 0.311,
+      "samples_loops": 1,
+      "openings": {
+        "en-chatt-r3": {
+          "n": 6,
+          "loops_written": 1,
+          "loops_real": 0,
+          "rep8_written": 0.5529,
+          "rep8_real": 0.0208
+        },
+        "en-edu-r3": {
+          "n": 6,
+          "loops_written": 0,
+          "loops_real": 0,
+          "rep8_written": 0.5105,
+          "rep8_real": 0.0362
+        },
+        "en-matte-r3": {
+          "n": 6,
+          "loops_written": 0,
+          "loops_real": 0,
+          "rep8_written": 0.2104,
+          "rep8_real": 0.1292
+        },
+        "en-reasoning-r3": {
+          "n": 6,
+          "loops_written": 1,
+          "loops_real": 0,
+          "rep8_written": 0.5154,
+          "rep8_real": 0.1011
+        },
+        "en-stories-r3": {
+          "n": 6,
+          "loops_written": 0,
+          "loops_real": 0,
+          "rep8_written": 0.3108,
+          "rep8_real": 0.0054
+        },
+        "en-wiki-r3": {
+          "n": 6,
+          "loops_written": 0,
+          "loops_real": 0,
+          "rep8_written": 0.3835,
+          "rep8_real": 0.01
+        },
+        "huset-r3": {
+          "n": 6,
+          "loops_written": 0,
+          "loops_real": 0,
+          "rep8_written": 0.165,
+          "rep8_real": 0.0201
+        },
+        "sv-chatt-r3": {
+          "n": 6,
+          "loops_written": 0,
+          "loops_real": 0,
+          "rep8_written": 0.4106,
+          "rep8_real": 0.0321
+        },
+        "sv-en-par-r3": {
+          "n": 6,
+          "loops_written": 0,
+          "loops_real": 0,
+          "rep8_written": 0.3574,
+          "rep8_real": 0.0241
+        },
+        "sv-matte-r3": {
+          "n": 6,
+          "loops_written": 0,
+          "loops_real": 0,
+          "rep8_written": 0.1851,
+          "rep8_real": 0.0897
+        },
+        "sv-web-r3": {
+          "n": 6,
+          "loops_written": 0,
+          "loops_real": 0,
+          "rep8_written": 0.3489,
+          "rep8_real": 0.0314
+        },
+        "sv-wiki-r3": {
+          "n": 6,
+          "loops_written": 1,
+          "loops_real": 0,
+          "rep8_written": 0.4487,
+          "rep8_real": 0.0295
+        }
+      },
+      "openings_all": {
+        "n": 72,
+        "loops_written": 3,
+        "loops_real": 0,
+        "rep8_written": 0.3666,
+        "rep8_real": 0.0441
+      },
+      "feeding": {
+        "en-chatt-r3": {
+          "n": 12,
+          "TP": [
+            0.6423,
+            0.68,
+            0.6538,
+            0.5745,
+            0.4886,
+            0.4431
+          ],
+          "WR": [
+            0.7259,
+            0.773,
+            0.7379,
+            0.6426,
+            0.5396,
+            0.492
+          ]
+        },
+        "en-edu-r3": {
+          "n": 12,
+          "TP": [
+            0.6269,
+            0.6244,
+            0.4328,
+            0.2851,
+            0.2059,
+            0.1597
+          ],
+          "WR": [
+            0.6965,
+            0.7036,
+            0.48,
+            0.3056,
+            0.2114,
+            0.1689
+          ]
+        },
+        "en-matte-r3": {
+          "n": 12,
+          "TP": [
+            0.9218,
+            0.804,
+            0.6604,
+            0.4859,
+            0.374,
+            0.2874
+          ],
+          "WR": [
+            0.9289,
+            0.8163,
+            0.6704,
+            0.4905,
+            0.3849,
+            0.2803
+          ]
+        },
+        "en-reasoning-r3": {
+          "n": 12,
+          "TP": [
+            0.6464,
+            0.6928,
+            0.6629,
+            0.6021,
+            0.5332,
+            0.4955
+          ],
+          "WR": [
+            0.715,
+            0.7774,
+            0.7364,
+            0.6725,
+            0.5982,
+            0.5626
+          ]
+        },
+        "en-stories-r3": {
+          "n": 12,
+          "TP": [
+            0.5679,
+            0.4911,
+            0.2566,
+            0.1188,
+            0.0706,
+            0.0565
+          ],
+          "WR": [
+            0.6591,
+            0.5734,
+            0.2838,
+            0.1243,
+            0.0719,
+            0.0604
+          ]
+        },
+        "en-wiki-r3": {
+          "n": 12,
+          "TP": [
+            0.6325,
+            0.6283,
+            0.532,
+            0.4077,
+            0.3291,
+            0.2835
+          ],
+          "WR": [
+            0.6937,
+            0.698,
+            0.5818,
+            0.4442,
+            0.3609,
+            0.3205
+          ]
+        },
+        "huset-r3": {
+          "n": 12,
+          "TP": [
+            0.627,
+            0.4871,
+            0.3168,
+            0.1844,
+            0.1202,
+            0.0767
+          ],
+          "WR": [
+            0.7095,
+            0.5457,
+            0.352,
+            0.1979,
+            0.1354,
+            0.0859
+          ]
+        },
+        "sv-chatt-r3": {
+          "n": 12,
+          "TP": [
+            0.6003,
+            0.5319,
+            0.2663,
+            0.154,
+            0.0947,
+            0.0734
+          ],
+          "WR": [
+            0.6874,
+            0.6097,
+            0.287,
+            0.1731,
+            0.1028,
+            0.0826
+          ]
+        },
+        "sv-en-par-r3": {
+          "n": 12,
+          "TP": [
+            0.6438,
+            0.6317,
+            0.4813,
+            0.3314,
+            0.2388,
+            0.1992
+          ],
+          "WR": [
+            0.7232,
+            0.7139,
+            0.5312,
+            0.3743,
+            0.2581,
+            0.222
+          ]
+        },
+        "sv-matte-r3": {
+          "n": 12,
+          "TP": [
+            0.9408,
+            0.8209,
+            0.6828,
+            0.4838,
+            0.3419,
+            0.2588
+          ],
+          "WR": [
+            0.9487,
+            0.8355,
+            0.6895,
+            0.4937,
+            0.3474,
+            0.2695
+          ]
+        },
+        "sv-web-r3": {
+          "n": 12,
+          "TP": [
+            0.5898,
+            0.5631,
+            0.3543,
+            0.2101,
+            0.1271,
+            0.1005
+          ],
+          "WR": [
+            0.6753,
+            0.6406,
+            0.3885,
+            0.2429,
+            0.1427,
+            0.1116
+          ]
+        },
+        "sv-wiki-r3": {
+          "n": 12,
+          "TP": [
+            0.5963,
+            0.6145,
+            0.4728,
+            0.3321,
+            0.2689,
+            0.2306
+          ],
+          "WR": [
+            0.6815,
+            0.6968,
+            0.5369,
+            0.3642,
+            0.3054,
+            0.2483
+          ]
+        }
+      },
+      "feeding_all": {
+        "TP": [
+          0.6696,
+          0.6308,
+          0.4811,
+          0.3475,
+          0.2661,
+          0.2221
+        ],
+        "WR": [
+          0.7371,
+          0.6987,
+          0.5229,
+          0.3772,
+          0.2882,
+          0.242
+        ]
+      },
+      "copying": {
+        "en-chatt-r3": {
+          "positions": 5342,
+          "open_share": 0.3349,
+          "argmax_copies_at_open": 0.1923,
+          "real_copies_at_open": 0.1694,
+          "intended": 1154,
+          "intended_kept": 0.9402
+        },
+        "en-edu-r3": {
+          "positions": 5376,
+          "open_share": 0.3073,
+          "argmax_copies_at_open": 0.1168,
+          "real_copies_at_open": 0.0866,
+          "intended": 468,
+          "intended_kept": 0.9615
+        },
+        "en-matte-r3": {
+          "positions": 4592,
+          "open_share": 0.081,
+          "argmax_copies_at_open": 0.0806,
+          "real_copies_at_open": 0.0645,
+          "intended": 791,
+          "intended_kept": 0.9937
+        },
+        "en-reasoning-r3": {
+          "positions": 5196,
+          "open_share": 0.4303,
+          "argmax_copies_at_open": 0.2241,
+          "real_copies_at_open": 0.2791,
+          "intended": 1217,
+          "intended_kept": 0.8505
+        },
+        "en-stories-r3": {
+          "positions": 5352,
+          "open_share": 0.4447,
+          "argmax_copies_at_open": 0.0903,
+          "real_copies_at_open": 0.0664,
+          "intended": 149,
+          "intended_kept": 0.8926
+        },
+        "en-wiki-r3": {
+          "positions": 5376,
+          "open_share": 0.359,
+          "argmax_copies_at_open": 0.157,
+          "real_copies_at_open": 0.1358,
+          "intended": 792,
+          "intended_kept": 0.9217
+        },
+        "huset-r3": {
+          "positions": 5376,
+          "open_share": 0.3748,
+          "argmax_copies_at_open": 0.0993,
+          "real_copies_at_open": 0.0759,
+          "intended": 183,
+          "intended_kept": 0.9563
+        },
+        "sv-chatt-r3": {
+          "positions": 5255,
+          "open_share": 0.4234,
+          "argmax_copies_at_open": 0.098,
+          "real_copies_at_open": 0.0827,
+          "intended": 251,
+          "intended_kept": 0.9363
+        },
+        "sv-en-par-r3": {
+          "positions": 5239,
+          "open_share": 0.3086,
+          "argmax_copies_at_open": 0.0835,
+          "real_copies_at_open": 0.0594,
+          "intended": 297,
+          "intended_kept": 0.9428
+        },
+        "sv-matte-r3": {
+          "positions": 4653,
+          "open_share": 0.0894,
+          "argmax_copies_at_open": 0.137,
+          "real_copies_at_open": 0.0793,
+          "intended": 1325,
+          "intended_kept": 0.9932
+        },
+        "sv-web-r3": {
+          "positions": 5376,
+          "open_share": 0.4325,
+          "argmax_copies_at_open": 0.0873,
+          "real_copies_at_open": 0.0637,
+          "intended": 357,
+          "intended_kept": 0.9216
+        },
+        "sv-wiki-r3": {
+          "positions": 5376,
+          "open_share": 0.3823,
+          "argmax_copies_at_open": 0.1012,
+          "real_copies_at_open": 0.0769,
+          "intended": 461,
+          "intended_kept": 0.9653
+        }
+      },
+      "copying_all": {
+        "argmax_copies_at_open": 0.1223,
+        "real_copies_at_open": 0.1033,
+        "intended_kept": 0.9396
+      },
+      "seconds": 829.7
+    },
+    "rate_report": {
+      "rate_at_start": 1.0,
+      "regime_events": [
+        [
+          "1.000",
+          "1.000"
+        ]
+      ],
+      "after_30blk_all12": 0.9199,
+      "lr_reset_logged": true
+    }
+  },
+  "b_arm2_synergy_orphan_lp16": {
+    "arm": "b_arm2_synergy_orphan_lp16",
+    "step": 1979504,
+    "n_experts": 485,
+    "read_chars": 36894720,
+    "context_now": 4096,
+    "exam_all12": 0.894343,
+    "exam_comp11": 0.87719,
+    "cohort1_r1": 1.083482,
+    "cohort2_r2": 0.988643,
+    "cohort3_new_r3": 0.587309,
+    "per_lane": {
+      "en-chatt-r3": 1.085384,
+      "en-edu-r3": 0.951204,
+      "en-matte-r3": 0.283271,
+      "en-reasoning-r3": 1.123716,
+      "en-stories-r3": 1.128996,
+      "en-wiki-r3": 0.995831,
+      "huset-r3": 1.083023,
+      "sv-chatt-r3": 0.96412,
+      "sv-en-par-r3": 0.794431,
+      "sv-matte-r3": 0.307413,
+      "sv-web-r3": 0.967095,
+      "sv-wiki-r3": 1.047631
+    },
+    "newborns_count": 8,
+    "adults_count": 8,
+    "adults_surviving_05pct": 6,
+    "adults_min_rec_pct": 0.002,
+    "adults_mean_rec_pct": 4.553,
+    "adults_mean_gate": 0.01846,
+    "newborns": [
+      {
+        "uid": 778,
+        "born": 1962000.0,
+        "age": 17504.0,
+        "recent_pct": 1.054,
+        "gate": 0.0239
+      },
+      {
+        "uid": 779,
+        "born": 1963500.0,
+        "age": 16004.0,
+        "recent_pct": 2.499,
+        "gate": 0.03077
+      },
+      {
+        "uid": 780,
+        "born": 1965000.0,
+        "age": 14504.0,
+        "recent_pct": 5.447,
+        "gate": 0.02926
+      },
+      {
+        "uid": 781,
+        "born": 1966500.0,
+        "age": 13004.0,
+        "recent_pct": 13.228,
+        "gate": 0.01411
+      },
+      {
+        "uid": 782,
+        "born": 1968000.0,
+        "age": 11504.0,
+        "recent_pct": 0.002,
+        "gate": 0.01648
+      },
+      {
+        "uid": 783,
+        "born": 1969500.0,
+        "age": 10004.0,
+        "recent_pct": 0.011,
+        "gate": 0.00799
+      },
+      {
+        "uid": 784,
+        "born": 1971000.0,
+        "age": 8504.0,
+        "recent_pct": 13.137,
+        "gate": 0.0182
+      },
+      {
+        "uid": 785,
+        "born": 1972500.0,
+        "age": 7004.0,
+        "recent_pct": 1.047,
+        "gate": 0.00701
+      }
+    ],
+    "ctx8192_all12": 1.287749,
+    "ctx8192_comp11": 1.279667,
+    "ctx8192_k1": 1.43944,
+    "ctx8192_k2": 1.367909,
+    "ctx8192_k3": 1.053712,
+    "ctx8192_per_lane": {
+      "en-chatt-r3": 1.364221,
+      "en-edu-r3": 1.294978,
+      "en-matte-r3": 0.807393,
+      "en-reasoning-r3": 1.609095,
+      "en-stories-r3": 1.437033,
+      "en-wiki-r3": 1.347411,
+      "huset-r3": 1.376661,
+      "sv-chatt-r3": 1.29882,
+      "sv-en-par-r3": 1.273281,
+      "sv-matte-r3": 0.835352,
+      "sv-web-r3": 1.414504,
+      "sv-wiki-r3": 1.394244
+    },
+    "loop_meter": {
+      "weights": "/opt/mini-agi/r4_code_bench/b_arm2_synergy_orphan_lp16/weights",
+      "step": 1979504,
+      "experts": 485,
+      "device": "cuda",
+      "samples": {
+        "stories": {
+          "rep8": 0.4887,
+          "loop": null
+        },
+        "code": {
+          "rep8": 0.0752,
+          "loop": null
+        },
+        "arithmetic": {
+          "rep8": 0.0451,
+          "loop": null
+        },
+        "chat": {
+          "rep8": 0.0,
+          "loop": null
+        },
+        "chat_hermes": {
+          "rep8": 0.0526,
+          "loop": null
+        },
+        "reasoning": {
+          "rep8": 0.014,
+          "loop": null
+        },
+        "wikipedia": {
+          "rep8": 0.3308,
+          "loop": null
+        },
+        "chess": {
+          "rep8": 0.9699,
+          "loop": [
+            3,
+            139
+          ]
+        },
+        "self-knowledge": {
+          "rep8": 0.1678,
+          "loop": null
+        }
+      },
+      "samples_rep8": 0.2382,
+      "samples_loops": 1,
+      "openings": {
+        "en-chatt-r3": {
+          "n": 6,
+          "loops_written": 1,
+          "loops_real": 0,
+          "rep8_written": 0.4491,
+          "rep8_real": 0.0208
+        },
+        "en-edu-r3": {
+          "n": 6,
+          "loops_written": 0,
+          "loops_real": 0,
+          "rep8_written": 0.3947,
+          "rep8_real": 0.0362
+        },
+        "en-matte-r3": {
+          "n": 6,
+          "loops_written": 1,
+          "loops_real": 0,
+          "rep8_written": 0.2146,
+          "rep8_real": 0.1292
+        },
+        "en-reasoning-r3": {
+          "n": 6,
+          "loops_written": 3,
+          "loops_real": 0,
+          "rep8_written": 0.6245,
+          "rep8_real": 0.1011
+        },
+        "en-stories-r3": {
+          "n": 6,
+          "loops_written": 0,
+          "loops_real": 0,
+          "rep8_written": 0.402,
+          "rep8_real": 0.0054
+        },
+        "en-wiki-r3": {
+          "n": 6,
+          "loops_written": 0,
+          "loops_real": 0,
+          "rep8_written": 0.5,
+          "rep8_real": 0.01
+        },
+        "huset-r3": {
+          "n": 6,
+          "loops_written": 0,
+          "loops_real": 0,
+          "rep8_written": 0.4195,
+          "rep8_real": 0.0201
+        },
+        "sv-chatt-r3": {
+          "n": 6,
+          "loops_written": 0,
+          "loops_real": 0,
+          "rep8_written": 0.3124,
+          "rep8_real": 0.0321
+        },
+        "sv-en-par-r3": {
+          "n": 6,
+          "loops_written": 1,
+          "loops_real": 0,
+          "rep8_written": 0.393,
+          "rep8_real": 0.0241
+        },
+        "sv-matte-r3": {
+          "n": 6,
+          "loops_written": 0,
+          "loops_real": 0,
+          "rep8_written": 0.2072,
+          "rep8_real": 0.0897
+        },
+        "sv-web-r3": {
+          "n": 6,
+          "loops_written": 0,
+          "loops_real": 0,
+          "rep8_written": 0.4645,
+          "rep8_real": 0.0314
+        },
+        "sv-wiki-r3": {
+          "n": 6,
+          "loops_written": 0,
+          "loops_real": 0,
+          "rep8_written": 0.3212,
+          "rep8_real": 0.0295
+        }
+      },
+      "openings_all": {
+        "n": 72,
+        "loops_written": 6,
+        "loops_real": 0,
+        "rep8_written": 0.3919,
+        "rep8_real": 0.0441
+      },
+      "feeding": {
+        "en-chatt-r3": {
+          "n": 12,
+          "TP": [
+            0.6354,
+            0.6725,
+            0.6109,
+            0.4822,
+            0.3916,
+            0.3517
+          ],
+          "WR": [
+            0.6953,
+            0.7441,
+            0.6696,
+            0.5386,
+            0.4258,
+            0.3793
+          ]
+        },
+        "en-edu-r3": {
+          "n": 12,
+          "TP": [
+            0.6277,
+            0.6213,
+            0.3944,
+            0.2413,
+            0.1818,
+            0.1581
+          ],
+          "WR": [
+            0.7019,
+            0.7008,
+            0.4389,
+            0.2646,
+            0.2066,
+            0.1808
+          ]
+        },
+        "en-matte-r3": {
+          "n": 12,
+          "TP": [
+            0.9291,
+            0.7854,
+            0.6691,
+            0.5606,
+            0.4547,
+            0.3975
+          ],
+          "WR": [
+            0.9272,
+            0.799,
+            0.6851,
+            0.566,
+            0.466,
+            0.4041
+          ]
+        },
+        "en-reasoning-r3": {
+          "n": 12,
+          "TP": [
+            0.6494,
+            0.679,
+            0.6678,
+            0.6016,
+            0.5494,
+            0.5218
+          ],
+          "WR": [
+            0.7069,
+            0.7537,
+            0.735,
+            0.6562,
+            0.5957,
+            0.5588
+          ]
+        },
+        "en-stories-r3": {
+          "n": 12,
+          "TP": [
+            0.5786,
+            0.5291,
+            0.3382,
+            0.2028,
+            0.1476,
+            0.1264
+          ],
+          "WR": [
+            0.6726,
+            0.6169,
+            0.3728,
+            0.2165,
+            0.1615,
+            0.1351
+          ]
+        },
+        "en-wiki-r3": {
+          "n": 12,
+          "TP": [
+            0.6168,
+            0.6119,
+            0.503,
+            0.3639,
+            0.2876,
+            0.2477
+          ],
+          "WR": [
+            0.6897,
+            0.6792,
+            0.5537,
+            0.3798,
+            0.2986,
+            0.2642
+          ]
+        },
+        "huset-r3": {
+          "n": 12,
+          "TP": [
+            0.6127,
+            0.4983,
+            0.296,
+            0.1652,
+            0.1247,
+            0.0996
+          ],
+          "WR": [
+            0.7205,
+            0.5746,
+            0.3325,
+            0.1938,
+            0.147,
+            0.1239
+          ]
+        },
+        "sv-chatt-r3": {
+          "n": 12,
+          "TP": [
+            0.6116,
+            0.5531,
+            0.2887,
+            0.1859,
+            0.1201,
+            0.095
+          ],
+          "WR": [
+            0.6814,
+            0.6253,
+            0.3255,
+            0.2036,
+            0.1337,
+            0.1017
+          ]
+        },
+        "sv-en-par-r3": {
+          "n": 12,
+          "TP": [
+            0.6423,
+            0.6337,
+            0.4795,
+            0.3495,
+            0.2551,
+            0.2203
+          ],
+          "WR": [
+            0.71,
+            0.704,
+            0.5344,
+            0.4029,
+            0.2801,
+            0.2419
+          ]
+        },
+        "sv-matte-r3": {
+          "n": 12,
+          "TP": [
+            0.9275,
+            0.7786,
+            0.5585,
+            0.3417,
+            0.3016,
+            0.2726
+          ],
+          "WR": [
+            0.942,
+            0.7969,
+            0.5778,
+            0.3413,
+            0.3062,
+            0.2725
+          ]
+        },
+        "sv-web-r3": {
+          "n": 12,
+          "TP": [
+            0.6051,
+            0.5494,
+            0.2938,
+            0.182,
+            0.1288,
+            0.0924
+          ],
+          "WR": [
+            0.6894,
+            0.6398,
+            0.334,
+            0.2069,
+            0.1462,
+            0.097
+          ]
+        },
+        "sv-wiki-r3": {
+          "n": 12,
+          "TP": [
+            0.587,
+            0.5669,
+            0.3836,
+            0.2716,
+            0.2376,
+            0.216
+          ],
+          "WR": [
+            0.6729,
+            0.6394,
+            0.434,
+            0.3125,
+            0.2699,
+            0.2439
+          ]
+        }
+      },
+      "feeding_all": {
+        "TP": [
+          0.6686,
+          0.6233,
+          0.457,
+          0.329,
+          0.2651,
+          0.2333
+        ],
+        "WR": [
+          0.7342,
+          0.6895,
+          0.4994,
+          0.3569,
+          0.2864,
+          0.2503
+        ]
+      },
+      "copying": {
+        "en-chatt-r3": {
+          "positions": 5342,
+          "open_share": 0.3448,
+          "argmax_copies_at_open": 0.1873,
+          "real_copies_at_open": 0.177,
+          "intended": 1154,
+          "intended_kept": 0.9194
+        },
+        "en-edu-r3": {
+          "positions": 5376,
+          "open_share": 0.3198,
+          "argmax_copies_at_open": 0.121,
+          "real_copies_at_open": 0.0878,
+          "intended": 468,
+          "intended_kept": 0.9637
+        },
+        "en-matte-r3": {
+          "positions": 4592,
+          "open_share": 0.0786,
+          "argmax_copies_at_open": 0.0997,
+          "real_copies_at_open": 0.0526,
+          "intended": 791,
+          "intended_kept": 0.9949
+        },
+        "en-reasoning-r3": {
+          "positions": 5196,
+          "open_share": 0.4199,
+          "argmax_copies_at_open": 0.2108,
+          "real_copies_at_open": 0.2722,
+          "intended": 1217,
+          "intended_kept": 0.8422
+        },
+        "en-stories-r3": {
+          "positions": 5352,
+          "open_share": 0.4421,
+          "argmax_copies_at_open": 0.1036,
+          "real_copies_at_open": 0.0664,
+          "intended": 149,
+          "intended_kept": 0.9262
+        },
+        "en-wiki-r3": {
+          "positions": 5376,
+          "open_share": 0.3529,
+          "argmax_copies_at_open": 0.1545,
+          "real_copies_at_open": 0.1397,
+          "intended": 792,
+          "intended_kept": 0.9343
+        },
+        "huset-r3": {
+          "positions": 5376,
+          "open_share": 0.4276,
+          "argmax_copies_at_open": 0.1057,
+          "real_copies_at_open": 0.0831,
+          "intended": 183,
+          "intended_kept": 0.9563
+        },
+        "sv-chatt-r3": {
+          "positions": 5255,
+          "open_share": 0.4147,
+          "argmax_copies_at_open": 0.0987,
+          "real_copies_at_open": 0.084,
+          "intended": 251,
+          "intended_kept": 0.9283
+        },
+        "sv-en-par-r3": {
+          "positions": 5239,
+          "open_share": 0.3117,
+          "argmax_copies_at_open": 0.087,
+          "real_copies_at_open": 0.0649,
+          "intended": 297,
+          "intended_kept": 0.9158
+        },
+        "sv-matte-r3": {
+          "positions": 4653,
+          "open_share": 0.0928,
+          "argmax_copies_at_open": 0.1088,
+          "real_copies_at_open": 0.0741,
+          "intended": 1325,
+          "intended_kept": 0.9917
+        },
+        "sv-web-r3": {
+          "positions": 5376,
+          "open_share": 0.4107,
+          "argmax_copies_at_open": 0.0838,
+          "real_copies_at_open": 0.0639,
+          "intended": 357,
+          "intended_kept": 0.9356
+        },
+        "sv-wiki-r3": {
+          "positions": 5376,
+          "open_share": 0.4018,
+          "argmax_copies_at_open": 0.1162,
+          "real_copies_at_open": 0.0884,
+          "intended": 461,
+          "intended_kept": 0.9523
+        }
+      },
+      "copying_all": {
+        "argmax_copies_at_open": 0.1231,
+        "real_copies_at_open": 0.1045,
+        "intended_kept": 0.9384
+      },
+      "seconds": 833.5
+    },
+    "rate_report": {
+      "rate_at_start": 1.0,
+      "regime_events": [
+        [
+          "1.000",
+          "1.000"
+        ]
+      ],
+      "after_30blk_all12": 0.9139,
+      "lr_reset_logged": true
+    }
+  },
+  "b_arm3_synergy_plus_accum2": {
+    "arm": "b_arm3_synergy_plus_accum2",
+    "step": 1979504,
+    "n_experts": 485,
+    "read_chars": 36894720,
+    "context_now": 4096,
+    "exam_all12": 0.888215,
+    "exam_comp11": 0.856345,
+    "cohort1_r1": 1.056293,
+    "cohort2_r2": 0.959137,
+    "cohort3_new_r3": 0.579304,
+    "per_lane": {
+      "en-chatt-r3": 1.062278,
+      "en-edu-r3": 0.924471,
+      "en-matte-r3": 0.285269,
+      "en-reasoning-r3": 1.077352,
+      "en-stories-r3": 1.132236,
+      "en-wiki-r3": 0.953305,
+      "huset-r3": 1.238786,
+      "sv-chatt-r3": 0.936118,
+      "sv-en-par-r3": 0.776437,
+      "sv-matte-r3": 0.319392,
+      "sv-web-r3": 0.950135,
+      "sv-wiki-r3": 1.002804
+    },
+    "newborns_count": 8,
+    "adults_count": 8,
+    "adults_surviving_05pct": 6,
+    "adults_min_rec_pct": 0.0,
+    "adults_mean_rec_pct": 6.989,
+    "adults_mean_gate": 0.01616,
+    "newborns": [
+      {
+        "uid": 778,
+        "born": 1962000.0,
+        "age": 17504.0,
+        "recent_pct": 0.252,
+        "gate": 0.02314
+      },
+      {
+        "uid": 779,
+        "born": 1963500.0,
+        "age": 16004.0,
+        "recent_pct": 0.522,
+        "gate": 0.00946
+      },
+      {
+        "uid": 780,
+        "born": 1965000.0,
+        "age": 14504.0,
+        "recent_pct": 8.025,
+        "gate": 0.02828
+      },
+      {
+        "uid": 781,
+        "born": 1966500.0,
+        "age": 13004.0,
+        "recent_pct": 16.389,
+        "gate": 0.01875
+      },
+      {
+        "uid": 782,
+        "born": 1968000.0,
+        "age": 11504.0,
+        "recent_pct": 6.174,
+        "gate": 0.02272
+      },
+      {
+        "uid": 783,
+        "born": 1969500.0,
+        "age": 10004.0,
+        "recent_pct": 12.723,
+        "gate": 0.01081
+      },
+      {
+        "uid": 784,
+        "born": 1971000.0,
+        "age": 8504.0,
+        "recent_pct": 0.0,
+        "gate": 0.001
+      },
+      {
+        "uid": 785,
+        "born": 1972500.0,
+        "age": 7004.0,
+        "recent_pct": 11.824,
+        "gate": 0.01511
+      }
+    ],
+    "ctx8192_all12": 1.292092,
+    "ctx8192_comp11": 1.274701,
+    "ctx8192_k1": 1.402832,
+    "ctx8192_k2": 1.347228,
+    "ctx8192_k3": 1.092175,
+    "ctx8192_per_lane": {
+      "en-chatt-r3": 1.330809,
+      "en-edu-r3": 1.275533,
+      "en-matte-r3": 0.889457,
+      "en-reasoning-r3": 1.567048,
+      "en-stories-r3": 1.394078,
+      "en-wiki-r3": 1.319391,
+      "huset-r3": 1.483399,
+      "sv-chatt-r3": 1.283811,
+      "sv-en-par-r3": 1.265011,
+      "sv-matte-r3": 0.930421,
+      "sv-web-r3": 1.392332,
+      "sv-wiki-r3": 1.373818
+    },
+    "loop_meter": {
+      "weights": "/opt/mini-agi/r4_code_bench/b_arm3_synergy_plus_accum2/weights",
+      "step": 1979504,
+      "experts": 485,
+      "device": "cuda",
+      "samples": {
+        "stories": {
+          "rep8": 0.3684,
+          "loop": null
+        },
+        "code": {
+          "rep8": 0.9925,
+          "loop": null
+        },
+        "arithmetic": {
+          "rep8": 0.0465,
+          "loop": null
+        },
+        "chat": {
+          "rep8": 0.042,
+          "loop": null
+        },
+        "chat_hermes": {
+          "rep8": 0.2414,
+          "loop": null
+        },
+        "reasoning": {
+          "rep8": 0.1104,
+          "loop": null
+        },
+        "wikipedia": {
+          "rep8": 0.2256,
+          "loop": null
+        },
+        "chess": {
+          "rep8": 0.3383,
+          "loop": null
+        },
+        "self-knowledge": {
+          "rep8": 0.4336,
+          "loop": null
+        }
+      },
+      "samples_rep8": 0.311,
+      "samples_loops": 0,
+      "openings": {
+        "en-chatt-r3": {
+          "n": 6,
+          "loops_written": 0,
+          "loops_real": 0,
+          "rep8_written": 0.3999,
+          "rep8_real": 0.0208
+        },
+        "en-edu-r3": {
+          "n": 6,
+          "loops_written": 0,
+          "loops_real": 0,
+          "rep8_written": 0.3947,
+          "rep8_real": 0.0362
+        },
+        "en-matte-r3": {
+          "n": 6,
+          "loops_written": 1,
+          "loops_real": 0,
+          "rep8_written": 0.3233,
+          "rep8_real": 0.1292
+        },
+        "en-reasoning-r3": {
+          "n": 6,
+          "loops_written": 1,
+          "loops_real": 0,
+          "rep8_written": 0.66,
+          "rep8_real": 0.1011
+        },
+        "en-stories-r3": {
+          "n": 6,
+          "loops_written": 0,
+          "loops_real": 0,
+          "rep8_written": 0.2797,
+          "rep8_real": 0.0054
+        },
+        "en-wiki-r3": {
+          "n": 6,
+          "loops_written": 1,
+          "loops_real": 0,
+          "rep8_written": 0.429,
+          "rep8_real": 0.01
+        },
+        "huset-r3": {
+          "n": 6,
+          "loops_written": 0,
+          "loops_real": 0,
+          "rep8_written": 0.2028,
+          "rep8_real": 0.0201
+        },
+        "sv-chatt-r3": {
+          "n": 6,
+          "loops_written": 0,
+          "loops_real": 0,
+          "rep8_written": 0.3586,
+          "rep8_real": 0.0321
+        },
+        "sv-en-par-r3": {
+          "n": 6,
+          "loops_written": 0,
+          "loops_real": 0,
+          "rep8_written": 0.2903,
+          "rep8_real": 0.0241
+        },
+        "sv-matte-r3": {
+          "n": 6,
+          "loops_written": 0,
+          "loops_real": 0,
+          "rep8_written": 0.2467,
+          "rep8_real": 0.0897
+        },
+        "sv-web-r3": {
+          "n": 6,
+          "loops_written": 0,
+          "loops_real": 0,
+          "rep8_written": 0.3141,
+          "rep8_real": 0.0314
+        },
+        "sv-wiki-r3": {
+          "n": 6,
+          "loops_written": 0,
+          "loops_real": 0,
+          "rep8_written": 0.3074,
+          "rep8_real": 0.0295
+        }
+      },
+      "openings_all": {
+        "n": 72,
+        "loops_written": 3,
+        "loops_real": 0,
+        "rep8_written": 0.3505,
+        "rep8_real": 0.0441
+      },
+      "feeding": {
+        "en-chatt-r3": {
+          "n": 12,
+          "TP": [
+            0.6198,
+            0.6043,
+            0.3904,
+            0.2599,
+            0.1843,
+            0.1547
+          ],
+          "WR": [
+            0.7057,
+            0.6886,
+            0.4178,
+            0.291,
+            0.2102,
+            0.1881
+          ]
+        },
+        "en-edu-r3": {
+          "n": 12,
+          "TP": [
+            0.6273,
+            0.5752,
+            0.2779,
+            0.1204,
+            0.0692,
+            0.0372
+          ],
+          "WR": [
+            0.7073,
+            0.649,
+            0.3149,
+            0.148,
+            0.0776,
+            0.0453
+          ]
+        },
+        "en-matte-r3": {
+          "n": 12,
+          "TP": [
+            0.9199,
+            0.708,
+            0.4105,
+            0.2448,
+            0.1671,
+            0.1398
+          ],
+          "WR": [
+            0.9263,
+            0.7202,
+            0.4205,
+            0.2491,
+            0.1692,
+            0.1424
+          ]
+        },
+        "en-reasoning-r3": {
+          "n": 12,
+          "TP": [
+            0.6448,
+            0.6502,
+            0.5643,
+            0.4365,
+            0.3922,
+            0.381
+          ],
+          "WR": [
+            0.6976,
+            0.735,
+            0.6423,
+            0.4984,
+            0.4393,
+            0.4425
+          ]
+        },
+        "en-stories-r3": {
+          "n": 12,
+          "TP": [
+            0.5711,
+            0.3752,
+            0.0713,
+            0.0301,
+            0.0133,
+            0.0122
+          ],
+          "WR": [
+            0.6675,
+            0.4351,
+            0.0804,
+            0.0365,
+            0.0149,
+            0.0149
+          ]
+        },
+        "en-wiki-r3": {
+          "n": 12,
+          "TP": [
+            0.6257,
+            0.5209,
+            0.2793,
+            0.1506,
+            0.1178,
+            0.0975
+          ],
+          "WR": [
+            0.6884,
+            0.5721,
+            0.3138,
+            0.1678,
+            0.1487,
+            0.1112
+          ]
+        },
+        "huset-r3": {
+          "n": 12,
+          "TP": [
+            0.6214,
+            0.5078,
+            0.3405,
+            0.2298,
+            0.1901,
+            0.1735
+          ],
+          "WR": [
+            0.7023,
+            0.5718,
+            0.3773,
+            0.2505,
+            0.2149,
+            0.194
+          ]
+        },
+        "sv-chatt-r3": {
+          "n": 12,
+          "TP": [
+            0.6206,
+            0.5576,
+            0.3401,
+            0.2302,
+            0.1816,
+            0.1426
+          ],
+          "WR": [
+            0.6973,
+            0.6309,
+            0.3733,
+            0.2393,
+            0.1985,
+            0.1598
+          ]
+        },
+        "sv-en-par-r3": {
+          "n": 12,
+          "TP": [
+            0.6352,
+            0.5941,
+            0.3086,
+            0.1418,
+            0.0932,
+            0.0542
+          ],
+          "WR": [
+            0.7147,
+            0.645,
+            0.3289,
+            0.1568,
+            0.1066,
+            0.0597
+          ]
+        },
+        "sv-matte-r3": {
+          "n": 12,
+          "TP": [
+            0.9205,
+            0.756,
+            0.5494,
+            0.33,
+            0.2219,
+            0.1662
+          ],
+          "WR": [
+            0.9379,
+            0.7828,
+            0.5599,
+            0.345,
+            0.2287,
+            0.1718
+          ]
+        },
+        "sv-web-r3": {
+          "n": 12,
+          "TP": [
+            0.6194,
+            0.5341,
+            0.3225,
+            0.1956,
+            0.1482,
+            0.1136
+          ],
+          "WR": [
+            0.7059,
+            0.6217,
+            0.3564,
+            0.2176,
+            0.1541,
+            0.129
+          ]
+        },
+        "sv-wiki-r3": {
+          "n": 12,
+          "TP": [
+            0.6036,
+            0.5739,
+            0.401,
+            0.2416,
+            0.1613,
+            0.1263
+          ],
+          "WR": [
+            0.6793,
+            0.6462,
+            0.4573,
+            0.2558,
+            0.1896,
+            0.1508
+          ]
+        }
+      },
+      "feeding_all": {
+        "TP": [
+          0.6691,
+          0.5798,
+          0.3546,
+          0.2176,
+          0.1617,
+          0.1332
+        ],
+        "WR": [
+          0.7359,
+          0.6415,
+          0.3869,
+          0.238,
+          0.1794,
+          0.1508
+        ]
+      },
+      "copying": {
+        "en-chatt-r3": {
+          "positions": 5342,
+          "open_share": 0.3525,
+          "argmax_copies_at_open": 0.196,
+          "real_copies_at_open": 0.1705,
+          "intended": 1154,
+          "intended_kept": 0.9359
+        },
+        "en-edu-r3": {
+          "positions": 5376,
+          "open_share": 0.3235,
+          "argmax_copies_at_open": 0.1248,
+          "real_copies_at_open": 0.0811,
+          "intended": 468,
+          "intended_kept": 0.9722
+        },
+        "en-matte-r3": {
+          "positions": 4592,
+          "open_share": 0.0821,
+          "argmax_copies_at_open": 0.0902,
+          "real_copies_at_open": 0.0557,
+          "intended": 791,
+          "intended_kept": 0.9836
+        },
+        "en-reasoning-r3": {
+          "positions": 5196,
+          "open_share": 0.4149,
+          "argmax_copies_at_open": 0.2157,
+          "real_copies_at_open": 0.2788,
+          "intended": 1217,
+          "intended_kept": 0.8455
+        },
+        "en-stories-r3": {
+          "positions": 5352,
+          "open_share": 0.4297,
+          "argmax_copies_at_open": 0.0952,
+          "real_copies_at_open": 0.0622,
+          "intended": 149,
+          "intended_kept": 0.8859
+        },
+        "en-wiki-r3": {
+          "positions": 5376,
+          "open_share": 0.3584,
+          "argmax_copies_at_open": 0.1531,
+          "real_copies_at_open": 0.1474,
+          "intended": 792,
+          "intended_kept": 0.9015
+        },
+        "huset-r3": {
+          "positions": 5376,
+          "open_share": 0.3653,
+          "argmax_copies_at_open": 0.1049,
+          "real_copies_at_open": 0.0845,
+          "intended": 183,
+          "intended_kept": 0.9508
+        },
+        "sv-chatt-r3": {
+          "positions": 5255,
+          "open_share": 0.3939,
+          "argmax_copies_at_open": 0.0884,
+          "real_copies_at_open": 0.0792,
+          "intended": 251,
+          "intended_kept": 0.9163
+        },
+        "sv-en-par-r3": {
+          "positions": 5239,
+          "open_share": 0.3037,
+          "argmax_copies_at_open": 0.0817,
+          "real_copies_at_open": 0.0597,
+          "intended": 297,
+          "intended_kept": 0.9192
+        },
+        "sv-matte-r3": {
+          "positions": 4653,
+          "open_share": 0.0905,
+          "argmax_copies_at_open": 0.095,
+          "real_copies_at_open": 0.0689,
+          "intended": 1325,
+          "intended_kept": 0.9902
+        },
+        "sv-web-r3": {
+          "positions": 5376,
+          "open_share": 0.4066,
+          "argmax_copies_at_open": 0.0833,
+          "real_copies_at_open": 0.0554,
+          "intended": 357,
+          "intended_kept": 0.9328
+        },
+        "sv-wiki-r3": {
+          "positions": 5376,
+          "open_share": 0.3826,
+          "argmax_copies_at_open": 0.0997,
+          "real_copies_at_open": 0.1011,
+          "intended": 461,
+          "intended_kept": 0.859
+        }
+      },
+      "copying_all": {
+        "argmax_copies_at_open": 0.119,
+        "real_copies_at_open": 0.1037,
+        "intended_kept": 0.9244
+      },
+      "seconds": 851.1
+    },
+    "rate_report": {
+      "rate_at_start": 1.0,
+      "regime_events": [
+        [
+          "1.000",
+          "1.000"
+        ]
+      ],
+      "after_30blk_all12": 0.8851,
+      "lr_reset_logged": true
+    }
+  }
+}
