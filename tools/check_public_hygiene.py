@@ -31,7 +31,7 @@ def scan(sanitize=False):
                 continue
             fpath = os.path.join(dirpath, fn)
             rel = os.path.relpath(fpath, ROOT)
-            if rel == "tools/check_public_hygiene.py":
+            if rel.endswith("tools/check_public_hygiene.py"):
                 continue
             try:
                 txt = open(fpath, encoding="utf-8").read()

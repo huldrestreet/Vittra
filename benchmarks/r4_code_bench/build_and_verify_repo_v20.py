@@ -5,7 +5,7 @@ och kör en 6-grinds verifieringssvit på Labbets RTX 3060 före start av slutka
 """
 import json, os, shutil, subprocess, sys
 
-BASE = "/home/tomtom/r4_code_bench"
+BASE = "/opt/mini-agi/r4_code_bench"
 V19 = f"{BASE}/repo_v19"
 V20 = f"{BASE}/repo_v20"
 BASE_W = f"{BASE}/base_weights_r3fas3_552"

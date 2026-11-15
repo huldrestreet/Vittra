@@ -16,8 +16,8 @@ import argparse, gc, json, math, os, re, shutil, subprocess, sys, time, tracebac
 import numpy as np
 import yaml
 
-BASE = "/home/tomtom/r4_code_bench"
-PY = "/home/tomtom/labb-venv/bin/python"
+BASE = "/opt/mini-agi/r4_code_bench"
+PY = "python3"
 REPO_V20 = f"{BASE}/repo_v20"
 BASE_W = f"{BASE}/base_weights_r3fas3_552"
 

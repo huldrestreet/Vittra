@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
 setup_r4_frozen19_corpus.py — Bygger frysta, läckagefria R4-kataloger med hardlinks på Labbet:
-  - /home/tomtom/r4_code_bench/r4_frozen19_train/<lane>/*.txt  (endast toppnivå ur staging/<lane>, EXKL. cl_val/)
-  - /home/tomtom/r4_code_bench/r4_frozen19_val/<lane>/*.txt    (tvättad staging/<lane>/cl_val om den finns, annars cl_val/<lane>)
+  - /opt/mini-agi/r4_code_bench/r4_frozen19_train/<lane>/*.txt  (endast toppnivå ur staging/<lane>, EXKL. cl_val/)
+  - /opt/mini-agi/r4_code_bench/r4_frozen19_val/<lane>/*.txt    (tvättad staging/<lane>/cl_val om den finns, annars cl_val/<lane>)
 
 Fördelar med hardlinks i riktiga kataloger:
   1. 0 extra diskanvändning.
@@ -12,11 +12,11 @@ Fördelar med hardlinks i riktiga kataloger:
 """
 import glob, hashlib, json, os, shutil
 
-STAGING = "/home/tomtom/runda4_work/staging"
-TOP_VAL = "/home/tomtom/runda4_work/cl_val"
-OUT_TRN = "/home/tomtom/r4_code_bench/r4_frozen19_train"
-OUT_VAL = "/home/tomtom/r4_code_bench/r4_frozen19_val"
-MANIFEST = "/home/tomtom/r4_code_bench/r4_frozen19_manifest.json"
+STAGING = "/opt/mini-agi/runda4_work/staging"
+TOP_VAL = "/opt/mini-agi/runda4_work/cl_val"
+OUT_TRN = "/opt/mini-agi/r4_code_bench/r4_frozen19_train"
+OUT_VAL = "/opt/mini-agi/r4_code_bench/r4_frozen19_val"
+MANIFEST = "/opt/mini-agi/r4_code_bench/r4_frozen19_manifest.json"
 
 EXPECTED_LANES = sorted([
     d for d in os.listdir(STAGING)

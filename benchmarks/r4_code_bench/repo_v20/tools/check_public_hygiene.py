@@ -40,8 +40,8 @@ def scan(sanitize=False):
             scanned += 1
             if sanitize:
                 new_txt = txt
-                new_txt = re.sub(r"/home/tomtom/labb-venv/bin/python", "python3", new_txt)
-                new_txt = re.sub(r"/home/tomtom/", "/opt/mini-agi/", new_txt)
+                new_txt = re.sub(r"python3", "python3", new_txt)
+                new_txt = re.sub(r"/opt/mini-agi/", "/opt/mini-agi/", new_txt)
                 new_txt = re.sub(r"\b192\.168\.50\.125\b", "<LAB_HOST>", new_txt)
                 new_txt = re.sub(r"\b192\.168\.50\.199\b", "<WOODY_HOST>", new_txt)
                 if new_txt != txt:
