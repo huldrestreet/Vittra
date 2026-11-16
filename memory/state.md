@@ -1,18 +1,20 @@
 # 📍 Current Model & Project State (`state.md`)
 
-*Last updated: 2026-11-16 11:05 CET*
+*Last updated: 2026-11-16 21:05 CET*
 
-## 1. Production Model (`Woody` — Round 3 **Phase 4 LIVE** (`MV4` Directed Refinement `542 → 589 / 600`), `Husets Fork v1.5`)
+## 1. Production Model (`Woody` — Round 3 **Phase 5 LIVE** (`600 / 600` Consolidation 2 `+1/-1` Swaps), `Husets Fork v1.5`)
 
 - **Architecture:** Byte-level (`vocab_size=265`) Recurrent PonderNet + Paged Mixture-of-Experts (`d_model=512`, `n_head=8`, `2` dense prelude blocks `d_ff=1408`, `1` weight-shared recurrent block up to `24` steps with mean `12.8`, routed SwiGLU experts `d_ff=2048` growing **`481 → 552` in Phases 1–2 → `542` (`Pre-Fas4 Prune 1A`) → `600` in Phases 4–5**, `resident=32` VRAM slots, `ram_capacity=640`, `top_k=8`).
 - **Round 3 Corpus (`runda3_train` + `runda3_cl_val`):** **`3,033,271,019` characters across `103,605` shards in 12 balanced lanes** (`huset-r3`, `sv-matte-r3`, `sv-en-par-r3`, `en-matte-r3`, `en-wiki-r3`, `en-stories-r3`, `sv-wiki-r3`, `en-reasoning-r3`, `en-chatt-r3`, `en-edu-r3`, `sv-chatt-r3`, `sv-web-r3`).
-- **Round 3 6-Phase Schedule (`~500M` chars per phase, reading onward past `3,033M` in Phase 6 per owner decision):**
-  1. **Phase 1 (`0 → 500M` chars, `0–16.5%`, COMPLETE):** Pioneer Growth **`481 → 552` experts (`+71` pioneers)** using **`MV3` (`8` parents + `B1` + `orth = 0.85`)**.
-  2. **Phase 2 (`500M → 1,000M` chars, `16.5–33.0%`, COMPLETE):** Consolidation 1 at the `552` ceiling (`24` `+1/-1` swaps with `Arm 2 live` + `MV3`).
-  3. **Phase 3 (`1,000M → 1,505.4M` chars, `33.0–49.6%`, COMPLETE & SEALED):** Maturation Phase 1 (`growth.k: 0`), sealed into 3-way hash-verified `archive-runda3-fas3-2697009`, followed by surgical **`Pre-Fas4 Prune 1A` (`552 → 542`, `Δcomp11 = -0.0060` across `11/11` competence lanes)**.
-  4. **Phase 4 (`1,505.4M → 2,001.6M` chars, `49.6–66.0%`, LIVE NOW at `81.6%` of phase):** Directed Growth 2 **`542 → 600` experts (`+58` `MV4` refiners, `4` parents + `B1` + `orth = 0.30`)** at `every_chars: 8,600,000` (`47 / 58` born).
-  5. **Phase 5 (`2,001.6M → 2,517.0M` chars, `66.0–83.0%`, AUTO-ARMED tonight ~`19:00 CET`):** Consolidation 2 at the `600` ceiling (`~19` `+1/-1` `live` swaps at `--ceiling-turn-mod 3`; `max_experts = 600` verified binding at `11.325 GB < 11.50 GB`).
-  6. **Phase 6 (`2,517.0M → 3,033M+` chars, `83.0–100%+`, AUTO-ARMED via `fasvakt_runda3.py --arm fas4,fas6` + `@reboot` + hourly cron):** Final Maturation (`growth.k: 0`).
+- **Round 3 6-Phase Schedule & Canonical Plot/Analysis Boundaries (`~500M` chars per phase, reading onward past `3,033M` in Phase 6 per owner decision):**
+  1. **Phase 1 (`0 → 499.3M` chars, `Chk #1–#82`, `step 1,961,489 → 2,205,753`, `0–16.5%`, COMPLETE):** Pioneer Growth **`481 → 552` experts (`+71` pioneers)** using **`MV3` (`8` parents + `B1` + `orth = 0.85`)**.
+  2. **Phase 2 (`505.5M → 1,000.9M` chars, `Chk #83–#164`, `step 2,208,756 → 2,450,664`, `16.5–33.0%`, COMPLETE):** Consolidation 1 at the `552` ceiling (`24` `+1/-1` swaps with `Arm 2 live` + `MV3`).
+  3. **Phase 3 (`1,007.0M → 1,505.44M` chars, `Chk #165–#248`, `step 2,453,613 → 2,697,009`, `33.0–49.6%`, COMPLETE & SEALED):** Maturation Phase 1 (`growth.k: 0`), sealed into 3-way hash-verified `archive-runda3-fas3-2697009` (`2026-11-14 21:36 CET`), followed by surgical **`Pre-Fas4 Prune 1A` (`552 → 542`, `Δcomp11 = -0.0060` across `11/11` competence lanes)**.
+  4. **Phase 4 (`1,505.44M → 2,001.65M` chars, `Chk #249–#331`, `step 2,697,009 → 2,939,300`, `49.6–65.99%`, COMPLETE):** Directed Growth 2 **`542 → 600` experts (`+58` `MV4` refiners: `u873..u930`, `4` parents + `B1` + `orth = 0.30`)** at `every_chars: 8,600,000`. Last Phase 4 checkpoint: **`Chk #331`** (`EH #482`, `step 2,937,409`, `1,997,776,896` chars = `1,997.78M`, `599` experts, `2026-11-16 18:40:53 CET` / `17:40:53 UTC`).
+  5. **Phase 5 (`2,001.65M → 2,517.00M` chars, `Chk #332+`, `step 2,939,300+`, `65.99–82.98%`, LIVE NOW):** Consolidation 2 at the `600` ceiling (`~20` `+1/-1` `live` swaps every `3`rd interval = `25.8M` chars at `--ceiling-turn-mod 3`; `max_experts = 600` verified binding at `11.325 GB < 11.50 GB`):
+     - **Exact Phase 5 Entry (`FAS5_START` — `600`th expert `u930` born):** **`step = 2,939,300`** | **`read_chars = 2,001,649,664` (`2,001.65M`)** | `EH #483` | **`2026-11-16 19:00:45 CET` (`18:00:45 UTC`)**. First Phase 5 `samples.txt` checkpoint: **`Chk #332`** (`EH #484`, `step 2,940,258`, `2,003.61M`, `2026-11-16 19:12:21 CET`).
+     - **First Phase 5 `+1/-1` Swap (`FAS5_FIRST_SWAP`, `prune_decisions.jsonl` #25):** **`step = 2,947,698`** | **`read_chars = 2,018,848,768` (`2,018.85M`)** | interval `#702` | `EH #487` | **`2026-11-16 20:33:48 CET` (`19:33:48 UTC`)** — `Arm 2 live` (`5.6 s`, `k_cands = [873, 760, 874, 239, 889, 278, 120, 853]`) dropped dormant `u66`-valley child **`u873`** and birthed replacement **`u931`** (followed by `Chk #335` at `step 2,948,793` / `2,021.09M`, `20:46:43 CET`).
+  6. **Phase 6 (`2,517.00M → 3,033M+` chars, `82.98–100%+`, AUTO-ARMED via `fasvakt_runda3.py --arm fas4,fas6` + `@reboot` + hourly cron):** Final Maturation (`growth.k: 0`).
 - **Live Telemetry in Round 3 Phase 4 (`Woody` at `step 2,894,738`, `Chk 316`, `1,910.39M` chars = `62.98%` of R3 / `81.6%` of Phase 4, `589 / 600` experts, read 2026-11-16 10:50 CET, `H38`):**
   * **Processes healthy:** `train.py` (`PID 174533`) and `fasvakt_runda3.py --arm fas4,fas6` (`PID 174531`), `~3,116–3,265 char/s` (`11.22M/h` recent window), `Tctl 62.4 °C`, `GPU 53 °C edge / 73 °C junc`, `VRAM 6.57 GB`, `RAM hit = 1.00`, `rate x0.581` (`1.74e-4`, replay on `comp11 = x0.892` — `t = -4.71 → -3.91` traced entirely to `huset-r3` de-memorisation at `42.7` epochs on the `2.1%` floor), `0` `NaN`. **ETA `600` experts (Phase 5): Mon 2026-11-16 ~19:00 CET; ETA Phase 6 (`k: 0`): Wed 2026-11-18 ~16:55 CET; ETA `100%` (`3,033M`): Fri 2026-11-20 ~15:00 CET.** Unique corpus coverage: **`34.36%` now (`1,042.3M`) → `42.90%` at `2,517M` → `48.96%` at `3,033M`**.
   * **Deepened Breakthrough Below the `H27` Power Law (`z = -3.01` last 10 checks, `z = -3.44` across `1,820–1,910M`):**
@@ -82,15 +84,15 @@ While `Woody` trains Round 3 over the next ~9 days, we are running two parallel 
 
 ---
 
-## 5. Live Snapshot (2026-11-16 `10:50 CET`) — `Woody` in R3 Phase 4 (`1,910.4M` / `589` exp) & `Labb` on `F2` (`ctx 8192`)
+## 5. Live Snapshot (2026-11-16 `21:05 CET`) — `Woody` in R3 **Phase 5** (`2,026.8M` / `600` exp, 1st `+1/-1` swap done) & `Labb` on `F2` (`67.5%`)
 
-**`Woody` (Production host), Round 3 Phase 4 → 5 → 6:**
+**`Woody` (Production host), Round 3 Phase 5 → 6:**
 - `train.py` `PID 174533`, `fasvakt_runda3.py --arm fas4,fas6` `PID 174531`.
-- At **`1,910.39M / 3,033.27M` chars (`62.98%`, `step 2,894,738`, `589 / 600` experts)**: new all-time record **`comp11 = 0.7337`** (`Chk 314`), last-10 mean `0.7415` (`-0.0074` below `H27` power law, `z = -3.01`), `7 / 11` competence lanes at all-time records (`sv-chatt 0.799`, `sv-web 0.996`, `sv-wiki 0.923`), interval `N_eff(Δuse) = 447.9`, `en-matte` follow-up accuracy **`96.4%`**. ETA `600` experts (Phase 5): tonight `~19:00 CET`.
+- **Phase 5 entered at `step 2,939,300` (`2,001.65M` chars, `2026-11-16 19:00:45 CET`, `u930` born; `Chk #332`); first Phase 5 `+1/-1` swap completed at `step 2,947,698` (`2,018.85M` chars, `20:33:48 CET`, `u873` dropped → `u931` born; now at `Chk #336` / `2,026.8M` = `66.8%` of R3).** Earlier in Phase 4 (`1,910.39M`, `Chk 316`): all-time record **`comp11 = 0.7337`** (`Chk 314`), `z = -3.01` below `H27` power law, `7 / 11` competence lanes at all-time records (`sv-chatt 0.799`, `sv-web 0.996`, `sv-wiki 0.923`), interval `N_eff(Δuse) = 447.9`. ETA Phase 6 (`k: 0` at `2,517M`): Wed `2026-11-18 ~15:00–16:55 CET`.
 
-**`Labb` (Benchmark & corpus host), `repo_v20` Round 4 finalist suite (`H36–H38`) & Corpus Wash Rounds 1–8b:**
+**`Labb` (Benchmark & corpus host), `repo_v20` Round 4 finalist suite (`H36–H38`), Corpus Wash & R4 Source Pilots:**
 - **Finalist suite (`run_r4_finalists_v20.py` `PID 36149`, `train.py` `PID 36232`):**
-  * `f0a_r4_unjoined` (`0.7822`), `f0b_r4_passage_joint` (`0.7982`) & **`f1_ctrl_ctx4096` (`r4_c18_8k = 1.1164`) COMPLETE** → `R-F0` locked `--passage-joint 0`.
-  * **`f2_ctrl_ctx8192` LIVE (`+31.6M / 110.59M` R4 chars = `28.6%`, `562` experts, `CPU 40 °C / GPU 41–58 °C`, `0` `NaN`)** ahead of `f3` → `f4` (`Titans-MAG`) → `f5` (`Loop-LoRA`), followed by **`Wave P` (`P1–P3` Phase 4–5 parent-selection benchmark, `H37c`)**.
+  * `f0a_r4_unjoined` (`0.7822`), `f0b_r4_passage_joint` (`0.7982`) & **`f1_ctrl_ctx4096` (`r4_c18_4k = 0.7615`, `r4_c18_8k = 1.1164`) COMPLETE** → `R-F0` locked `--passage-joint 0`.
+  * **`f2_ctrl_ctx8192` LIVE (`+74.61M / 110.59M` R4 chars = `67.5%`, `ctx = 7,132`, `564` experts, `1,341 char/s`, `0` `NaN`, ETA `~04:00 CET` 17/11)** ahead of `f3` → `f4` (`Titans-MAG`) → `f5` (`Loop-LoRA`), followed by **`Wave P` (`P1–P3` Phase 4–5 parent-selection benchmark, `H37c`)**.
   * `F1` highlights (`H37a`): `R4_comp18` down `0.9583 → 0.7650` best; `17 / 19` (`89.5%`) adult R4 pioneers active; `N_eff(recent) = 364.5`; `sv-kod` `[raw]` loops `42.4% → 4.4%` (`31/31` valid Python); `sv-chatt` RLHF mask `0.0%` (`en-chatt` `19.4%` vs `50.0%` on unwashed R3).
 - **Round 4 Corpus Hygiene (`staging/`):** Wash Rounds 1–7b **COMPLETE across all 19 lanes** (`sv-resonemang-r4` topped up to `5,712` docs via Channel 1 Dolci); Wash Round 8b global MinHash deduplication **COMPLETE across all 11 indexed lanes** (`5,526` off-home duplicates removed incl. Saga's `2` docs in `en-stories-r4` → `7,923` docs; `4` large lanes `en-chatt`, `en-edu`, `sv-chatt`, `sv-web` repacked with `0` sub-8KB shards and reconstructed `INDEX.jsonl`, streaming dedupe + re-verification queued before final `r4_frozen19` rebuild).
