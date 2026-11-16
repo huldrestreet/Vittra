@@ -5,7 +5,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Fork: v1.5](https://img.shields.io/badge/Lifecycle_Fork-v1.5-blue.svg)](memory/experiments.md)
-[![Round 3 Live: 481->552->600](https://img.shields.io/badge/Round_3_Live-Phase_4_(MV4)_568_Experts-comp11_0.7356_|_1%2C728M_chars-brightgreen.svg)](memory/state.md)
+[![Round 3 Live: 481->552->600](https://img.shields.io/badge/Round_3_Live-Phase_4_(MV4)_589_Experts-comp11_0.7337_|_1%2C910M_chars-brightgreen.svg)](memory/state.md)
 [![H30 Hidden-State CKA](https://img.shields.io/badge/H30_Cross--Lineage_CKA-0.8587_|_Procrustes_R²_0.7052-blue.svg)](memory/experiments.md)
 [![Round 2 Held-Out: 0.6935](https://img.shields.io/badge/Round_2_Final-0.6935_nats_|_PG19_1.9189_BPB-gold.svg)](memory/state.md)
 
@@ -128,6 +128,8 @@ Before launching Round 3 on `Woody` (`PID 233750`), we completed all **7 single-
 
 ![Labb Round 4 F1 Control Deep Dive at +69M (repo_v20, H37a) — 4 tree-ring cohorts K1-K4, R3->R4 brain remodeling (r = 0.72, N_eff 364.5), 17/19 active R4 pioneers, F0 context anchors, and sv-kod loop collapse 42%->4%](assets/mimir_labb_r4_f1_carbon_djupdyk_2026-11-15.png)
 
+![Round 3 Phase 4 Carbon Deep Dive on Woody at 1,910M (Chk 316, H38) — comp11 hits 0.7337 record (z = -3.01), 7 competence lane records, forensic proof of Plasticity t = -4.71 (huset de-memorisation vs comp11), 46 adult MV4 children & secondary sibling clustering, Phase 5 eff_s queue, and H37b sample corrections](assets/mimir_woody_r3_fas4_1910M_carbon_djupdyk_2026-11-16.png)
+
 ![11-Arm Birth-Bench & Mellantest-R2 Overview](assets/birth_bench_11arms_mellantest.png)
 
 ---
@@ -142,7 +144,7 @@ Before launching Round 3 on `Woody` (`PID 233750`), we completed all **7 single-
 - **[`memory/pre_round_prune.md`](memory/pre_round_prune.md)** — Complete methodology and code for surgical `Pre-R3 Prune` (`496 → 481`), 88-block Slot-Exclusion, `uid 45`, and the final `step 1,961,489` `SET_A` verification.
 - **[`memory/expert_biography.md`](memory/expert_biography.md)** — Genealogy of the 4 expert generations (`Gen 1–4`) and individual biographies of notable experts (`uid 42`, `uid 45`, `uid 611`, `uid 641`, `uid 724`, `uid 772`, `uid 777`).
 - **[`memory/voice_through_rounds.md`](memory/voice_through_rounds.md)** — Her voice through the ages: unaltered Swedish & English generation excerpts from `step 399k` (`166` experts) to `step 1,961k` (`496/496` adults).
-- **[`memory/experiments.md`](memory/experiments.md)** — Numbered experiments **`H1–H37`** (hardware/kernel baselines `B0–B9b`, Lifecycle Fork `v1.1–v1.5`, `Prune-Bench`, `Pre-R3 Prune`, 11-Arm `Birth-Bench` + `Steg 2c`, `Mellantest-R2`, 5-Generation Router Forensics, the 28-Arm Round 4 Architectural Suite + Stage B (`0.8563`) & Stage C Upstream/R4 Suite, `H36` `repo_v20` 7 bugfixes & 24h Finalist Suite `F0–F5`, and `H37` Phase 4 `0.7356` power-law breakthrough, `R3→R4` brain remodeling & the `u66` `seed_from` parent-selection discovery).
+- **[`memory/experiments.md`](memory/experiments.md)** — Numbered experiments **`H1–H38`** (hardware/kernel baselines `B0–B9b`, Lifecycle Fork `v1.1–v1.5`, `Prune-Bench`, `Pre-R3 Prune`, 11-Arm `Birth-Bench` + `Steg 2c`, `Mellantest-R2`, 5-Generation Router Forensics, the 28-Arm Round 4 Architectural Suite + Stage B (`0.8563`) & Stage C Upstream/R4 Suite, `H36` `repo_v20` 7 bugfixes & 24h Finalist Suite `F0–F5`, `H37` Phase 4 `0.7356` breakthrough, `R3→R4` brain remodeling & `u66` `seed_from` discovery, and `H38` Phase 4 `1,910M` `0.7337` record [`z = -3.01`], `Plasticity t = -4.71` forensics, secondary `MV4` sibling clustering & Phase 5 `eff_s` queue).
 - **[`memory/decisions.md`](memory/decisions.md)** — Settled architectural, lifecycle, curriculum, and measurement decisions.
 - **[`memory/conventions.md`](memory/conventions.md)** — Measurement discipline, shard-packing invariants, three-eye corpus hygiene, and public safety rules.
 - **[`memory/history.md`](memory/history.md)** — Chronological log of the run and discoveries.
