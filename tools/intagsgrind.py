@@ -351,14 +351,28 @@ def main() -> int:
         print(json.dumps(kvitto, indent=1, ensure_ascii=False))
         return 1
 
-    # ---- 1. hardlink-backup FÖRE allt som skriver
+    # ---- 1. backup FÖRE allt som skriver (hardlink där det går, annars kopia)
     förälder = os.path.dirname(lane.rstrip("/"))
     backup = os.path.join(förälder, f"_backup_pre_intag_{time.strftime('%Y%m%d_%H%M%S')}",
                           os.path.basename(lane))
-    os.makedirs(os.path.dirname(backup), exist_ok=True)
-    shutil.copytree(lane, backup, copy_function=os.link, symlinks=True)
-    n_back = len(glob.glob(os.path.join(backup, "shard-*.txt")))
-    kvitto["backup"] = {"dir": backup, "shards": n_back}
+    os.makedirs(backup, exist_ok=True)
+    länkade = kopierade = 0
+    for rot, _, filer in os.walk(lane):
+        m = os.path.join(backup, os.path.relpath(rot, lane))
+        os.makedirs(m, exist_ok=True)
+        for f in filer:
+            src, dst = os.path.join(rot, f), os.path.join(m, f)
+            try:
+                os.link(src, dst)
+                länkade += 1
+            except OSError:
+                # fs.protected_hardlinks=1 nekar hårdlänk till en fil som ägs av
+                # någon annan — och i staging är shardarna blandade mellan
+                # varelser. En ren copytree(copy_function=os.link) fäller hela
+                # backupen på de filerna (mätt tre gånger 2026-11-17).
+                shutil.copy2(src, dst)
+                kopierade += 1
+    kvitto["backup"] = {"dir": backup, "hardlinks": länkade, "kopior": kopierade}
 
     # ---- 2. bygg den nya strömmen: befintliga dokument + de nya
     sf_innan = sorted(glob.glob(os.path.join(lane, "shard-*.txt")))
