@@ -67,7 +67,35 @@ def packa(dok: list[str]) -> list[str]:
     return shardar
 
 
-def bearbeta(katalog: str, apply: bool, rapport: dict) -> None:
+def säkerhetskopiera(katalog: str, backup: str) -> str:
+    """Kopierar hela sidan. Hardlink först, riktig kopia som fallback.
+
+    `os.link` nekar med "Operation not permitted" när källfilen ägs av en annan
+    användare och `fs.protected_hardlinks=1` (kärnans default). Shardarna i en lane
+    kan vara blandade — några skrevs av ett syskon — så en ren `copy_function=os.link`
+    fäller hela backupen på de filerna och då avbryts allt innan något skrivs.
+    """
+    os.makedirs(os.path.dirname(backup), exist_ok=True)
+    if os.path.exists(backup):
+        return backup
+    os.makedirs(backup, exist_ok=True)
+    länkade = kopierade = 0
+    for rot, _, filer in os.walk(katalog):
+        mål_rot = os.path.join(backup, os.path.relpath(rot, katalog))
+        os.makedirs(mål_rot, exist_ok=True)
+        for f in filer:
+            src = os.path.join(rot, f)
+            dst = os.path.join(mål_rot, f)
+            try:
+                os.link(src, dst)
+                länkade += 1
+            except OSError:
+                shutil.copy2(src, dst)
+                kopierade += 1
+    return f"{backup} (hardlinks {länkade}, kopior {kopierade})"
+
+
+def bearbeta(katalog: str, apply: bool, rapport: dict, backup_dir: str = "") -> None:
     sf, dok, rader = läs_sidor(katalog)
     if not sf:
         return
@@ -91,14 +119,11 @@ def bearbeta(katalog: str, apply: bool, rapport: dict) -> None:
     if not apply:
         return
 
-    # backup (hardlinks) i förälderns _backup_pre_ompack_<ts>/
-    förälder = os.path.dirname(katalog.rstrip("/"))
+    # backup (hardlinks där det går, annars kopior) — i egen katalog om --backup-dir
+    förälder = backup_dir.rstrip("/") if backup_dir else os.path.dirname(katalog.rstrip("/"))
     backup = os.path.join(förälder, f"_backup_pre_ompack_{time.strftime('%Y%m%d_%H%M%S')}",
-                          os.path.basename(katalog))
-    os.makedirs(os.path.dirname(backup), exist_ok=True)
-    if not os.path.exists(backup):
-        shutil.copytree(katalog, backup, copy_function=os.link, symlinks=True)
-    info["backup"] = backup
+                          os.path.basename(katalog.rstrip("/")))
+    info["backup"] = säkerhetskopiera(katalog, backup)
 
     # skriv i temp, radera exakt lista, flytta in
     tmp = os.path.join(katalog, f"._ny_{os.getpid()}_{int(time.time())}")
@@ -158,12 +183,17 @@ def main() -> int:
     ap.add_argument("--lane", required=True)
     ap.add_argument("--apply", action="store_true")
     ap.add_argument("--kvitto", default="")
+    ap.add_argument("--hoppa-cl-val", action="store_true",
+                    help="rör inte cl_val (använd när cl_val ägs av ett syskon och lane-katalogen inte)")
+    ap.add_argument("--backup-dir", default="",
+                    help="var backupen ska ligga (default: lanens förälder). Sätt till /tmp när "
+                         "föräldern inte är skrivbar för den användare som kör ompackningen")
     a = ap.parse_args()
     lane = a.lane.rstrip("/")
     rapport: dict = {"läge": "apply" if a.apply else "dry-run"}
-    bearbeta(lane, a.apply, rapport)
-    if os.path.isdir(os.path.join(lane, "cl_val")):
-        bearbeta(os.path.join(lane, "cl_val"), a.apply, rapport)
+    bearbeta(lane, a.apply, rapport, a.backup_dir)
+    if not a.hoppa_cl_val and os.path.isdir(os.path.join(lane, "cl_val")):
+        bearbeta(os.path.join(lane, "cl_val"), a.apply, rapport, a.backup_dir)
     print(json.dumps(rapport, indent=1, ensure_ascii=False))
     if a.kvitto:
         json.dump(rapport, open(a.kvitto, "w"), indent=1, ensure_ascii=False)
