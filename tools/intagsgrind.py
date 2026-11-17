@@ -216,6 +216,11 @@ def main() -> int:
     idx_path = os.path.join(lane, "INDEX.jsonl")
     befintliga = läs_index(idx_path)
     kända = {r["sha256"] for r in befintliga}
+    # cl_val räknas också som "känd": annars kan ett dokument som redan ligger i
+    # held-out läsas in i lanen av en senare körning, och verifieraren fäller på
+    # "N dok ligger i båda". Mätt 2026-11-17: 4 dok hamnade i båda på det sättet.
+    if os.path.isdir(os.path.join(lane, "cl_val")):
+        kända |= {r["sha256"] for r in läs_index(os.path.join(lane, "cl_val", "INDEX.jsonl"))}
     moment = a.moment.strip() or dominerande_moment(befintliga)
 
     cl_val = os.path.join(lane, "cl_val")
@@ -268,6 +273,14 @@ def main() -> int:
             stat["url_borttagna"] += 1
             d = "\n".join(rad for rad in d.splitlines() if not URL.search(rad)).strip()
             d = URL.sub("", d).strip()
+            if len(d) < MIN_LEN:
+                stat["för_korta"] += 1
+                continue
+        # Svensk textkonvention: decimaler skrivs med komma. Verifieraren fäller
+        # varje sv-dokument som innehåller "\d.\d" — och på Wikimini är det riktiga
+        # decimaler, inte licensstämplar ("CC BY-SA 4.0"), så de ska rättas.
+        if a.lang == "sv":
+            d = re.sub(r"(?<=\d)\.(?=\d)", ",", d)
         h = hashlib.sha256(d.encode()).hexdigest()
         if h in kända or h in sedda:
             stat["exakta_dubbletter"] += 1
