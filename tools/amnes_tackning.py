@@ -92,6 +92,8 @@ def las_laroplan() -> dict:
     sv = ladda("lgr22_ak46.json")
     en_sci = ladda("en_ks2_science.json")
     en_hg = ladda("en_ks2_hist_geo.json")
+    en_maths = ladda("en_ks2_maths.json")
+    en_comp = ladda("en_ks2_computing.json")
 
     matris = {}
     for amne, text in sv.items():
@@ -122,6 +124,16 @@ def las_laroplan() -> dict:
         "kalla": "NC England KS2 History + Geography",
         "omraden": {"History": en_hg.get("History", []),
                     "Geography": en_hg.get("Geography", [])}}
+    # Matematik och datorkunskap finns bara i den engelska sidan så länge:
+    # Lgr22 saknar ett eget kodämne (programmering ligger under Teknik), och
+    # matte är en egen lane. Utan dessa två gick det inte att mäta täckningen i
+    # en-matte-r4/en-kod-r4 alls — måtten svarade "ingen läroplansdata".
+    matris.setdefault("matte", {})["en"] = {
+        "kalla": "NC England KS2 Mathematics (years 3-6)",
+        "omraden": en_maths}
+    matris.setdefault("kod", {})["en"] = {
+        "kalla": "NC England KS2 Computing",
+        "omraden": en_comp}
     return matris
 
 
@@ -181,7 +193,7 @@ def jamfor(lane_texter: list[str], omrade_texter: list[str], sprak: str,
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--lane")
-    ap.add_argument("--amne", help="no | so | matte | sprak | teknik")
+    ap.add_argument("--amne", help="no | so | matte | kod | sprak | teknik")
     ap.add_argument("--min-dok", type=int, default=3)
     ap.add_argument("--max-dok", type=int, default=0)
     ap.add_argument("--lista", action="store_true")
