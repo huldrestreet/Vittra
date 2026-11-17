@@ -46,10 +46,14 @@ def packa(dok):
 def main():
     lane = sys.argv[1]
     apply = "--apply" in sys.argv
+    språk = "sv"
+    for i, a in enumerate(sys.argv):
+        if a == "--lang" and i + 1 < len(sys.argv):
+            språk = sys.argv[i + 1]
     sf = sorted(glob.glob(os.path.join(lane, "shard-*.txt")))
     hel = "".join(open(p, encoding="utf-8", errors="ignore").read() for p in sf)
     dok = [b.strip() for b in hel.split(EOT) if b.strip()]
-    kvar = [d for d in dok if not V.omberäkna(d, "sv")]
+    kvar = [d for d in dok if not V.omberäkna(d, språk)]
     print("innan %d -> kvar %d (bort %d)" % (len(dok), len(kvar), len(dok) - len(kvar)))
     if not apply:
         return 0
