@@ -5,7 +5,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Fork: v1.5](https://img.shields.io/badge/Lifecycle_Fork-v1.5-blue.svg)](memory/experiments.md)
-[![Round 3 Live: 481->552->600](https://img.shields.io/badge/Round_3_Live-Phase_4_(MV4)_589_Experts-comp11_0.7337_|_1%2C910M_chars-brightgreen.svg)](memory/state.md)
+[![Round 3 Live: 481->552->600](https://img.shields.io/badge/Round_3_Live-Phase_5_(Swap)_600_Experts-comp11_0.7243_|_2%2C168M_chars-brightgreen.svg)](memory/state.md)
 [![H30 Hidden-State CKA](https://img.shields.io/badge/H30_Cross--Lineage_CKA-0.8587_|_Procrustes_R²_0.7052-blue.svg)](memory/experiments.md)
 [![Round 2 Held-Out: 0.6935](https://img.shields.io/badge/Round_2_Final-0.6935_nats_|_PG19_1.9189_BPB-gold.svg)](memory/state.md)
 
@@ -130,6 +130,8 @@ Before launching Round 3 on `Woody` (`PID 233750`), we completed all **7 single-
 
 ![Round 3 Phase 4 Carbon Deep Dive on Woody at 1,910M (Chk 316, H38) — comp11 hits 0.7337 record (z = -3.01), 7 competence lane records, forensic proof of Plasticity t = -4.71 (huset de-memorisation vs comp11), 46 adult MV4 children & secondary sibling clustering, Phase 5 eff_s queue, and H37b sample corrections](assets/mimir_woody_r3_fas4_1910M_carbon_djupdyk_2026-11-16.png)
 
+![Round 3 Phase 5 Carbon Deep Dive on Woody at 2,168.5M (Chk 361, H39) — comp11 hits 0.7243 record (z = -7.65 across Phase 5), 9 of 11 competence lane records (6 new in Phase 5), forensic audit of 6 GPU-live swaps (0 active drops, 6/6 replacements awake, R1 founder u66 spared by protected_live), Plasticity trajectory, u873-u936 lifelines, and 95%+ warm follow-up math vs cold 1-line paging](assets/mimir_woody_r3_fas5_2168M_carbon_djupdyk_2026-11-17.png)
+
 ![11-Arm Birth-Bench & Mellantest-R2 Overview](assets/birth_bench_11arms_mellantest.png)
 
 ---
@@ -144,7 +146,7 @@ Before launching Round 3 on `Woody` (`PID 233750`), we completed all **7 single-
 - **[`memory/pre_round_prune.md`](memory/pre_round_prune.md)** — Complete methodology and code for surgical `Pre-R3 Prune` (`496 → 481`), 88-block Slot-Exclusion, `uid 45`, and the final `step 1,961,489` `SET_A` verification.
 - **[`memory/expert_biography.md`](memory/expert_biography.md)** — Genealogy of the 4 expert generations (`Gen 1–4`) and individual biographies of notable experts (`uid 42`, `uid 45`, `uid 611`, `uid 641`, `uid 724`, `uid 772`, `uid 777`).
 - **[`memory/voice_through_rounds.md`](memory/voice_through_rounds.md)** — Her voice through the ages: unaltered Swedish & English generation excerpts from `step 399k` (`166` experts) to `step 1,961k` (`496/496` adults).
-- **[`memory/experiments.md`](memory/experiments.md)** — Numbered experiments **`H1–H38`** (hardware/kernel baselines `B0–B9b`, Lifecycle Fork `v1.1–v1.5`, `Prune-Bench`, `Pre-R3 Prune`, 11-Arm `Birth-Bench` + `Steg 2c`, `Mellantest-R2`, 5-Generation Router Forensics, the 28-Arm Round 4 Architectural Suite + Stage B (`0.8563`) & Stage C Upstream/R4 Suite, `H36` `repo_v20` 7 bugfixes & 24h Finalist Suite `F0–F5`, `H37` Phase 4 `0.7356` breakthrough, `R3→R4` brain remodeling & `u66` `seed_from` discovery, and `H38` Phase 4 `1,910M` `0.7337` record [`z = -3.01`], `Plasticity t = -4.71` forensics, secondary `MV4` sibling clustering & Phase 5 `eff_s` queue).
+- **[`memory/experiments.md`](memory/experiments.md)** — Numbered experiments **`H1–H39`** (hardware/kernel baselines `B0–B9b`, Lifecycle Fork `v1.1–v1.5`, `Prune-Bench`, `Pre-R3 Prune`, 11-Arm `Birth-Bench` + `Steg 2c`, `Mellantest-R2`, 5-Generation Router Forensics, the 28-Arm Round 4 Architectural Suite + Stage B (`0.8563`) & Stage C Upstream/R4 Suite, `H36` `repo_v20` 7 bugfixes & 24h Finalist Suite `F0–F5`, `H37` Phase 4 `0.7356` breakthrough, `R3→R4` brain remodeling & `u66` `seed_from` discovery, `H38` Phase 4 `1,910M` `0.7337` record [`z = -3.01`] & `Plasticity t = -4.71` forensics, and `H39` Phase 5 `2,168.5M` `0.7243` record [`z = -7.65`], `6/6` active replacements & `protected_live` rescue of `u66`).
 - **[`memory/decisions.md`](memory/decisions.md)** — Settled architectural, lifecycle, curriculum, and measurement decisions.
 - **[`memory/conventions.md`](memory/conventions.md)** — Measurement discipline, shard-packing invariants, three-eye corpus hygiene, and public safety rules.
 - **[`memory/history.md`](memory/history.md)** — Chronological log of the run and discoveries.
