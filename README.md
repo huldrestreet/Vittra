@@ -5,7 +5,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Fork: v1.5](https://img.shields.io/badge/Lifecycle_Fork-v1.5-blue.svg)](memory/experiments.md)
-[![Round 3 Live: 481->552->600](https://img.shields.io/badge/Round_3_Live-Phase_5_(Swap)_600_Experts-comp11_0.7243_|_2%2C168M_chars-brightgreen.svg)](memory/state.md)
+[![Round 3 Live: 481->552->600](https://img.shields.io/badge/Round_3_Live-Phase_6_(Maturation_k%3A0)_600_Adults-comp11_0.7158_|_2%2C858M_chars-brightgreen.svg)](memory/state.md)
 [![H30 Hidden-State CKA](https://img.shields.io/badge/H30_Cross--Lineage_CKA-0.8587_|_Procrustes_R²_0.7052-blue.svg)](memory/experiments.md)
 [![Round 2 Held-Out: 0.6935](https://img.shields.io/badge/Round_2_Final-0.6935_nats_|_PG19_1.9189_BPB-gold.svg)](memory/state.md)
 
@@ -134,6 +134,8 @@ Before launching Round 3 on `Woody` (`PID 233750`), we completed all **7 single-
 
 ![Round 4 Finalist Suite Carbon Deep Dive on Labb (H40) — F2 ctx 8192 complete (-0.345 nats @8k vs F1, 0 extra R3 forgetting, -24% fewer loops without LP, 17/18 competence lanes better at 8k, r = 0.84 reproducible brain remodeling) & F3 Synergy live at +26.5M (-0.028 nats ahead of F2, 4/5 adult Orphan pioneers active, 0 NaN)](assets/mimir_labb_r4_f2_f3_carbon_djupdyk_2026-11-17.png)
 
+![Round 3 Phase 6 Final Maturation Deep Dive on Woody at 2,858.1M (Chk 476, 94.23%, H41) — comp11 hits 0.7158 record (last-10 mean 0.7221, z = -5.23), 6 newly sharpened lane records (en-reasoning 0.514, en-edu 0.708, sv-chatt 0.766, en-chatt 0.794), complete autopsy of all 20 Phase 5 swaps across 4 pick[0] eras (18/20 awake, 7/7 under u8 anchor, 44/49 Phase 4 survivors awake), all-time record N_eff(Δuse) = 452.5/600, and 476-check sample biography (Stockholm 71.9%, RLHF down to 14.0%, sv-matte follow-ups 96.7%)](assets/woody_r3_fas6_2858M_djupdyk_2026-11-19.png)
+
 ![11-Arm Birth-Bench & Mellantest-R2 Overview](assets/birth_bench_11arms_mellantest.png)
 
 ---
@@ -148,7 +150,7 @@ Before launching Round 3 on `Woody` (`PID 233750`), we completed all **7 single-
 - **[`memory/pre_round_prune.md`](memory/pre_round_prune.md)** — Complete methodology and code for surgical `Pre-R3 Prune` (`496 → 481`), 88-block Slot-Exclusion, `uid 45`, and the final `step 1,961,489` `SET_A` verification.
 - **[`memory/expert_biography.md`](memory/expert_biography.md)** — Genealogy of the 4 expert generations (`Gen 1–4`) and individual biographies of notable experts (`uid 42`, `uid 45`, `uid 611`, `uid 641`, `uid 724`, `uid 772`, `uid 777`).
 - **[`memory/voice_through_rounds.md`](memory/voice_through_rounds.md)** — Her voice through the ages: unaltered Swedish & English generation excerpts from `step 399k` (`166` experts) to `step 1,961k` (`496/496` adults).
-- **[`memory/experiments.md`](memory/experiments.md)** — Numbered experiments **`H1–H40`** (hardware/kernel baselines `B0–B9b`, Lifecycle Fork `v1.1–v1.5`, `Prune-Bench`, `Pre-R3 Prune`, 11-Arm `Birth-Bench` + `Steg 2c`, `Mellantest-R2`, 5-Generation Router Forensics, the 28-Arm Round 4 Architectural Suite + Stage B (`0.8563`) & Stage C Upstream/R4 Suite, `H36` `repo_v20` 7 bugfixes & 24h Finalist Suite `F0–F5`, `H37` Phase 4 `0.7356` breakthrough, `R3→R4` brain remodeling & `u66` `seed_from` discovery, `H38` Phase 4 `1,910M` `0.7337` record [`z = -3.01`] & `Plasticity t = -4.71` forensics, `H39` Phase 5 `2,168.5M` `0.7243` record [`z = -7.65`], `6/6` active replacements & `protected_live` rescue of `u66`, and `H40` Round 4 `F2` `ctx 8192` completion [`-0.345` @8k, `-24%` loops] & `F3` Synergy `-0.028` early breakthrough).
+- **[`memory/experiments.md`](memory/experiments.md)** — Numbered experiments **`H1–H41`** (hardware/kernel baselines `B0–B9b`, Lifecycle Fork `v1.1–v1.5`, `Prune-Bench`, `Pre-R3 Prune`, 11-Arm `Birth-Bench` + `Steg 2c`, `Mellantest-R2`, 5-Generation Router Forensics, the 28-Arm Round 4 Architectural Suite + Stage B (`0.8563`) & Stage C Upstream/R4 Suite, `H36` `repo_v20` 7 bugfixes & 24h Finalist Suite `F0–F5`, `H37` Phase 4 `0.7356` breakthrough, `R3→R4` brain remodeling & `u66` `seed_from` discovery, `H38` Phase 4 `1,910M` `0.7337` record [`z = -3.01`] & `Plasticity t = -4.71` forensics, `H39` Phase 5 `2,168.5M` `0.7243` record [`z = -7.65`], `6/6` active replacements & `protected_live` rescue of `u66`, `H40` Round 4 `F2` `ctx 8192` completion [`-0.345` @8k, `-24%` loops] & `F3` Synergy `-0.028` early breakthrough, and `H41` Phase 5 complete [`20/20` swaps, 4 `pick[0]` eras] + Phase 6 `k: 0` at `2,858.1M` [`94.23%`, `comp11 = 0.7158` record, `N_eff = 452.5/600` record, `Stockholm 71.9%`, RLHF `14.0%`]).
 - **[`memory/decisions.md`](memory/decisions.md)** — Settled architectural, lifecycle, curriculum, and measurement decisions.
 - **[`memory/conventions.md`](memory/conventions.md)** — Measurement discipline, shard-packing invariants, three-eye corpus hygiene, and public safety rules.
 - **[`memory/history.md`](memory/history.md)** — Chronological log of the run and discoveries.
