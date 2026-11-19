@@ -1,6 +1,6 @@
-# 🔬 Experiments Catalog (`H1–H41`)
+# 🔬 Experiments Catalog (`H1–H42`)
 
-Every architectural change, hardware optimization, and lifecycle policy in **Husets mini-AGI** is backed by controlled measurements. We number our house experiments **`H1–H41`** to distinguish them clearly from upstream's `E1–E64`.
+Every architectural change, hardware optimization, and lifecycle policy in **Husets mini-AGI** is backed by controlled measurements. We number our house experiments **`H1–H42`** to distinguish them clearly from upstream's `E1–E64`.
 
 ---
 
@@ -299,6 +299,23 @@ Every architectural change, hardware optimization, and lifecycle policy in **Hus
     - *Hypotes:* Under de återstående `175,1M` tecknen fram till `3 033,27M` (`~30` checkar i `k: 0`) håller sig sista-10-medlet på `comp11` under **`0,7230`** (mer än `0,010 nats` under `H27`-slutprognosen `0,7325`) med `N_eff(Δuse) >= 440 / 600` och `Plasticity >= x0,37`.
     - *Falsifierare:* Sista-10-medlet vid `3 033,27M` klättrar över `0,7280` eller `N_eff(Δuse)` faller under `420`.
     - *Implikation:* Runda 3 på `Woody` rullar orörd in i mål; vid `3 033,3M` (fre `14:10 CET`) är unik korpustäckning `46,54 %` (`sv-web 19,7 %`, `sv-chatt 39,9 %`, `en-edu 51,7 %`), där Tom avgör om vi fryser direkt för `Mellantest-R3` + R4-start eller låter Fas 6 läsa ytterligare ett fönster.
+
+- **H42 (2026-11-19 — `Labb` Runda 4 slutkandidater (`repo_v20`): `f3_synergy_ctx8192` vinner `R-F3` (`3/3` gröna, `-0,0336 nats` @ `8 192` över `18/18` kompetenslanes, `-0,0465 nats` R3-retention över `11/11` R3-lanes, `6/72` loopar, `TP6 = 0,721`), `f4_titans_mag_ctx8192` avvisas enligt `R-F4` (`cross_8k_gain = +0,00015 nats`), och `f5_loop_lora_ctx8192` live vid `+46,1M` / `41,7 %` med `loop_lora_b`-topp vid tankevarv 12):**
+  * **Omprövning av `H40` & dom över beslutsregel `R-F3` (`f3_synergy_ctx8192` vs `f2_ctrl_ctx8192` vid `100 %` = `+110,59M` tecken):**
+    1. **Rekvisit 1 (`r4_comp18_8192 <= f2 - 0,006`):** `F3` nådde **`0,737548`** mot `F2` `0,771150` (**`-0,033602 nats`**, `5,6×` större än tröskeln `-0,0060`!) och vid `@4096` **`0,723497`** mot `F2` `0,763989` (`-0,040492 nats`) och `F1` `0,761464` (`-0,037967 nats`). `F3` slog `F2` vid `@8192` på **samtliga `18 av 18` (`100 %`) kompetenslanes + `huset-r4`** (störst lyft i `sv-no -0,0693`, `sv-chatt -0,0635`, `sv-wiki -0,0626`, `sv-en-par -0,0558`, `sv-resonemang -0,0506`, `en-kod -0,0454`, `en-stories -0,0453`, `sv-kod -0,0446`).
+    2. **Rekvisit 2 (`loops_written <= 6 / 72`):** `F3` sänkte hårda öppningsloopar till **`6 / 72`** (`-10` mot `F2`:s `16/72` = `-62,5 %`, `-15` mot `F1`:s `21/72` = `-71,4 %`, `open_rep8_written = 36,95 %`).
+    3. **Rekvisit 3 (`TP6 >= 0,50` & intakt variabelkopiering):** Med `--loop-practice-adaptive 1` (självbroms när ett span inte självförstärks + skydd för fönster med naturlig 8-gram-upprepning) hölls självförstärkningskurvan i `F3` **helt platt: `TP1 → TP6 = 0,694 → 0,721` (`TP6 = 0,721 >= 0,50`**, mot `0,133` i oadaptiva `b_arm3`!), medan legitim variabelkopiering i matte steg till **`99,12 %` (`en-matte`) och `98,87 %` (`sv-matte`)**.
+    4. **Halverad R3-glömska (`11 av 11` R3-lanes bättre än `F2`) & verifierat mognadslås:** `r3_retention_comp11_4096` i `F3` landade på **`0,855106`** mot `F2` `0,901621` (**`-0,046515 nats` bättre!**) och t.o.m. **`-0,0079 nats` bättre än `f0a` (`0,862991`) vid `9,2M` tecken**, tack vare slotsäkrad `--grad-accum 2` och ortogonala `Orphan`-pionjärer (`mean max_cos = 0,538` mot `0,723` i `F2`). Det justerade `--maturation-after-steps 6912` efter omstarten vid `+59,6M` låste `grow_k = 0` på exakt rätt globalt steg (`step 2 734 500`, `12` byten). Att `ctx_end` stannade på `7 649` i `F3` (`7 540` i `F4`) berodde på att `train.py` villkorar `+1`-kontexttillväxt med `wants_more` (`still gaining >= 0,015`), som planade ut i Del 3 efter det snabba loss-fallet.
+  * **Dom över `f4_titans_mag_ctx8192` (`F3 + --use-titans-mem 1`) enligt beslutsregel `R-F4` — FALSIFIERAD / AVVISAS:**
+    - `F4` gick i mål på `r4_comp18_8192 = 0,738893` (**`+0,001345 nats` mot `F3`**, inom `±0,002` replikbrus), `r4_comp18_4096 = 0,723914` (`+0,000417`), `r3_retention = 0,855751` (`+0,000645`) och `loops_written = 12 / 72` (mot `6 / 72` i `F3`).
+    - Även om `titans_w_out_rms` tränades upp till `0,004212`, gav bärande av episodiskt minne över en `8 192`-teckensgräns **`titans_carried_after_8k = 0,742794` mot `titans_reset_after_8k = 0,742641` → `titans_cross_8k_gain_nats = +0,000153 nats` (`0,000` effekt, krav `< -0,0050 nats`)**. Med `--passage-joint 0` och `reset_on_eot=True` ryms nästan alla R4-dokument redan inuti det utökade `8 192`-fönstret. `Titans-MAG` avvisas därmed enligt `R-F4`.
+  * **Live-diagnostik av `f5_loop_lora_ctx8192` (`F3 + --use-loop-lora 1`, `r=8`) vid `+46,06M` (`41,65 %`, `step 2 719 500`, `Chk 21`):**
+    - Vid matchad position (`+37,4..45,7M`, `level = +0,0191`) ligger `F5` på **`c18 = 0,7518`** (`min 0,7488`), i jämnhöjd med `F4` (`0,7524`) och `+0,0046 nats` bakom `F3` (`0,7472`), med `76,2 %` `Stockholm`, `57,1 %` kall `en-matte '57'` och `0,0 %` svensk RLHF-mask.
+    - **Klockformad varv-profil i `loop_lora_b[n]` (`n = 0..23`):** Till skillnad från 3k-screeningen i Etapp 4 har `loop_lora_b` i `F5` differentierat starkt över tankedjupet och **toppar exakt vid PonderNets medeldjup (`train_steps_mean = 12,8`)**: `rms = 0,0022–0,0033` i varv `0–9` → **`0,00481` (varv 11), `0,00634` (varv 12, passerar `R-F5`:s `0,0050`-gräns!) och `0,00514` (varv 13)** → `0,00001` i varv `20–23`.
+  * **Hypotes & falsifierare inför `R-F5` (fre `20/11 kl. ~12:42–14:00 CET`):**
+    - *Hypotes:* `loop_lora_b` behåller sin topp vid varv 11–13 (`rms >= 0,005`), men eftersom `F5` vid `+46,1M` ligger `+0,0046 nats` över `F3` kommer `F5` vid `110,6M` att landa inom `±0,003 nats` från `F3` snarare än att slå `R-F5`-kravet `<= f3 - 0,0050` (`<= 0,73255`) — varpå ren **`F3` (`ctx 8192 + Orphan + Adaptiv LP16/0,35 + GA2 + skip-halt-sync`)** låses som Runda 4-arkitektur inför `Våg P`.
+    - *Falsifierare:* `F5` accelererar under Del 3 (`k: 0`) och slutar på `r4_comp18_8192 <= 0,73255` med lägre loss än `F3` på `en-reasoning`/`matte`/`kod`.
+
 
 
 
