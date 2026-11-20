@@ -1,75 +1,44 @@
-# 🔭 Runda 4 Research Radar #7: `KTransformers` (`7a`, SOSP 2025 + `KT-FT` 2026) & `Mixtral-Offloading` (`7b`)
+# Round 4 Research Radar #7: `KTransformers` (`SOSP 2025` + `KT-FT 2026`) & `Mixtral-Offloading`
 
-> **Granskad:** 2026-11-08 av Mimir & Tom  
-> **Källkod & artiklar på disk:**  
-> - `7a_ktransformers/` (MADSys Lab @ Tsinghua Univ. / Approaching.AI — *KTransformers: Unleashing the Full Potential of CPU/GPU Hybrid Inference for MoE Models*, **ACM SOSP 2025**, samt *KTransformers-FineTune (KT-FT): Beyond Offload with Layout-Aware and Schedule-Optimized Heterogeneous MoE Fine-Tuning*, okt 2026: `kt-kernel/operators/moe-sft-tp.hpp`, `kt-kernel/python/experts_base.py`, `papers/kt-ft/`)  
-> - `7b_mixtral-offloading/` (Denis Mazur, Vsevolod Glukhov & Artyom Eliseev — *Fast Inference of Mixture-of-Experts Language Models with Offloading*, `arXiv:2312.17238`: `src/expert_cache.py`, `src/expert_wrapper.py`, `src/custom_layers.py`, `src/triton_kernels.py`)
-
----
-
-## 1. Vad `7b_mixtral-offloading` och `7a_ktransformers` gör
-
-Båda projekten angriper exakt den systemutmaning som vår `PagedPool` (`minagi/paged.py`) löser på ett konsumentkort: **hur man kör och tränar en MoE-modell vars expertpool är mycket större än GPU:ns VRAM**. Men de gör det på två helt olika (och komplementära) nivåer:
-
-### 1.1 `7b_mixtral-offloading`: Pinned `UntypedStorage` + Asynkrona dubbelbuffrade DMA-swappar
-När man läser `src/expert_wrapper.py` (rad 35–75) och `src/expert_cache.py` (rad 55–199) i `7b` ser man tre eleganta hårdvarugrepp:
-1. **En sammanhängande `torch.UntypedStorage` per expert (`replace_layer_storage`, rad 35–75):**
-   - I stället för att lagra `w1`, `w2` och `w3` som tre separata tensorer (som kräver 3–6 separata PCIe-anrop vid varje swap) packar `replace_layer_storage()` in alla expertens tensorer i **ett enda sammanhängande minnesblock (`UntypedStorage`)**, där `w1, w2, w3` bara är zero-copy-vyer (`storage[start:end].view(shape)`)!
-2. **Page-locked (`pin_memory`) RAM-cache (`expert_cache.py:67–74`):**
-   - Alla experter som ligger i CPU-RAM (`offloaded_storages`) och i swap-buffertarna ligger i **pinned memory (`torch.UntypedStorage(size).pin_memory(device)`)**. Det gör att GPU:ns DMA-motor kan kopiera en hel expert över PCIe utan att CPU:n först måste mellanlagra datan i en staging-buffert!
-3. **`unordered=True` + Asynkron bakgrundsladdning (`expert_cache.py:135–194`):**
-   - När ett lager behöver t.ex. 8 experter, varav 6 redan finns i VRAM (`pre_loaded_experts`) och 2 ligger i RAM (`infos_to_load`), **börjar GPU:n omedelbart räkna på de 6 experterna som redan finns i VRAM** medan de 2 saknade experterna kopieras in i bakgrunden med `copy_(..., non_blocking=True)` till en liten ringbuffert (`device_expert_buffers`)!
-
-### 1.2 `7a_ktransformers` (SOSP 2025) & `KTransformers-FineTune` (`KT-FT`, okt 2026): *"Flytta beräkningen till datan — inte datan till beräkningen!"*
-`KTransformers` och den nya träningsartikeln `KT-FT` (`papers/kt-ft/README.md` & `kt-kernel/operators/moe-sft-tp.hpp`) tar steget bortom ren PCIe-offloading:
-1. **Det fundamentala räkneexemplet i `KTransformers`:**
-   - En enskild expert i vår `mini-AGI` väger **`18,9 MB`** på kortet under träning (`w1+w3+w2 = 12,6 MB` i `fp32` + `exp_avg = 6,3 MB` i `bf16`), eller **`6,3 MB`** i `bf16` vid inferens.
-   - Men **aktiveringsvektorn `x`** för ett token är bara `512` `bf16`-tal = **`1 KB`**!
-   - Om en "kall" specialist-expert bara behövs av en handfull tokens i en chunk (eller under `serve.py`-chatt), är det `>1 000×` mindre data att skicka **`1 KB`-aktiveringen till CPU:n**, låta CPU:ns **AVX-512 BF16-kärnor** räkna ut `SwiGLU(x)` direkt i DDR5-RAM, och skicka tillbaka `1 KB`-svaret till GPU:n — samtidigt som GPU:n räknar de 32 "heta" experterna i VRAM!
-2. **`KT-FT` (`moe-sft-tp.hpp`, okt 2026): Heterogen CPU+GPU-träning med `2,5–21,2×` högre genomströmning:**
-   - `KT-FT` visar att detta fungerar även för **träning (forward + backward)**: de "heta" experterna (och eventuella delade LoRA-adaptrar) körs på GPU:n, medan svans-experter körs direkt på CPU:n med AVX-512 i en schemalagd pipeline (`submit_with_cuda_stream`).
-3. **Frekvens-baserad expertplacering (`experts-sched-Tutorial.md`):**
-   - De mest högfrekventa bas-experterna ("ryggradsexperterna") nålas fast permanent i VRAM (`frequency` strategy), medan övriga kortplatser roterar dynamiskt.
+> **Part of:** [Husets mini-AGI](../README.md) · **Section:** Architecture Radar (`memory/`) · **Last updated:** 2026-11-20  
+> **Reviewed:** `2026-11-08` · **References:** Tsinghua MADSys / Approaching.AI, *KTransformers* (**ACM SOSP 2025**) & *KTransformers-FineTune (`KT-FT`, Oct 2026)*; and Mazur, Glukhov & Eliseev, *Fast Inference of Mixture-of-Experts Language Models with Offloading* (`arXiv:2312.17238`).  
+> **Summary:** Systems-level audit of PCIe DMA offloading and heterogeneous CPU+GPU MoE execution against `minagi/paged.py` — yielding our `Fork v1.5` `_own_moments` zero-temp-allocation speedup (`H20` Step 2b: `+35.1 char/s`, `-6.38 ms/step` paging) and our Round 5+ roadmap for `AVX-512 BF16` tail-expert co-execution.
 
 ---
 
-## 2. Jämförelse mot vår `minagi/paged.py` (`PagedPool`) — och ett direkt fynd i vår kod!
+## 1. Two Complementary Approaches to Out-of-VRAM MoE Execution
 
-När jag läste vår egen `minagi/paged.py` (rad 242–252 och 1014–1106) med `7b` och `7a` som lins upptäckte jag exakt hur våra CPU↔GPU-kopior fungerar idag:
+Both codebases tackle the exact systems problem solved by `minagi/paged.py` (`PagedPool`): **running and training an MoE pool far larger than GPU VRAM**.
 
+### 1.1 `Mixtral-Offloading` (`arXiv:2312.17238`): Contiguous Pinned `UntypedStorage` & Async Ring Buffers
+1. **Single Contiguous `UntypedStorage` per Expert:** Packs `w1`, `w2`, and `w3` as zero-copy views into one contiguous memory slab, turning 3–6 separate PCIe transfers per expert swap into a single DMA burst.
+2. **Page-Locked (`pin_memory`) CPU RAM Cache:** Storing offloaded experts in pinned host memory lets the GPU DMA engine transfer slabs directly over PCIe without CPU staging copies.
+3. **Compute-Transfer Overlap (`unordered=True`):** Immediately dispatches tokens routed to already-resident VRAM experts while streaming missing RAM experts asynchronously (`non_blocking=True`) into a small device ring buffer.
+
+### 1.2 `KTransformers` (`SOSP 2025`) & `KT-FT` (`Oct 2026`): *"Move Compute to Data, Not Data to Compute"*
+- **The Bandwidth Asymmetry:** Under single-moment `Muon` (`H5`), one `mini-AGI` expert weighs **`18.9 MB`** in training (`12.6 MB` `fp32` weights + `6.3 MB` `bf16` momentum) or **`6.3 MB`** in `bf16` inference — whereas a single token's activation vector `x` (`512` `bf16` values) is **just `1 KB`** (`>6,000×` smaller!).
+- When a cold specialist expert is requested by only a handful of tail tokens in a chunk, shipping the `1 KB` activation to CPU DDR5 RAM, evaluating `SwiGLU(x)` on **Zen 5 `AVX-512 BF16` cores**, and returning `1 KB` to the GPU avoids evicting a hot VRAM slot altogether (`KT-FT` demonstrates `2.5–21.2×` heterogeneous fine-tuning speedups by pairing GPU hot-expert execution with scheduled `AVX-512` tail-expert execution).
+- **Frequency Pinning:** High-frequency backbone experts (`70–95%` chunk presence) stay pinned in VRAM while remaining slots rotate dynamically.
+
+---
+
+## 2. Direct Code Inspection of `minagi/paged.py` & Immediate Optimization (`H20` Step 2b)
+
+Inspecting `minagi/paged.py` (`_rearrange`, `_entry`, `_own_moments`) through this lens revealed an immediate temporary-VRAM allocation bottleneck on every slot swap prior to `opt.step()`:
 ```python
-# I minagi/paged.py rad 1018–1019 (_rearrange, inladdning RAM -> VRAM):
-for p, nm in tensors:
-    p.data[s].copy_(src[nm])
-
-# I minagi/paged.py rad 1041–1048 (_entry, utparkering VRAM -> RAM):
-ent = {nm: p.data[s].detach().to("cpu", copy=True) for p, nm in tensors}
-...
-ent[nm + "_m"] = o["exp_avg"][s].to(torch.bfloat16).to("cpu", copy=True)
-
-# I minagi/paged.py rad 1103 (_own_moments, före opt.step()):
+# Before (allocates a temporary bf16 VRAM tensor on every swapped tensor & slot):
 o["exp_avg"][s].copy_(src[nm + "_m"].to(dev))
+
+# Fix A1+A3 in Husets Fork v1.5 (direct in-place cast/copy without temporary VRAM allocation):
+o["exp_avg"][s].copy_(src[nm + "_m"], non_blocking=True)
 ```
 
-### Titta på vad som händer i de tre kodblocken ovan i `minagi/paged.py`:
-1. **Ingen `pin_memory()` i `self.tiers.ram`:**
-   Tensorerna i `self.tiers.ram` skapas med `torch.from_numpy(z[k])` eller `.to("cpu", copy=True)` — alltså i **vanligt, icke-låst (pageable) CPU-minne**!
-2. **Synkrona PCIe-kopior utan `non_blocking=True`:**
-   Eftersom käll-/måltensorerna i RAM inte är pinnade (`pin_memory()`), och `.copy_()` / `.to("cpu")` anropas utan `non_blocking=True`, blir varje enskild tensor-kopia (`w1, w3, w2, w1_m, w3_m, w2_m` = **6 separata anrop per utbytt expert!**) en **blockerande synkronisering** mellan CPU och GPU!
-3. **Dubbel-allokering i `_own_moments()` (rad 1103):**
-   `o["exp_avg"][s].copy_(src[nm + "_m"].to(dev))` allokerar *först* en temporär `bf16`-tensor `src[nm + "_m"].to(dev)` i VRAM, kopierar `bf16`-datan dit, konverterar + kopierar sedan in i `o["exp_avg"][s]` (`fp32`), och frigör därefter den temporära VRAM-tensorn — i stället för `o["exp_avg"][s].copy_(src[nm + "_m"], non_blocking=True)`!
-
 ---
 
-## 3. 💎 Vad vi tar med oss (Direkt till Runda 3-forken & Indirekt till Runda 4!)
+## 3. Empirical Outcome & Roadmap (`H20` Step 2b & Round 5+ Scaling)
 
-1. **⚡ DIREKT OPTIMERING (kan läggas in direkt i vår nya Runda 3-fork!): Pinned RAM + `non_blocking=True` + direkt `copy_` i `_own_moments` i `minagi/paged.py`:**
-   - I `_own_moments()` (rad 1103): byt `o["exp_avg"][s].copy_(src[nm + "_m"].to(dev))` mot direkt `o["exp_avg"][s].copy_(src[nm + "_m"], non_blocking=True)` (slipper en hel temporär VRAM-allokering per moment och per slot vid varje swap!).
-   - I `Tiers` (`paged.py`): om vi pinnar tensorerna i `self.tiers.ram` (eller håller en liten pool av pinnade CPU-buffertar som i `7b`) och kör `non_blocking=True`, kan PCIe-bussen skyffla `w1, w3, w2` i en enda asynkron ström!
-2. **🔥 INDIREKT NYTTA FÖR RUNDA 4 / RUNDA 5 (från `7a_ktransformers` + `KT-FT`): Utnyttja `Woody`:s 12-kärniga Ryzen 9 9900X (`AVX-512 BF16`) för kalla experter!**
-   - `Woody` har en **AMD Ryzen 9 9900X (Zen 5 med äkta 512-bitars `AVX-512 BF16`-hårdvara och 64 GB DDR5 RAM)** där 22 av 24 trådar står helt sysslolösa under träning!
-   - När vår expertpool i Runda 4–5 växer till `1 256+` experter (eller vid blixtsnabb inferens i `serve.py`), visar `KTransformers` att vi **inte ens behöver begränsa en forward till `resident = 32` experter på kortet**:
-     * De 32 hetaste experterna körs på RX 9070 i VRAM,
-     * Och om ett ovanligt ord eller en smal fråga vill åt 1–2 kalla specialist-experter i `tiers.ram`, kan Ryzen 9 9900X köra deras `SwiGLU` direkt i DDR5-RAM med `AVX-512 BF16` utan att någonsin vräka en enda expert ur VRAM!
-3. **Nålning av "Ryggradsexperter" (`Frequency Pinning` ur `7a`):**
-   - Vi vet från vår egen biografi-analys på `Woody` att `~6–8` ryggradsexperter (som `uid 611` och `uid 48`) används i nästan varje chunk (`70–95 %` av tiden). Genom att låsa en liten kärna av de mest frekventa experterna i VRAM slipper de någonsin åka ut och in vid tillfälliga domänbyten!
+1. **Adopted in `Husets Fork v1.5` (`H20` Step 2b — Production on `Woody` & `Labb`):**
+   - Verified across `4 windows × 45 steps` (`110,287` stack samples @ `1,000 Hz`): eliminating the redundant `.to(dev)` temporary VRAM allocation and tightening slot rearrangement (`Fix A1+A3`) won **4 / 4 windows (`+35.1 char/s`, `-7.47 ms/step` total, `-6.38 ms/step` in paging)** at bit-identical `5,005 MB` Peak VRAM.
+2. **Roadmap for `1,256+` Experts in Rounds 5–8 (`Woody` Ryzen 9 9900X + `64 GB` DDR5):**
+   - On `Woody`, `ram_capacity = 640` currently holds the entire `600`-expert Round 3 pool (`11.33 GB`) in DDR5 RAM at a **`1.00` (`100%`) RAM hit rate** (`0` SSD reads after warm-up).
+   - As the pool expands toward `1,256+` experts in Rounds 5–8 (and for zero-latency multi-domain chat in `serve.py`), `Woody`'s 12-core Zen 5 CPU (`22` idle threads with native 512-bit `AVX-512 BF16` units) is ideally suited for `KTransformers`-style hybrid tail-expert execution alongside pinned-RAM `UntypedStorage` slabs.

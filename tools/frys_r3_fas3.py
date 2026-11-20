@@ -1,29 +1,20 @@
 #!/usr/bin/env python3
 """
-frys_r3_fas3.py — Frys Runda 3 vid Fas 3-slutet (1 500M tecken) som ny benchmark-baslinje.
+frys_r3_fas3.py — Freeze Round 3 at the Phase 3 boundary (`1,500M` bytes) as a sealed benchmark baseline.
 
-BAKGRUND (Toms beslut 2026-11-11): efter Fas 3 stoppar vi träningen och fryser hela
-Runda 3-paketet. Den frysta punkten blir den nya baslinjen för (a) Fas 3b-testerna inför
-Fas 4 och (b) de sista testerna inför Runda 4 — så att sluttesterna körs på nyare data
-(552 mogna experter) i stället för på R2-slutvikterna (base_weights_1961k_481).
+Copies the complete `weights/` directory (`core`, `routers`, `optim`, `manifest`, and `experts/`),
+`config.yaml`, `samples.txt`, plots, code snapshot (`train.py` + `minagi/`), `SHA256SUMS.txt`,
+and `FROZEN-R3-FAS3.md`, verifies expert count + SHA-256 digests, and locks permissions (`chmod -R a-w`).
 
-STOPPUNKT: 1 500M tecken (medveten marginal före den planerade Fas 3-gränsen 1 517M).
+Safety invariants:
+  * Refuses to run if an active `train.py` process is detected.
+  * Refuses to run if `read_chars < --min-chars` (`1,500M`) unless `--force` is passed.
+  * Supports `--dry-run` to preview archive size and destination without modifying disk.
 
-VAD SOM FRYSES: hela weights-katalogen (core, routers, optim, manifest OCH experts/),
-config.yaml, samples.txt, dashboard/progress-bilder, kod (train.py + minagi/),
-SHA256SUMS.txt samt FROZEN-R3-FAS3.md. Katalogen görs skrivskyddad (chmod -R a-w).
-
-SÄKERHET:
-  * Vägrar köra om en train.py-process lever (man får aldrig kopiera en levande katalog).
-  * Vägrar om read_chars < --min-chars (1500M) utan --force.
-  * Torrkörning (--dry-run) visar bara plan, storlek och mål – rör inget.
-  * Efter kopian: expertantal + sha256 på manifest och 5 slumpade expertfiler jämförs
-    mot källan. Avvikelse => exit 1 och katalogen lämnas INTE skrivskyddad.
-
-NÄSTA STEG EFTER FRYS (skrivs ut av skriptet):
-  1. kopiera till Labb som base_weights_r3fas3_552
-  2. kopiera till valvet /vault/03-System/Backups/runda3-fas3-<step>/
-  3. kör matchade kontroller s1_arm0 (3k) + s2_arm0 (18k) på den frysta basen
+Post-freeze mirror targets:
+  1. Copy to test host as `base_weights_r3fas3_552`
+  2. Copy to off-host backup archive (`<BACKUP_ROOT>/runda3-fas3-<step>/`)
+  3. Run matched baseline controls (`s1_arm0` 3k + `s2_arm0` 18k) on the frozen checkpoint
 """
 from __future__ import annotations
 
@@ -254,11 +245,11 @@ Katalogen är skrivskyddad (`chmod -R a-w`). Återställning: montera/kopiera ti
             os.chmod(os.path.join(root, d), 0o555)
     os.chmod(dest, 0o555)
 
-    log(f"✅ FRYSEN KLAR: {dest}")
-    log("Nästa steg:")
-    log(f"  1) kopiera till Labb:  rsync -a {dest}/ labb:/opt/mini-agi/r4_code_bench/base_weights_r3fas3_552/")
-    log(f"  2) kopiera till valvet: rsync -a {dest}/ /vault/03-System/Backups/runda3-fas3-{step}/")
-    log("  3) kör matchade kontroller s1_arm0 (3 000) + s2_arm0 (18 000) på den frysta basen")
+    log(f"FREEZE COMPLETE: {dest}")
+    log("Next steps:")
+    log(f"  1) mirror to test host:  rsync -a {dest}/ <LAB_HOST>:/opt/mini-agi/r4_code_bench/base_weights_r3fas3_552/")
+    log(f"  2) mirror to backup archive: rsync -a {dest}/ <BACKUP_ROOT>/runda3-fas3-{step}/")
+    log("  3) run matched controls s1_arm0 (3,000) + s2_arm0 (18,000) on the frozen baseline")
     return 0
 
 

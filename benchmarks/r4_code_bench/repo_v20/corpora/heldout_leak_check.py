@@ -1,108 +1,78 @@
 #!/usr/bin/env python3
-"""Läckagekontroll: läcker held-out-filer in i träningsdatan?
+"""heldout_leak_check.py — Verify zero file-hash leakage between `cl_val` and training shards.
 
-Körs mot labben (default) eller lokalt med --local:
+Compares the SHA-256 digest of every validation shard under `<root>/data/cl_val/<lane>/`
+against all training files under `<root>/data/fas1` (using exact byte size as a fast
+pre-filter before hashing). Read-only; exits non-zero if any overlap is detected.
 
-    /workspace/.venv/bin/python heldout_leak_check.py                 # via paramiko mot labben
-    /workspace/.venv/bin/python heldout_leak_check.py --local /sökväg/till/mini-AGI
-
-Jämför sha256 för varje fil i <root>/data/cl_val/<domän>/ mot alla filer under
-<root>/data/fas1 — storlek används som förfilter så bara kandidater hashas.
-Skriver ett `n/N` per domän och listar de läckta filerna.
-
-Read-only. Ingen tränarstart, ingen skrivning på fjärrmaskinen utöver det
- temporära skriptet i hemkatalogen (som tas bort efteråt).
+Usage:
+    python3 heldout_leak_check.py --local /path/to/mini-AGI
 """
+import glob
 import hashlib
 import os
 import sys
 
-ENV = ".env"
-HOST, USER = "<LAB_HOST>", "mimir"
-DEFAULT_ROOT = "~/mini-AGI"
 
-
-CORE = r'''
-import hashlib, os, sys, glob
-
-def sha(p):
+def sha256_file(path):
     h = hashlib.sha256()
-    with open(p, 'rb') as f:
-        for b in iter(lambda: f.read(1 << 20), b''):
-            h.update(b)
+    with open(path, "rb") as f:
+        for block in iter(lambda: f.read(1 << 20), b""):
+            h.update(block)
     return h.hexdigest()
 
-def check(root):
-    val, valdom = {}, {}
-    for dom in sorted(os.listdir(os.path.join(root, 'data/cl_val'))):
-        d = os.path.join(root, 'data/cl_val', dom)
-        if not os.path.isdir(d):
+
+def check_root(root, val_rel="data/cl_val", train_rel="data/fas1"):
+    val_hashes, val_counts = {}, {}
+    val_base = os.path.join(root, val_rel)
+    train_base = os.path.join(root, train_rel)
+    for lane in sorted(os.listdir(val_base)):
+        lane_dir = os.path.join(val_base, lane)
+        if not os.path.isdir(lane_dir):
             continue
-        valdom[dom] = 0
-        for p in glob.glob(os.path.join(d, '*')):
+        val_counts[lane] = 0
+        for p in glob.glob(os.path.join(lane_dir, "*")):
             if os.path.isfile(p):
-                val[sha(p)] = (dom, os.path.basename(p), os.path.getsize(p))
-                valdom[dom] += 1
-    sizes = {v[2] for v in val.values()}
+                val_hashes[sha256_file(p)] = (lane, os.path.basename(p), os.path.getsize(p))
+                val_counts[lane] += 1
+    sizes = {v[2] for v in val_hashes.values()}
     hits = {}
-    n = 0
-    for r, _, files in os.walk(os.path.join(root, 'data/fas1')):
+    n_train = 0
+    for dirpath, _, files in os.walk(train_base):
         for fn in files:
-            p = os.path.join(r, fn)
-            n += 1
+            p = os.path.join(dirpath, fn)
+            n_train += 1
             try:
                 if os.path.getsize(p) in sizes:
-                    h = sha(p)
-                    if h in val:
-                        hits.setdefault(val[h][0], []).append((p, val[h][1]))
+                    digest = sha256_file(p)
+                    if digest in val_hashes:
+                        hits.setdefault(val_hashes[digest][0], []).append((p, val_hashes[digest][1]))
             except OSError:
                 pass
-    print('held-out-filer: %d i %d domäner' % (len(val), len(valdom)))
-    print('träningsfiler : %d' % n)
-    total_leak = 0
-    for dom in sorted(valdom):
-        lst = hits.get(dom, [])
-        total_leak += len(lst)
-        flag = 'LÄCKER' if lst else 'ren'
-        print('%-16s %d/%d  %s' % (dom, len(lst), valdom[dom], flag))
-        for p, name in lst[:5]:
-            print('    ', p)
-    print('SUMMA läckta: %d' % total_leak)
-    return 1 if total_leak else 0
-
-sys.exit(check(sys.argv[1]))
-'''
-
-
-def password():
-    for line in open(ENV, encoding="utf-8"):
-        if line.startswith("SSH_PASSWORD="):
-            return line.split("=", 1)[1].strip().strip('"').strip("'")
-    sys.exit("SSH_PASSWORD saknas i .env")
+    print("held-out shards : %d across %d lanes" % (len(val_hashes), len(val_counts)))
+    print("training shards : %d" % n_train)
+    total_leaks = 0
+    for lane in sorted(val_counts):
+        leaked = hits.get(lane, [])
+        total_leaks += len(leaked)
+        status = "LEAK" if leaked else "CLEAN"
+        print("%-20s %d/%d  %s" % (lane, len(leaked), val_counts[lane], status))
+        for p, _ in leaked[:5]:
+            print("    ", p)
+    print("TOTAL leaked shards: %d" % total_leaks)
+    return 1 if total_leaks else 0
 
 
 def main():
     if "--local" in sys.argv:
-        root = sys.argv[sys.argv.index("--local") + 1]
-        exec(compile(CORE.replace("sys.argv[1]", repr(root)), "<core>", "exec"))
-        return
-    import paramiko
-    c = paramiko.SSHClient()
-    c.set_missing_host_key_policy(paramiko.AutoAddPolicy())
-    c.connect(HOST, username=USER, password=password(), timeout=20)
-    remote_path = "~/heldout_leak_check_core.py"
-    sftp = c.open_sftp()
-    with sftp.file(os.path.expanduser(remote_path), "w") as f:
-        f.write(CORE)
-    sftp.close()
-    root = os.path.expanduser(DEFAULT_ROOT).replace(os.path.expanduser("~"), "/home/%s" % USER)
-    _, so, se = c.exec_command("python3 %s %s" % (remote_path, root), timeout=900)
-    print(so.read().decode())
-    err = se.read().decode()
-    if err.strip():
-        print("--- STDERR ---\n" + err[:800])
-    c.exec_command("rm -f %s" % remote_path)
-    c.close()
+        idx = sys.argv.index("--local")
+        if idx + 1 >= len(sys.argv):
+            sys.exit("Usage: python3 heldout_leak_check.py --local <root_dir> [val_rel] [train_rel]")
+        root = sys.argv[idx + 1]
+        val_rel = sys.argv[idx + 2] if idx + 2 < len(sys.argv) else "data/cl_val"
+        train_rel = sys.argv[idx + 3] if idx + 3 < len(sys.argv) else "data/fas1"
+        sys.exit(check_root(root, val_rel=val_rel, train_rel=train_rel))
+    sys.exit("Usage: python3 heldout_leak_check.py --local <root_dir> [val_rel] [train_rel]")
 
 
 if __name__ == "__main__":

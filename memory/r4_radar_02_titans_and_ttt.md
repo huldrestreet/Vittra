@@ -1,82 +1,51 @@
-# 🔭 Runda 4 Research Radar #2: `Titans` & `TTT-LM` (`2a`, `2b`, `2c`)
+# Round 4 Research Radar #2: `Titans` & `TTT-LM` (`Neural Long-Term Memory`)
 
-> **Granskad:** 2026-11-08 av Mimir & Tom  
-> **Källkod på disk:**  
-> - `2a_titans-pytorch-mlx/` (Delanoe Pirard / Aedelon — komplett PyTorch + MLX-implementation av Google Research *Titans*, `arXiv:2501.00663` & *Titans Revisited*, `arXiv:2510.09551`, med `MAC`, `MAG`, `MAL`, `LMM` och 105 enhetstester)  
-> - `2b_titans-pytorch-lucidrains/` (Phil Wang / `lucidrains` — `titans-pytorch` med `AssocScan`, `Muon`-inspirerad `newtonschulz5` på överrasknings-uppdateringen från *ATLAS* / *TTT Done Right*, `Value Residual Learning`, och byte-nivåträning på `enwik8` `num_tokens=256`)  
-> - `2c_ttt-lm-pytorch/` (Yu Sun et al., Stanford/UCSD/Meta — officiell PyTorch-referens för *Learning to (Learn at Test Time): RNNs with Expressive Hidden States*, `arXiv:2407.04620`, `TTT-Linear` & `TTT-MLP`)
+> **Part of:** [Husets mini-AGI](../README.md) · **Section:** Architecture Radar (`memory/`) · **Last updated:** 2026-11-20  
+> **Reviewed:** `2026-11-08` · **References:** Google Research *Titans* (`arXiv:2501.00663`) & *Titans Revisited* (`arXiv:2510.09551`), `lucidrains/titans-pytorch` (*ATLAS* / `newtonschulz5` surprise orthogonalization & `Value Residual Learning` `arXiv:2410.17897`), and Stanford/UCSD/Meta *TTT-LM* (`arXiv:2407.04620`).  
+> **Summary:** Architectural audit of surprise-gated fast-weight episodic memory (`Titans-MAG`) across context-window boundaries — followed by our critical `H36` causal double-ingestion bug discovery and our `54,000`-step `F4` falsification (`+0.00015 nats` null cross-8k gain, rejected per `R-F4`).
 
 ---
 
-## 1. Grundidén i `TTT-LM` (`2c`) och `Titans` (`2a`, `2b`): Vad gör de?
+## 1. Core Mechanism: Test-Time Training & Surprise-Gated Fast Weights
 
-Alla tre repona angriper samma fundamentala begränsning i vanliga Transformers:
-- **Problemet:** Attention har exakt minne *inuti* sitt kontextfönster (t.ex. `4 096` tecken), men så fort fönstret tar slut och KV-cachen töms glömmer modellen allt den just läst.
-- **Lösningen (*Test-Time Training / Neural Long-Term Memory*):** I stället för en passiv vektor som dolda tillstånd i en RNN, låter man **det dolda tillståndet över fönstergränserna vara ett eget litet neuralt nätverk (`MemoryMLP`, 1–2 lager)** vars vikter `M_t` **uppdateras live med gradient-nedstigning medan modellen läser texten** — även under inferens/evaluering (`with torch.enable_grad():`)!
+Standard sliding-window Transformers have exact attention *within* their context window (`4,096` or `8,192` bytes), but lose prior state whenever the KV cache rolls over. `TTT-LM` and `Titans` replace passive RNN state vectors with a small **fast-weight `MemoryMLP` (`M_t`)** updated online via gradient descent on surprise — even during evaluation:
 
-### De tre ekvationerna i `Titans` (`2a/src/titans/memory.py` & `2b/titans_pytorch/neural_memory.py`):
-1. **Associativ minnesförlust (Eq. 12):**
-   Modellen projicerar inkommande tillstånd `x_t` till nyckel `k_t = L2Norm(SiLU(Conv1d(W_k x_t)))` och värde `v_t = SiLU(Conv1d(W_v x_t))`, och mäter hur väl minnes-MLP:n `M_{t-1}` kan återskapa `v_t` från `k_t`:
-   `ℓ(M_{t-1}; x_t) = ||M_{t-1}(k_t) - v_t||²`
-2. **Överraskning (*Surprise*) med Momentum (Eq. 14):**
-   Om något oväntat händer i texten blir gradienten `∇ℓ` stor (= hög *surprise*). Genom att ha **momentum `S_t`** på gradienten fortsätter minnet att skriva in sammanhanget även på stegen *efter* chocken (precis som mänskligt episodiskt minne minns detaljerna runt en oväntad händelse!):
-   `S_t = η_t · S_{t-1} - θ_t · ∇_M ℓ(M_{t-1}; x_t)`
-3. **Minnesuppdatering med adaptiv glömska / Weight Decay (Eq. 13):**
-   `M_t = (1 - α_t) · M_{t-1} + S_t`
-   där glömske-gaten `α_t`, inlärningstakten `θ_t` och momentum-gaten `η_t` alla är **databeroende** (beräknas ur `x_t` via `Sigmoid(Linear(x_t))`).
+1. **Associative Memory Loss:** Project hidden state `x_t` to key `k_t = L2Norm(SiLU(Conv1d(W_k x_t)))` and value `v_t = SiLU(Conv1d(W_v x_t))`, measuring reconstruction surprise $\ell(M_{t-1}; x_t) = \|M_{t-1}(k_t) - v_t\|^2$.
+2. **Surprise Momentum (`S_t`):**
+   $$S_t = \eta_t S_{t-1} - \theta_t \nabla_M \ell(M_{t-1}; x_t)$$
+   Large unexpected gradients keep writing context on subsequent steps via momentum $\eta_t$.
+3. **Adaptive Forgetting / Weight Decay (`M_t`):**
+   $$M_t = (1 - \alpha_t) M_{t-1} + S_t$$
+   where decay $\alpha_t$, step size $\theta_t$, and momentum $\eta_t$ are data-dependent sigmoid projections of $x_t$.
+
+Among `Titans`' three integration modes — **`MAC`** (Memory as Context), **`MAG`** (Memory as Gate, parallel branch $o = \text{Attn}(x) \otimes M_t(x)$), and **`MAL`** (Memory as Layer) — **`MAG`** requires no sequence segmentation and adds minimal streaming latency.
 
 ---
 
-## 2. De tre sätten att koppla ihop Minne och Attention i `Titans` (`2a`)
+## 2. Key Engineering Details Identified in Reference Codebases
 
-I `2a_titans-pytorch-mlx/src/titans/models.py` är alla tre varianterna från Google-pappret implementerade:
-1. **`MAC` (*Memory as Context* — Bäst på lång kontext / BABILong 97,95 %):**
-   - Före varje attention-segment hämtar modellen minnes-tokens `h_t = M_{t-1}(q_t)` ur det neurala långtidsminnet, klistrar in dem före segmentets vanliga tokens tillsammans med fasta `persistent_tokens` (`[persistent || h_t || x_t]`), kör vanlig causal Attention, och uppdaterar sedan `M_t` med utsignalen `y_t`.
-2. **`MAG` (*Memory as Gate* — Snabbast vid streaming & lägst perplexitet på språkmodellering):**
-   - Två parallella grenar: Gren A kör vanlig Sliding-Window Attention `y = Attn(x)`, Gren B kör det neurala långtidsminnet `m = M_t(x)`, och utsignalerna kombineras med elementvis gating `o = y ⊗ m`. Ingen uppdelning i segment krävs!
-3. **`MAL` (*Memory as Layer*):**
-   - Kör först det neurala minnet `y = M_t(x)` som ett eget lager och därefter Attention `o = Attn(y)` ovanpå.
+1. **`newtonschulz5` Orthogonalization on Surprise Updates (`lucidrains/titans-pytorch`):** Applies the exact same 5-step Newton-Schulz polynomial `(3.4445, -4.7750, 2.0315)` used in our `minagi/muon.py` directly to `S_t` (`spectral_norm_surprises = True`), preventing repetitive tokens from collapsing `M_t` along a rank-1 direction.
+2. **Byte-Level Compatibility (`num_tokens = 256` on `enwik8`):** Directly compatible with our `vocab_size = 265` byte stream via chunkwise associative updates.
+3. **Independent Confirmation of `.item()` Sync Stalls:** Reference `2a` explicitly disabled a kernel path with `# .item() calls cause CPU-GPU sync slowdown` — independently matching the scalar sync bottleneck we eliminated in `Fork v1.3/v1.4` (`H4`).
 
 ---
 
-## 3. Fem guldkorn i `2b_titans-pytorch-lucidrains` (`lucidrains`) & `2a`
+## 3. Cognitive Three-Tier Framing vs. `Husets mini-AGI`
 
-När man läser koden i `2b_titans-pytorch-lucidrains/titans_pytorch/neural_memory.py` och `train_mac.py` hittar man fem tekniska detaljer av högsta klass:
-
-1. **`newtonschulz5` på överrasknings-uppdateringen (`neural_memory.py:164, 809` — `spectral_norm_surprises = True`):**
-   - `lucidrains` har lagt in fyndet från 2025 års uppföljningspapper *ATLAS* och *Test-Time Training Done Right*: han kör **exakt samma 5-stegs Newton-Schulz-polynom `(3.4445, -4.7750, 2.0315)` som vi använder i `minagi/muon.py`** på själva överrasknings-matrisen `S_t` innan den adderas till minnet `M_t`!
-   - **Varför?** Utan spektral-normalisering kan en serie likartade tokens få snabbtidsminnet `M_t` att explodera längs en enda rank-1-riktning och radera äldre minnen i matrisen. Med `newtonschulz5(update)` tvingas varje ny minnesinskrivning bli ortogonal/isometrisk — **exakt samma matematiska grundprincip som i vår `Muon`-optimizer, nu använd inuti arbetsminnet under läsning!**
-2. **Byte-nivåträning (`num_tokens = 256` på `enwik8` i `train_mac.py`):**
-   - `2b` tränar direkt på råa bytes (`0..255`), exakt som vår `mini-AGI` (`vocab_size = 265`), och använder `AssocScan` (parallell associativ scan över chunks) så att momentum- och decay-ekvationerna kan beräknas parallellt på GPU i stället för sekventiellt token för token.
-3. **Sakana AI:s `store_with_lookahead_value` (`neural_memory.py:707`):**
-   - I stället för att lära minnet att associera `k_t → v_t` (samma tidssteg) kan minnet lagra `k_t → v_{t+1}` (nästa tidssteg), så att långtidsminnet lär sig *vad som brukar följa på* en händelse i stället för bara vad händelsen var!
-4. **`neural_mem_weight_residual` (`train_mac.py:61` & `Value Residual Learning` `arXiv:2410.17897`):**
-   - Låter minnesvikterna (och attention-värdena `V`) i ett djupare lager få en lärd residual-koppling från föregående lagers vikter/värden.
-5. **Oberoende bekräftelse av vår GPU→CPU-synk-upptäckt (`2a/src/titans/memory.py:439`):**
-   - På rad 439 i `2a` står kommentaren: `# Note: Triton path disabled - .item() calls cause CPU-GPU sync slowdown` — exakt samma fälla som vi hittade i `_f()` och `usage_share()` i vår `Fork v1.3/v1.4` (`H4`)!
-
----
-
-## 4. Jämförelse: `Titans / TTT-LM` vs. Vår `Husets mini-AGI`
-
-Det vackra när man jämför `Titans` med vår `mini-AGI` är att vi redan har **2 av `Titans` 3 minneslager**, men löst på ett annat (och i långtidsledet mycket mer skalbart) sätt:
-
-| Minnesnivå (Kognitiv modell) | I `Titans` (`2a / 2b`) | I vår `Husets mini-AGI` (`Fork v1.4`) | Vem är starkast & var finns luckan? |
+| Memory Horizon | `Titans` | `Husets mini-AGI` | Hypothesis Tested in Round 4 |
 |---|---|---|---|
-| **1. Korttidsminne (Exakt kontext)** | Causal / Sliding-Window Attention inom segmentet. | Causal RoPE-Attention inom `4 096`-teckensfönstret + 24 rekurrenta tankevarv. | **Lika i fönstret, vi starkare i djupet** (våra 24 PonderNet-varv ger mer beräkning per tecken). |
-| **2. Permanent / Semantiskt Långtidsminne (Färdigheter & Världsbild)** | Bara 4–16 fasta `persistent_mem_tokens` (`~10k` parametrar) + vanliga täta FFN-lager. | **Vår 3-tier `PagedPool` med `496` (snart `1 256`) växande SwiGLU-experter (`~2,6B–4,0B` parametrar)** + `LiveLearner` som uppdaterar vikterna med `Muon`. | **Vi är överlägsna på permanent kapacitet** — vår modell kan växa sin hjärna med hundratals specialister på disk/RAM. |
-| **3. Episodiskt Arbetsminne *mellan* 4 096-fönster (under `eval` / samtal utan full viktuppdatering)** | **`NeuralMemory` (`M_t`)**: En liten snabbvikts-MLP som uppdateras per chunk med `newtonschulz5`-överraskning och bärs vidare från fönster till fönster även under `eval()`! | **Vår lucka idag:** När `r.pos` passerar `4 096` tecken i `FileReader` eller `FolderEvaluator` töms KV-cachen (`caches = None`), och det föregående fönstret glöms! | **Här har `Titans` (`MAG` / `MAC` med `newtonschulz5`-snabbvikter) precis den pusselbit vi saknar!** |
+| **1. Exact Working Window** | Sliding-window attention | Causal RoPE attention (`4k → 8k`) + 24 PonderNet passes | Stronger in-window compute in `mini-AGI`. |
+| **2. Permanent Semantic Memory** | `4–16` static tokens (`~10k` params) + dense FFN | **3-tier `PagedPool` (`600+` growing SwiGLU experts = `~3B+` params)** | Vastly higher lifelong capacity in `mini-AGI`. |
+| **3. Cross-Window Episodic State** | **`NeuralMemory` (`M_t, S_t`)** carried across windows | Reset at window/EOT boundaries | **Candidate `Titans-MAG` (`benchmarks/r4_code_bench/titans.py`)** tested to bridge multi-window documents. |
 
 ---
 
-## 5. 💎 Vad vi kan ha nytta av inför Runda 4 (Direkt & Indirekt)
+## 4. Empirical Outcome in Our Round 4 Benchmark Suite (`H25`, `H29`, `H36`, `H42` — **REJECTED**)
 
-1. **Vår starkaste Runda 4-arkitekturkandidat: Ett `Titans-MAG` + `Muon`-snabbviktsminne mellan 4 096-fönster (`Fast Episodic Memory`):**
-   - Tänk dig vad som händer om vi i Runda 4 behåller hela vår snabba `PagedPool` (`496+` experter för permanent kunskap) och våra 24 rekurrenta varv, men lägger till **en enda lättviktig `NeuralMemory`-modul (`MAG`-stil, `dim=512`, `hidden=256`, `~0,25M` parametrar)** vars tillstånd `(M_t, S_t)` **inte nollställs** när 4 096-fönstret rullar över i `FileReader`!
-   - Och eftersom vi *redan* har `newtonschulz5` i `minagi/muon.py`, kan vi använda `lucidrains` `spectral_norm_surprises = True` (`newtonschulz5` på överrasknings-gradienten `S_t`) direkt ur vår egen kodbas utan ett enda externt bibliotek!
-   - Då får vår modell alla tre mänskliga minneslagren:
-     * **Korttidsminne:** Attention + 24 tankevarv inom `4 096` tecken.
-     * **Episodiskt arbetsminne (timmar/kapitel):** `Titans` `M_t`-snabbvikter (med `newtonschulz5`-surprise) som bär tråden från fönster till fönster genom en hel bok eller ett långt samtal — även i `eval()`!
-     * **Permanent långtidsminne (livstid):** Våra hundratals växande `PagedPool`-experter!
-2. **Enkel A/B-kandidat i stammen (`Value Residual Learning` från `2b`):**
-   - Att skicka med en lärd skalär residual från första Prelude-lagrets `V`-tensor (`v_0`) till det rekurrenta blockets `V`-tensor (`v_t = v_t + λ * v_0`, med `λ = 0` vid start → 100 % bakåtkompatibelt med frysta R3-vikter!). Det är 3 rader kod och har i både `Titans-lucidrains` och `arXiv:2410.17897` gett lägre loss helt gratis.
+Testing `Titans-MAG` (`dim=512, hidden=256`, `newtonschulz5` surprise, `reset_on_eot=True`) produced two important methodological lessons and a clear, decisive negative verdict:
+
+1. **The `128 KB` Shard Confound (`H29h` & Stage 5 `s5_arm1`):** Our initial `3,000`-step probe (`s4_arm7_titans_mag`, `0.8962`) appeared `+0.0326 nats` worse than the `32 KB` baseline (`0.8636`). Running a matched `128 KB` control *without* Titans (`s5_arm1_128k_control = 0.8970`) proved the entire shift came from shard geometry; `Titans` itself was `-0.0008 nats` (null effect at `3k` steps).
+2. **The Sliding-Window Double-Ingestion Bug (`H36` Bug 1):** Line-by-line audit before the 24h finalists caught a subtle trap: `FileReader.step(learn=True)` re-forwards its entire `[start:end]` window for gradient reach, causing naive `Titans` integration to ingest every chunk **2–4× during training** vs **1× during `eval()`** (plus 6 synthetic repetitions during `practice()`). Fixing state advancement via `advance_titans_no_grad()` and `try/finally` state restoration reduced train-vs-eval drift to **`max |M_train − M_eval| = 2.90e-03`** (`< 1 bf16 ULP`).
+3. **Final `54,000`-Step (`110.6M`-Char) Verdict (`f4_titans_mag_ctx8192`, `H42` — Rejected per `R-F4`):**
+   - Even with causal 1× ingestion and `titans_w_out_rms` actively training to `0.00421`, `F4` finished at `r4_comp18@8192 = 0.73889` (`+0.00135 nats` worse than `F3`'s `0.73755`), doubled hard opening loops (`12 / 72` vs `6 / 72` in `F3`), and yielded **zero cross-boundary benefit**: carrying `(M_t, S_t)` across an `8,192`-character boundary scored `0.74279` vs `0.74264` when reset (**`+0.00015 nats`**, vs the `R-F4` threshold `< -0.0050 nats`).
+   - **Why:** Once the context window expanded from `4,096` to **`8,192` bytes** under `--passage-joint 0` (`reset_on_eot=True`), nearly all Grade 4–6 documents fit inside a single causal attention window. Rejecting `Titans-MAG` keeps the Round 4 production engine leaner, faster (`22.5` vs `21.2 char/s` writing), and simpler.

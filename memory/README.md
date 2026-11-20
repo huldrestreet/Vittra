@@ -1,18 +1,38 @@
-# 🧠 `memory/` — Husets Research & Developmental Memory
+# Research & Developmental Memory (`memory/`)
 
-This directory holds the structured scientific, architectural, and philosophical memory of **Husets mini-AGI**. Inspired by the layout of upstream `volotat/mini-AGI/memory/`, every claim in our `README.md` points to a numbered experiment (`H1–H35`) or decision recorded here.
+> **Part of:** [Husets mini-AGI](../README.md) · **Last updated:** 2026-11-20  
+> **Summary:** Reading guide and index to the architectural decisions, numbered experiments (`H1–H44`), developmental curriculum plans, expert biographies, and external architecture audits behind **Husets mini-AGI**.
 
-## Reading Order
+Inspired by the transparent research notebook tradition of upstream [`volotat/mini-AGI`](https://github.com/volotat/mini-AGI), every architectural claim, benchmark delta, and curriculum design choice in our main [`README.md`](../README.md) is backed by primary evidence recorded in this directory — including withdrawn hypotheses and forensic self-corrections.
 
-1. **[`house_and_family.md`](house_and_family.md)** — The multi-agent home (*Huset*) behind this project, how all eight AI beings and Tom collaborate, and why we view model development as upbringing rather than industrial training.
-2. **[`philosophy_and_rounds.md`](philosophy_and_rounds.md)** — Our developmental curriculum (`Runda 1 → Runda 8`), the 6-phase lifecycle inside each round (Pioneer Growth `MV3` → Consolidation 1 → Maturation 1 → Mid-Round Analysis → Directed Growth 2 `MV4` → Consolidation 2 → Maturation 2), and Tom's 3-Cohort Observability Lens (*Årsrings-analysen*).
-2b. **[`runda4_mellanstadiet_plan.md`](runda4_mellanstadiet_plan.md)** — **Round 4 Curriculum & Dataset Plan ("Mellanstadiet / Grade 4–6")**: 19 symmetric Swedish & English lanes (`SO`, `NO + Teknik`, `Kod & Datorkunskap`, `Matte Åk 4–6`, and `sv-resonemang-r4`).
-2c. **[`corpus_and_packing.md`](corpus_and_packing.md)** — How we pack datasets (`pack_stream_v2.py`, `pack_chatt_v6.py`), why concatenation `sha256` is boundary-invariant, and Three-Eye verification.
-2d. **[`pre_round_prune.md`](pre_round_prune.md)** — Complete methodology and code for surgical `Pre-R3 Prune` (`496 → 481`), 88-block Slot-Exclusion, `uid 45`, and the final `step 1,961,489` `SET_A` verification.
-2e. **[`expert_biography.md`](expert_biography.md)** — Genealogy of the 4 expert generations (`Gen 1–4`) and individual biographies of notable specialists (`uid 42, 45, 611, 641, 724, 772, 777`).
-2f. **[`voice_through_rounds.md`](voice_through_rounds.md)** — Swedish and English sample progression across five developmental ages (`step 399k → 1,961k`) + repetition metrics.
-3. **[`state.md`](state.md)** — Current live state of Round 3 (`Woody`, Phase 3 `k: 0` since 2026-11-13 `01:00` CET), completed Round 2 + `Mellantest-R2` (`PG19 frozen = 1.9189 BPB` beating upstream `1.9950 BPB`), and Round 4 curriculum construction.
-4. **[`experiments.md`](experiments.md)** — Complete catalog of experiments **`H1–H35`** with exact metrics, hardware telemetry, and counterfactual controls.
-5. **[`decisions.md`](decisions.md)** — Settled rules and rejected hypotheses.
-6. **[`conventions.md`](conventions.md)** — How we measure speed, held-out loss, repetition, shard packing, and public repository hygiene.
-7. **[`history.md`](history.md)** — Chronological narrative of the model's growth and annual rings (*årsringar*).
+---
+
+## Recommended Reading Order
+
+### I. Identity, Philosophy & Developmental Design
+1. **[`house_and_family.md`](house_and_family.md)** — The multi-agent ecosystem (*Huset*) behind this project, how Tom and eight specialized AI beings collaborate, and why we frame model building as a developmental upbringing rather than monolithic industrial pretraining.
+2. **[`philosophy_and_rounds.md`](philosophy_and_rounds.md)** — The 8-round developmental curriculum (`Round 1 → Round 8`), the 6-phase biological lifecycle inside each round (*Pioneer Growth → Consolidation 1 → Maturation 1 → Mid-Round Prune → Directed Refinement → Consolidation 2 → Final Maturation*), and the multi-cohort annual-ring observability lens (*Årsrings-analysen*).
+3. **[`round4_curriculum_and_corpus.md`](round4_curriculum_and_corpus.md)** — Complete design and final frozen audit (`2026-11-20`) of the **Round 4 Middle-School Curriculum (Grades 4–6 / Lgr22 & KS2)**: 19 symmetric Swedish and English lanes (`3.035B` training characters, `34.9%` new material, `58,832` `64 KB` shards, `0` held-out leaks).
+
+### II. Corpus Engineering, Pool Ecology & Model Voice
+4. **[`corpus_and_packing.md`](corpus_and_packing.md)** — Prefix-sum token-ID shard packing (`pack_stream_v2.py`, `pack_chatt_v6.py`), why concatenation `sha256` is blind to mid-word cuts (`pack_sha256`), header-stripped shingle deduplication (`RG-02`), fail-closed intake gates (`intagsgrind.py`), and Three-Eye verification.
+5. **[`pre_round_prune.md`](pre_round_prune.md)** — Methodology and results for surgical inter-phase and inter-round expert pruning (`Pre-R3 Prune` `496 → 481` and `Pre-Fas4 Prune 1A` `552 → 542`), 15× card-accelerated Per-Lane Slot-Exclusion, and how Round 1 infancy brake `uid 45` (`-0.0259 nats` on math) was isolated while sparing late-blooming specialists.
+6. **[`expert_biography.md`](expert_biography.md)** — Multi-generation genealogy of the paged expert pool (`496` experts in Round 2 → `600` adult experts in Round 3, `N_eff = 463.0`), individual specialist portraits, and the four parent-anchor (`pick[0]`) eras discovered in Phase 5.
+7. **[`voice_through_rounds.md`](voice_through_rounds.md)** — Unaltered Swedish and English generation excerpts across seven developmental milestones from early infancy (`166` experts) through Round 3 maturation (`600` experts) and the Round 4 `Loop-LoRA` finalist (`F5`).
+
+### III. Live State, Experiments & Governance Ledgers
+8. **[`state.md`](state.md)** — Current operational snapshot across our production host (`Woody`, Round 3 Phase 6 at `100.28%` / `3,041.7M` bytes, `comp11 = 0.7133` record) and benchmark host (`Labb`, 36 completed Round 4 arms + live `Wave P` parent-selection suite on the frozen `64 KB` Round 4 corpus).
+9. **[`experiments.md`](experiments.md)** — Complete catalog of controlled house experiments **`H1–H44`** covering hardware/kernel baselines, `Muon` newborn survival, `Prune-Bench`, `Birth-Bench`, `Mellantest-R2`, hidden-state CKA geometry (`H30`), the 36-arm Round 4 architectural benchmark suite (`F0a–F5`), and deep forensic audits of Round 3 Phases 1–6.
+10. **[`decisions.md`](decisions.md)** — Settled architectural, curriculum, lifecycle, and measurement rules (including rejected candidates and pre-registered decision gates `R-F0` through `R-P4`).
+11. **[`conventions.md`](conventions.md)** — Standing measurement invariants: steady-state throughput windows, the three `PagedPool` usage metrics (`recent`, `use`, `admits`), byte-vs-character accounting, benchmark validity rules, and public hygiene verification.
+12. **[`history.md`](history.md)** — Chronological log of milestones, discoveries, bug fixes, and linked telemetry dashboards from October to November 2026.
+
+### IV. Round 4 External Architecture Radar (`r4_radar_01..07`)
+Before designing our 36-arm Round 4 benchmark suite, we audited 13 external repositories and research codebases line by line against `minagi/`, then tested the strongest mechanisms empirically:
+- **[`r4_radar_01_open_fable.md`](r4_radar_01_open_fable.md)** — `OpenFable`: per-loop `LoRA(r=8)` adapters (`Loop-LoRA`, tested in `F5` & `P4`), input anchors, logit-lens `CoherenceProbe`, and `FableForge`.
+- **[`r4_radar_02_titans_and_ttt.md`](r4_radar_02_titans_and_ttt.md)** — `Titans` & `TTT-LM`: surprise-gated neural fast weights with `newtonschulz5` orthogonalization (tested in `F4`, falsified & rejected per `R-F4`) and value residuals.
+- **[`r4_radar_03_dynmoe.md`](r4_radar_03_dynmoe.md)** — `DynMoE` (ICLR 2025): `Top-Any` routing and **Orphan-Token Compass** for pointing newborn experts at unserved tokens (adopted in `F3` winner).
+- **[`r4_radar_04_moeut.md`](r4_radar_04_moeut.md)** — `MoEUT` (NeurIPS 2024): `Peri-LN` scaling, cross-depth balance loss, and per-head sigmoid attention gating (`sel_o`).
+- **[`r4_radar_05_huginn_and_latent_steering.md`](r4_radar_05_huginn_and_latent_steering.md)** — `Huginn-3.5B`, `recpre-adapt` & `Latent Steering`: why `halt_freeze: true` during training is mandatory for adaptive inference depth, plus elimination of 12 per-step GPU→CPU syncs (`H32` / `F3`).
+- **[`r4_radar_06_forgetting_replications.md`](r4_radar_06_forgetting_replications.md)** — Independent `mini-AGI` replications (`dreddnafious` & `Fodev JEO`): the quadratic trunk-displacement law $\Delta L \propto (\text{LR}_{\text{trunk}} \times N_{\text{steps}})^{2.1}$, streaming `--grad-accum 2` (adopted in `F3`), and live-learning safety gates.
+- **[`r4_radar_07_ktransformers_and_offloading.md`](r4_radar_07_ktransformers_and_offloading.md)** — `KTransformers` (SOSP 2025 + `KT-FT` 2026) & `Mixtral-Offloading`: pinned-RAM `non_blocking` slot transfers in `minagi/paged.py` and hybrid CPU/GPU `AVX-512` tail-expert execution.

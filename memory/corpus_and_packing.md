@@ -1,65 +1,62 @@
-# 📦 Corpus Architecture, Prefix-Sum Shard Packing & Three-Eye Verification (`corpus_and_packing.md`)
+# Corpus Architecture, Prefix-Sum Shard Packing & Three-Eye Verification (`corpus_and_packing.md`)
 
-> **Code in this repo:**  
-> - [`corpora/pack_stream_v2.py`](../corpora/pack_stream_v2.py) — Single-prefix-sum stream packer for encyclopedic, literary, and register lanes.  
-> - [`corpora/pack_chatt_v6.py`](../corpora/pack_chatt_v6.py) — Turn-boundary stream packer for multi-turn dialogue lanes (`<user>` / `<bot>` / `<think>`).  
-> - [`corpora/heldout_leak_check.py`](../corpora/heldout_leak_check.py) — File-hash and substring held-out leakage verifier.
+> **Part of:** [Husets mini-AGI](../README.md) · **Section:** Research Memory (`memory/`) · **Last updated:** 2026-11-20  
+> **Summary:** Token-ID stream packing invariants (`32 KB` in Round 3 → `64 KB` in Round 4), boundary-sensitive `pack_sha256` verification, header-stripped shingle deduplication (`RG-02`), fail-closed intake gating (`intagsgrind.py`), and Three-Eye corpus governance.
 
 ---
 
-## 1. Why Shard Packing Matters in a Byte-Level Recurrent Model
+## 1. Why Stream Packing Matters in a Byte-Level Recurrent Model
 
-In `mini-AGI`, `minagi/ingest.py` converts raw UTF-8 text into a stream of token IDs (`vocab_size = 265`: bytes `0..255` plus 9 control markers `<think>`, `</think>`, `<user>`, `</user>`, `<bot>`, `</bot>`, `<g>`, `</g>`, `<|endoftext|>`), where a valid marker collapses multiple UTF-8 bytes into **1 token ID**.
+In `mini-AGI`, `minagi/ingest.py` maps UTF-8 bytes into a `265`-symbol token stream (`0..255` raw bytes plus 9 special control markers: `<think>`, `</think>`, `<user>`, `</user>`, `<bot>`, `</bot>`, `<g>`, `</g>`, `<|endoftext|>`), where each valid marker collapses its multi-byte string into **1 token ID**.
 
-During training (`FileReader.step()`), the reader steps through each shard in chunks of `chunk = 2,048` token IDs up to a context window of `context = 4,096` IDs. During evaluation (`FolderEvaluator`), `WHOLE BLOCKS ONLY` requires every evaluated block to be a full `4,096`-token window.
+During training (`FileReader.step()`), the reader steps through each shard in `2,048`-ID chunks up to an active context window (`4,096` IDs in Rounds 1–3; `8,192` IDs in Round 4), and **never crosses file boundaries** (`--passage-joint 0`, `R-F0`). During evaluation (`FolderEvaluator`), `WHOLE BLOCKS ONLY` requires full context blocks.
 
-Naive byte-slicing or per-document sum estimation causes four subtle failure modes that we discovered and eliminated during Round 2 and Round 3 corpus construction:
+Naive byte-slicing or per-document length summation introduces five failure modes that we systematically eliminated across Rounds 2–4:
 
-1. **Byte Length ≠ Token-ID Length (`markörer` drift):**
-   - Because each `<|endoftext|>` (13 bytes) or line-initial `<user>` (6 bytes) collapses to `1` token ID in `as_stream()`, summing byte lengths or per-document estimates drifts from the true token-ID stream position.
-   - **Solution (`pack_stream_v2.py` & `pack_chatt_v6.py`):** Compute **one exact prefix-sum array (`pos, delta`) over the entire concatenated stream** using `bisect_left` (`gör_id(pos, delta)`), so every candidate cut position is evaluated in exact post-tokenization ID coordinates.
+1. **Byte Length ≠ Token-ID Length (Marker Drift):**
+   - Because `<|endoftext|>` (13 bytes) or line-initial `<user>` (6 bytes) collapses to `1` token ID, summing byte counts drifts from true post-tokenization coordinates.
+   - **Solution ([`corpora/pack_stream_v2.py`](../corpora/pack_stream_v2.py) & [`corpora/pack_chatt_v6.py`](../corpora/pack_chatt_v6.py)):** Compute **one exact prefix-sum array `(pos, delta)` over all valid markers in the entire stream** (`O(shards · log N)` via `bisect_left`), evaluating every candidate cut in exact token-ID coordinates.
 2. **Short Tail Chunks (`< 1,024` IDs in the final chunk of a shard):**
-   - If a shard ends just past a `2,048`-ID chunk boundary (e.g., leaving a 68-character tail), the trainer or evaluator scores a tiny fragment with almost no context at equal weight to a full `2,048`-character chunk (which in upstream's own `chat_hermes` inflated check noise from `0.002` to `0.025` nats!).
-   - **Solution (Safe-Tail Invariant):** Every cut at token-ID length `d` from the shard start must satisfy:
+   - Leaving a tiny trailing fragment past a `2,048`-ID boundary causes the trainer or evaluator to weight a context-starved tail equally with full chunks (inflating check noise from `0.002` to `0.025` nats).
+   - **Solution (Safe-Tail Invariant):** Every cut at token-ID offset `d` from shard start must satisfy:
      ```python
-     d <= tak (32,768 IDs)  and  (d % 2048 == 0  or  d % 2048 >= 1024)
+     d <= ceiling  and  (d % 2048 == 0  or  d % 2048 >= 1024)
      ```
-     And if the final shard of a stream has `< 1,024` IDs, it is merged into the preceding shard (if `<= 32,768`) or trimmed at a safe boundary.
-3. **Mid-Word and Mid-Turn Cuts (`pack_chatt_v6.py` vs `pack_stream_v2.py`):**
-   - Measuring boundary quality per document (between two `<|endoftext|>` markers) instead of **per shard** (what the trainer actually reads) hid the fact that an early version of `05-chatt-en` had `97%` clean document endings but only **`84%` clean shard endings** (cutting conversations in the middle of a sentence!).
-   - **Solution:**
-     * In **dialogue lanes (`pack_chatt_v6.py`)**, cuts are placed strictly at `<|endoftext|>` boundaries first; when a multi-turn conversation exceeds `32,768` IDs, the packer steps back to the nearest **turn start (`
-<user>
-`)** that yields a safe tail (`>= 1,024` IDs), and only falls back to a word boundary if no turn start exists.
-     * In **prose/wiki lanes (`pack_stream_v2.py`)**, cuts are placed at `<|endoftext|>` boundaries with safe tails first, and otherwise at a verified **word/punctuation boundary** (`[ \t\n.,;:!?)\]"']`) with a safe tail — **never mid-word or mid-UTF8 multibyte character**.
-4. **Whole-Block Floor in `cl_val` (`>= 4,096` token IDs per held-out shard):**
-   - In `runda3_cl_val/`, `sv-wiki-r3` (`73` shards = `1,093` whole blocks) and `en-wiki-r3` (`32` shards = `480` whole blocks) are packed with `pack_stream_v2.py` so that **0 files in `runda3_cl_val/` fall below `4,096` tokens** (`7,292` whole 4,096-token blocks across all 12 lanes, with at least `26` blocks in the smallest lane).
+     Additionally, `tools/intagsgrind.py` enforces a hard file-size floor **`MIN_SHARD = 8,192` bytes** (`min = 9,716 B` across all `58,832` frozen Round 4 shards), merging any sub-floor tail shard backward or forward.
+3. **Mid-Word and Mid-Turn Cuts:**
+   - **Dialogue lanes (`pack_chatt_v6.py`):** Cut strictly at `<|endoftext|>` boundaries first; when a long conversation exceeds the shard ceiling, step back to the nearest line-initial `<user>` turn boundary yielding a safe tail (`99.43%+` shards start cleanly at `<user>`).
+   - **Prose, science, wiki, and code lanes (`pack_stream_v2.py`):** Cut at `<|endoftext|>` boundaries with safe tails first, falling back only to verified whitespace/punctuation word boundaries — never mid-word or mid-UTF-8 multibyte character (`å, ä, ö`).
+4. **Repacking `32 KB → 64 KB` for `8,192` Context & Passage-Offset Randomization (`H40`, `Wave P`):**
+   - Because Round 4 expands `context` from `4,096` to `8,192` bytes, Round 4 shards were repacked from `32 KB` (`103,605` shards in R3) to **`64 KB` (`58,832` shards in R4 = ~8 full `8,192` windows per shard)**.
+   - Furthermore, source inspection of `train.py:492` revealed that `FileReader` only randomizes its starting byte offset `r.pos` when `len(shard) > passage + 1`. Setting `--passage 24576` (`3 × 8,192`) on `55–60 KB` shards guarantees `99.4–100%` randomized entry offsets rather than locking visits to byte `0`.
+5. **Whole-Block Stratified Validation Floor (`cl_val`):**
+   - Every lane's `cl_val` directory is stratified across `(moment, register)` curriculum groups, contains `>= 30` whole `4,096`-token blocks (`>= 122,880` chars), and is materialized into a separate physical directory tree (`0` nested `cl_val/` subdirectories inside training folders; `H36` Bug 7).
 
 ---
 
-## 2. Why Concatenation `sha256` Cannot Prove a Packing — The Ordered Packing Hash
+## 2. Why Concatenation `sha256` Is Insufficient — Dual-Hash Locking
 
-A critical lesson from our Round 3 build (`2026-10-25`):
-- **The Concatenation Fallacy:** Taking `sha256(shard_0 + shard_1 + ... + shard_N)` produces the **exact same hash** regardless of where the shard boundaries sit! A broken packer that slices mid-UTF8 character and leaves 12-byte tail shards has the exact same concatenation `sha256` as a clean packer.
-- **Our Invariant (`Packhash`):** Every lane in our staging and production directories is locked by **two independent hashes**:
-  1. **`concat_sha256`:** Proves that not a single byte of text was lost or altered during packing.
-  2. **`pack_sha256`:** `sha256` over the newline-joined, ordered per-shard `sha256` digests (`shard-00000.txt .. shard-NNNNN.txt`), proving the exact boundary geometry of all `103,605` Round 3 shards.
+Taking `sha256(shard_0 + shard_1 + ... + shard_N)` yields the **exact same digest** regardless of where shard boundaries sit: a broken packer that slices mid-UTF-8 character and leaves 12-byte tail fragments has the identical concatenation hash as a clean packer.
+
+Every frozen lane is therefore sealed by **two orthogonal hashes**:
+1. **`concat_sha256`:** Proves zero bytes of text were lost or altered during packing.
+2. **`pack_sha256`:** SHA-256 over the newline-joined, ordered per-shard digests (`shard-00000.txt .. shard-NNNNN.txt`), locking exact boundary geometry across all `103,605` Round 3 shards and `58,832` Round 4 shards.
+
+*(Corollary proved during the Round 4 final audit: repacking `32 KB` shards into `64 KB` shards shifts multi-part document boundaries so only `0.6%` of `sv-wiki` shards remain byte-identical; provenance across repacked rounds must therefore be tracked via pre-pack document `INDEX.jsonl` digests rather than shard-level hashes.)*
 
 ---
 
 ## 3. The Question-Header Embedding Illusion (`RG-02`, 2026-11-05)
 
-When auditing `6,146` synthetic Swedish Q&A documents in Qdrant, vector similarity flagged `39` pairs (`109` files) with **cosine similarity up to `0.9986`** — seemingly near-identical duplicates.
+When auditing `6,146` synthetic Swedish Q&A documents in vector storage, dense embeddings flagged `39` pairs (`109` files) at **cosine similarity up to `0.9986`** — seemingly verbatim clones.
 
-When **Mimir** and **Linnea** inspected the actual file bodies, word-level Jaccard similarity on the answers was only **`0.327`**. Why did the embedding model report `0.9986`?
-- Every synthetic file began with the **question header** before the first `## ` markdown heading. When two different writers/models answered the *same prompt question* in completely different ways, the embedding vector was dominated by the opening question!
-- Stripping the header up to the first `## ` heading and measuring **5-gram word shingles** on the answer body reduced the number of true clones across all `6,146` files to **exactly `0`** in `1.8` seconds.
+Direct inspection of the document bodies by **Mimir** and **Linnea** showed word-level Jaccard similarity on the answers was only **`0.327`**. Because every file opened with the shared prompt question before the first `## ` heading, dense embeddings measured the **shared question header** rather than the distinct answers. Stripping headers up to the first `## ` heading and computing **5-gram word shingles** on the body text reduced true clones across all `6,146` documents to **`0`** in `1.8` seconds.
 
 ---
 
-## 4. Three-Eye Corpus Governance (`Linnea + Saga + Mimir`)
+## 4. Three-Eye Governance & Fail-Closed Negative Self-Testing
 
-No corpus lane in **Husets mini-AGI** enters training without three independent signatures (`3/3 JA`), verified via the isolated read-only Linux account `granskare`:
-1. **🌸 Linnea (Structure & Leakage):** Verifies shard size bounds, token-ID floors, `1:1` directory mapping between `train` and `cl_val` (`lanes.py:feeds()`), and runs both file-level `sha256` and **250-character prefix/window substring checks** between `cl_val` and all training shards (catching a 100% held-out leak in an early draft of `huset-r3` before training!).
-2. **📖 Saga (Voice, Swedish Quality & License Hygiene):** Reads sample shards across every lane to verify natural Swedish phrasing, dialogue rhythm, and absence of machine-translation artifacts — catching `34,108` characters of residual Project Gutenberg license framing that automated regexes had missed.
-3. **🧠 Mimir (Ingest Dry-Run & Cryptographic Lock):** Dry-runs `minagi/ingest.py` and `FolderEvaluator` over the mounted directories, locks permissions (`chmod -R a-w,a+rX`), and seals `HASHES.md`.
+No corpus lane enters production training without three independent sign-offs (`Linnea + Saga + Mimir`) and an automated negative proof:
+1. **Linnea (Structure, Curriculum & Leakage):** Verifies `INDEX.jsonl` parity, curriculum coverage matrices (`Lgr22` & `KS2`), and both exact SHA-256 and **250-character sliding-window substring leakage** between `cl_val` and all training shards.
+2. **Saga (Literary Voice & Register Hygiene):** Audits sampled shards across every lane for natural Swedish idiom, grade-appropriate tone, and zero residual license boilerplate or machine-translation artifacts.
+3. **Mimir (Ingest Dry-Run, Negative Self-Test & Cryptographic Freeze):** Runs `verifiera_lane_r4.py --grind --självtest`, which copies a frozen (`chmod a-w`) lane to a temporary directory, recursively enables write permissions on the temp copy only, injects synthetic train/val leakage and arithmetic errors, proves the verifier **fails closed (RED)** on both traps, and seals the manifest (`R4-FRYSMANIFEST.json`).

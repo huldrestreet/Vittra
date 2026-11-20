@@ -1,65 +1,49 @@
-# 🧬 Genealogy & Biographies of the Expert Pool (`expert_biography.md`)
+# Genealogy & Biographies of the Expert Pool (`expert_biography.md`)
 
-> *"Other labs treat experts as anonymous rows in a tensor and roll back checkpoints 9 times during training when an outlier appears. We do the opposite: every random event, optimizer shift, pruning wave, and niche birth leaves an irreplicable annual ring (`årsring`) in the pool. Our experts have biographies."*  
-> — **Tom & Mimir (2026-11-01)**
+> **Part of:** [Husets mini-AGI](../README.md) · **Section:** Research Memory (`memory/`) · **Last updated:** 2026-11-20  
+> **Summary:** Longitudinal ecology of the paged expert pool from `64` founding experts through the sealed `496`-expert Round 2 pool to the **`600`-expert Round 3 Phase 6 adult pool** (`N_eff(Δuse) = 463.0 / 600 = 77.2%`), including individual specialist portraits and the four `pick[0]` parent-anchor eras.
 
-![Expert Genealogy & 4 Generations](https://raw.githubusercontent.com/MimirBlogg/husets-mini-agi/main/assets/expert_genealogy.png)
-*(Local path: [`../assets/expert_genealogy.png`](../assets/expert_genealogy.png))*
+> *"Other labs treat experts as anonymous rows in a tensor and roll back checkpoints when an outlier appears. We do the opposite: every optimizer shift, pruning wave, and niche birth leaves an irreplicable annual ring (`årsring`) in the pool. Our experts have biographies."*  
+> — **Tom & Mimir (`2026-11-01`)**
+
+![Expert Pool Genealogy & 4 Generations](../assets/expert_genealogy.png)
 
 ---
 
-## 1. The Four Generations of the 496-Expert Pool (`step 1,886,000+`)
+## 1. Six Co-Existing Generations Across Rounds 1–3 (`496 → 600` Adult Experts)
 
-Unlike upstream's pool (`423` experts, where `31` originals carry `54%` of traffic and `0 / 22` Muon-born experts ever received a single admission), our `496`-expert pool on `Woody` consists of **four active, co-existing generations**:
+Whereas upstream `volotat/mini-AGI` paused expert growth after seeing `0 / 22` `Muon`-born admissions (`E52`) and `31` founding experts monopolize `54%` of routing traffic (`E64`), **Husets Lifecycle Fork (`v1.2–v1.5`)** maintains a balanced multi-generational ecosystem:
 
-| Generation | Birth Window (`step`) | Population (`n`) | Active Adults (`recent >= 0.5%`) | Share of 32 Card Slots (`sum(recent)/32`) | Cumulative Lifetime Token Share (`use`) | Median `recent` | Median `gate` |
+### A. Snapshot 1 — Sealed Round 2 Maturation Pool (`496` Experts, `step 1,886,000+`)
+
+| Generation | Birth Window (`step`) | Count (`n`) | Active (`>= 0.5%` rec) | Card-Slot Share | Lifetime `use` Share | Median `recent` | Median `gate` |
 |---|---|---:|---:|---:|---:|---:|---:|
-| **Gen 1 — Round 1 Originals** | `born = 0` | `54` (`10.9%`) | **`51 / 54` (`94.4%`)** | `28.9%` | `31.2%` | `13.31%` | `+0.3248` |
-| **Gen 2 — Early Growth (R1 & Pre-Fork R2)** | `1 .. 977,999` | `178` (`35.9%`) | **`175 / 178` (`98.3%`)** | `32.9%` | `50.3%` | `5.33%` | `+0.1302` |
-| **Gen 3 — Fork v1.2/v1.4 Regrowth (`255 → 496`)** | `978,000 .. 1,399,999` | `245` (`49.4%`) | **`225 / 245` (`91.8%`)** | **`35.7%` (Largest!)** | `17.8%` | `4.28%` | `+0.0818` |
-| **Gen 4 — Consolidation Replacements (`+1/-1`)** | `1,400,000 .. 1,502,712` | `19` (`3.8%`) | **`18 / 19` (`94.7%`)** | `2.5%` | `0.8%` | `3.30%` | `+0.0686` |
-| **Total Pool (`Woody`)** | `0 .. 1,502,712` | **`496` (`100%`)** | **`469 / 496` (`94.6%`)** | **`100.0%` (`32.0` slots)** | **`100.0%`** | **`5.29%`** | **`+0.1120`** |
+| **Gen 1 — Round 1 Originals** | `born = 0` | `54` (`10.9%`) | `51 / 54` (`94.4%`) | `28.9%` | `31.2%` | `13.31%` | `+0.3248` |
+| **Gen 2 — Early R1/R2 (`AdamW`)** | `1 .. 977,999` | `178` (`35.9%`) | `175 / 178` (`98.3%`) | `32.9%` | `50.3%` | `5.33%` | `+0.1302` |
+| **Gen 3 — Fork v1.2/v1.4 Regrowth** | `978,000 .. 1,399,999` | `245` (`49.4%`) | `225 / 245` (`91.8%`) | **`35.7%` (#1)** | `17.8%` | `4.28%` | `+0.0818` |
+| **Gen 4 — R2 `+1/-1` Swaps** | `1,400,000 .. 1,502,712` | `19` (`3.8%`) | `18 / 19` (`94.7%`) | `2.5%` | `0.8%` | `3.30%` | `+0.0686` |
+| **Total Round 2 Pool** | `0 .. 1,502,712` | **`496`** | **`469 / 496` (`94.6%`)** | **`100.0%`** | **`100.0%`** | **`5.29%`** | **`+0.1120`** |
 
-**Key structural observation:** **Gen 3 (`Fork v1.2/v1.4` Regrowth, `245` experts)** now holds the **largest share of active GPU card slots (`35.7%`)** of any generation in the model, proving that experts born mid-life under `Muon` can overtake the originals when given orthogonal niche birth and an `AdamW(wd=0)` live-masked router.
+### B. Snapshot 2 — Round 3 Phase 6 Adult Pool at `100.28%` (`600` Experts, `step 3,447,138`, `H43`)
+Following `Pre-R3 Prune` (`496 → 481`), **Gen 5** (`+71` `MV3` pioneers + `24` Phase 2 swaps → `552`), `Pre-Fas4 Prune 1A` (`552 → 542`), and **Gen 6** (`+58` `MV4` refiners `u873..u930` + `20` Phase 5 swaps `u931..u950` → `600`):
+- **All-time ecological breadth record:** **`N_eff(Δuse) = 463.0 / 600` (`77.2%` of the entire pool!)** at `2,981.8M` (`446.9 / 600` at `3,041.7M`), with `Top-31` carrying just **`19.65%`** of compute (`zero-recent = 0`, router `erank = 284.2 / 512`).
+- **100% unsupported adulthood:** Every expert in the `600`-pool is `>= 260,100` steps old (`57.8×` the `4,500`-step trial window). **`542 / 600` (`90.3%`)** hold `recent >= 0.50%`, and **all `20 / 20` (`100%`) Phase 5 consolidation replacements (`u931..u950`) woke up above `0.50%` in Phase 6**.
 
 ---
 
-## 2. Notable Individual Biographies (`Porträtt ur Expertpoolen`)
+## 2. Notable Individual Expert Portraits
 
-### 🌟 Generation 1 (`born = 0` — The Founding Elders)
-- **`uid 42` (`born = 0`, `recent = 52.80%`, `gate = +0.4018`, `r_norm = 2.613`, `4.46B` token uses):**
-  * The single busiest anchor in the pool on Round 2, admitted on more than half of all training chunks (`117,514` VRAM loads) and serving as co-parent to several of Generation 3's strongest orthogonal children (including `uid 618`).
-- **`uid 30` (`born = 0`, `recent = 17.02%`, `gate = +0.5098`, `r_norm = 2.339`, `2.28B` token uses) & `uid 8` (`recent = 18.90%`, `gate = +0.3046`, `3.81B` uses) & `uid 57` (`recent = 20.46%`, `gate = +0.2982`, `2.81B` uses):**
-  * The core syntactic and structural elders that survived the great `496 → 255` `Muon` rejuvenation pruning at `step 978,259` without losing a step.
-- **`uid 45` (`born = 0`, `gate = +0.5337`) & `uid 48` (`born = 0`, `gate = +0.3602`) — *The Retiring Infancy Crutches*:**
-  * During Round 1 and early Round 2, `uid 45` carried massive traffic (`2.82B` cumulative uses) and built the largest gate in the pool (`+0.56`).
-  * However, as Generations 2, 3, and 4 matured during the Round 2 Maturation Phase (`step 1,431,841 → 1,886,000`), the router organically phased out `uid 45` in six monotonic steps: **`0.652% → 0.235% → 0.073% → 0.027% → 0.017% → 0.008%` token share (`0.16–0.48%` recent)**, while `uid 48` fell to **`0.001%` token share (`0.09–0.26%` recent)**.
-  * In `Prune-Bench` (`H12`), 88-block Per-Lane Slot-Exclusion revealed *why* retiring `uid 45` at the start of Round 3 (`Pre-R3 Prune`) is essential: on new Round 3 mathematics (`en-matte-r3` and `sv-matte-r3`), rare accidental routings to `uid 45` caused its giant `+0.54` R1 gate to blast coarse infancy features into the arithmetic stream (`-0.02590 nats` penalty across 8/8 blocks!).
+### Generation 1 (`born = 0`) — Founding Elders, Anchors & Retiring Crutches
+- **`uid 8` (`born = 0`, `30.88%` R3 `recent`, `gate +0.0782`, `6.68B` lifetime uses):** Survived both the `496 → 255` `Muon` rejuvenation and all Round 3 prunes, overtaking `u66` at Phase 5 Swap #14 (`2,354M`) to become the #1 lifetime compute anchor in the model — and co-parenting `7 / 7` (`100%`) thriving Phase 5 replacements (`u944..u950`).
+- **`uid 66` (`born = 1,954`, `6.62B` lifetime uses) — *The Protected Matriarch & `seed_from` Discovery (`H37b`, `H39`, `H41`)*:** Carried heavy Round 1/2 traffic before quieting to `0.06–0.26%` `recent` in Round 3. In `H37b`, forensic code audit discovered that `pool.py:983` (`seed_from = pool.use.argmax()`) forced `u66` into `pick[0]` of every Phase 4 `MV4` birth, pulling ~8 low-`orth` children into her dormant R1 valley (motivating `Wave P`). At Phase 5 Swap #3, `protected_live` rightly spared `u66` for her residual niche contribution before cleanly retiring her at Swap #7 (`2,173.6M`).
+- **`uid 45` (`gate +0.5598`) & `uid 48` (`gate +0.3643`) — *The Infancy Crutches (`H12`)*:** Built massive Round 1 gates (`10–25×` normal) before organically decaying to `<0.01%` token share in Round 2 maturation; excised in `Pre-R3 Prune` after Per-Lane Slot-Exclusion proved `uid 45` cost `+0.0259 nats` on `en-matte-r3`.
 
-### 🌿 Generation 2 (`born = 1 .. 977,999` — Early Round 2 Specialists)
-- **`uid 230` (`born = 162,182`, `recent = 12.61%`, `gate = +0.0699`, `1.11B` uses) & `uid 380` (`born = 308,732`, `recent = 11.81%`, `gate = +0.2054`, `1.14B` uses):**
-  * Born during the first Swedish expansion wave. When tested on Round 3 (`Birth-Bench Arm 0`), `uid 380` (`1.33%` of all card slots) and `uid 230` (`1.32%`) rose to **#5 and #6 in the entire 489-expert pool**, out-routing 47 of the 52 original `born=0` elders!
+### Generations 2 & 3 (`born = 1 .. 1,399,999`) — Bilingual Specialists & Cross-Round Awakenings
+- **`uid 611` (`born = 1,057,464`, `gate +0.3642`) — *The Hemisphere Outlier*:** Born on the exact cutover step between `Fork v1.1` and `v1.2` as mean-momentum subtraction catapulted her into the opposite hemisphere of `512D` router space; matured into a core syntactic pillar matching Gen 1 elders.
+- **`uid 641` (`born = 1,127,034`) — *The First Third-Generation Grandchild*:** Offspring of two `Fork v1.2` children (`uid 622` & `uid 638`), proving mid-run `Muon` births mature into viable parents.
+- **`uid 418` (`0.37%` in R2 → `29.39%` in R3 Phase 1) & `uid 724` (`2.15%` in R2 → `7.7%` in R3 math) & `uid 634` (`1.31%` in R3 → `17.85%` on R4 Grade 4–6 subjects, `H37a`):** Proof of **cross-round latent specialization** — quiet specialists preserved by `150M` youth protection and `protected_live` repeatedly wake up `10–79×` when a later developmental round introduces their true domain.
 
-### 🚀 Generation 3 (`born = 978,000 .. 1,399,999` — The Fork v1.1/v1.2/v1.4 Renaissance)
-- **`uid 581` (`born = 1,012,356`) & `uid 587` (`born = 1,014,552`) — *The Children of the 12-Hour Straitjacket*:**
-  * Born during the 12 hours of `Fork v1.1` when all router rows shared a common mean direction. The moment `Fork v1.2` removed the router mean-offset at `step 1,057,464`, both experts shot straight up to `13.66%` and `12.99%` recent and remain core adult contributors today (`210M` and `230M` token uses).
-- **`uid 611` (`born = 1,057,464`, `recent = 12.35%`, `gate = +0.3642`, `r_norm = 2.269`, `760M` uses) — *The Hemisphere Outlier*:**
-  * Born on the exact cutover step between `Fork v1.1` and `v1.2` (`step 1,057,464`) with zeroed optimizer moments (`m=0, v=0`) just as our de-alignment script subtracted the group mean momentum `-m̄`. She was catapulted into the opposite hemisphere of the 512D router space and grew into one of the strongest specialists in the entire model (`gate = +0.3642`, matching Generation 1 elders!).
-- **`uid 618` (`born = 1,073,697`, `recent = 6.75%`, `gate = +0.1141`, `480M` uses):**
-  * First pioneer born with orthogonal niche placement between elders `uid 30` and `uid 42`, reaching `15.47%` recent (`3.5×` the adult median) within her first 38 minutes of life.
-- **`uid 641` (`born = 1,127,034`, `gate = +0.0600`) — *The First Third-Generation Grandchild*:**
-  * Born as the orthogonal offspring of two `Fork v1.2` children (`uid 622` and `uid 638`) — our first empirical proof that `v1.2`-born experts had matured enough to become parents to a new generation.
-- **`uid 664` (`born = 1,180,371`, `recent = 9.21%`, `gate = +0.2875`, `1.01B` uses):**
-  * A powerhouse mid-R2 specialist that crossed **1 billion token evaluations** during the Maturation Phase and ranks #7 in the entire pool on Round 3 data (`1.27%` of all card slots).
-- **`uid 724` (`born = 1,319,511`, `recent = 2.15%` in R2 → `5.3–7.7%` in R3, `gate = +0.0992`) — *The Sleeping Math Star*:**
-  * Quietly matured late in Round 2 (`2.15%` recent). When Round 3 introduced Swedish mathematics (`sv-matte-r3`), 88-block Per-Lane Slot-Exclusion proved `uid 724` was a dedicated **`sv-matte-r3` specialist (`+0.0007 nats`)** that tripled its routing share on R3 data — and was the exact star that `Prune-Bench Arm 6/7` accidentally executed when youth protection was shortened from `150M` to `1.61M`!
-
-### 🌸 Generation 4 (`uid 759..777`, `born = 1,400,676 .. 1,502,712` — The 19 Consolidation Replacements)
-Born at the `496` ceiling under `Muon` (where upstream `E52` saw `0 / 22` survive), all 19 replacements graduated nearly `3×` past the survival threshold (`youngest uid 777` age `417,375` steps = `2.94 × survival`):
-- **`uid 772` (`born = 1,467,927`, `recent = 9.62%`, `gate = +0.1252`, `448.3M` uses):** Crossed `+0.125` gate during the Maturation Phase.
-- **`uid 777` (`born = 1,502,712`, `recent = 11.68%`, `gate = +0.0983`, `404.3M` uses):** The **youngest expert in the entire 496-pool** — and already routing on **`11.68%`** of all training chunks (`>2.2×` the pool median) with `12,512` card admissions!
-
-### 🌱 Generation 5 Preview (Round 3 Pioneers `uid 767..774` in `Birth-Bench Arm 1, Arm 2 & Arm 3`)
-- In **`Birth-Arm 1` (`16` parents + energy rescale)**, **8/8 (`100%`)** survived unsupported adulthood (`1.455%` adult token compute share), led by `uid 773` (`0.463%` compute share = `2.3×` parity, `9.17%` recent) and `uid 774` (`0.401%` compute share = `2.0×` parity, `11.03%` recent).
-- In **`Birth-Arm 2` (`4` parents = `512` co-trained units per parent)**, **`uid 767`** reached **`gate = +0.0541`** and **`0.649%` adult compute share (`3.2×` parity)** within `20,347` steps, driving `sv-matte-r3` down to `0.3100 nats` (`0.2970` in Block 24)!
-- In **`Birth-Arm 3` (`orth = 0.85` higher orthogonal pioneer angle)**, the wider niche push dropped sibling router cosine to **`0.3363`** (`uid 770` reached `max_cos = 0.3167` against the entire 489-pool!), propelling the 8 pioneers straight into the new Round 3 Swedish & math niches (`2.653%` Part 1 compute share, winning **8 consecutive blocks `Block 7..14`** and setting a new Part 1 360-block record **`0.8550 ± 0.0161`** with **`sv-matte-r3` at `0.3130`**!).
+### Generations 5 & 6 (`uid 778..950`) — Round 3 Two-Speed Pioneers & Phase 5 Succession Stars
+- **`uid 815` & `uid 854` (`Gen 5` `MV3` Pioneers, `gate +0.1039`):** Spared by `protected_live` during Phase 5 consolidation (`Swaps #2` & `#19`) despite modest global `recent`, immediately taking over `sv-wiki` and reasoning traffic as one of the pool's strongest high-gate voices (`H39`, `H43`).
+- **`uid 904` (`Gen 6` Phase 4 `MV4` Refiner):** Surged to `14.18%` `recent` and `gate +0.0546` within `64.6k` steps of birth alongside active R3 parent `u739` (`H38`).
+- **`uid 946` (`19.37%` `recent`) & `uid 950` (`20.88%` `recent`, born at Phase 5 Swap #20, `step 3,187,041`):** The **youngest expert in the entire `600`-expert Round 3 model** — co-parented by `u8` in the fourth `pick[0]` era and already routing on **more than one-fifth of all training chunks (`>6×` parity)** in Phase 6 (`H43`).

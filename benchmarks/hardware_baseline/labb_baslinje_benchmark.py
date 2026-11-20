@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
-"""Reproducerbar hårdvaru- och träningsbaslinje för mini-AGI-labbet (<LAB_HOST>).
+"""Reproducible three-layer hardware and training throughput baseline probe (`H1–H3`).
 
-Utför en strikt read-only baslinjemätning i tre lager:
-  1. Långtidsstatistik ur loggar (steady-state checkpoints exkl. kallstart #1)
-  2. Fönster A (60,0 s ostörd telemetri under ren läsning: CPU, RAM, Process-I/O, Diskstats, GPU, Temp)
-  3. Fönster B (60,0 s py-spy @ 20 Hz + 20 st py-spy dump för verifiering av C++ autograd-tråden)
+Executes a strictly read-only baseline measurement in three layers:
+  1. Long-horizon steady-state throughput from checkpoint logs (excluding cold-start #1)
+  2. Window A (`60.0 s` undisturbed telemetry during pure reading: CPU, RAM, Process I/O, Disk, GPU, Temps)
+  3. Window B (`60.0 s` `py-spy` @ 20 Hz + 20 thread dumps verifying C++ autograd vs Python overhead)
 
-Säkerställer före och efter Fönster A & B att ingen checkpoint/held-out-eval skedde under
-mätfönstret (jämför mtime och step i weights-fas1/manifest.json).
+Verifies before and after Windows A & B that no checkpoint/held-out evaluation occurred inside
+the measurement window (`mtime` and `step` in `manifest.json`).
 
-Körning:
-  /workspace/.venv/bin/python /opt/data/profiles/personlig/skills/remote-lab-server-ops/scripts/labb_baslinje_benchmark.py --out /vault/01-Projekt/personliga/baslinje-data-2026-10-27.json
+Usage:
+  python3 benchmarks/hardware_baseline/labb_baslinje_benchmark.py --host <SSH_HOST> --out baseline_telemetry.json
 """
 import argparse
 import datetime
@@ -25,18 +25,11 @@ import time
 try:
     import paramiko
 except ImportError:
-    sys.exit("paramiko saknas — kör med /workspace/.venv/bin/python")
+    sys.exit("paramiko is required — install paramiko in your virtualenv")
 
-HOST = "<LAB_HOST>"
-USER = "mimir"
-ENV_PATH = ".env"
-
-
-def get_password():
-    for line in open(ENV_PATH, encoding="utf-8"):
-        if line.startswith("SSH_PASSWORD="):
-            return line.split("=", 1)[1].strip().strip('"').strip("'")
-    sys.exit("SSH_PASSWORD saknas i .env")
+HOST = os.environ.get("MINAGI_BENCH_HOST", "<LAB_HOST>")
+USER = os.environ.get("MINAGI_BENCH_USER", "minagi")
+SSH_KEY = os.environ.get("MINAGI_SSH_KEY", os.path.expanduser("~/.ssh/id_ed25519"))
 
 
 def stats_summary(vals):
@@ -492,17 +485,16 @@ print(json.dumps({
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--host", default=HOST, help="Target SSH host (<WOODY_HOST> for Woody, <LAB_HOST> for lab)")
-    ap.add_argument("--user", default=None, help="SSH user (auto: tomtom for .199, mimir for .125)")
-    ap.add_argument("--out", default="/vault/01-Projekt/personliga/baslinje-data-2026-10-27.json")
+    ap = argparse.ArgumentParser(description="Read-only hardware & training throughput baseline probe.")
+    ap.add_argument("--host", default=HOST, help="Target SSH host")
+    ap.add_argument("--user", default=USER, help="SSH username")
+    ap.add_argument("--key", default=SSH_KEY, help="Path to SSH private key")
+    ap.add_argument("--out", default="baseline_telemetry.json", help="Output JSON path")
     args = ap.parse_args()
-    ssh_user = args.user or ("tomtom" if args.host.endswith(".199") else USER)
 
-    pw = get_password()
     c = paramiko.SSHClient()
     c.set_missing_host_key_policy(paramiko.AutoAddPolicy())
-    c.connect(args.host, username=ssh_user, password=pw, timeout=20)
+    c.connect(args.host, username=args.user, key_filename=args.key, timeout=20)
 
     sftp = c.open_sftp()
     remote_script = "/tmp/run_labb_baslinje_probe.py"
@@ -510,7 +502,7 @@ def main():
         f.write(REMOTE_PROBE)
     sftp.close()
 
-    print("Kör Fönster A (60s telemetri) + Fönster B (60s py-spy + 20 dumps) på labben (~130s)...", flush=True)
+    print("Running Window A (60s telemetry) + Window B (60s py-spy + 20 dumps) on target host (~130s)...", flush=True)
     _, so, se = c.exec_command(f"python3 {remote_script}; rm -f {remote_script}", timeout=300)
     out = so.read().decode(errors="replace")
     err = se.read().decode(errors="replace")
