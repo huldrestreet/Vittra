@@ -1,7 +1,7 @@
 # Round 4 Curriculum & Frozen Corpus Audit (`round4_curriculum_and_corpus.md`)
 
-> **Part of:** [Husets mini-AGI](../README.md) · **Section:** Research Memory (`memory/`) · **Last updated:** 2026-11-20  
-> **Summary:** Complete pedagogical design and final frozen disk audit (`sha256: 904d3555…`) of the **Round 4 Middle-School Curriculum (*Mellanstadiet*, Grades 4–6 / Lgr22 & KS2)**: 19 symmetric Swedish & English lanes, `3,035,354,039` training UTF-8 characters (`+90.3M` / `+3.1%` vs Round 3, `34.9%` net-new provenance), `58,832` `64 KB` shards, and `19 / 19` green verification passes.
+> **Part of:** [Husets mini-AGI](../README.md) · **Section:** Research Memory (`memory/`) · **Last updated:** 2026-11-21  
+> **Summary:** Complete pedagogical design, final frozen disk audit (`sha256: 904d3555…`), fail-closed `r4_corpus_guard.py` separation, and locked `150%` (`~4.55B` char) / `800`-expert production schedule of the **Round 4 Middle-School Curriculum (*Mellanstadiet*, Grades 4–6 / Lgr22 & KS2)**.
 
 ---
 
@@ -96,3 +96,14 @@ Across 11 numbered wash rounds, every lane passed four mandatory hygiene pillars
    - `19` personal-data maskings, `1,539` internal build paths replaced with `[programfil]`, `198` call-to-action footer lines stripped, `27,904` glued camelCase web-navigation joints split cleanly in `sv-so-r4` (`74.1% → 0.1%`), and `67,205` `<|think|>` math blocks + `5,667` `sv-reasoning-r4` traces unified onto canonical `ID 256/257` `<think>...</think>` tokens (`0` legacy pipe tags remaining).
 3. **Independent Law 1 + Law 2 Gate (`verifiera_lane_r4.py --grind --självtest`):**
    - Independently verifies shard counts, byte/character totals, `min_shard >= 8,192 B`, `cl_val >= 30` whole `4,096`-token blocks (`122,880` chars), `INDEX.jsonl` 1:1 SHA-256 parity, per-`(moment, register)` held-out stratification, zero train/val exact or substring leakage, `<think>`/`</think>` tag pairing, Swedish decimal formatting, `Fraction`-exact arithmetic verification on math lanes (`0` M1/M2/M3 solver defects), and fail-closed negative self-testing on writable temporary copies (`19 / 19 GREEN`, `0` deviations).
+
+---
+
+## 6. Fail-Closed Corpus Guard & Locked `150%` / `800`-Expert Production Schedule (`2026-11-21`)
+
+1. **Fail-Closed Extraction & Pre-Flight Gate (`r4_corpus_guard.py`, `sha256: 97991ee3…`):**
+   - Pre-freeze benchmark snapshots on `Labb` (`27` legacy directories/files including `r4_frozen19_*`) are quarantined outside active workspace paths, and both `staging` and `r4_final64k_{train,val}` are write-protected (`555`/`444`, verified `0` deviations across all `38` `packhash` digests).
+   - Because the frozen `.tar.zst` bundles `staging/` (containing `INDEX.jsonl`, `LANE-RAPPORT.json`, and `cl_val/` subdirectories that `minagi/ingest.py` would otherwise read if pointed at `staging/` directly), `Woody` materializes Round 4 exclusively via `r4_corpus_guard.py materialize` into read-only `runda4_train/` (`58,464` `.txt` shards) and `runda4_cl_val/` (`368` `.txt` shards), enforced at every startup by `r4_corpus_guard.py preflight` (`1 + 5` positive/negative self-tests verified).
+2. **Locked `150%` Reading Budget (`~4.55B` UTF-8 chars / `~4.71B` bytes) & `800`-Expert Lifecycle (`60% / 40%`):**
+   - **Phases 1–3 (`0% → 75%`, `60%` of net growth → `720` experts):** Creative pioneer growth in `Phase 1` (`0 → ~30%`, `600 → 720`, parameters finalized after `Wave P` + `Wave Q` on `Labb`), `~20–25` `+1/-1` swaps in `Phase 2` (`~30 → 45%`), and extended `Phase 3` `k: 0` maturation (`45 → 75%`, `~0.91B` chars = `~225k` optimizer steps under `--grad-accum 2`).
+   - **Phases 4–6 (`75% → 150%`, `40%` of net growth → `800` experts):** Domain-concentrated refinement in `Phase 4` (`75 → ~100%`, `720 → 800`, variants A/B-tested on `Labb` during `Woody`'s Phases 1–3), `~15–20` surgical swaps in `Phase 5` (`~100 → 115%`), and `Phase 6` final maturation (`115 → 150%`, `k: 0`, `100%` RAM-resident on `Woody`).
