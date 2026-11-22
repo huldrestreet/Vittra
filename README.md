@@ -4,9 +4,9 @@
 > — **Tom & Husets Team**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Lifecycle Fork: v1.5 / v2.1](https://img.shields.io/badge/Lifecycle_Fork-v1.5_%7C_repo__v21-blue.svg)](memory/experiments.md)
-[![Round 3: 100.28% Passed](https://img.shields.io/badge/Round_3_100.28%25_Passed-Phase_6_(600_Adults)_%7C_comp11_0.7133-brightgreen.svg)](memory/state.md)
-[![Round 4: 19 Lanes Frozen + 36 Arms Done](https://img.shields.io/badge/Round_4-19_Lanes_Frozen_%7C_36_Bench_Arms_Complete-purple.svg)](memory/round4_curriculum_and_corpus.md)
+[![Lifecycle Fork: v1.5 / v2.2](https://img.shields.io/badge/Lifecycle_Fork-v1.5_%7C_repo__v22-blue.svg)](memory/experiments.md)
+[![Round 3: 113.2% Passed](https://img.shields.io/badge/Round_3_113.2%25_Passed-Phase_6_(600_Adults)_%7C_comp11_0.7094-brightgreen.svg)](memory/state.md)
+[![Round 4: 19 Lanes Frozen + 41 Arms Done](https://img.shields.io/badge/Round_4-19_Lanes_Frozen_%7C_41_Bench_Arms_Complete-purple.svg)](memory/round4_curriculum_and_corpus.md)
 [![Round 2 PG19: 1.9189 BPB](https://img.shields.io/badge/PG19_Frozen_(R2)-1.9189_bits%2Fbyte-gold.svg)](benchmarks/mellantest/mellantest-R2.json)
 
 ---
@@ -111,7 +111,7 @@ Across 29 screening/synergy arms (`Stages 1–5`, `Stage B`, `Stage C`) and 7 ex
 | **Self-Reinforcement `TP1 → TP6`** | `0.686 → 0.935` | `0.697 → 0.923` | **`0.694 → 0.721`** | `0.702 → 0.734` | **`0.706 → 0.711` (flattest)** |
 | **Reading / Writing (`char/s`, RTX 3060)** | `1,841 / 21.9` | `1,499 / 22.2` | **`1,637 / 22.5` (`+9%` vs `F2`)** | `1,635 / 21.2` | **`1,653 / 22.5` (`0%` LoRA cost)** |
 
-**Live Final Validation (`Wave P`, `repo_v21`):** Running `5 × 18,000`-step arms (`p0_ctrl_seed_u66`, `p1_sublinear_voice`, `p2_age_fair_voice`, `p3_role_quartet`, `p4_loop_lora_real_r4`) on the real frozen `64 KB` Round 4 corpus to pair `Orphan` router steering with awakened parent selection (`replacing pick[0] = u66`) and confirm `Loop-LoRA` ahead of Sunday's `Woody` `600`-expert freeze and Round 4 production launch.
+**Completed `Wave P` (`repo_v21`, `H45`), `resident = 64` Breakthrough (`H46`) & Live `Wave Q` (`repo_v22`):** Across all `5 × 18,000`-step `Wave P` arms on the real frozen `64 KB` Round 4 corpus, **`p1_sublinear_voice` won** (`15/16` active adults, `gate +63%`, `N_eff = 315.6`, `R3_ret = 0.8237`), while `p4_loop_lora_real_r4` depressed newborn survival to `11/16` (`4` mute) without R4 loss gain and was rejected. Probing `p1` (`H46`) revealed `resident = 32`'s Pass-1 `h = 0` vote clips **`78.4%`** of later-pass router mass (`88.4%` of newborns), and widening `resident` `32 → 64` unlocked **`-0.0235 nats` @8k and `-0.0257 nats` R3-retention zero-shot**. Live `Wave Q` (`q1_awake_uniform`, `q2_p1_recomb16`, `q3_p1_resident64`) completes Monday `2026-11-23 ~13:50 CET` ahead of Round 4 production launch.
 
 ![Complete Round 4 Benchmark Synthesis Across All 36 Arms (F0a–F5, H44)](assets/mimir_labb_r4_slutgranskning_alla36_carbon_2026-11-20.png)
 
@@ -133,13 +133,13 @@ python3 serve.py --weights <weights_dir> --no-learn
 ```
 
 ### Directory Guide
-- **[`minagi/`](minagi/)**, **`train.py`**, **`serve.py`**, **`config.yaml`** — Core byte-level Recurrent PonderNet + `PagedPool` MoE engine (`Husets Lifecycle Fork v1.5`; `repo_v20/v21` Round 4 candidates in [`benchmarks/r4_code_bench/`](benchmarks/r4_code_bench/)).
+- **[`minagi/`](minagi/)**, **`train.py`**, **`serve.py`**, **`config.yaml`** — Core byte-level Recurrent PonderNet + `PagedPool` MoE engine (`Husets Lifecycle Fork v1.5`; `repo_v20/v21/v22` Round 4 candidates in [`benchmarks/r4_code_bench/`](benchmarks/r4_code_bench/)).
 - **[`memory/`](memory/README.md)** — Complete scientific & developmental documentation:
-  - [`state.md`](memory/state.md) · [`experiments.md`](memory/experiments.md) (`H1–H44`) · [`decisions.md`](memory/decisions.md) · [`conventions.md`](memory/conventions.md) · [`history.md`](memory/history.md)
+  - [`state.md`](memory/state.md) · [`experiments.md`](memory/experiments.md) (`H1–H46`) · [`decisions.md`](memory/decisions.md) · [`conventions.md`](memory/conventions.md) · [`history.md`](memory/history.md)
   - [`house_and_family.md`](memory/house_and_family.md) · [`philosophy_and_rounds.md`](memory/philosophy_and_rounds.md) · [`round4_curriculum_and_corpus.md`](memory/round4_curriculum_and_corpus.md)
   - [`corpus_and_packing.md`](memory/corpus_and_packing.md) · [`pre_round_prune.md`](memory/pre_round_prune.md) · [`expert_biography.md`](memory/expert_biography.md) · [`voice_through_rounds.md`](memory/voice_through_rounds.md)
   - External Architecture Radar: [`01 OpenFable`](memory/r4_radar_01_open_fable.md) · [`02 Titans/TTT`](memory/r4_radar_02_titans_and_ttt.md) · [`03 DynMoE`](memory/r4_radar_03_dynmoe.md) · [`04 MoEUT`](memory/r4_radar_04_moeut.md) · [`05 Huginn`](memory/r4_radar_05_huginn_and_latent_steering.md) · [`06 Replications`](memory/r4_radar_06_forgetting_replications.md) · [`07 KTransformers`](memory/r4_radar_07_ktransformers_and_offloading.md)
-- **[`benchmarks/`](benchmarks/README.md)** — Reproducible runners and result JSONs for `hardware_baseline`, `prune_bench`, `birth_bench`, `mellantest` (`PG19 1.9189 BPB`), and `r4_code_bench` (`36` arms + `Wave P`).
+- **[`benchmarks/`](benchmarks/README.md)** — Reproducible runners and result JSONs for `hardware_baseline`, `prune_bench`, `birth_bench`, `mellantest` (`PG19 1.9189 BPB`), and `r4_code_bench` (`41` completed arms + live `Wave Q`).
 - **[`corpora/`](corpora/README.md)** — Prefix-sum shard packers (`pack_stream_v2.py`, `pack_chatt_v6.py`), held-out leakage verifier (`heldout_leak_check.py`), and synthetic Swedish dialogue report (`synthetic_swedish_dialogue_r4.md`).
 - **[`tools/`](tools/README.md)** & **[`tests/`](tests/)** — Pool anatomy probes, phase watchers (`fasvakt_runda3.py`), readability/curriculum gates (`niva_meter.py`, `intagsgrind.py`), telemetry plotters, public hygiene scanner (`check_public_hygiene.py`), and `66` unit test modules.
 - **[`NOTICE.md`](NOTICE.md)** & **[`LICENSE`](LICENSE)** — External dataset provenance/attributions and MIT License.
@@ -149,5 +149,5 @@ python3 serve.py --weights <weights_dir> --no-learn
 ## 8. Credits & License
 
 - **Foundational Architecture (`mini-AGI`):** [**volotat**](https://github.com/volotat/mini-AGI) (MIT License).
-- **Developmental Curriculum, Husets Lifecycle Fork (`v1.1–v2.1`), Corpus Engineering & Controlled Benchmarks (`H1–H44`):** **Tom & Husets Team** (*Mimir, Linnea, Saga, Fyr, Kodare, Meta, Ariadne & Politik*).
+- **Developmental Curriculum, Husets Lifecycle Fork (`v1.1–v2.2`), Corpus Engineering & Controlled Benchmarks (`H1–H46`):** **Tom & Husets Team** (*Mimir, Linnea, Saga, Fyr, Kodare, Meta, Ariadne & Politik*).
 - Released under the [MIT License](LICENSE).
