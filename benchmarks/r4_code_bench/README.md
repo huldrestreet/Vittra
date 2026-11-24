@@ -1,7 +1,7 @@
 # Round 4 Architectural Benchmark Suite (`benchmarks/r4_code_bench/`)
 
-> **Part of:** [Husets mini-AGI](../../README.md) · **Section:** Controlled Benchmarks (`benchmarks/`) · **Last updated:** 2026-11-22  
-> **Summary:** Complete runners, candidate modules, `repo_v20` snapshot, and result artifacts for the **41-Arm Completed Round 4 Architectural Benchmark Suite** (`Stages 1–5`, `Stage B`, `Stage C`, `Finalists F0a–F5`, and `Wave P` — 100% complete, `H23–H45`), the **`resident = 64` Depth-Starvation Probe (`H46`)**, plus the live 3-arm **`Wave Q` (`repo_v22`)** pioneer & resident-capacity suite on `Labb` (`RTX 3060 12 GB`).
+> **Part of:** [Husets mini-AGI](../../README.md) · **Section:** Controlled Benchmarks (`benchmarks/`) · **Last updated:** 2026-11-24  
+> **Summary:** Complete runners, candidate modules, `repo_v20` snapshot, and result artifacts for the **44-Arm Completed Round 4 Architectural Benchmark Suite** (`Stages 1–5`, `Stage B`, `Stage C`, `Finalists F0a–F5`, `Wave P`, and `Wave Q` — 100% complete, `H23–H47`), plus the live overnight **`q4_p1_quota_24_8` (`repo_v23`)** Pass-1/Pass-2 slot-quota arm on `Labb` (`RTX 3060 12 GB`).
 
 ---
 
@@ -27,8 +27,9 @@ While `Woody` trained Round 3 in production, `Labb` evaluated every candidate Ro
    - **`R-F5` (`f5_loop_lora_ctx8192` — `#1` ON ALL 6 LOSS AXES):** `0.73533` @8k (`-0.00222` vs `F3`, `18/18` negative LOO), `0.72022` @4k (`-0.00328`), `-0.0040` @8k on the 6 reasoning/math/code focus lanes, `25.51%` `samples_rep8` (`0/16` loops), `0%` speed cost (`1,653 char/s`), and pass-12 `loop_lora_b` peak `rms = 0.01056`.
 5. **`Wave P` Awakened Parent-Selection & Real-R4 Confirmation (`5` Arms × `18,000` steps on frozen `64 KB` Round 4 corpus, `run_r4_waveP_v21.py`, `H45` — 100% COMPLETE):**
    - **`p1_sublinear_voice` (`recent^0.40 * sqrt(|gate|)`, no `u66` override — WINNER):** `15/16` active adults (`1` mute vs `13/16` in `p0`), `gate +63%`, `N_eff = 315.6`, suite-best `R3_ret = 0.8237` (`-0.0056` vs `p0`), `samples_rep8 = 23.25%`. Dominated `p2_age_fair_voice` and `p3_role_quartet`; **`p4_loop_lora_real_r4` rejected** (`11/16` adults / `4` mute, `focus6@8k = 0.6921` vs `0.6862`).
-6. **`resident = 64` Probe (`H46`) & `Wave Q` Pioneer + Capacity Suite (`3` Arms × `18,000` steps, `run_r4_waveQ_v22.py` — LIVE):**
-   - `run_resident_probe_r4.py` (`CPU max_logit_diff = 0.0`) proved `resident = 32`'s Pass-1 `h = 0` vote clips `78.4%` of later-pass router mass (`88.4%` of newborns), and zero-shot `FolderEvaluator` testing of `p1` at `resident = 64` unlocked **`-0.0235 nats` @8k (`0.7989`) and `-0.0257 nats` R3-retention (`0.7980`)**. Live `Wave Q` tests `q1_awake_uniform`, `q2_p1_recomb16`, and `q3_p1_resident64` (with `2×2` cross-eval).
+6. **`resident = 64` Probe (`H46`), Completed `Wave Q` (`3 / 3`, `H47`) & Live `q4_p1_quota_24_8` (`repo_v23`):**
+   - `run_resident_probe_r4.py` (`CPU max_logit_diff = 0.0`) proved `resident = 32`'s Pass-1 `h = 0` vote clips `78.4%` of later-pass router mass (`88.4%` of newborns), and zero-shot `FolderEvaluator` testing of `p1` at `resident = 64` unlocked **`-0.0235 nats` @8k (`0.7989`) and `-0.0257 nats` R3-retention (`0.7980`)**.
+   - `Wave Q` (`stageQ_waveQ_v22_results.json`) completed `3/3`: rejected `q1_awake_uniform` (`12/16` adults < `14/16`) and `q2_p1_recomb16` (`13/16` adults, `0.8354` R3-ret), and proved **`(train 32, eval 64)` (`0.7989` @8k, `0.7980` R3-ret) decisively beats `(train 64, eval 64)` (`q3`: `0.8195` @8k, `0.8359` R3-ret, `-30%` speed)** due to magnitude-invariant `Muon` stepping marginal tail veterans (`1.53×` median weight drift, `2.40×` at `p10`). Overnight `q4_p1_quota_24_8` (`run_r4_waveQ_q4_v23.py`) tests `--deep-reserve 8` (`24 + 8` Pass-1/Pass-2 quota at `resident = 32`).
 
 ---
 
@@ -38,5 +39,5 @@ While `Woody` trained Round 3 in production, `Labb` evaluated every candidate Ro
 - **`titans.py`** — Causal 1×-ingestion `Titans-MAG` fast-weight memory module (`H25`, `H36`, falsified in `F4` / `H42`).
 - **`build_and_verify_repo_v20.py`**, **`setup_r4_frozen19_corpus.py`**, **`run_r4_finalists_v20.py`**, **`launch_finalists_v20.py`** — Builder, 7-gate verifier, hardlink corpus freezer, and orchestrator for the `F0a–F5` finalist suite (`repo_v20/`).
 - **`run_r4_waveP_v21.py`**, **`stageP_waveP_v21_results.json`** — Orchestrator and complete 5-arm results for `Wave P` (`repo_v21`, `H45`).
-- **`run_resident_probe_r4.py`**, **`resident_probe_waveP_p1_2026-11-22.json`**, **`run_r4_waveQ_v22.py`** — Depth-starvation probe (`H46`) and orchestrator for 3-arm `Wave Q` (`repo_v22`).
+- **`run_resident_probe_r4.py`**, **`resident_probe_waveP_p1_2026-11-22.json`**, **`run_r4_waveQ_v22.py`**, **`stageQ_waveQ_v22_results.json`**, **`run_r4_waveQ_q4_v23.py`** — Depth-starvation probe (`H46`), complete 3-arm + `2×2` `Wave Q` results (`repo_v22`, `H47`), and overnight `24+8` slot-quota runner (`repo_v23`).
 - **`s1_*.json`**, **`s2_*.json`**, **`stageB_synergy_results.json`**, **`stageC_upstream_results.json`** — Frozen JSON evaluation artifacts from Stages 1, 2, B, and C.
