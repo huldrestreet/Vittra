@@ -4,9 +4,9 @@
 > — **Tom & Husets Team**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Lifecycle Fork: v1.5 / v2.3](https://img.shields.io/badge/Lifecycle_Fork-v1.5_%7C_repo__v23-blue.svg)](memory/experiments.md)
-[![Round 3: 126.4% Passed](https://img.shields.io/badge/Round_3_126.4%25_Passed-Phase_6_(600_Adults)_%7C_comp11_0.7094-brightgreen.svg)](memory/state.md)
-[![Round 4: 19 Lanes Frozen + 44 Arms Done](https://img.shields.io/badge/Round_4-19_Lanes_Frozen_%7C_44_Bench_Arms_Complete-purple.svg)](memory/round4_curriculum_and_corpus.md)
+[![Lifecycle Fork: v1.5 / v2.5](https://img.shields.io/badge/Lifecycle_Fork-v1.5_%7C_repo__v22--v25-blue.svg)](memory/experiments.md)
+[![Round 3: 134.2% Passed](https://img.shields.io/badge/Round_3_134.2%25_Passed-Phase_6_(600_Adults)_%7C_comp11_0.7085-brightgreen.svg)](memory/state.md)
+[![Round 4: 19 Lanes Frozen + 46 Arms Done](https://img.shields.io/badge/Round_4-19_Lanes_Frozen_%7C_46_Bench_Arms_Complete-purple.svg)](memory/round4_curriculum_and_corpus.md)
 [![Round 2 PG19: 1.9189 BPB](https://img.shields.io/badge/PG19_Frozen_(R2)-1.9189_bits%2Fbyte-gold.svg)](benchmarks/mellantest/mellantest-R2.json)
 
 ---
@@ -81,11 +81,11 @@ Before launching Round 3, we ran `Prune-Bench` (`8` arms, [`memory/pre_round_pru
 
 Trained across **6 equal `~500M`-byte developmental phases** on `Woody` (`481 → 552` `MV3` → Phase 3 freeze & surgical `Pre-Fas4 Prune 1A` `552 → 542` [`-0.0060 nats` across `11/11` lanes] → `542 → 600` `MV4` → `20` Phase 5 live swaps → Phase 6 `k: 0` Final Maturation), Round 3 crossed `100.00%` (`3,033.27M` bytes) on `2026-11-20` within 1 minute of forecast (`Chk #506`):
 
-- **All-Time Round 3 Competence Record:** **`comp11 = 0.7133 nats`** (`Chk #499` @ `2,993.8M`, down from `1.0562` at Round 3 entry!). Across all `88` Phase 6 checks, `comp11` averages **`0.7261 ± 0.0067`** (**`z = -11.33`** below the `H27` power-law trajectory), with five competence lanes still actively falling (`en-reasoning 0.507` [`t = -4.26`], `en-chatt 0.783` [`t = -7.66`], `sv-chatt 0.760` [`t = -4.59`], `en-edu 0.703` [`t = -5.85`], `sv-en-par 0.655` [`t = -2.64`]).
-- **All-Time Pool Breadth Record:** **`N_eff(Δuse) = 463.0 / 600` (`77.2%` of the pool)**, `zero-recent = 0`, `542 / 600` (`90.3%`) active `>= 0.50%`, and **all `20 / 20` Phase 5 consolidation replacements awake in Phase 6** (led by youngest expert **`u950` at `20.88%` `recent`**).
-- **Generation Quality:** `[raw]` 8-gram loops reached a Round 3 low of **`28.8%`** (`[adapted]` `21.6%`), `sv-chatt` maintained **`0.0%` RLHF refusals across all `507 / 507` checks**, and warm follow-up Swedish arithmetic hit **`92.5%`–`96.7%`**.
+- **All-Time Round 3 Competence Record:** **`comp11 = 0.7085 nats`** (`3,934.2M` bytes; `0.7110` at `Chk #660` / `3,952.0M`, down from `1.0562` at Round 3 entry, crossing `4,070.9M` / `134.21%` ahead of Wednesday's closeout!). Across Phase 6, `comp11` beats the `H27` power-law trajectory while high-share prose/wiki lanes continue setting fresh all-time records (`sv-wiki 0.889`, `sv-web 0.953`, `en-edu 0.691`, `en-chatt 0.732`).
+- **All-Time Pool Breadth Record:** **`N_eff(Δuse) = 469.3 / 600` (`78.2%` of the pool)**, only `5 / 600` experts `< 0.05%` `recent`, and **all `20 / 20` Phase 5 consolidation replacements awake in Phase 6** (led by youngest expert **`u950` at `20.88%` `recent`**).
+- **Generation Quality:** `[raw]` 8-gram loops reached a Round 3 low of **`28.8%`** (`[adapted]` `21.6%`), `sv-chatt` maintained **`0.0%` RLHF refusals across all `660 / 660` checks**, and warm follow-up Swedish arithmetic hit **`92.5%`–`96.7%`**.
 
-![Round 3 100% Milestone Deep Dive on Woody at 3,041.7M (Chk 507, H43)](assets/mimir_woody_r3_100pct_3042M_carbon_2026-11-20.png)
+![Complete 660-Check Round 3 Trajectory on Woody at 3,952.0M Bytes (130.29%, comp11 = 0.7085)](assets/mimir_woody_r3_helhetsanalys_3952M_2026-11-24.png)
 
 ![5-Generation Router Forensics & 512D PCA Geometry](assets/runda3_carbon_forensik.png)
 
@@ -111,7 +111,9 @@ Across 29 screening/synergy arms (`Stages 1–5`, `Stage B`, `Stage C`) and 7 ex
 | **Self-Reinforcement `TP1 → TP6`** | `0.686 → 0.935` | `0.697 → 0.923` | **`0.694 → 0.721`** | `0.702 → 0.734` | **`0.706 → 0.711` (flattest)** |
 | **Reading / Writing (`char/s`, RTX 3060)** | `1,841 / 21.9` | `1,499 / 22.2` | **`1,637 / 22.5` (`+9%` vs `F2`)** | `1,635 / 21.2` | **`1,653 / 22.5` (`0%` LoRA cost)** |
 
-**Completed `Wave P` (`H45`), `resident = 64` Breakthrough (`H46`), Completed `Wave Q` (`H47`) & Live `q4_p1_quota_24_8` (`repo_v23`):** Across `Wave P` (`5` arms) and `Wave Q` (`3` arms) on the real frozen `64 KB` Round 4 corpus (`44` completed R4 arms total), **`p1_sublinear_voice` (`recombine = 8`) stood unbeaten on pioneer ecology (`15/16` active adults, `gate +63%`)**, outperforming `p2`, `p3`, `p4_loop_lora_real_r4` (`11/16` adults), `q1_awake_uniform` (`12/16` adults), and `q2_p1_recomb16` (`13/16` adults). Crucially, the `2×2` `resident` matrix (`H46–H47`) revealed a sharp **`Muon` training/inference asymmetry**: training at `resident = 32` shields niche veterans on disk from magnitude-invariant `Muon` tail-steps while reading/evaluating at `resident = 64` (`p1_ref_eval_at_res64`) unlocks **`-0.0235 nats` @8k (`0.7989`) and `-0.0257 nats` R3-retention (`0.7980`)** — beating `q3` trained at `64` (`0.8195` @8k, `0.8359` R3-ret, `-30%` speed, `1.53×` median veteran weight drift). Overnight arm `q4_p1_quota_24_8` (`repo_v23`) tests reserving `8` of `32` slots in Pass 1 (`h = 0`) for Pass 2+ (`h != 0`) ahead of Wednesday's Round 3 closeout and Round 4 launch.
+**Completed `Wave P` (`H45`), `resident = 64` Breakthrough (`H46`), Completed `Wave Q` (`H47`), `q4` & `d_auto_p1` (`H48`), and Step Bottleneck Audit (`H49`) — `46 / 46` Arms Complete:** Across `Wave P`, `Wave Q`, `q4`, and `d_auto_p1` on the real frozen `64 KB` Round 4 corpus (`46` completed R4 arms total), **`p1_sublinear_voice` (`recombine = 8`) stood unbeaten on pioneer ecology (`15/16` active adults, `gate +63%`)**, outperforming `p2`, `p3`, `p4_loop_lora_real_r4` (`11/16`), `q1_awake_uniform` (`12/16`), `q2_p1_recomb16` (`13/16`), and `q4_p1_quota_24_8` (falsified under `R-Q4`: `R3_ret = 0.8349` @32 vs `0.8237`, `0.8144` @64 vs `0.7980`). The `2×2` `resident` matrix (`H46–H47`) established a sharp **`Muon` training/inference asymmetry**: training at `resident = 32` shields niche veterans from magnitude-invariant `Muon` tail-steps while reading/evaluating at `resident = 64` (`p1_ref_eval_at_res64`) unlocks **`-0.0235 nats` @8k (`0.7989`) and `-0.0257 nats` R3-retention (`0.7980`)** — beating `q3` trained at `64` (`0.8195` @8k, `0.8359` R3-ret, `-30%` speed, `1.53×` median veteran drift). Dress rehearsal `d_auto_p1` (`--lane-schedule auto`, `H48`) passed `14/16` adults at `1,690.7 char/s` (`R4@8k = 0.8015` @64, hitting the exact `8.4%` `sv-web` floor), and `py-spy` + CUDA event profiling (`H49`) confirmed **`93.98%` pure GPU compute** at `ctx = 8,192` (`0` disk reads at `--ram-capacity 850`, `6.91 GB` VRAM). Bonus overnight arm #47 `d2_p1_muon_shield` (`repo_v25`, `--muon-shield-tokens 512`) runs ahead of Wednesday's Round 3 closeout and Round 4 launch.
+
+![Round 4 Wave P + Wave Q + q4 + d_auto_p1 Lifecycle & Resident Asymmetry Deep Dive](assets/mimir_labb_r4_waveP_Q_q4_auto_djupdyk_2026-11-24.png)
 
 ![Complete Round 4 Benchmark Synthesis Across All 36 Arms (F0a–F5, H44)](assets/mimir_labb_r4_slutgranskning_alla36_carbon_2026-11-20.png)
 
@@ -135,11 +137,11 @@ python3 serve.py --weights <weights_dir> --no-learn
 ### Directory Guide
 - **[`minagi/`](minagi/)**, **`train.py`**, **`serve.py`**, **`config.yaml`** — Core byte-level Recurrent PonderNet + `PagedPool` MoE engine (`Husets Lifecycle Fork v1.5`; `repo_v20/v21/v22` Round 4 candidates in [`benchmarks/r4_code_bench/`](benchmarks/r4_code_bench/)).
 - **[`memory/`](memory/README.md)** — Complete scientific & developmental documentation:
-  - [`state.md`](memory/state.md) · [`experiments.md`](memory/experiments.md) (`H1–H47`) · [`decisions.md`](memory/decisions.md) · [`conventions.md`](memory/conventions.md) · [`history.md`](memory/history.md)
+  - [`state.md`](memory/state.md) · [`experiments.md`](memory/experiments.md) (`H1–H49`) · [`decisions.md`](memory/decisions.md) · [`conventions.md`](memory/conventions.md) · [`history.md`](memory/history.md)
   - [`house_and_family.md`](memory/house_and_family.md) · [`philosophy_and_rounds.md`](memory/philosophy_and_rounds.md) · [`round4_curriculum_and_corpus.md`](memory/round4_curriculum_and_corpus.md)
   - [`corpus_and_packing.md`](memory/corpus_and_packing.md) · [`pre_round_prune.md`](memory/pre_round_prune.md) · [`expert_biography.md`](memory/expert_biography.md) · [`voice_through_rounds.md`](memory/voice_through_rounds.md)
   - External Architecture Radar: [`01 OpenFable`](memory/r4_radar_01_open_fable.md) · [`02 Titans/TTT`](memory/r4_radar_02_titans_and_ttt.md) · [`03 DynMoE`](memory/r4_radar_03_dynmoe.md) · [`04 MoEUT`](memory/r4_radar_04_moeut.md) · [`05 Huginn`](memory/r4_radar_05_huginn_and_latent_steering.md) · [`06 Replications`](memory/r4_radar_06_forgetting_replications.md) · [`07 KTransformers`](memory/r4_radar_07_ktransformers_and_offloading.md)
-- **[`benchmarks/`](benchmarks/README.md)** — Reproducible runners and result JSONs for `hardware_baseline`, `prune_bench`, `birth_bench`, `mellantest` (`PG19 1.9189 BPB`), and `r4_code_bench` (`44` completed arms + live `q4`).
+- **[`benchmarks/`](benchmarks/README.md)** — Reproducible runners and result JSONs for `hardware_baseline`, `prune_bench`, `birth_bench`, `mellantest` (`PG19 1.9189 BPB`), and `r4_code_bench` (`46` completed arms + live `d2_p1_muon_shield`).
 - **[`corpora/`](corpora/README.md)** — Prefix-sum shard packers (`pack_stream_v2.py`, `pack_chatt_v6.py`), held-out leakage verifier (`heldout_leak_check.py`), and synthetic Swedish dialogue report (`synthetic_swedish_dialogue_r4.md`).
 - **[`tools/`](tools/README.md)** & **[`tests/`](tests/)** — Pool anatomy probes, phase watchers (`fasvakt_runda3.py`), readability/curriculum gates (`niva_meter.py`, `intagsgrind.py`), telemetry plotters, public hygiene scanner (`check_public_hygiene.py`), and `66` unit test modules.
 - **[`NOTICE.md`](NOTICE.md)** & **[`LICENSE`](LICENSE)** — External dataset provenance/attributions and MIT License.
@@ -149,5 +151,5 @@ python3 serve.py --weights <weights_dir> --no-learn
 ## 8. Credits & License
 
 - **Foundational Architecture (`mini-AGI`):** [**volotat**](https://github.com/volotat/mini-AGI) (MIT License).
-- **Developmental Curriculum, Husets Lifecycle Fork (`v1.1–v2.3`), Corpus Engineering & Controlled Benchmarks (`H1–H47`):** **Tom & Husets Team** (*Mimir, Linnea, Saga, Fyr, Kodare, Meta, Ariadne & Politik*).
+- **Developmental Curriculum, Husets Lifecycle Fork (`v1.1–v2.5`), Corpus Engineering & Controlled Benchmarks (`H1–H49`):** **Tom & Husets Team** (*Mimir, Linnea, Saga, Fyr, Kodare, Meta, Ariadne & Politik*).
 - Released under the [MIT License](LICENSE).

@@ -1,7 +1,7 @@
 # Round 4 Architectural Benchmark Suite (`benchmarks/r4_code_bench/`)
 
 > **Part of:** [Husets mini-AGI](../../README.md) · **Section:** Controlled Benchmarks (`benchmarks/`) · **Last updated:** 2026-11-24  
-> **Summary:** Complete runners, candidate modules, `repo_v20` snapshot, and result artifacts for the **44-Arm Completed Round 4 Architectural Benchmark Suite** (`Stages 1–5`, `Stage B`, `Stage C`, `Finalists F0a–F5`, `Wave P`, and `Wave Q` — 100% complete, `H23–H47`), plus the live overnight **`q4_p1_quota_24_8` (`repo_v23`)** Pass-1/Pass-2 slot-quota arm on `Labb` (`RTX 3060 12 GB`).
+> **Summary:** Complete runners, candidate modules, `repo_v20` snapshot, and result artifacts for the **46-Arm Completed Round 4 Architectural Benchmark Suite** (`Stages 1–5`, `Stage B`, `Stage C`, `Finalists F0a–F5`, `Wave P`, `Wave Q`, `q4`, and `d_auto_p1` — 100% complete, `H23–H48`), full `py-spy`/CUDA step bottleneck audit (`H49`), and bonus overnight arm #47 **`d2_p1_muon_shield` (`repo_v25`)** on `Labb`.
 
 ---
 
@@ -11,7 +11,7 @@ While `Woody` trained Round 3 in production, `Labb` evaluated every candidate Ro
 
 ---
 
-## 2. Progression Across Waves (`36` Completed Arms + `5` Live `Wave P` Arms)
+## 2. Progression Across Waves (`46` Completed Arms + Bonus Arm #47 `d2_p1_muon_shield` Live)
 
 1. **Stages 1–5 (`22` Arms, `s1_*.json`, `s2_*.json`, `run_r4_stage5_wave4.py`, `H23–H29`):**
    - Established the `±0.004 nats` replica noise floor (`H29b`), caught and corrected the `FLOOR_JUMP` LR regime confound (`H29a`), proved UTF-8-safe `Loop Practice` cuts hard loops `-76%` to `-90%` at **zero net `comp11` cost** (`+0.0031 nats` at matched LR, while exposing fixed-dose `TP6 = 0.168` collapse), rejected `MoEUT` cross-depth (`+0.0239`), Per-Step Clock (`+0.0086`), Nucleus Routing (`+0.0086`), and Trunk Anchor (`+0.0055`), and reproduced **`DynMoE` Orphan-guided birth (`-0.0093 nats` across `10/11` lanes)**.
@@ -29,7 +29,8 @@ While `Woody` trained Round 3 in production, `Labb` evaluated every candidate Ro
    - **`p1_sublinear_voice` (`recent^0.40 * sqrt(|gate|)`, no `u66` override — WINNER):** `15/16` active adults (`1` mute vs `13/16` in `p0`), `gate +63%`, `N_eff = 315.6`, suite-best `R3_ret = 0.8237` (`-0.0056` vs `p0`), `samples_rep8 = 23.25%`. Dominated `p2_age_fair_voice` and `p3_role_quartet`; **`p4_loop_lora_real_r4` rejected** (`11/16` adults / `4` mute, `focus6@8k = 0.6921` vs `0.6862`).
 6. **`resident = 64` Probe (`H46`), Completed `Wave Q` (`3 / 3`, `H47`) & Live `q4_p1_quota_24_8` (`repo_v23`):**
    - `run_resident_probe_r4.py` (`CPU max_logit_diff = 0.0`) proved `resident = 32`'s Pass-1 `h = 0` vote clips `78.4%` of later-pass router mass (`88.4%` of newborns), and zero-shot `FolderEvaluator` testing of `p1` at `resident = 64` unlocked **`-0.0235 nats` @8k (`0.7989`) and `-0.0257 nats` R3-retention (`0.7980`)**.
-   - `Wave Q` (`stageQ_waveQ_v22_results.json`) completed `3/3`: rejected `q1_awake_uniform` (`12/16` adults < `14/16`) and `q2_p1_recomb16` (`13/16` adults, `0.8354` R3-ret), and proved **`(train 32, eval 64)` (`0.7989` @8k, `0.7980` R3-ret) decisively beats `(train 64, eval 64)` (`q3`: `0.8195` @8k, `0.8359` R3-ret, `-30%` speed)** due to magnitude-invariant `Muon` stepping marginal tail veterans (`1.53×` median weight drift, `2.40×` at `p10`). Overnight `q4_p1_quota_24_8` (`run_r4_waveQ_q4_v23.py`) tests `--deep-reserve 8` (`24 + 8` Pass-1/Pass-2 quota at `resident = 32`).
+   - `Wave Q` (`stageQ_waveQ_v22_results.json`) completed `3/3`: rejected `q1_awake_uniform` (`12/16` adults < `14/16`) and `q2_p1_recomb16` (`13/16` adults, `0.8354` R3-ret), and proved **`(train 32, eval 64)` (`0.7989` @8k, `0.7980` R3-ret) decisively beats `(train 64, eval 64)` (`q3`: `0.8195` @8k, `0.8359` R3-ret, `-30%` speed)** due to magnitude-invariant `Muon` stepping marginal tail veterans (`1.53×` median weight drift, `2.40×` at `p10`).
+   - `q4_p1_quota_24_8` (`stageQ_q4_quota24_8_v23_results.json`, `R-Q4` falsified) regressed `R3_ret` (`0.8349` @32, `0.8144` @64), locking `deep_reserve = 0`. Dress rehearsal `d_auto_p1` (`stageD_auto_v24_results.json`, `H48`) approved `--lane-schedule auto` (`14/16` adults, `1,690.7 char/s`, `R4@8k = 0.8015` @64, `8.4%` `sv-web` floor verified), and `r4_step_bottleneck_audit_2026-11-24.json` (`H49`) proved `93.98%` pure GPU compute at `ctx = 8,192` (`0` disk reads at `--ram-capacity 850`). Bonus overnight arm `d2_p1_muon_shield` (`run_r4_muon_shield_v25.py`) tests `--muon-shield-tokens 512`.
 
 ---
 
@@ -39,5 +40,5 @@ While `Woody` trained Round 3 in production, `Labb` evaluated every candidate Ro
 - **`titans.py`** — Causal 1×-ingestion `Titans-MAG` fast-weight memory module (`H25`, `H36`, falsified in `F4` / `H42`).
 - **`build_and_verify_repo_v20.py`**, **`setup_r4_frozen19_corpus.py`**, **`run_r4_finalists_v20.py`**, **`launch_finalists_v20.py`** — Builder, 7-gate verifier, hardlink corpus freezer, and orchestrator for the `F0a–F5` finalist suite (`repo_v20/`).
 - **`run_r4_waveP_v21.py`**, **`stageP_waveP_v21_results.json`** — Orchestrator and complete 5-arm results for `Wave P` (`repo_v21`, `H45`).
-- **`run_resident_probe_r4.py`**, **`resident_probe_waveP_p1_2026-11-22.json`**, **`run_r4_waveQ_v22.py`**, **`stageQ_waveQ_v22_results.json`**, **`run_r4_waveQ_q4_v23.py`** — Depth-starvation probe (`H46`), complete 3-arm + `2×2` `Wave Q` results (`repo_v22`, `H47`), and overnight `24+8` slot-quota runner (`repo_v23`).
+- **`run_resident_probe_r4.py`**, **`resident_probe_waveP_p1_2026-11-22.json`**, **`run_r4_waveQ_v22.py`**, **`stageQ_waveQ_v22_results.json`**, **`run_r4_waveQ_q4_v23.py`**, **`stageQ_q4_quota24_8_v23_results.json`**, **`run_r4_auto_dress_v24.py`**, **`stageD_auto_v24_results.json`**, **`r4_step_bottleneck_audit_2026-11-24.json`**, **`run_r4_muon_shield_v25.py`** — Depth-starvation probe (`H46`), `Wave Q` (`H47`), `q4` + `auto` dress rehearsal (`H48`), `py-spy`/GPU bottleneck audit (`H49`), and `Muon` veteran tail-shield runner (`repo_v25`).
 - **`s1_*.json`**, **`s2_*.json`**, **`stageB_synergy_results.json`**, **`stageC_upstream_results.json`** — Frozen JSON evaluation artifacts from Stages 1, 2, B, and C.

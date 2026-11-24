@@ -1,0 +1,550 @@
+{
+  "live_ram850": {
+    "ram_capacity": 850,
+    "reported_chars_per_s": 1451.6,
+    "train_log_tail": [
+      "  19 subjects, reading 24,576 characters from one before moving to the next (3 windows of 6,341): en-chatt-r4, en-edu-r4, en-kod-r4, en-matte-r4, en-no-r4, en-reasoning-r4, en-so-r4, en-stories-r4, en-wiki-r4, huset-r4, sv-chatt-r4, sv-en-par-r4, sv-kod-r4, sv-matte-r4, sv-no-r4, sv-reasoning-r4, sv-so-r4, sv-web-r4, sv-wiki-r4",
+      "  the window grows by 1 character(s) whenever the model is still gaining more than -1.0 deep into it, up to 8,192",
+      "  1542.3M characters read in earlier sessions",
+      "  learning rate is governed by held-out, not by a horizon - eased at every check unless held-out is clearly improving, by at most 0.4% a check: rate x1.000, floor x0.001, noise 0.0195",
+      "",
+      "read 0.27M characters in 3.1m (1.5k char/s over the whole session, checks and samples included)",
+      "  mean loss over the files: 0.6661",
+      "  not saved (pass --save to keep what it learned)",
+      "",
+      "py-spy> Stopped sampling because process exited",
+      "py-spy> Wrote raw flamegraph data to '/tmp/r4_bottleneck_audit/pyspy_850.raw'. Samples: 48231 Errors: 2",
+      "py-spy> You can use the flamegraph.pl script from https://github.com/brendangregg/flamegraph to generate a SVG"
+    ],
+    "pyspy": {
+      "total_samples_incl_startup": 24355,
+      "steady_train_samples": 15845,
+      "train_categories": {
+        "1a_trunk_recur_and_attention (forward)": {
+          "samples": 1307,
+          "pct_of_train": 8.25
+        },
+        "1b_pool_routing_and_ffn (PooledMLP / batched matmul)": {
+          "samples": 6319,
+          "pct_of_train": 39.88
+        },
+        "2a_paged_pool_admit_vote (admit/_place)": {
+          "samples": 334,
+          "pct_of_train": 2.11
+        },
+        "2b_paged_pool_ram_vram_swap (_rearrange/tiers)": {
+          "samples": 2597,
+          "pct_of_train": 16.39
+        },
+        "3_backward_pass (autograd + checkpoint recompute)": {
+          "samples": 214,
+          "pct_of_train": 1.35
+        },
+        "4_grad_clip (clip_grad_norm_)": {
+          "samples": 56,
+          "pct_of_train": 0.35
+        },
+        "5a_opt_own_moments (RAM->VRAM moment fetch)": {
+          "samples": 1164,
+          "pct_of_train": 7.35
+        },
+        "5b_opt_muon_newton_schulz": {
+          "samples": 506,
+          "pct_of_train": 3.19
+        },
+        "5c_opt_adamw_and_hooks": {
+          "samples": 39,
+          "pct_of_train": 0.25
+        },
+        "6_loop_practice (adaptive anti-loop)": {
+          "samples": 88,
+          "pct_of_train": 0.56
+        },
+        "7_grad_snr (observe every 8 steps)": {
+          "samples": 268,
+          "pct_of_train": 1.69
+        },
+        "8_stream_and_corpus_io": {
+          "samples": 30,
+          "pct_of_train": 0.19
+        },
+        "9_other_host_loop": {
+          "samples": 2923,
+          "pct_of_train": 18.45
+        }
+      },
+      "top_train_leaf_frames": [
+        {
+          "frame": "run_exact (minagi/pool.py:742)",
+          "samples": 2024,
+          "pct_of_train": 12.77
+        },
+        {
+          "frame": "forward (minagi/pool.py:379)",
+          "samples": 1657,
+          "pct_of_train": 10.46
+        },
+        {
+          "frame": "_own_moments (minagi/paged.py:1112)",
+          "samples": 1158,
+          "pct_of_train": 7.31
+        },
+        {
+          "frame": "cmd_read (train.py:1571)",
+          "samples": 819,
+          "pct_of_train": 5.17
+        },
+        {
+          "frame": "_entry (minagi/paged.py:1051)",
+          "samples": 799,
+          "pct_of_train": 5.04
+        },
+        {
+          "frame": "cmd_read (train.py:1586)",
+          "samples": 779,
+          "pct_of_train": 4.92
+        },
+        {
+          "frame": "_rearrange (minagi/paged.py:1027)",
+          "samples": 768,
+          "pct_of_train": 4.85
+        },
+        {
+          "frame": "_read_stored (minagi/paged.py:147)",
+          "samples": 517,
+          "pct_of_train": 3.26
+        },
+        {
+          "frame": "_entry (minagi/paged.py:1057)",
+          "samples": 436,
+          "pct_of_train": 2.75
+        },
+        {
+          "frame": "pack_hook (torch/utils/checkpoint.py:1054)",
+          "samples": 297,
+          "pct_of_train": 1.87
+        },
+        {
+          "frame": "silu (torch/nn/functional.py:2380)",
+          "samples": 288,
+          "pct_of_train": 1.82
+        },
+        {
+          "frame": "orthogonalise (minagi/muon.py:64)",
+          "samples": 267,
+          "pct_of_train": 1.69
+        },
+        {
+          "frame": "observe (minagi/optim.py:53)",
+          "samples": 267,
+          "pct_of_train": 1.69
+        },
+        {
+          "frame": "admit (minagi/paged.py:869)",
+          "samples": 259,
+          "pct_of_train": 1.63
+        },
+        {
+          "frame": "_route (minagi/pool.py:504)",
+          "samples": 201,
+          "pct_of_train": 1.27
+        },
+        {
+          "frame": "forward (torch/nn/modules/linear.py:125)",
+          "samples": 198,
+          "pct_of_train": 1.25
+        },
+        {
+          "frame": "_engine_run_backward (torch/autograd/graph.py:825)",
+          "samples": 172,
+          "pct_of_train": 1.09
+        },
+        {
+          "frame": "forward (minagi/model.py:73)",
+          "samples": 158,
+          "pct_of_train": 1.0
+        },
+        {
+          "frame": "apply_rope (minagi/model.py:89)",
+          "samples": 157,
+          "pct_of_train": 0.99
+        },
+        {
+          "frame": "pack_hook (torch/utils/checkpoint.py:1081)",
+          "samples": 147,
+          "pct_of_train": 0.93
+        }
+      ]
+    }
+  },
+  "live_ram512": {
+    "ram_capacity": 512,
+    "reported_chars_per_s": 1451.6,
+    "train_log_tail": [
+      "  19 subjects, reading 24,576 characters from one before moving to the next (3 windows of 6,341): en-chatt-r4, en-edu-r4, en-kod-r4, en-matte-r4, en-no-r4, en-reasoning-r4, en-so-r4, en-stories-r4, en-wiki-r4, huset-r4, sv-chatt-r4, sv-en-par-r4, sv-kod-r4, sv-matte-r4, sv-no-r4, sv-reasoning-r4, sv-so-r4, sv-web-r4, sv-wiki-r4",
+      "  the window grows by 1 character(s) whenever the model is still gaining more than -1.0 deep into it, up to 8,192",
+      "  1542.3M characters read in earlier sessions",
+      "  learning rate is governed by held-out, not by a horizon - eased at every check unless held-out is clearly improving, by at most 0.4% a check: rate x1.000, floor x0.001, noise 0.0195",
+      "",
+      "read 0.27M characters in 3.1m (1.5k char/s over the whole session, checks and samples included)",
+      "  mean loss over the files: 0.6647",
+      "  not saved (pass --save to keep what it learned)",
+      "",
+      "py-spy> Stopped sampling because process exited",
+      "py-spy> Wrote raw flamegraph data to '/tmp/r4_bottleneck_audit/pyspy_512.raw'. Samples: 48115 Errors: 5",
+      "py-spy> You can use the flamegraph.pl script from https://github.com/brendangregg/flamegraph to generate a SVG"
+    ],
+    "pyspy": {
+      "total_samples_incl_startup": 24592,
+      "steady_train_samples": 15771,
+      "train_categories": {
+        "1a_trunk_recur_and_attention (forward)": {
+          "samples": 1280,
+          "pct_of_train": 8.12
+        },
+        "1b_pool_routing_and_ffn (PooledMLP / batched matmul)": {
+          "samples": 6581,
+          "pct_of_train": 41.73
+        },
+        "2a_paged_pool_admit_vote (admit/_place)": {
+          "samples": 322,
+          "pct_of_train": 2.04
+        },
+        "2b_paged_pool_ram_vram_swap (_rearrange/tiers)": {
+          "samples": 2324,
+          "pct_of_train": 14.74
+        },
+        "3_backward_pass (autograd + checkpoint recompute)": {
+          "samples": 185,
+          "pct_of_train": 1.17
+        },
+        "4_grad_clip (clip_grad_norm_)": {
+          "samples": 33,
+          "pct_of_train": 0.21
+        },
+        "5a_opt_own_moments (RAM->VRAM moment fetch)": {
+          "samples": 1104,
+          "pct_of_train": 7.0
+        },
+        "5b_opt_muon_newton_schulz": {
+          "samples": 517,
+          "pct_of_train": 3.28
+        },
+        "5c_opt_adamw_and_hooks": {
+          "samples": 39,
+          "pct_of_train": 0.25
+        },
+        "6_loop_practice (adaptive anti-loop)": {
+          "samples": 108,
+          "pct_of_train": 0.68
+        },
+        "7_grad_snr (observe every 8 steps)": {
+          "samples": 305,
+          "pct_of_train": 1.93
+        },
+        "8_stream_and_corpus_io": {
+          "samples": 37,
+          "pct_of_train": 0.23
+        },
+        "9_other_host_loop": {
+          "samples": 2936,
+          "pct_of_train": 18.62
+        }
+      },
+      "top_train_leaf_frames": [
+        {
+          "frame": "run_exact (minagi/pool.py:742)",
+          "samples": 2059,
+          "pct_of_train": 13.06
+        },
+        {
+          "frame": "forward (minagi/pool.py:379)",
+          "samples": 1747,
+          "pct_of_train": 11.08
+        },
+        {
+          "frame": "_own_moments (minagi/paged.py:1112)",
+          "samples": 1102,
+          "pct_of_train": 6.99
+        },
+        {
+          "frame": "cmd_read (train.py:1571)",
+          "samples": 809,
+          "pct_of_train": 5.13
+        },
+        {
+          "frame": "cmd_read (train.py:1586)",
+          "samples": 775,
+          "pct_of_train": 4.91
+        },
+        {
+          "frame": "_entry (minagi/paged.py:1051)",
+          "samples": 725,
+          "pct_of_train": 4.6
+        },
+        {
+          "frame": "_rearrange (minagi/paged.py:1027)",
+          "samples": 616,
+          "pct_of_train": 3.91
+        },
+        {
+          "frame": "_entry (minagi/paged.py:1057)",
+          "samples": 475,
+          "pct_of_train": 3.01
+        },
+        {
+          "frame": "_read_stored (minagi/paged.py:147)",
+          "samples": 468,
+          "pct_of_train": 2.97
+        },
+        {
+          "frame": "pack_hook (torch/utils/checkpoint.py:1054)",
+          "samples": 324,
+          "pct_of_train": 2.05
+        },
+        {
+          "frame": "orthogonalise (minagi/muon.py:64)",
+          "samples": 303,
+          "pct_of_train": 1.92
+        },
+        {
+          "frame": "observe (minagi/optim.py:53)",
+          "samples": 302,
+          "pct_of_train": 1.91
+        },
+        {
+          "frame": "silu (torch/nn/functional.py:2380)",
+          "samples": 300,
+          "pct_of_train": 1.9
+        },
+        {
+          "frame": "admit (minagi/paged.py:869)",
+          "samples": 256,
+          "pct_of_train": 1.62
+        },
+        {
+          "frame": "_route (minagi/pool.py:504)",
+          "samples": 222,
+          "pct_of_train": 1.41
+        },
+        {
+          "frame": "forward (torch/nn/modules/linear.py:125)",
+          "samples": 198,
+          "pct_of_train": 1.26
+        },
+        {
+          "frame": "apply_rope (minagi/model.py:89)",
+          "samples": 188,
+          "pct_of_train": 1.19
+        },
+        {
+          "frame": "pack_hook (torch/utils/checkpoint.py:1081)",
+          "samples": 177,
+          "pct_of_train": 1.12
+        },
+        {
+          "frame": "_engine_run_backward (torch/autograd/graph.py:825)",
+          "samples": 162,
+          "pct_of_train": 1.03
+        },
+        {
+          "frame": "forward (minagi/model.py:73)",
+          "samples": 148,
+          "pct_of_train": 0.94
+        }
+      ]
+    }
+  },
+  "gpu_phase_breakdown": {
+    "ctx8192": {
+      "ctx_now": 8192,
+      "turn_chunks": 12,
+      "measured_chunks": 48,
+      "synced_chars_per_s": 1470.0,
+      "mean_ms_per_chunk": 1392.76,
+      "vram_peak_allocated_mb": 6911.7,
+      "vram_peak_reserved_mb": 7149.2,
+      "swaps_j0_mean": 22.25,
+      "swaps_jgt0_mean": 3.32,
+      "lp_fired": 0,
+      "lp_skipped": 1,
+      "tiers_delta_disk_reads": 0,
+      "tiers_delta_ram_hits": 235,
+      "phases": {
+        "phase_forward_incl_admit_ms": {
+          "ms_per_chunk": 358.563,
+          "pct_of_total": 25.74,
+          "calls": 48,
+          "mean_per_call_ms": 358.563
+        },
+        "sub_admit_ms": {
+          "ms_per_chunk": 30.227,
+          "pct_of_total": 2.17,
+          "calls": 48,
+          "mean_per_call_ms": 30.227
+        },
+        "sub_rearrange_h2d_d2h_ms": {
+          "ms_per_chunk": 28.929,
+          "pct_of_total": 2.08,
+          "calls": 48,
+          "mean_per_call_ms": 28.929
+        },
+        "phase_backward_ms": {
+          "ms_per_chunk": 980.646,
+          "pct_of_total": 70.41,
+          "calls": 48,
+          "mean_per_call_ms": 980.646
+        },
+        "phase_grad_clip_ms": {
+          "ms_per_chunk": 2.181,
+          "pct_of_total": 0.16,
+          "calls": 48,
+          "mean_per_call_ms": 2.181
+        },
+        "phase_opt_step_total_ms": {
+          "ms_per_chunk": 51.102,
+          "pct_of_total": 3.67,
+          "calls": 48,
+          "mean_per_call_ms": 51.102
+        },
+        "sub_own_moments_h2d_ms": {
+          "ms_per_chunk": 0.0,
+          "pct_of_total": 0.0,
+          "calls": 0,
+          "mean_per_call_ms": 0.0
+        },
+        "sub_opt_muon_ns5_ms": {
+          "ms_per_chunk": 45.961,
+          "pct_of_total": 3.3,
+          "calls": 72,
+          "mean_per_call_ms": 30.641
+        },
+        "sub_opt_adamw_ms": {
+          "ms_per_chunk": 0.767,
+          "pct_of_total": 0.06,
+          "calls": 48,
+          "mean_per_call_ms": 0.767
+        },
+        "phase_grad_snr_ms": {
+          "ms_per_chunk": 0.135,
+          "pct_of_total": 0.01,
+          "calls": 48,
+          "mean_per_call_ms": 0.135
+        },
+        "phase_scalar_sync_ms": {
+          "ms_per_chunk": 0.034,
+          "pct_of_total": 0.0,
+          "calls": 48,
+          "mean_per_call_ms": 0.034
+        },
+        "phase_loop_practice_ms": {
+          "ms_per_chunk": 0.058,
+          "pct_of_total": 0.0,
+          "calls": 48,
+          "mean_per_call_ms": 0.058
+        },
+        "phase_lane_open_io_ms": {
+          "ms_per_chunk": 0.418,
+          "pct_of_total": 0.03,
+          "calls": 3,
+          "mean_per_call_ms": 6.681
+        }
+      }
+    },
+    "ctx4096": {
+      "ctx_now": 4096,
+      "turn_chunks": 12,
+      "measured_chunks": 48,
+      "synced_chars_per_s": 2165.2,
+      "mean_ms_per_chunk": 945.68,
+      "vram_peak_allocated_mb": 4734.2,
+      "vram_peak_reserved_mb": 5018.5,
+      "swaps_j0_mean": 22.75,
+      "swaps_jgt0_mean": 5.14,
+      "lp_fired": 0,
+      "lp_skipped": 1,
+      "tiers_delta_disk_reads": 0,
+      "tiers_delta_ram_hits": 317,
+      "phases": {
+        "phase_forward_incl_admit_ms": {
+          "ms_per_chunk": 265.062,
+          "pct_of_total": 28.03,
+          "calls": 48,
+          "mean_per_call_ms": 265.062
+        },
+        "sub_admit_ms": {
+          "ms_per_chunk": 34.774,
+          "pct_of_total": 3.68,
+          "calls": 48,
+          "mean_per_call_ms": 34.774
+        },
+        "sub_rearrange_h2d_d2h_ms": {
+          "ms_per_chunk": 33.472,
+          "pct_of_total": 3.54,
+          "calls": 48,
+          "mean_per_call_ms": 33.472
+        },
+        "phase_backward_ms": {
+          "ms_per_chunk": 625.901,
+          "pct_of_total": 66.19,
+          "calls": 48,
+          "mean_per_call_ms": 625.901
+        },
+        "phase_grad_clip_ms": {
+          "ms_per_chunk": 2.246,
+          "pct_of_total": 0.24,
+          "calls": 48,
+          "mean_per_call_ms": 2.246
+        },
+        "phase_opt_step_total_ms": {
+          "ms_per_chunk": 52.247,
+          "pct_of_total": 5.52,
+          "calls": 48,
+          "mean_per_call_ms": 52.247
+        },
+        "sub_own_moments_h2d_ms": {
+          "ms_per_chunk": 0.0,
+          "pct_of_total": 0.0,
+          "calls": 0,
+          "mean_per_call_ms": 0.0
+        },
+        "sub_opt_muon_ns5_ms": {
+          "ms_per_chunk": 45.954,
+          "pct_of_total": 4.86,
+          "calls": 72,
+          "mean_per_call_ms": 30.636
+        },
+        "sub_opt_adamw_ms": {
+          "ms_per_chunk": 0.768,
+          "pct_of_total": 0.08,
+          "calls": 48,
+          "mean_per_call_ms": 0.768
+        },
+        "phase_grad_snr_ms": {
+          "ms_per_chunk": 0.136,
+          "pct_of_total": 0.01,
+          "calls": 48,
+          "mean_per_call_ms": 0.136
+        },
+        "phase_scalar_sync_ms": {
+          "ms_per_chunk": 0.034,
+          "pct_of_total": 0.0,
+          "calls": 48,
+          "mean_per_call_ms": 0.034
+        },
+        "phase_loop_practice_ms": {
+          "ms_per_chunk": 0.02,
+          "pct_of_total": 0.0,
+          "calls": 48,
+          "mean_per_call_ms": 0.02
+        },
+        "phase_lane_open_io_ms": {
+          "ms_per_chunk": 0.148,
+          "pct_of_total": 0.02,
+          "calls": 3,
+          "mean_per_call_ms": 2.37
+        }
+      }
+    }
+  }
+}
