@@ -1,0 +1,519 @@
+{
+  "step": 4007041,
+  "archive": "archive-runda3-final-4007041",
+  "n_experts_initial": 600,
+  "res32_screening_summary": {
+    "determinism_anchored": {
+      "mean_diff": 0.00049037943509492,
+      "p95_diff": 0.0013053566217422483,
+      "active_floor": 0.00073556915264238
+    },
+    "tier_counts": {
+      "PROTECTED": 199,
+      "NEUTRAL": 398,
+      "TIER1_BRAKE": 3,
+      "TIER2_DEAD": 0
+    },
+    "tier1_brakes": [
+      {
+        "uid": 807,
+        "pos": 471,
+        "born": 2061054,
+        "is_r3_born": true,
+        "recent_pct": 27.263,
+        "mat_use_pct": 0.41925,
+        "gate": 0.003,
+        "admits": 53289,
+        "active_blocks": 29,
+        "mean_delta": -0.001187,
+        "max_help": [
+          "en-wiki-r3",
+          0.000244
+        ],
+        "max_harm": [
+          "sv-matte-r3",
+          -0.005468
+        ],
+        "protected_lanes": [],
+        "tier": "TIER1_BRAKE",
+        "per_lane": {
+          "en-chatt-r3": {
+            "mean": -0.000332,
+            "se": 0.000816,
+            "lo95": -0.001932
+          },
+          "en-edu-r3": {
+            "mean": 0.0,
+            "se": 0.0,
+            "lo95": 0.0
+          },
+          "en-matte-r3": {
+            "mean": -0.005425,
+            "se": 0.001829,
+            "lo95": -0.009011
+          },
+          "en-reasoning-r3": {
+            "mean": -7.8e-05,
+            "se": 0.000612,
+            "lo95": -0.001278
+          },
+          "en-stories-r3": {
+            "mean": 0.0,
+            "se": 0.0,
+            "lo95": 0.0
+          },
+          "en-wiki-r3": {
+            "mean": 0.000244,
+            "se": 0.000244,
+            "lo95": -0.000235
+          },
+          "sv-chatt-r3": {
+            "mean": 0.0,
+            "se": 0.0,
+            "lo95": 0.0
+          },
+          "sv-en-par-r3": {
+            "mean": -0.00048,
+            "se": 0.00048,
+            "lo95": -0.001422
+          },
+          "sv-matte-r3": {
+            "mean": -0.005468,
+            "se": 0.002763,
+            "lo95": -0.010883
+          },
+          "sv-web-r3": {
+            "mean": -0.001518,
+            "se": 0.001518,
+            "lo95": -0.004493
+          },
+          "sv-wiki-r3": {
+            "mean": 0.0,
+            "se": 0.0,
+            "lo95": 0.0
+          }
+        }
+      },
+      {
+        "uid": 418,
+        "pos": 185,
+        "born": 554936,
+        "is_r3_born": false,
+        "recent_pct": 4.7854,
+        "mat_use_pct": 0.18059,
+        "gate": 0.0686,
+        "admits": 73178,
+        "active_blocks": 10,
+        "mean_delta": -0.001065,
+        "max_help": [
+          "en-chatt-r3",
+          0.0
+        ],
+        "max_harm": [
+          "sv-matte-r3",
+          -0.011389
+        ],
+        "protected_lanes": [],
+        "tier": "TIER1_BRAKE",
+        "per_lane": {
+          "en-chatt-r3": {
+            "mean": 0.0,
+            "se": 0.0,
+            "lo95": 0.0
+          },
+          "en-edu-r3": {
+            "mean": 0.0,
+            "se": 0.0,
+            "lo95": 0.0
+          },
+          "en-matte-r3": {
+            "mean": 0.0,
+            "se": 0.0,
+            "lo95": 0.0
+          },
+          "en-reasoning-r3": {
+            "mean": 0.0,
+            "se": 0.0,
+            "lo95": 0.0
+          },
+          "en-stories-r3": {
+            "mean": 0.0,
+            "se": 0.0,
+            "lo95": 0.0
+          },
+          "en-wiki-r3": {
+            "mean": 0.0,
+            "se": 0.0,
+            "lo95": 0.0
+          },
+          "sv-chatt-r3": {
+            "mean": -0.000217,
+            "se": 0.000217,
+            "lo95": -0.000643
+          },
+          "sv-en-par-r3": {
+            "mean": 0.0,
+            "se": 0.0,
+            "lo95": 0.0
+          },
+          "sv-matte-r3": {
+            "mean": -0.011389,
+            "se": 0.003165,
+            "lo95": -0.017593
+          },
+          "sv-web-r3": {
+            "mean": 0.0,
+            "se": 0.0,
+            "lo95": 0.0
+          },
+          "sv-wiki-r3": {
+            "mean": -0.000107,
+            "se": 0.000107,
+            "lo95": -0.000315
+          }
+        }
+      },
+      {
+        "uid": 403,
+        "pos": 181,
+        "born": 540281,
+        "is_r3_born": false,
+        "recent_pct": 61.1829,
+        "mat_use_pct": 0.22829,
+        "gate": 0.0037,
+        "admits": 79473,
+        "active_blocks": 59,
+        "mean_delta": -0.000911,
+        "max_help": [
+          "en-reasoning-r3",
+          0.000428
+        ],
+        "max_harm": [
+          "en-stories-r3",
+          -0.002692
+        ],
+        "protected_lanes": [],
+        "tier": "TIER1_BRAKE",
+        "per_lane": {
+          "en-chatt-r3": {
+            "mean": -0.000547,
+            "se": 0.000932,
+            "lo95": -0.002374
+          },
+          "en-edu-r3": {
+            "mean": -0.001117,
+            "se": 0.00078,
+            "lo95": -0.002647
+          },
+          "en-matte-r3": {
+            "mean": -0.000219,
+            "se": 0.00046,
+            "lo95": -0.00112
+          },
+          "en-reasoning-r3": {
+            "mean": 0.000428,
+            "se": 0.000483,
+            "lo95": -0.000518
+          },
+          "en-stories-r3": {
+            "mean": -0.002692,
+            "se": 0.002001,
+            "lo95": -0.006614
+          },
+          "en-wiki-r3": {
+            "mean": -0.000512,
+            "se": 0.000808,
+            "lo95": -0.002096
+          },
+          "sv-chatt-r3": {
+            "mean": -0.001335,
+            "se": 0.00066,
+            "lo95": -0.002629
+          },
+          "sv-en-par-r3": {
+            "mean": -0.000261,
+            "se": 0.000261,
+            "lo95": -0.000772
+          },
+          "sv-matte-r3": {
+            "mean": -0.000983,
+            "se": 0.001117,
+            "lo95": -0.003172
+          },
+          "sv-web-r3": {
+            "mean": -0.001871,
+            "se": 0.001211,
+            "lo95": -0.004246
+          },
+          "sv-wiki-r3": {
+            "mean": -0.000912,
+            "se": 0.000958,
+            "lo95": -0.00279
+          }
+        }
+      }
+    ],
+    "tier2_dead": []
+  },
+  "res64_screening_summary": {
+    "determinism_anchored": {
+      "mean_diff": 0.0009632721881974827,
+      "p95_diff": 0.0026590809226036062,
+      "active_floor": 0.0014449082822962241
+    },
+    "tier_counts": {
+      "PROTECTED": 210,
+      "NEUTRAL": 390,
+      "TIER1_BRAKE": 0,
+      "TIER2_DEAD": 0
+    },
+    "tier1_brakes": [],
+    "tier2_dead": []
+  },
+  "disjoint_exam_res32_recorded": {
+    "only_807": {
+      "uids": [
+        807
+      ],
+      "exam_comp11_delta": -0.001258,
+      "se": 0.000374,
+      "t_stat": -3.36,
+      "lanes_improved_of_11": 8
+    },
+    "only_418": {
+      "uids": [
+        418
+      ],
+      "exam_comp11_delta": -0.00128,
+      "se": 0.000373,
+      "t_stat": -3.43,
+      "lanes_improved_of_11": 9
+    },
+    "only_403": {
+      "uids": [
+        403
+      ],
+      "exam_comp11_delta": -0.001083,
+      "se": 0.000231,
+      "t_stat": -4.69,
+      "lanes_improved_of_11": 10
+    },
+    "pair_807_418": {
+      "uids": [
+        807,
+        418
+      ],
+      "exam_comp11_delta": -0.002675,
+      "se": 0.000562,
+      "t_stat": -4.76,
+      "lanes_improved_of_11": 8
+    },
+    "pair_807_403": {
+      "uids": [
+        807,
+        403
+      ],
+      "exam_comp11_delta": -0.002487,
+      "se": 0.000404,
+      "t_stat": -6.16,
+      "lanes_improved_of_11": 11
+    },
+    "all3_807_418_403": {
+      "uids": [
+        807,
+        418,
+        403
+      ],
+      "exam_comp11_delta": -0.003884,
+      "se": 0.000562,
+      "t_stat": -6.92,
+      "lanes_improved_of_11": 11
+    }
+  },
+  "disjoint_exam_res64": {
+    "only_807": {
+      "uids": [
+        807
+      ],
+      "exam_comp11_delta": -0.001484,
+      "se": 0.00035,
+      "t_stat": -4.24,
+      "lanes_improved_of_11": 9,
+      "best_lane": [
+        "en-matte-r3",
+        -0.010475
+      ],
+      "worst_lane": [
+        "en-wiki-r3",
+        0.00052
+      ],
+      "per_lane": {
+        "en-chatt-r3": -0.000772,
+        "en-edu-r3": -0.000732,
+        "en-matte-r3": -0.010475,
+        "en-reasoning-r3": -0.000214,
+        "en-stories-r3": 0.000468,
+        "en-wiki-r3": 0.00052,
+        "sv-chatt-r3": -0.001075,
+        "sv-en-par-r3": -0.000874,
+        "sv-matte-r3": -0.002817,
+        "sv-web-r3": -0.000187,
+        "sv-wiki-r3": -0.000163
+      }
+    },
+    "only_418": {
+      "uids": [
+        418
+      ],
+      "exam_comp11_delta": -0.000652,
+      "se": 0.000266,
+      "t_stat": -2.46,
+      "lanes_improved_of_11": 5,
+      "best_lane": [
+        "sv-matte-r3",
+        -0.007653
+      ],
+      "worst_lane": [
+        "en-stories-r3",
+        0.000552
+      ],
+      "per_lane": {
+        "en-chatt-r3": 0.000153,
+        "en-edu-r3": -0.000219,
+        "en-matte-r3": -0.000998,
+        "en-reasoning-r3": 0.000484,
+        "en-stories-r3": 0.000552,
+        "en-wiki-r3": 0.000369,
+        "sv-chatt-r3": -0.000228,
+        "sv-en-par-r3": 0.000113,
+        "sv-matte-r3": -0.007653,
+        "sv-web-r3": 0.000459,
+        "sv-wiki-r3": -0.000206
+      }
+    },
+    "only_403": {
+      "uids": [
+        403
+      ],
+      "exam_comp11_delta": -0.000147,
+      "se": 0.000139,
+      "t_stat": -1.06,
+      "lanes_improved_of_11": 8,
+      "best_lane": [
+        "sv-chatt-r3",
+        -0.00046
+      ],
+      "worst_lane": [
+        "en-reasoning-r3",
+        0.000397
+      ],
+      "per_lane": {
+        "en-chatt-r3": -0.000371,
+        "en-edu-r3": -0.000204,
+        "en-matte-r3": 6.3e-05,
+        "en-reasoning-r3": 0.000397,
+        "en-stories-r3": -0.000278,
+        "en-wiki-r3": -0.000283,
+        "sv-chatt-r3": -0.00046,
+        "sv-en-par-r3": 6.3e-05,
+        "sv-matte-r3": -0.000119,
+        "sv-web-r3": -8.9e-05,
+        "sv-wiki-r3": -0.000332
+      }
+    },
+    "pair_807_418": {
+      "uids": [
+        807,
+        418
+      ],
+      "exam_comp11_delta": -0.002485,
+      "se": 0.000463,
+      "t_stat": -5.37,
+      "lanes_improved_of_11": 8,
+      "best_lane": [
+        "sv-matte-r3",
+        -0.013235
+      ],
+      "worst_lane": [
+        "en-wiki-r3",
+        0.000357
+      ],
+      "per_lane": {
+        "en-chatt-r3": -0.000643,
+        "en-edu-r3": -0.000129,
+        "en-matte-r3": -0.010499,
+        "en-reasoning-r3": 7.2e-05,
+        "en-stories-r3": 3.3e-05,
+        "en-wiki-r3": 0.000357,
+        "sv-chatt-r3": -0.001234,
+        "sv-en-par-r3": -0.000874,
+        "sv-matte-r3": -0.013235,
+        "sv-web-r3": -0.000342,
+        "sv-wiki-r3": -0.000839
+      }
+    },
+    "pair_807_403": {
+      "uids": [
+        807,
+        403
+      ],
+      "exam_comp11_delta": -0.001623,
+      "se": 0.000351,
+      "t_stat": -4.62,
+      "lanes_improved_of_11": 10,
+      "best_lane": [
+        "en-matte-r3",
+        -0.009915
+      ],
+      "worst_lane": [
+        "en-reasoning-r3",
+        0.000398
+      ],
+      "per_lane": {
+        "en-chatt-r3": -0.000712,
+        "en-edu-r3": -0.000508,
+        "en-matte-r3": -0.009915,
+        "en-reasoning-r3": 0.000398,
+        "en-stories-r3": -0.000254,
+        "en-wiki-r3": -0.000433,
+        "sv-chatt-r3": -0.000611,
+        "sv-en-par-r3": -0.001704,
+        "sv-matte-r3": -0.002595,
+        "sv-web-r3": -0.000703,
+        "sv-wiki-r3": -0.000821
+      }
+    },
+    "all3_807_418_403": {
+      "uids": [
+        807,
+        418,
+        403
+      ],
+      "exam_comp11_delta": -0.002771,
+      "se": 0.0005,
+      "t_stat": -5.54,
+      "lanes_improved_of_11": 9,
+      "best_lane": [
+        "sv-matte-r3",
+        -0.014015
+      ],
+      "worst_lane": [
+        "en-reasoning-r3",
+        0.000243
+      ],
+      "per_lane": {
+        "en-chatt-r3": -0.000786,
+        "en-edu-r3": -0.000356,
+        "en-matte-r3": -0.0111,
+        "en-reasoning-r3": 0.000243,
+        "en-stories-r3": -0.00023,
+        "en-wiki-r3": 8.7e-05,
+        "sv-chatt-r3": -0.000323,
+        "sv-en-par-r3": -0.002237,
+        "sv-matte-r3": -0.014015,
+        "sv-web-r3": -0.000251,
+        "sv-wiki-r3": -0.001513
+      }
+    }
+  }
+}

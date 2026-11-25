@@ -1,11 +1,21 @@
 # Current Model & Project State (`state.md`)
 
-> **Part of:** [Husets mini-AGI](../README.md) · **Section:** Research Memory (`memory/`) · **Last updated:** 2026-11-24  
-> **Summary:** Authoritative live status of our production run on `Woody` (Round 3 Phase 6 Maturation at `134.2%+` / `4,070.9M` bytes, new all-time `comp11 = 0.7085` record, `600 / 600` adult experts, scheduled for closeout Wednesday `2026-11-25` ~12:00 CET), our sealed Round 2 archive (`PG19 frozen = 1.9189 BPB`), our frozen 19-lane Round 4 corpus (`sha256: 904d3555…` + fail-closed `r4_corpus_guard.py`), the completed **46-arm Round 4 benchmark suite** (`F0a–F5` + `Wave P` + `Wave Q` + `q4` + `d_auto_p1`, `H23–H48`), the `py-spy`/CUDA step bottleneck audit (`93.98%` pure GPU compute at `ctx = 8,192`, `H49`), and bonus overnight arm #47 `d2_p1_muon_shield` (`repo_v25`) on `Labb`.
+> **Part of:** [Husets mini-AGI](../README.md) · **Section:** Research Memory (`memory/`) · **Last updated:** 2026-11-25  
+> **Summary:** Authoritative live status of our production run on `Woody` (**Round 4 `Vittra-R4` LIVE in Phase 1** since `2026-11-25 13:47 CET`: `597 → 720` `wave_p1_voice` pioneers, `before: 0.8542 ± 0.0163`, `--ram-capacity 850`, `--lane-schedule auto`), our **sealed Round 3 archive** (`step 4,007,041`, `138.08%`, `Mellantest-R3`: `PG19 @64 = 1.9533 BPB`, `enwik9 @64 = 1.8314 BPB`, `comp11 @64 = 0.7013`), our sealed Round 2 archive (`PG19 = 1.9189 BPB`), our frozen 19-lane Round 4 corpus (`sha256: 904d3555…` + `r4_corpus_guard.py`), and the **100% completed 47-arm Round 4 benchmark suite (`H23–H50`)** on `Labb`.
 
 ---
 
-## 1. Production Model (`Woody` — Round 3 **100.28% Passed** in Phase 6 Maturation, `Husets Fork v1.5`)
+## 1. Production Model (`Woody` — Round 4 `Vittra-R4` **LIVE in Phase 1**, `Husets Lifecycle Fork v2.2` / `repo_v22`)
+
+- **Live Launch (`2026-11-25 13:47 CET`, `PID 555548` + `fasvakt_runda4.py` `PID 555579`):**
+  - **Starting Checkpoint:** `step = 4,007,041` (`597` adult experts after surgical `Pre-R4 Prune` `600 → 597`, `0.0000000000` parity; `4,007,042` steps of optimizer history preserved).
+  - **Verified Corpus (`r4_corpus_guard.py preflight`):** `19` frozen lanes (`58,464` train shards `3,137,116,619` B + `368` val shards `19,134,481` B, `readonly=True`), `--passes 2 --max-chars 4705674928` (`150.0%` = `4.71B` bytes).
+  - **Initial Held-Out (`30` blocks × `19` lanes):** **`before: 0.8542 ± 0.0163`** (`8`-block check offset `-0.0225`), `plasticity FRESH (scale = 1.0)`.
+  - **Active Configuration (`repo_v22`):** `train_resident = 32` (`eval_resident = 64` at benchmarks), `--ram-capacity 850` (`14.3 GiB` warm RSS, `0` disk reads), `--lane-schedule auto` (`MIN_SIZE_FRAC = 0.25`, `10×` epoch guard), smooth `context 4,096 → 8,192`, `grad_accum = 2`, adaptive `Loop Practice (16/0.35)`, `Orphan` guidance, and `wave_p1_voice` (`recombine = 8`, `orth = 0.85`, `--grow-every 7,600,000` → `597 → 720` in Phase 1, `~21` live swaps in Phase 2, `k: 0` armed at `1,412M` = `45%` for Phase 3 up to the `75%` mid-round gate).
+
+---
+
+## 1B. Sealed Round 3 Archive (`step 4,007,041`, `138.08%`, `600` Adults) & `Mellantest-R3` (`@32` & `@64`)
 
 - **Host & Hardware:** `Woody` (`AMD Ryzen 9 9900X` + `64 GB DDR5` + `AMD Radeon RX 9070 16 GB`, ROCm 7.2).
 - **Architecture:** Byte-level (`vocab_size = 265`) Recurrent PonderNet + 3-tier Paged Mixture-of-Experts (`d_model = 512`, `n_head = 8`, `2` dense Prelude blocks `d_ff = 1,408`, `1` weight-shared Recurrent Block up to `24` passes with Poisson `mean = 12.8`, routed SwiGLU experts `d_ff = 2,048`, `resident = 32` VRAM slots, `ram_capacity = 640`, `top_k = 8`).
@@ -19,7 +29,7 @@
 4. **Phase 3 (`1,007.0M → 1,505.44M` bytes, `Chk #165–#248`, `step 2,453,613 → 2,697,009`, SEALED):** Maturation 1 (`growth.k: 0`), sealed into 3-way hash-verified `archive-runda3-fas3-2697009` (`comp11 = 0.7587` last-10 mean), followed by surgical **`Pre-Fas4 Prune 1A` (`552 → 542`, `Δcomp11 = -0.0060` across `11 / 11` competence lanes)**.
 5. **Phase 4 (`1,505.44M → 2,001.65M` bytes, `Chk #249–#331`, `step 2,697,009 → 2,939,300`, COMPLETE):** Directed Refinement **`542 → 600` (`+58` `MV4` refiners `u873..u930`: `4` parents + `B1` + `orth = 0.30`)**.
 6. **Phase 5 (`2,001.65M → 2,519.50M` bytes, `Chk #332–#419`, `step 2,939,300 → 3,192,159`, COMPLETE):** Consolidation 2 at the `600` ceiling (`20` `+1/-1` `Arm 2 live` swaps `u931..u950`; `19 / 20` evicted experts `< 1.0%` traffic across 4 `pick[0]` eras `u66 → u75 → u81 → u8`).
-7. **Phase 6 (`2,519.50M → 4,070.87M+` bytes, `Chk #420–#660+`, `step 3,192,159 → 3,949,660+`, LIVE NOW):** Final Maturation (`growth.k: 0`, `600 / 600` unsupported adult experts, `PID 2651` on `Woody`). Scheduled to continue until **Wednesday `2026-11-25` ~12:00 CET** (`~4.22B` bytes / `~139%`), followed by Round 3 closeout, `Mellantest-R3` (`@32` & `@64`), surgical `Pre-R4 Prune` (`T0 → T1` evaluated at both `@32` and `@64`), and Round 4 production launch Wednesday afternoon (`--ram-capacity 850`, `--lane-schedule auto`).
+7. **Phase 6 (`2,519.50M → 4,188.38M` bytes, `Chk #420–#670+`, `step 3,192,159 → 4,007,041`, SEALED `2026-11-25`):** Final Maturation (`growth.k: 0`, `600 / 600` unsupported adult experts), cleanly sealed into 3-way hash-verified `archive-runda3-final-4007041.tar.zst` (`sha256: c17396d5…`), evaluated in **`Mellantest-R3`** ([`benchmarks/mellantest/mellantest-R3.json`](../benchmarks/mellantest/mellantest-R3.json): `PG19 @64 = 1.9533 BPB`, `enwik9 @64 = 1.8314 BPB`, R3 `comp11 @64 = 0.7013`, zero-shot R4 `comp18 @4k = 0.8318` / `@8k = 1.2087`), and surgically pruned **`600 → 597`** (`[807, 418, 403]`, disjoint exam `t = -6.92` @32 / `t = -5.54` @64) ahead of Round 4 launch.
 
 ### 1.2 Live Telemetry at `130.29%–134.21%` (`3,952.0M → 4,070.9M` Bytes, `Chk 660+`, `H47–H48`)
 - **New All-Time Round 3 Record (`comp11 = 0.7085 nats`):** At `3,934.2M` bytes `Woody` set a new all-time Round 3 competence record **`comp11 = 0.7085 nats`** (`Chk #660 = 0.7110` at `3,952.0M`, placing 3 of R3's top-5 checks in the latest `12M` window). Over the late Phase 6 trajectory, unweighted `comp11` beats the `H27` `α = 0.0462` power-law forecast while high-share prose/wiki lanes continue sharpening.
@@ -47,7 +57,7 @@
 
 ---
 
-## 4. Round 4 Architectural Benchmarks on `Labb` (`46` Arms Complete + Bonus Arm #47 `d2_p1_muon_shield` Live)
+## 4. Round 4 Architectural Benchmarks on `Labb` (`47 / 47` Arms Complete — `repo_v22` Locked in Production)
 
 ### 4.1 Completed 36-Arm Suite (`Stages 1–5`, `Stage B`, `Stage C`, and `Finalists F0a–F5` on `repo_v20`, `H23–H44`)
 All `7 / 7` finalist arms (`54,000` steps = `110.59M` chars each for `F1–F5` from `base_weights_r3fas3_552`) completed with `0` failures (`2026-11-20 14:08 CET`):
@@ -73,5 +83,5 @@ All `5` `18,000`-step (`36.87M`-char) arms completed cleanly (`before = 0.9506`,
 - **Completed `q4_p1_quota_24_8` (`repo_v23`, `R-Q4` Falsified — Rejected `2026-11-24 11:32 CET`):** Preserved `15/16` adults and `100%` speed (`1,688.8 char/s`), **but regressed `R3_retention` at both `@32` (`0.8349` vs `0.8237`, `+0.0112`) and `@64` (`0.8144` vs `0.7980`, `+0.0164`)**, and induced quota dependence when evaluated flat at `@64` (`0.8114`). `deep_reserve = 0` kept.
 - **Completed `--lane-schedule auto` Dress Rehearsal (`d_auto_p1`, `repo_v22`, `H48` — Approved `2026-11-24 21:24 CET`):** Cleared `14 / 16` active adults (`>= 14/16` gate), `1,690.7 char/s` (`0%` speed cost), `after: 0.7661` (within `+0.0012` mean periodic delta of `p1`), `R4@8k = 0.8015` / `focus6@8k = 0.6688` @64, and autonomously steered shares to `en-matte 8.6%`, `sv-matte 8.6%`, `sv-reasoning 8.6%`, and `sv-web 8.4%` (`MIN_SIZE_FRAC = 0.25` floor verified).
 - **Step & Bottleneck Audit (`py-spy` `48,231` Samples + CUDA Event Timer at `ctx = 8,192`, `H49`):** Proved **`93.98%` of step time (`1,309.0 / 1,392.8 ms`) is pure GPU compute** (`Backward 70.41%`, `Forward 23.57%`), `Muon` `3.67%` (halved by `grad_accum = 2`), `PagedPool` `2.17%` (`0` disk reads at `--ram-capacity 850`), all R4 additions `0.20%`, and peak VRAM `6,912 MB` (`> 9.2 GB` free on 16 GB).
-- **Bonus Overnight Arm #47 (`d2_p1_muon_shield`, `repo_v25`, `--muon-shield-tokens 512`, `PID 128507`, ETA `2026-11-25 ~06:45 CET`):** Scales adult veterans smoothly by `clamp(step_hits / 512, 0, 1)` while keeping `on_trial()` newborns at `1.0` (`3/3` gates `0.0000000000`). Governed by `R-D2`: adopted only if it cleanly improves `R3_retention` at both `@32` and `@64` without R4 loss regression; otherwise locked `repo_v22` launches Wednesday afternoon.
+- **Completed Bonus Arm #47 (`d2_p1_muon_shield`, `repo_v25`, `R-D2` Falsified — Rejected `2026-11-25 06:58 CET`):** Yielded `13 / 16` active adults (`2` mute) and `R3_ret = 0.8271` @32 / `0.8067` @64 (vs `p1`'s `0.8237` / `0.7980`), sealing clean **`repo_v22`** as the unbeaten production engine across all **`47 / 47` Round 4 benchmark arms**.
 - **Stage 2 (Mid-Round on `Labb` during `Woody`'s `~10–12`-Day Phases 1–3 Run):** Design and A/B-test **`Phase 4–5` knowledge-concentration variants** (clustered local-neighborhood "Guild" recombination within the same domain vs. global 4-parent draws, `3 vs 4` parents, `orth = 0.20–0.30`) on a genuine R4 checkpoint well before `Woody` reaches `75%`.
