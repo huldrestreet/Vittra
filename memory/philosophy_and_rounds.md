@@ -22,7 +22,7 @@ In **Husets mini-AGI**, continual training is organized into **Developmental Rou
 - **Round 4 — Middle School (*Mellanstadiet*, Grades 4–6 / Lgr22 & KS2, 19 Symmetric Lanes — CORPUS FROZEN `2026-11-20`, `Wave P` VALIDATION LIVE):**
   - Upgrades all 12 Round 3 lanes (`34.9%` net-new corpus material) while adding **7 new symmetric Swedish & English subject lanes** ([`round4_curriculum_and_corpus.md`](round4_curriculum_and_corpus.md)): Social Studies (`sv-so-r4`, `en-so-r4`), Natural Sciences & Technology (`sv-no-r4`, `en-no-r4`), Computer Literacy & Execution-Verified Coding (`sv-kod-r4`, `en-kod-r4`), and Swedish Chain-of-Thought Reasoning (`sv-reasoning-r4`).
   - Expands the active context window smoothly from **`4,096 → 8,192` bytes** on `64 KB` shards (`R-F2` / `R-F3`).
-- **Rounds 5–8 — Upper Secondary (*Högstadiet & Gymnasiet*), Multi-Step Tool Use, Deep Cross-Domain Synthesis & Autonomous Co-Creation:**
+- **Rounds 5–8 — *Högstadiet* (Round 5, Grades 7–9 / Lgr22) → *Gymnasiet* → *Högskola* → *Vuxenexamen*, with Multi-Step Tool Use, Deep Cross-Domain Synthesis & Autonomous Co-Creation:**
   - Introduces explicit expert error-decorrelation telemetry (`N_eff` on error agreement rather than mere routing share), deeper context horizons, and verified tool/code interaction.
 
 ---

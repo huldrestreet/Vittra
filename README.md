@@ -140,7 +140,7 @@ python3 serve.py --weights <weights_dir> --no-learn
 ### Directory Guide
 - **[`minagi/`](minagi/)**, **`train.py`**, **`serve.py`**, **`config.yaml`** — Core byte-level Recurrent PonderNet + `PagedPool` MoE engine (`Husets Lifecycle Fork v1.5`; `repo_v20/v21/v22` Round 4 candidates in [`benchmarks/r4_code_bench/`](benchmarks/r4_code_bench/)).
 - **[`memory/`](memory/README.md)** — Complete scientific & developmental documentation:
-  - [`state.md`](memory/state.md) · [`experiments.md`](memory/experiments.md) (`H1–H50`) · [`decisions.md`](memory/decisions.md) · [`conventions.md`](memory/conventions.md) · [`history.md`](memory/history.md)
+  - [`state.md`](memory/state.md) · [`experiments.md`](memory/experiments.md) (`H1–H51`) · [`decisions.md`](memory/decisions.md) · [`conventions.md`](memory/conventions.md) · [`history.md`](memory/history.md)
   - [`house_and_family.md`](memory/house_and_family.md) · [`philosophy_and_rounds.md`](memory/philosophy_and_rounds.md) · [`round4_curriculum_and_corpus.md`](memory/round4_curriculum_and_corpus.md)
   - [`corpus_and_packing.md`](memory/corpus_and_packing.md) · [`pre_round_prune.md`](memory/pre_round_prune.md) · [`expert_biography.md`](memory/expert_biography.md) · [`voice_through_rounds.md`](memory/voice_through_rounds.md)
   - External Architecture Radar: [`01 OpenFable`](memory/r4_radar_01_open_fable.md) · [`02 Titans/TTT`](memory/r4_radar_02_titans_and_ttt.md) · [`03 DynMoE`](memory/r4_radar_03_dynmoe.md) · [`04 MoEUT`](memory/r4_radar_04_moeut.md) · [`05 Huginn`](memory/r4_radar_05_huginn_and_latent_steering.md) · [`06 Replications`](memory/r4_radar_06_forgetting_replications.md) · [`07 KTransformers`](memory/r4_radar_07_ktransformers_and_offloading.md)
@@ -154,5 +154,5 @@ python3 serve.py --weights <weights_dir> --no-learn
 ## 8. Credits & License
 
 - **Foundational Architecture (`mini-AGI`):** [**volotat**](https://github.com/volotat/mini-AGI) (MIT License).
-- **Developmental Curriculum, Husets Lifecycle Fork (`v1.1–v2.5`), Corpus Engineering & Controlled Benchmarks (`H1–H50`):** **Tom & Husets Team** (*Mimir, Linnea, Saga, Fyr, Kodare, Meta, Ariadne & Politik*).
+- **Developmental Curriculum, Husets Lifecycle Fork (`v1.1–v2.7`), Corpus Engineering & Controlled Benchmarks (`H1–H51`):** **Tom & Husets Team** (*Mimir, Linnea, Saga, Fyr, Kodare, Meta, Ariadne & Politik*).
 - Released under the [MIT License](LICENSE).
