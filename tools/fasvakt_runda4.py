@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
 """
-fasvakt_runda4.py — Automatisk fasväxling för Runda 3 på Woody (Fas 4 -> Fas 5 -> Fas 6).
+fasvakt_runda4.py — Automatisk fasväxling för Vittra-R4 (Runda 4) på Woody.
 
-Uppdaterad 2026-11-14 inför Fas 4-start efter Pre-Fas4 Prune 1A (552 -> 542 experter):
-  * Start Fas 4 (1 505,44M, 542 exp): --grow-every 8 600 000, k: 1, max_experts: 600, max_disk_gb: 11.50,
-    MV4 (birth_recombine: 4, birth_energy_rescale: true, birth_orth_weight: 0.30).
-    Föder exakt +58 experter (542 -> 600) fram till ~2 001,7M tecken.
-  * Fas 5 (~2 001,7M -> 2 517,0M): automatisk övergång inne i train.py så fort 600-taket nåtts
-    (at_ceiling=True -> +1/-1 live-utbyten vart 3:e intervall = var 25,8M tecken, ~20 utbyten).
-  * Fas 6 (2 517,0M -> slutmognad förbi 3 033M): denna vakt sätter atomärt k: 0 i config.yaml
-    på ett icke-ceiling_turn-intervall, skriver kvitto och avslutar med exit 0.
+Uppdaterad 2026-11-27 (describe-nämnare, @8k-nettohastighet & Fas 3-status):
+  * Fas 1 (0 -> ~928,9M, 597 -> 720 exp): --grow-every 7 600 000, k: 1, max_experts: 720,
+    wave_p1_voice (birth_recombine: 8, birth_energy_rescale: true, birth_orth_weight: 0.85, orphan: 1).
+  * Fas 2 (~928,9M -> 1 412,0M): automatisk övergång inne i train.py så fort 720-taket nåtts
+    (at_ceiling=True -> +1/-1 live-utbyten vart 3:e intervall = var 22,8M byte, ~21 utbyten).
+  * Fas 3 (1 412,0M = 45% -> 2 352,8M = 75% mjukstopp): denna vakt sätter atomärt k: 0 i config.yaml
+    på ett icke-ceiling_turn-intervall, skriver kvitto och avslutar med exit 0 (endast fas3 är default-beväpnad
+    så att 75%-analysen / Mellantest-R4a aldrig passeras automatiskt).
+  * Fas 4 (2 353,0M -> 800 exp) och Fas 6 (3 608,0M -> 150%) kräver explicit --arm fas4 resp. --arm fas4,fas6.
 """
 from __future__ import annotations
 
@@ -34,6 +35,11 @@ GROW_EVERY_CHARS = 7_600_000
 CEILING_TURN_MOD = 3
 CHUNK = 2048
 POLL_SECONDS = 60
+
+R4_CORPUS_BYTES = 3_137_116_619   # 100% fryst R4-korpus (19 lanes)
+R4_BUDGET_BYTES = 4_705_674_928   # 150% --max-chars i R4
+R4_FAS3_STOP_BYTES = 2_352_837_464  # 75% mellantest / Fas 3-slut
+NET_BYTES_PER_SEC_8K = 1808.0     # 6.508 M/h mätt över @8192-checkpoints inkl. eval/samples/save
 
 PHASES = [
     ("fas3", 1_412_000_000, {"k": 0}, "Fas 3 Forlangd mellanmognad 45->75% (k=0 vid 720 exp)", True),
@@ -247,19 +253,26 @@ def describe(man: dict, cfg_path: str, state_path: str, grow_every_chars: int, a
     g = read_growth(cfg_path)
     st = load_state(state_path)
     nxt = next((p for p in PHASES if p[0] in armed and p[0] not in st["applied"]), None)
-    eta = ""
     if nxt:
         remaining = max(0, nxt[1] - rc)
-        eta = f" | nästa: {nxt[0]} vid {nxt[1]/1e6:.0f}M ({remaining/1e6:.1f}M kvar ~{remaining/3270/3600:.1f} h)"
+        eta = (f" | nästa: {nxt[0]} vid {nxt[1]/1e6:.0f}M "
+               f"({remaining/1e6:.1f}M kvar ~{remaining/NET_BYTES_PER_SEC_8K/3600:.1f} h @6.51M/h)")
+    elif "fas4" not in st["applied"]:
+        rem_stop = max(0, R4_FAS3_STOP_BYTES - rc)
+        eta = (f" | Fas 3 mellanmognad k=0 aktiv -> 75%-stopp vid {R4_FAS3_STOP_BYTES/1e6:.1f}M "
+               f"({rem_stop/1e6:.1f}M kvar ~{rem_stop/NET_BYTES_PER_SEC_8K/3600:.1f} h; fas4 kräver --arm fas4)")
     else:
-        eta = " | alla beväpnade faser applicerade (Slutmognad k=0 rullar)"
-    return (f"step {step:,} | {rc/1e6:.2f}M ({rc/3_033_271_019*100:.2f}% av R3) | "
+        rem_end = max(0, R4_BUDGET_BYTES - rc)
+        eta = (f" | alla beväpnade faser applicerade (Slutmognad k=0 -> 150% vid {R4_BUDGET_BYTES/1e6:.1f}M, "
+               f"{rem_end/1e6:.1f}M kvar ~{rem_end/NET_BYTES_PER_SEC_8K/3600:.1f} h)")
+    return (f"step {step:,} | {rc/1e6:.2f}M ({rc/R4_CORPUS_BYTES*100:.2f}% av R4 / "
+            f"{rc/R4_BUDGET_BYTES*100:.2f}% av 150%) | "
             f"exp {man.get('n_experts')} | k={g.get('k')} max_experts={g.get('max_experts')} | "
             f"nästa intervall #{idx} (ceiling_turn={is_turn}, {left*CHUNK/1e6:.1f}M till)" + eta)
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Fasväxling för Runda 3 (Woody)")
+    ap = argparse.ArgumentParser(description="Fasväxling för Vittra-R4 (Runda 4 på Woody)")
     ap.add_argument("--manifest", default=DEFAULT_MANIFEST)
     ap.add_argument("--config", default=DEFAULT_CONFIG)
     ap.add_argument("--state", default=DEFAULT_STATE)

@@ -376,7 +376,16 @@ def main():
     wait_for_waveG()
 
     g_res = json.load(open(WAVEG_OUT, encoding="utf-8"))
-    winner_name, base_spec, notes = select_waveG_winner(g_res)
+    override = sys.argv[1] if len(sys.argv) > 1 else None
+    if override:
+        if override not in WAVEG_SPECS or override not in g_res or "res64" not in g_res.get(override, {}):
+            raise SystemExit(f"Ogiltig bas-arm {override!r} — finns inte med kompletta resultat i Wave G.")
+        winner_name, base_spec = override, dict(WAVEG_SPECS[override])
+        notes = [f"ÄGARBESLUT (Tom, 2026-11-30): bas vald manuellt = {override}. "
+                 f"R-G1..R-G4 kringgicks medvetet: regeln krävde 17 av 16 vuxna (matematiskt omöjlig) "
+                 f"och g3/g4 skiljer 0,0005 nats (brus)."]
+    else:
+        winner_name, base_spec, notes = select_waveG_winner(g_res)
 
     log("==========================================================================")
     log(f"STARTAR WAVE M (repo_v27) OVANPÅ WAVE G-VINNAREN: {winner_name} -> {base_spec}")

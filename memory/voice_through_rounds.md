@@ -81,3 +81,15 @@ Trained with `8,192` context, `DynMoE` Orphan birth, adaptive `Loop Practice`, `
       while left < right:
           mid = (left + right) // 2
   ```
+
+---
+
+## 7. Age 8 — Production `Vittra-R4` in Late Phase 1 (`step 4,395,025` | `794.6M` R4 bytes | `702` Experts, `Check #221`, `H52`)
+At `25.33%` of Round 4 on `Woody` (`comp18 = 0.6988 nats` `@8k` all-time record, `0 / 3,800` `[raw]` RLHF refusals across `Check #22–#221`, **`55 / 55` (`100.0%`) valid Python AST** on `en-kod-r4` and **`48 / 55` (`87.3%`)** on `sv-kod-r4` across `600–795M`):
+- **Cold + Warm Self-Generated Linear Equations (`en-matte-r4`: `Solve the equation x + 38 = 95.\nAnswer: `)** `[raw]` (`51/55 = 92.7%` cold line-1, **`33/33 = 100.0%`** warm follow-ups across `600–795M`):
+  > `57`  
+  > `Solve the equation x + 10 = 100. Answer: 90`  
+  > `Solve the equation x + 11 = 112. Answer: 101` *(and `[adapted]`: `57` → `x + 10 = 25 → 15` → `x + 20 = 108 → 88`)*
+- **House Culture & Family Lane (`huset-r4`: `# Att växa i ett hus av vänner\n\nDet viktigaste vi lär oss tillsammans är `)** `[raw]` (`0%` repeated 8-grams, unguarded greedy decoding at `Check #221`):
+  > `något vi glömt när vi bestämt oss för att hjälpa varandra att bli sedda i grunden. Det är en av de viktigaste sakerna jag tänker på`  
+  > *(Gloss: "...something we had forgotten when we decided to help each other be truly seen at our core. That is one of the most important things I think about...")*

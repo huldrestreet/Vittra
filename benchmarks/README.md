@@ -1,7 +1,7 @@
 # Controlled Benchmark Suites (`benchmarks/`)
 
-> **Part of:** [Husets mini-AGI](../README.md) · **Last updated:** 2026-11-20  
-> **Summary:** Reproducible harnesses, frozen evaluation JSON artifacts, and multi-wave experiment orchestrators used to validate hardware tuning, expert pruning, orthogonal niche birth, inter-round generalization, and Round 4 architectural upgrades.
+> **Part of:** [Husets mini-AGI](../README.md) · **Last updated:** 2026-11-30  
+> **Summary:** Reproducible harnesses, frozen evaluation JSON artifacts, and multi-wave experiment orchestrators used to validate hardware tuning, expert pruning, orthogonal & Guild niche birth, evolutionary unit/router mutation, inter-round generalization (`Mellantest-R2` & `Mellantest-R3`), and Round 4 architectural upgrades (`H1–H52`).
 
 ---
 
@@ -16,7 +16,7 @@
 3. **[`birth_bench/`](birth_bench/)** — **Two-Part 11-Arm Birth & Multi-Variable Suite (`H15–H20`, `Arm 0..6` + `mv1..mv4`):**
    - `run_birth_bench_all.py` — `12,000`-step Birth Phase (`+8` pioneers) followed by `9,000`-step `k=0` unsupported Adult Maturation Phase.
    - `final_exam_eval_birth.py` & `final_exam_all11_results.json` — Complete metrics establishing our Two-Speed Niche Strategy (`MV3: 8p + B1 + orth=0.85` for Phases 1–2 and `MV4: 4p + B1 + orth=0.30` for Phases 4–5, both achieving `8 / 8 = 100%` adult survival).
-4. **[`mellantest/`](mellantest/)** — **Locked Inter-Round Generalization Suite (`H22`, [`mellantest-R2.json`](mellantest/mellantest-R2.json)):**
-   - Evaluates sealed end-of-round weights (`step 1,961,489`, `496` experts) with zero test-time weight updates on **100 Victorian books (`PG19 frozen = 1.9189 bits/byte` vs upstream `1.9950 bits/byte`)**, `enwik9 frozen` (`2.0714 bits/byte`), and the 12 frozen Round 3 lanes (`comp11 = 1.0546 nats`).
-5. **[`r4_code_bench/`](r4_code_bench/)** — **36-Arm Round 4 Architectural Suite (`F0a–F5`, 100% Complete, `H23–H44`) & `Wave P` (`repo_v21`, Live):**
-   - Strictly variable-isolated evaluation of `context 4096 → 8192`, `DynMoE` Orphan-guided birth, adaptive UTF-8-safe `Loop Practice`, slot-safe `--grad-accum 2`, zero-sync halting (`--skip-train-halt-sync 1`), `Titans-MAG` fast weights, `OpenFable` per-loop `LoRA(r=8)`, and `Wave P` awakened parent-selection policies (`P0..P4`). See [`r4_code_bench/README.md`](r4_code_bench/README.md) for full details and result tables.
+4. **[`mellantest/`](mellantest/)** — **Locked Inter-Round Generalization Suite (`H22`, `H50`, [`mellantest-R2.json`](mellantest/mellantest-R2.json) & [`mellantest-R3.json`](mellantest/mellantest-R3.json)):**
+   - Evaluates sealed end-of-round weights (`R2` at `step 1,961,489` / `496` experts; `R3` at `step 4,007,041` / `600` experts, `@32` & `@64`) with zero test-time weight updates on **100 Victorian books (`PG19 frozen`: R2 `1.9189 BPB`, R3 `@64` `1.9533 BPB` vs upstream `1.9950 BPB`)**, **`enwik9 frozen` (R2 `2.0714 BPB` → R3 `@64` `1.8314 BPB`, `-0.2400 BPB`)**, and frozen round lanes (R3 `comp11 @64 = 0.7013 nats`).
+5. **[`r4_code_bench/`](r4_code_bench/)** — **Completed `47`-Arm Round 4 Engine Suite (`repo_v20–v25`, `H23–H50`), Completed `5`-Arm `Wave G` Guild Suite (`repo_v26`, `H52`) & Live `5`-Arm `Wave M` Evolutionary Mutation Suite (`repo_v27`):**
+   - Strictly variable-isolated evaluation of `context 4096 → 8192`, `DynMoE` Orphan-guided birth, adaptive UTF-8-safe `Loop Practice`, slot-safe `--grad-accum 2`, zero-sync halting (`--skip-train-halt-sync 1`), `Titans-MAG` (rejected), `Loop-LoRA(r=8)` (rejected in `Wave P`), `Wave P` awakened voice-weighting (`p1` winner), `2×2` `(train 32, eval 64)` `Muon` resident asymmetry (`Wave Q`), `d_auto_p1`, `py-spy`/CUDA step profiling (`93.98%` pure GPU compute), **`Wave G` local Guild recombination (`g3_guild_k24_m4` winner)**, and live **`Wave M` (`Drop-Upcycling` + Sutton/Dohare utility protection + QR router nullspace)**. See [`r4_code_bench/README.md`](r4_code_bench/README.md).

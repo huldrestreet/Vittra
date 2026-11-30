@@ -1,7 +1,7 @@
 # Research & Developmental Memory (`memory/`)
 
-> **Part of:** [Husets mini-AGI](../README.md) · **Last updated:** 2026-11-20  
-> **Summary:** Reading guide and index to the architectural decisions, numbered experiments (`H1–H44`), developmental curriculum plans, expert biographies, and external architecture audits behind **Husets mini-AGI**.
+> **Part of:** [Husets mini-AGI](../README.md) · **Last updated:** 2026-11-30  
+> **Summary:** Reading guide and index to the architectural decisions, numbered experiments (`H1–H52`), developmental curriculum plans, expert biographies, and external architecture audits behind **Husets mini-AGI**.
 
 Inspired by the transparent research notebook tradition of upstream [`volotat/mini-AGI`](https://github.com/volotat/mini-AGI), every architectural claim, benchmark delta, and curriculum design choice in our main [`README.md`](../README.md) is backed by primary evidence recorded in this directory — including withdrawn hypotheses and forensic self-corrections.
 
@@ -17,13 +17,13 @@ Inspired by the transparent research notebook tradition of upstream [`volotat/mi
 ### II. Corpus Engineering, Pool Ecology & Model Voice
 4. **[`corpus_and_packing.md`](corpus_and_packing.md)** — Prefix-sum token-ID shard packing (`pack_stream_v2.py`, `pack_chatt_v6.py`), why concatenation `sha256` is blind to mid-word cuts (`pack_sha256`), header-stripped shingle deduplication (`RG-02`), fail-closed intake gates (`intagsgrind.py`), and Three-Eye verification.
 5. **[`pre_round_prune.md`](pre_round_prune.md)** — Methodology and results for surgical inter-phase and inter-round expert pruning (`Pre-R3 Prune` `496 → 481` and `Pre-Fas4 Prune 1A` `552 → 542`), 15× card-accelerated Per-Lane Slot-Exclusion, and how Round 1 infancy brake `uid 45` (`-0.0259 nats` on math) was isolated while sparing late-blooming specialists.
-6. **[`expert_biography.md`](expert_biography.md)** — Multi-generation genealogy of the paged expert pool (`496` experts in Round 2 → `600` adult experts in Round 3, `N_eff = 463.0`), individual specialist portraits, and the four parent-anchor (`pick[0]`) eras discovered in Phase 5.
-7. **[`voice_through_rounds.md`](voice_through_rounds.md)** — Unaltered Swedish and English generation excerpts across seven developmental milestones from early infancy (`166` experts) through Round 3 maturation (`600` experts) and the Round 4 `Loop-LoRA` finalist (`F5`).
+6. **[`expert_biography.md`](expert_biography.md)** — Multi-generation genealogy of the paged expert pool (`496` experts in Round 2 → `600` sealed adults in Round 3 → `702` experts in live Round 4 `Vittra-R4`, `N_eff = 543.1 / 702`), individual specialist portraits, cross-round `108×` veteran awakenings (`u653`), and late-blooming R4 pioneers (`u973`).
+7. **[`voice_through_rounds.md`](voice_through_rounds.md)** — Unaltered Swedish and English generation excerpts across eight developmental milestones from early infancy (`166` experts) through sealed Round 3 (`600` experts) and live Round 4 `Vittra-R4` (`702` experts, `794.6M` bytes).
 
 ### III. Live State, Experiments & Governance Ledgers
-8. **[`state.md`](state.md)** — Current operational snapshot across our production host (`Woody`, Round 3 Phase 6 at `100.28%` / `3,041.7M` bytes, `comp11 = 0.7133` record) and benchmark host (`Labb`, 36 completed Round 4 arms + live `Wave P` parent-selection suite on the frozen `64 KB` Round 4 corpus).
-9. **[`experiments.md`](experiments.md)** — Complete catalog of controlled house experiments **`H1–H44`** covering hardware/kernel baselines, `Muon` newborn survival, `Prune-Bench`, `Birth-Bench`, `Mellantest-R2`, hidden-state CKA geometry (`H30`), the 36-arm Round 4 architectural benchmark suite (`F0a–F5`), and deep forensic audits of Round 3 Phases 1–6.
-10. **[`decisions.md`](decisions.md)** — Settled architectural, curriculum, lifecycle, and measurement rules (including rejected candidates and pre-registered decision gates `R-F0` through `R-P4`).
+8. **[`state.md`](state.md)** — Current operational snapshot across our production host (`Woody`, Round 4 `Vittra-R4` Phase 1 at `794.59M` bytes / `702` experts, `comp18 = 0.6988` `@8k` record) and benchmark host (`Labb`, `47 / 47` completed R4 engine arms + completed `Wave G` `5 / 5` Guild suite + live `Wave M` evolutionary mutation suite).
+9. **[`experiments.md`](experiments.md)** — Complete catalog of controlled house experiments **`H1–H52`** covering hardware/kernel baselines, `Muon` newborn survival, `Prune-Bench`, `Birth-Bench`, `Mellantest-R2` & `Mellantest-R3`, hidden-state CKA geometry (`H30`), the `47`-arm R4 engine suite, `resident = 64` asymmetry (`H46–H47`), `Wave G` Guild recombination, and live Round 4 production forensics (`H51–H52`).
+10. **[`decisions.md`](decisions.md)** — Settled architectural, curriculum, lifecycle, and measurement rules (including rejected candidates, `R-F0..R-G4` verdicts, and queued `75%`-window code fixes `H52a–c`).
 11. **[`conventions.md`](conventions.md)** — Standing measurement invariants: steady-state throughput windows, the three `PagedPool` usage metrics (`recent`, `use`, `admits`), byte-vs-character accounting, benchmark validity rules, and public hygiene verification.
 12. **[`history.md`](history.md)** — Chronological log of milestones, discoveries, bug fixes, and linked telemetry dashboards from October to November 2026.
 

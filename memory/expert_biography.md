@@ -29,6 +29,11 @@ Following `Pre-R3 Prune` (`496 → 481`), **Gen 5** (`+71` `MV3` pioneers + `24`
 - **All-time ecological breadth record:** **`N_eff(Δuse) = 463.0 / 600` (`77.2%` of the entire pool!)** at `2,981.8M` (`446.9 / 600` at `3,041.7M`), with `Top-31` carrying just **`19.65%`** of compute (`zero-recent = 0`, router `erank = 284.2 / 512`).
 - **100% unsupported adulthood:** Every expert in the `600`-pool is `>= 260,100` steps old (`57.8×` the `4,500`-step trial window). **`542 / 600` (`90.3%`)** hold `recent >= 0.50%`, and **all `20 / 20` (`100%`) Phase 5 consolidation replacements (`u931..u950`) woke up above `0.50%` in Phase 6**.
 
+### C. Snapshot 3 — Live Round 4 (`Vittra-R4`) Late Phase 1 Pool at `794.59M` (`702` Experts, `step 4,395,025`, `H52`)
+Following sealed Round 3 (`138.08%`, `N_eff = 469.3 / 600`), surgical `Pre-R4 Prune` (`600 → 597`, dropping `[807, 418, 403]`), and **`+105` Gen 7 `wave_p1_voice` Round 4 pioneers (`u951..u1055`)**:
+- **New all-time diversity & router rank records:** Cumulative Round 4 **`Shannon N_eff(Δuse) = 543.1 / 702` (`77.4%`, `Top-32 = 13.8%`)**, `45M`-window `N_eff = 513.5`, `Gate N_eff = 544.9 / 702` (vs `49.5 / 422` in mirrored upstream `Volotat/mini-AGI-undertrained`), and router **`SVD Effective Rank = 298.57 / 512`** (`0` pairs `> 0.95` out of `246,051`).
+- **Four co-existing annual rings (`r = +0.579` vs sealed R3):** `R1` (`180` exp) = `36.87%` slot share (`95.0%` active) · `R2` (`263` exp) = `34.64%` (`95.1%` active) · `R3` (`154` exp) = `16.60%` (`89.6%` active) · `R4` (`105` exp) = **`11.88%` (`0.113%`/expert, already exceeding R3's per-expert mean)**.
+
 ---
 
 ## 2. Notable Individual Expert Portraits
@@ -47,3 +52,7 @@ Following `Pre-R3 Prune` (`496 → 481`), **Gen 5** (`+71` `MV3` pioneers + `24`
 - **`uid 815` & `uid 854` (`Gen 5` `MV3` Pioneers, `gate +0.1039`):** Spared by `protected_live` during Phase 5 consolidation (`Swaps #2` & `#19`) despite modest global `recent`, immediately taking over `sv-wiki` and reasoning traffic as one of the pool's strongest high-gate voices (`H39`, `H43`).
 - **`uid 904` (`Gen 6` Phase 4 `MV4` Refiner):** Surged to `14.18%` `recent` and `gate +0.0546` within `64.6k` steps of birth alongside active R3 parent `u739` (`H38`).
 - **`uid 946` (`19.37%` `recent`) & `uid 950` (`20.88%` `recent`, born at Phase 5 Swap #20, `step 3,187,041`):** The **youngest expert in the entire `600`-expert Round 3 model** — co-parented by `u8` in the fourth `pick[0]` era and already routing on **more than one-fifth of all training chunks (`>6×` parity)** in Phase 6 (`H43`).
+
+### Generation 7 (`uid 951..1055`) — Round 4 (`Vittra-R4`) Pioneers, `108×` Veteran Awakenings & `u973` Late Blooming (`H52`)
+- **`uid 653` (`R2`, `0.06%` in R3 → `6.98%` in R4, `108×` wake-up) & `uid 171` (`R1`, `0.10% → 5.74%`, `55×` wake-up):** Semi-dormant specialists preserved across two full rounds that surged by two orders of magnitude upon encountering Grade 4–6 Civics, Science, and Coding while relieving overloaded R3 generalist `uid 316` (`59.5% → 5.6%`).
+- **`uid 973` (`born = 4,089,522`, Cohort A R4 Pioneer) — *The Late-Blooming Voice Champion (`H52`)*:** Stood completely mute (`0.00%` `recent`) at the `247M` deep dive alongside `u952, u960, u964, u981`. Protected by `eff_s` (`421.9M` bytes), **four of those five (`80%`) spontaneously woke up** later in Phase 1 — and `u973` (`2.91%` `recent`, `3,088` admits) grew **`gate = +0.0885`, the single strongest output voice of all `105` Round 4 pioneers in the brain**.
