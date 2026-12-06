@@ -1,7 +1,7 @@
 # Current Model & Project State (`state.md`)
 
-> **Part of:** [Husets mini-AGI](../README.md) · **Section:** Research Memory (`memory/`) · **Last updated:** 2026-12-02  
-> **Summary:** Authoritative live status of our production run on `Woody` (**Round 4 `Vittra-R4` LIVE in Phase 2** at the `720`-expert ceiling since `2026-12-01`: `1,172.1M` B = `37.36%` of R4 / `24.91%` of `150%`, `720` experts, `ctx = 8,192`, all-time record `comp18 = 0.6850 nats` `@8k` at `1,151.1M` / current `0.6903`, `N_eff(use) = 546.3 / 720`, `11/11` live swaps evicted mute R4 pioneers, `H53`), our **completed `Wave M` (`5/5`: `m1_drop_r10` best loss `0.7079`, `m5_router_nullspace35` best overall balance & `#1` `R3_ret = 0.8358` / `gate = 0.02829`) + live 6-arm `Wave M2` (`m6–m11`, `PID 255345`)** on `Labb`, and **15 / 19 frozen Round 5 lanes (`1,605.71M` chars)** under the new 3-zone workflow.
+> **Part of:** [Husets mini-AGI](../README.md) · **Section:** Research Memory (`memory/`) · **Last updated:** 2026-12-05  
+> **Summary:** Authoritative live status of our production run on `Woody` (**Round 4 `Vittra-R4` LIVE in Phase 3 (`k = 0`)** since `2026-12-04 12:45 CET` at `1,413.1M`: now at `step 4,800,783` · **`1,625.58M` B = `51.82%` of R4**, `720` experts frozen, `ctx = 8,192`, new all-time record **`comp18 = 0.6768 nats` `@8k`** at `1,612M`, `Shannon N_eff = 574.7 / 720`, `Top-31 = 12.4%`, `111/122` R4-born experts active carrying `12.2%` of traffic), our **completed `Wave G + M + M2` (`17/17` arms, `0` failures: `m5_router_nullspace35` overall balanced winner `0.7104 / #1 R3_ret 0.8358 / #1 gate 0.02829`; `m1_drop_r10` `#1` loss `0.7079`; `m8_prot_r10_j0` `#1` loops `3/72`; `2×2` negative interference confirmed in `m6` & `m9`) + live 4-arm `Wave M3` micro-mutation suite (`m12–m15`, `PID 41428`)** on `Labb`, and **20 / 20 frozen Round 5 `v3` lanes (`3,114.28M` chars, `121,004` shards, `0` exact/partial/norm200 `cl_val` leaks, `0` CRLF/control errors)**.
 
 ---
 
