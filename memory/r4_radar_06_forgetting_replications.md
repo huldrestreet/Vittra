@@ -1,6 +1,6 @@
 # Round 4 Research Radar #6: Independent `mini-AGI` Replications & Forgetting Audits
 
-> **Part of:** [Husets mini-AGI](../README.md) · **Section:** Architecture Radar (`memory/`) · **Last updated:** 2026-11-20  
+> **Part of:** [Vittra](../README.md) · **Section:** Architecture Radar (`memory/`) · **Last updated:** 2026-11-20  
 > **Reviewed:** `2026-11-08` · **References:** Jason Matthews (`dreddnafious`, Sept 2026), *"Does mini-AGI forget? A small-scale replication (rev. 2)"* (`38` arms across `2` seeds); and Jang Young Jeong (`Fodev JEO`, Sept/Oct 2026), *"mini-AGI's forgetting fix is measured on reading, not on chat — A Source Audit of mini-AGI"*.  
 > **Summary:** Independent community audits of `volotat/mini-AGI` establishing the **Quadratic Trunk-Displacement Law** $\Delta L_{\text{forget}} \propto (\text{LR}_{\text{trunk}} \times N_{\text{steps}})^{2.1}$, motivating our **slot-safe `--grad-accum 2`** (`H34`, `H36`, `R-F3` winner) and fail-closed `serve.py` / dry-read safety rules.
 
@@ -30,7 +30,7 @@ Jang Young Jeong audited `volotat/mini-AGI`'s interactive chat path and highligh
 
 ---
 
-## 3. Empirical Outcome & Adoption in `Husets mini-AGI` (`H29`, `H34–H36`, `H42`, `9807e40`)
+## 3. Empirical Outcome & Adoption in `Vittra` (`H29`, `H34–H36`, `H42`, `9807e40`)
 
 1. **Mathematical Confirmation of Short-Passage Multi-Lane Rotation:** In Round 3 (`passage = 32,768` = `16` steps/visit) and Round 4 `Wave P` (`passage = 24,576` = `12` steps/visit across 19 lanes), the reader switches domains at **`1/16` to `1/21` of Matthews' `256`-step horizon**, keeping the shared `8.3M` trunk anchored in the joint basin before quadratic drift can start.
 2. **Trunk Anchor L2 Regularization (`s3_arm5_trunk_anchor`, `H29c`):** **Rejected for rotated training (`+0.0055 nats` cost).** Under rapid 12–19 lane rotation, an explicit L2 anchor restricts legitimate trunk adaptation (`H30` showed post-`recur` hidden states legitimately shift to `CKA = 0.64` when entering a new round). Reserved strictly for future single-topic Path-2 reading if ever needed.

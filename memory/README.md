@@ -1,7 +1,7 @@
 # Research & Developmental Memory (`memory/`)
 
-> **Part of:** [Husets mini-AGI](../README.md) · **Last updated:** 2026-11-30  
-> **Summary:** Reading guide and index to the architectural decisions, numbered experiments (`H1–H52`), developmental curriculum plans, expert biographies, and external architecture audits behind **Husets mini-AGI**.
+> **Part of:** [Vittra](../README.md) · **Last updated:** 2026-11-30  
+> **Summary:** Reading guide and index to the architectural decisions, numbered experiments (`H1–H52`), developmental curriculum plans, expert biographies, and external architecture audits behind **Vittra**.
 
 Inspired by the transparent research notebook tradition of upstream [`volotat/mini-AGI`](https://github.com/volotat/mini-AGI), every architectural claim, benchmark delta, and curriculum design choice in our main [`README.md`](../README.md) is backed by primary evidence recorded in this directory — including withdrawn hypotheses and forensic self-corrections.
 

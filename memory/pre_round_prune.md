@@ -1,6 +1,6 @@
 # Surgical Pre-Round & Mid-Round Expert Pruning (`pre_round_prune.md`)
 
-> **Part of:** [Husets mini-AGI](../README.md) · **Section:** Research Memory (`memory/`) · **Last updated:** 2026-11-20  
+> **Part of:** [Vittra](../README.md) · **Section:** Research Memory (`memory/`) · **Last updated:** 2026-11-20  
 > **Summary:** Complete methodology and empirical results for 15× card-accelerated Per-Lane Slot-Exclusion (`rank_experts_r3.py`), the 8-arm `Prune-Bench` suite (`H11–H12`), surgical `Pre-R3 Prune` (`496 → 481`, `SET_A`), and mid-Round-3 `Pre-Fas4 Prune 1A` (`552 → 542`, `-0.0060 nats` across `11 / 11` competence lanes).
 
 > **Code & Artifacts:** [`benchmarks/prune_bench/`](../benchmarks/prune_bench/) (`rank_experts_r3.py`, `run_stage1_12swaps.py`, `final_exam_eval.py`, `ablate_sets.py`, `ablate_sets.json`).

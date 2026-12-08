@@ -1,6 +1,6 @@
 # Round 4 Research Radar #3: `DynMoE` (`ICLR 2025`)
 
-> **Part of:** [Husets mini-AGI](../README.md) · **Section:** Architecture Radar (`memory/`) · **Last updated:** 2026-11-20  
+> **Part of:** [Vittra](../README.md) · **Section:** Architecture Radar (`memory/`) · **Last updated:** 2026-11-20  
 > **Reviewed:** `2026-11-08` · **Reference:** Guo et al. (Westlake Univ.), *"Dynamic Mixture of Experts: An Auto-Tuning Approach for Efficient Transformer Models"*, `arXiv:2405.14297`, **ICLR 2025**.  
 > **Summary:** Code-level audit of `DynMoE`'s adaptive `Top-Any` gating and **Orphan-Token Birth Compass** — leading directly to **`--birth-orphan-guided 1`**, a reproduced Round 4 winner adopted into our locked `F3` production architecture (`H29`, `H34`, `H42`, `H44`).
 
@@ -31,9 +31,9 @@ In plain terms: **instead of guessing where a niche might be, the newborn router
 
 ---
 
-## 2. Comparison Against `Husets mini-AGI` (`PagedPool`)
+## 2. Comparison Against `Vittra` (`PagedPool`)
 
-| Dimension | `DynMoE` | `Husets mini-AGI` | Synthesis |
+| Dimension | `DynMoE` | `Vittra` | Synthesis |
 |---|---|---|---|
 | **Scale & Memory** | `4–16` experts resident in VRAM via binary mask. | 3-tier `PagedPool` (`600+` real SwiGLU experts paged across Disk/RAM/32 VRAM slots). | `PagedPool` scales to hundreds/thousands of large (`d_ff=2048`) experts. |
 | **Newborn FFN Weights (`w1, w3, w2`)** | Random/unused initialization (no weight inheritance). | Co-adapted unit recombination from `4–8` parents (`B2`) + energy rescaling (`B1`). | Random FFN weights cannot compete against 550+ mature experts; parent unit inheritance is essential. |

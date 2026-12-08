@@ -1,13 +1,13 @@
 # Round 4 Curriculum & Frozen Corpus Audit (`round4_curriculum_and_corpus.md`)
 
-> **Part of:** [Husets mini-AGI](../README.md) · **Section:** Research Memory (`memory/`) · **Last updated:** 2026-11-21  
+> **Part of:** [Vittra](../README.md) · **Section:** Research Memory (`memory/`) · **Last updated:** 2026-11-21  
 > **Summary:** Complete pedagogical design, final frozen disk audit (`sha256: 904d3555…`), fail-closed `r4_corpus_guard.py` separation, and locked `150%` (`~4.55B` char) / `800`-expert production schedule of the **Round 4 Middle-School Curriculum (*Mellanstadiet*, Grades 4–6 / Lgr22 & KS2)**.
 
 ---
 
 ## 1. Developmental Rationale: From Early Primary (Round 3) to Middle School (Round 4)
 
-Each round in **Husets mini-AGI** corresponds to a distinct stage of cognitive and linguistic maturation:
+Each round in **Vittra** corresponds to a distinct stage of cognitive and linguistic maturation:
 
 1. **Round 1 (Infancy):** Byte-level orthography, basic English syntax, narrative prose, and adaptive PonderNet recurrence (`8` lanes, `397` experts).
 2. **Round 2 (Early Childhood):** Broad Swedish fluency, bilingual grounding, and House culture (`4.02B` chars, `496` adult experts, `0.6935 nats` held-out, `PG19 frozen = 1.9189 bits/byte`).

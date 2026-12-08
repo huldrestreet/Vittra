@@ -1,6 +1,6 @@
 # Round 4 Research Radar #7: `KTransformers` (`SOSP 2025` + `KT-FT 2026`) & `Mixtral-Offloading`
 
-> **Part of:** [Husets mini-AGI](../README.md) · **Section:** Architecture Radar (`memory/`) · **Last updated:** 2026-11-20  
+> **Part of:** [Vittra](../README.md) · **Section:** Architecture Radar (`memory/`) · **Last updated:** 2026-11-20  
 > **Reviewed:** `2026-11-08` · **References:** Tsinghua MADSys / Approaching.AI, *KTransformers* (**ACM SOSP 2025**) & *KTransformers-FineTune (`KT-FT`, Oct 2026)*; and Mazur, Glukhov & Eliseev, *Fast Inference of Mixture-of-Experts Language Models with Offloading* (`arXiv:2312.17238`).  
 > **Summary:** Systems-level audit of PCIe DMA offloading and heterogeneous CPU+GPU MoE execution against `minagi/paged.py` — yielding our `Fork v1.5` `_own_moments` zero-temp-allocation speedup (`H20` Step 2b: `+35.1 char/s`, `-6.38 ms/step` paging) and our Round 5+ roadmap for `AVX-512 BF16` tail-expert co-execution.
 

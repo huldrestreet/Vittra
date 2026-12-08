@@ -1,6 +1,6 @@
 # Measurement Discipline & Repository Conventions (`conventions.md`)
 
-> **Part of:** [Husets mini-AGI](../README.md) · **Section:** Research Memory (`memory/`) · **Last updated:** 2026-11-20  
+> **Part of:** [Vittra](../README.md) · **Section:** Research Memory (`memory/`) · **Last updated:** 2026-11-20  
 > **Summary:** Standing invariants for throughput measurement, `PagedPool` usage telemetry, byte-vs-character accounting, controlled benchmark validity, cryptographic shard verification, and public repository hygiene.
 
 ---

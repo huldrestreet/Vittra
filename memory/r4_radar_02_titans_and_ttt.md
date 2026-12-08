@@ -1,6 +1,6 @@
 # Round 4 Research Radar #2: `Titans` & `TTT-LM` (`Neural Long-Term Memory`)
 
-> **Part of:** [Husets mini-AGI](../README.md) · **Section:** Architecture Radar (`memory/`) · **Last updated:** 2026-11-20  
+> **Part of:** [Vittra](../README.md) · **Section:** Architecture Radar (`memory/`) · **Last updated:** 2026-11-20  
 > **Reviewed:** `2026-11-08` · **References:** Google Research *Titans* (`arXiv:2501.00663`) & *Titans Revisited* (`arXiv:2510.09551`), `lucidrains/titans-pytorch` (*ATLAS* / `newtonschulz5` surprise orthogonalization & `Value Residual Learning` `arXiv:2410.17897`), and Stanford/UCSD/Meta *TTT-LM* (`arXiv:2407.04620`).  
 > **Summary:** Architectural audit of surprise-gated fast-weight episodic memory (`Titans-MAG`) across context-window boundaries — followed by our critical `H36` causal double-ingestion bug discovery and our `54,000`-step `F4` falsification (`+0.00015 nats` null cross-8k gain, rejected per `R-F4`).
 
@@ -30,9 +30,9 @@ Among `Titans`' three integration modes — **`MAC`** (Memory as Context), **`MA
 
 ---
 
-## 3. Cognitive Three-Tier Framing vs. `Husets mini-AGI`
+## 3. Cognitive Three-Tier Framing vs. `Vittra`
 
-| Memory Horizon | `Titans` | `Husets mini-AGI` | Hypothesis Tested in Round 4 |
+| Memory Horizon | `Titans` | `Vittra` | Hypothesis Tested in Round 4 |
 |---|---|---|---|
 | **1. Exact Working Window** | Sliding-window attention | Causal RoPE attention (`4k → 8k`) + 24 PonderNet passes | Stronger in-window compute in `mini-AGI`. |
 | **2. Permanent Semantic Memory** | `4–16` static tokens (`~10k` params) + dense FFN | **3-tier `PagedPool` (`600+` growing SwiGLU experts = `~3B+` params)** | Vastly higher lifelong capacity in `mini-AGI`. |

@@ -1,6 +1,6 @@
 # Diagnostic, Corpus & Telemetry Tools (`tools/`)
 
-> **Part of:** [Husets mini-AGI](../README.md) · **Last updated:** 2026-12-08  
+> **Part of:** [Vittra](../README.md) · **Last updated:** 2026-12-08  
 > **Summary:** Guide to the evaluation scripts, expert-pool probes, corpus hygiene gates, curriculum meters, phase watchers, and plotting utilities in `tools/`.
 
 *(Safety note: `refresh_readme.py` and legacy R3/R4 one-off harvest scripts were removed during repository cleanup. Always run corpus-modifying scripts such as `dedup_lane.py`, `gallra_niva.py`, `html_avkoda_lane.py`, `ompack_eot.py`, and `aterstall_clval.py` with `--dry-run` first, and never run `fasvakt_runda4.py` without `--dry-run` outside a live production run.)*

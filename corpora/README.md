@@ -1,6 +1,6 @@
 # Corpus Packing & Leakage Verification (`corpora/`)
 
-> **Part of:** [Husets mini-AGI](../README.md) · **Last updated:** 2026-11-20  
+> **Part of:** [Vittra](../README.md) · **Last updated:** 2026-11-20  
 > **Summary:** Stream-level token-ID shard packers and held-out leakage verifiers used to construct leak-free, whole-block-aligned training and validation lanes across Developmental Rounds 2–4.
 
 ---

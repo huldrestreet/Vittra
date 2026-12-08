@@ -1,6 +1,6 @@
 # Round 4 Research Radar #5: `Huginn-3.5B`, `recpre-adapt` & `Latent Steering`
 
-> **Part of:** [Husets mini-AGI](../README.md) · **Section:** Architecture Radar (`memory/`) · **Last updated:** 2026-11-20  
+> **Part of:** [Vittra](../README.md) · **Section:** Architecture Radar (`memory/`) · **Last updated:** 2026-11-20  
 > **Reviewed:** `2026-11-08` · **References:** Geiping, Goldstein et al., *Huginn-0125* (`arXiv:2502.05171`); Yu & Xiong, *Exploring Adaptive Compute with Recurrent Depth Transformers* (`recpre-adapt`); and *Linear Reasoning Features in Recurrent Latent Space* (`arXiv:2503.23084`).  
 > **Summary:** Audit of `mini-AGI`'s closest recurrent-trunk ancestor (`Huginn`), empirical proof of why `halt_freeze: true` during training is non-negotiable, and the code inspection that uncovered **12–24 hidden per-step GPU→CPU sync stalls** in `minagi/recur.py` — eliminated in `F3` (`+9%` net training speed alongside `H32`'s empty-slice `NaN` guard).
 
@@ -12,7 +12,7 @@
 
 1. **`SandwichBlock` (Pre- + Post-Residual RMSNorm):** `Huginn` wraps both attention and MLP sublayers in dual RMSNorms (`norm_1..norm_4`), pinning `||x|| ≈ sqrt(d_model)` up to `128` passes, whereas `mini-AGI` uses standard Pre-RMSNorm up to `24` passes.
 2. **Latent State Initialization & Test-Time Noise (`_maybe_inject_noise`):** `Huginn` initializes `h_0 ~ TruncNormal(0, std)` and supports decaying latent noise across passes (`n / sqrt(step + 1)`) for latent-space Best-of-N exploration; `mini-AGI` initializes `h_0 = zeros_like(x)`.
-3. **Full vs. Truncated BPTT:** `Huginn` backpropagates only through the final `8` of `32` passes (`no_grad` warm-up), whereas `Husets mini-AGI` runs **full `24 / 24` BPTT** (`bptt_window = 24` with `grad_checkpoint = True`, verified mandatory in `H20` Step 2b to hold Peak VRAM at `5.0 GiB` instead of `15.9 GiB` OOM).
+3. **Full vs. Truncated BPTT:** `Huginn` backpropagates only through the final `8` of `32` passes (`no_grad` warm-up), whereas `Vittra` runs **full `24 / 24` BPTT** (`bptt_window = 24` with `grad_checkpoint = True`, verified mandatory in `H20` Step 2b to hold Peak VRAM at `5.0 GiB` instead of `15.9 GiB` OOM).
 
 ---
 
@@ -21,7 +21,7 @@
 `recpre-adapt` trained an RL early-exit policy on top of pretrained `Huginn-0125` so easy tokens exit at `4` passes and hard tokens run `16–32` passes. On teacher-forced validation (uniform depth per sequence), `E[r] = 14.79` beat fixed `r = 15`. **Yet during autoregressive generation on `ARC-Easy` and `HellaSwag`, accuracy collapsed from `64.27%` to `37.46%`!** Even alternating `8` and `12` passes (`52.44%`) scored *worse* than running just `4` passes uniformly (`52.82%`).
 
 - **Why `Huginn` collapsed:** `Huginn` was pretrained with **100% uniform depth per batch** — its attention heads had never seen a pass-12 Query attend to a Key/Value frozen at pass 4.
-- **Why `Husets mini-AGI` succeeds:** In `minagi/recur.py` (`halt_freeze: true`), individual tokens freeze their state `h` mid-forward **during training** as soon as cumulative halting probability crosses `halt_thresh = 0.90`, so deeper tokens continuously attend to earlier-halted `(K, V)` pairs. *"You get what you trained for"* — `halt_freeze: true` must never be disabled during training.
+- **Why `Vittra` succeeds:** In `minagi/recur.py` (`halt_freeze: true`), individual tokens freeze their state `h` mid-forward **during training** as soon as cumulative halting probability crosses `halt_thresh = 0.90`, so deeper tokens continuously attend to earlier-halted `(K, V)` pairs. *"You get what you trained for"* — `halt_freeze: true` must never be disabled during training.
 
 ---
 

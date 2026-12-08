@@ -1,6 +1,6 @@
 # Developmental Rounds & The 6-Phase Intra-Round Lifecycle
 
-> **Part of:** [Husets mini-AGI](../README.md) · **Section:** Research Memory (`memory/`) · **Last updated:** 2026-11-20  
+> **Part of:** [Vittra](../README.md) · **Section:** Research Memory (`memory/`) · **Last updated:** 2026-11-20  
 > **Summary:** Design and empirical rationale of our 8-round developmental curriculum (`Round 1 → Round 8`), the 6-phase biological lifecycle inside every round, and the multi-cohort annual-ring observability lens (*Årsrings-analysen*).
 
 ---
@@ -9,7 +9,7 @@
 
 A human child is not handed university textbooks, compiler tracebacks, and formal logic on day one of life. Phonetic rhythm, stories, and everyday concepts come first; dialogue, arithmetic, science, and abstract reasoning build progressively on top of that foundation.
 
-In **Husets mini-AGI**, continual training is organized into **Developmental Rounds (`Round 1 → Round 8`)**. Across rounds, the paged expert pool (`PagedPool`, `18.9 MB` per expert on disk/RAM under single-moment `Muon`) expands stepwise from `64` initial experts toward `1,256+` specialists (`~4.0B+` parameters running comfortably on a single 12–16 GB consumer GPU backed by 32–64 GB system RAM):
+In **Vittra**, continual training is organized into **Developmental Rounds (`Round 1 → Round 8`)**. Across rounds, the paged expert pool (`PagedPool`, `18.9 MB` per expert on disk/RAM under single-moment `Muon`) expands stepwise from `64` initial experts toward `1,256+` specialists (`~4.0B+` parameters running comfortably on a single 12–16 GB consumer GPU backed by 32–64 GB system RAM):
 
 - **Round 1 — Infancy: Byte Syntax, Stories & Recurrent Depth (`step 0 → 349,739`, COMPLETE):**
   - Discovered UTF-8 character boundaries, basic English syntax, narrative flow, and adaptive `PonderNet` recurrence depth while growing from `64` to `397` experts under `AdamW`.
@@ -29,7 +29,7 @@ In **Husets mini-AGI**, continual training is organized into **Developmental Rou
 
 ## 2. The 6-Phase Intra-Round Biological Lifecycle
 
-Leaving `AutoGrow` on a single static growth setting from `0%` to `100%` of a round either starves late-born experts or traps the pool in an endless replacement churn. Instead, every round in **Husets mini-AGI** follows a structured **6-phase lifecycle** preceded by a surgical step-0 prune:
+Leaving `AutoGrow` on a single static growth setting from `0%` to `100%` of a round either starves late-born experts or traps the pool in an endless replacement churn. Instead, every round in **Vittra** follows a structured **6-phase lifecycle** preceded by a surgical step-0 prune:
 
 1. **Step 0 — Surgical `Pre-Round Prune` (`496 → 481` entering Round 3):**
    - Using 15× accelerated 88-block Per-Lane Slot-Exclusion ([`pre_round_prune.md`](pre_round_prune.md)), we remove verified active brakes on the incoming round's domains (such as Round 1 relic `uid 45`, which penalized `en-matte-r3` by `+0.0259 nats`) and multi-arm `0.00%` deadweights before birthing new pioneers.

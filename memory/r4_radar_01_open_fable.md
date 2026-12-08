@@ -1,6 +1,6 @@
 # Round 4 Research Radar #1: `OpenFable` (`OpenCoven/open-fable`)
 
-> **Part of:** [Husets mini-AGI](../README.md) · **Section:** Architecture Radar (`memory/`) · **Last updated:** 2026-11-20  
+> **Part of:** [Vittra](../README.md) · **Section:** Architecture Radar (`memory/`) · **Last updated:** 2026-11-20  
 > **Reviewed:** `2026-11-08` · **Origin:** Valentina Alexander (`@BunsDev` / `OpenCoven`, MIT License), building on `OpenMythos` (Recurrent-Depth Transformer), `Huginn-3.5B` (`arXiv:2502.05171`), *"Thinking Deeper, Not Longer"* (`arXiv:2603.21676`), and `LoopFormer` (`ICLR 2026`).  
 > **Summary:** Line-by-line architectural comparison of `OpenFable` against `minagi/recur.py`, introducing per-loop `LoRA(r=8)` adapters (`Loop-LoRA`), residual input anchors (`B * e`), parameter-free logit-lens `CoherenceProbe`, and `FableForge` — followed by our empirical Round 4 benchmark verdict (`H25`, `H42`, `H44`).
 
@@ -10,7 +10,7 @@
 
 Reading `OpenFable`'s codebase (`main.py`, `memory.py`, `depth.py`, `probe.py`, `data/fable_forge.py`, `~1,800` lines of Python) immediately highlights a stark operational difference:
 - **`OpenFable` is an untrained architectural prototype:** It contains no training loop (`train.py`) and no trained weights, verifying only that `forward()` and `backward()` execute on random tensors alongside a stdlib synthetic task generator (`FableForge`).
-- **`Husets mini-AGI` is a continuously trained production system:** Over `7.7B+` characters read across Rounds 1–3, `600` matured experts paged across Disk/RAM/VRAM under `MuonAdamW`, and `36+` controlled benchmark arms.
+- **`Vittra` is a continuously trained production system:** Over `7.7B+` characters read across Rounds 1–3, `600` matured experts paged across Disk/RAM/VRAM under `MuonAdamW`, and `36+` controlled benchmark arms.
 
 Despite being untrained, `OpenFable` contributes **five concrete, lightweight recurrent-depth ideas** directly applicable to our weight-shared `PonderNet` trunk.
 
@@ -22,7 +22,7 @@ Despite being untrained, `OpenFable` contributes **five concrete, lightweight re
 Like `minagi/recur.py` and `Huginn-3.5B`, `OpenFable` partitions the network into:
 1. **`Prelude` (`n_prelude` layers, run once):** Encodes tokens into an input embedding `e` (`[B, S, D]`).
 2. **`RecurrentBlock` (1 weight-shared block looped `T` times):** Iteratively refines latent state `h_t` across depth.
-3. **`Coda` (`n_coda` layers, run once) + weight-tied `lm_head`:** Projects the final latent state to logits. *(In `Husets mini-AGI`, `n_prelude = 2`, `n_recur = 1`, `n_coda = 0`.)*
+3. **`Coda` (`n_coda` layers, run once) + weight-tied `lm_head`:** Projects the final latent state to logits. *(In `Vittra`, `n_prelude = 2`, `n_recur = 1`, `n_coda = 0`.)*
 
 ### 2.2 Per-Loop `LoRA` Adapters & Input Anchoring (`main.py:479–488`)
 Whereas `minagi/recur.py` uses a static additive vector `depth_emb` (`512` parameters), `OpenFable` combines an **input-anchored residual update** (`arXiv:2603.21676`) with **loop-indexed `LoRA(rank=8)` adapters**:
@@ -43,9 +43,9 @@ h_new = self.lora_adapters[t](h_new)   # h_new + B_t(A_t(h_new)), rank=8, B_t in
 
 ## 3. Head-to-Head Comparison
 
-| Dimension | `OpenFable` | `Husets mini-AGI` | Assessment |
+| Dimension | `OpenFable` | `Vittra` | Assessment |
 |---|---|---|---|
-| **Training & Optimizer** | Untrained prototype; untested under `Muon`. | `7.7B+` chars read, `MuonAdamW` + `Governor` + `Plasticity`. | Production-proven in `Husets mini-AGI`. |
+| **Training & Optimizer** | Untrained prototype; untested under `Muon`. | `7.7B+` chars read, `MuonAdamW` + `Governor` + `Plasticity`. | Production-proven in `Vittra`. |
 | **MoE Architecture** | Naive Python double loop with all experts in VRAM + `n_shared_experts`. | 3-tier `PagedPool` (`Disk ↔ RAM ↔ 32 VRAM slots`), `600` SwiGLU experts (`d_ff=2048`). | `PagedPool` scales two orders of magnitude further on consumer VRAM. |
 | **Tokenization** | Subword (`vocab_size = 32,000`). | Raw UTF-8 byte-level (`vocab_size = 265`). | Byte-level gives artifact-free bilingual morphology & arithmetic digits. |
 | **Recurrent Step (`h_{t+1}`)** | `A*h + B*e + C*m + Layer(h) + LoRA_t(h)`. | `h + Layer(h + depth_emb)` + PonderNet halting. | `Loop-LoRA(r=8)` and `CoherenceProbe` directly enrich our recurrent trunk. |

@@ -1,6 +1,6 @@
 # Round 4 Research Radar #4: `MoEUT` (`NeurIPS 2024`)
 
-> **Part of:** [Husets mini-AGI](../README.md) · **Section:** Architecture Radar (`memory/`) · **Last updated:** 2026-11-20  
+> **Part of:** [Vittra](../README.md) · **Section:** Architecture Radar (`memory/`) · **Last updated:** 2026-11-20  
 > **Reviewed:** `2026-11-08` · **Reference:** Róbert Csordás, Kazuki Irie, Jürgen Schmidhuber, Christopher Potts & Christopher D. Manning (IDSIA / Stanford), *"MoEUT: Mixture-of-Experts Universal Transformers"*, `arXiv:2405.16039`, **NeurIPS 2024**.  
 > **Summary:** Analysis of `MoEUT` — the closest published relative to `mini-AGI`'s weight-shared recurrent MoE — covering `Peri-LayerNorm`, cross-depth router balancing (`sel_hist`), and per-head sigmoid attention gating (`sel_o`), plus our controlled Round 4 benchmark results (`H25`, `H29`).
 
@@ -33,12 +33,12 @@ Even with dense attention (`att_n_experts = 1`), `MoEUT` gates each attention he
 
 ---
 
-## 2. Structural Comparison Against `Husets mini-AGI`
+## 2. Structural Comparison Against `Vittra`
 
-| Dimension | `MoEUT` | `Husets mini-AGI` | Comparison |
+| Dimension | `MoEUT` | `Vittra` | Comparison |
 |---|---|---|---|
 | **Expert Granularity & Memory** | `155–565` tiny experts (`d_ff = 128`) all resident in VRAM via Triton `CVMM`. | `600+` full-size SwiGLU experts (`d_ff = 2,048`, `16×` wider) paged across Disk/RAM/32 VRAM slots. | `PagedPool` supports full-capacity experts on consumer GPUs. |
-| **Continual Lifecycle** | Static expert count from step 0; no birth, no pruning, no `Muon`. | Dynamic two-speed niche birth, `150M` youth protection, surgical `Pre-Round Prune`, `MuonAdamW`. | `Husets mini-AGI` solves continual expert neurogenesis. |
+| **Continual Lifecycle** | Static expert count from step 0; no birth, no pruning, no `Muon`. | Dynamic two-speed niche birth, `150M` youth protection, surgical `Pre-Round Prune`, `MuonAdamW`. | `Vittra` solves continual expert neurogenesis. |
 | **Adaptive Halting** | Fixed `8–9` repeats by default (optional ACT). | Live PonderNet halting (`halt_freeze: true`, Poisson `mean = 12.8`, `max = 24`). | Active in production since Round 1. |
 
 ---

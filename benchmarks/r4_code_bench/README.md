@@ -1,6 +1,6 @@
 # Round 4 Architectural Benchmark Suite (`benchmarks/r4_code_bench/`)
 
-> **Part of:** [Husets mini-AGI](../../README.md) · **Section:** Controlled Benchmarks (`benchmarks/`) · **Last updated:** 2026-11-30  
+> **Part of:** [Vittra](../../README.md) · **Section:** Controlled Benchmarks (`benchmarks/`) · **Last updated:** 2026-11-30  
 > **Summary:** Complete runners, candidate modules, `repo_v20` snapshot, and result artifacts for the **100% Completed 47-Arm Round 4 Engine Suite** (`H23–H50`, locking **`repo_v22`** for `Vittra-R4`), the **100% Completed 5-Arm `Wave G` Phase 4 Guild Recombination Suite** (`stageG_waveG_v26_results.json`, **`g3_guild_k24_m4` winner**, `H52`), and the **Live 5-Arm `Wave M` Evolutionary Mutation Suite** (`run_r4_waveM_v27.py`, `repo_v27`, `H51–H52`) on `Labb`.
 
 ---

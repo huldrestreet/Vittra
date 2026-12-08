@@ -1,9 +1,9 @@
 # NOTICE — External Corpus Sources & Licensing
 
-> **Part of:** [Husets mini-AGI](README.md) · **Last updated:** 2026-11-20  
+> **Part of:** [Vittra](README.md) · **Last updated:** 2026-11-20  
 > **Summary:** Provenance, licensing, and attribution ledger for external text corpora used across Developmental Rounds 1–4, separated strictly from evaluated or rejected candidate sources.
 
-This file records the provenance and license terms of external datasets included in the **Husets mini-AGI** training and validation corpora, as well as candidate sources evaluated during corpus construction. Note that **this public repository contains source code, benchmark harnesses, and research documentation only** — no raw or packed corpus text is redistributed in this repository.
+This file records the provenance and license terms of external datasets included in the **Vittra** training and validation corpora, as well as candidate sources evaluated during corpus construction. Note that **this public repository contains source code, benchmark harnesses, and research documentation only** — no raw or packed corpus text is redistributed in this repository.
 
 ---
 

@@ -1,6 +1,6 @@
 # Chronological Project History (`history.md`)
 
-> **Part of:** [Husets mini-AGI](../README.md) · **Section:** Research Memory (`memory/`) · **Last updated:** 2026-11-20  
+> **Part of:** [Vittra](../README.md) · **Section:** Research Memory (`memory/`) · **Last updated:** 2026-11-20  
 > **Summary:** Complete chronological log of training milestones, architectural discoveries, corpus hygiene rounds, bug fixes, and linked telemetry dashboards (`../assets/`) from Round 1 to the frozen Round 4 milestone.
 
 ---

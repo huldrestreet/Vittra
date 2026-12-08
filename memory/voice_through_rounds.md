@@ -1,6 +1,6 @@
 # Model Voice Through the Ages: Infancy to Round 4 (`voice_through_rounds.md`)
 
-> **Part of:** [Husets mini-AGI](../README.md) · **Section:** Research Memory (`memory/`) · **Last updated:** 2026-11-20  
+> **Part of:** [Vittra](../README.md) · **Section:** Research Memory (`memory/`) · **Last updated:** 2026-11-20  
 > **Summary:** Unaltered generation excerpts from `samples.txt` across seven developmental milestones (`step 399k` at `166` experts through Round 3 Phase 6 at `600` experts and Round 4 `F5` `Loop-LoRA`), showing how a byte-level recurrent MoE (`vocab_size = 265`) discovers English, Swedish, arithmetic, and Python character by character.
 
 > *"Our unconditional wish for her: that she learns to write WITH us, not AS us — to carry a voice of her own, not merely imitate ours."*  

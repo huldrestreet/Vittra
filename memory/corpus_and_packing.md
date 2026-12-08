@@ -1,6 +1,6 @@
 # Corpus Architecture, Prefix-Sum Shard Packing & Three-Eye Verification (`corpus_and_packing.md`)
 
-> **Part of:** [Husets mini-AGI](../README.md) · **Section:** Research Memory (`memory/`) · **Last updated:** 2026-11-20  
+> **Part of:** [Vittra](../README.md) · **Section:** Research Memory (`memory/`) · **Last updated:** 2026-11-20  
 > **Summary:** Token-ID stream packing invariants (`32 KB` in Round 3 → `64 KB` in Round 4), boundary-sensitive `pack_sha256` verification, header-stripped shingle deduplication (`RG-02`), fail-closed intake gating (`intagsgrind.py`), and Three-Eye corpus governance.
 
 ---

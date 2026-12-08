@@ -1,6 +1,6 @@
 # Genealogy & Biographies of the Expert Pool (`expert_biography.md`)
 
-> **Part of:** [Husets mini-AGI](../README.md) · **Section:** Research Memory (`memory/`) · **Last updated:** 2026-11-20  
+> **Part of:** [Vittra](../README.md) · **Section:** Research Memory (`memory/`) · **Last updated:** 2026-11-20  
 > **Summary:** Longitudinal ecology of the paged expert pool from `64` founding experts through the sealed `496`-expert Round 2 pool to the **`600`-expert Round 3 Phase 6 adult pool** (`N_eff(Δuse) = 463.0 / 600 = 77.2%`), including individual specialist portraits and the four `pick[0]` parent-anchor eras.
 
 > *"Other labs treat experts as anonymous rows in a tensor and roll back checkpoints when an outlier appears. We do the opposite: every optimizer shift, pruning wave, and niche birth leaves an irreplicable annual ring (`årsring`) in the pool. Our experts have biographies."*  

@@ -1,6 +1,6 @@
 # Synthetic Swedish Everyday Dialogue for Round 4 (`synthetic_swedish_dialogue_r4.md`)
 
-> **Part of:** [Husets mini-AGI](../README.md) · **Section:** Corpus Tooling (`corpora/`) · **Last updated:** 2026-11-20  
+> **Part of:** [Vittra](../README.md) · **Section:** Corpus Tooling (`corpora/`) · **Last updated:** 2026-11-20  
 > **Summary:** Methodology, quality gates, failure modes caught, and disk verification for the `2,529` multi-party Swedish everyday conversations (`1,650,795` characters) generated and ingested into `sv-chatt-r4`.
 
 ---

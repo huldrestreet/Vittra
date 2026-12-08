@@ -1,6 +1,6 @@
 # Current Model & Project State (`state.md`)
 
-> **Part of:** [Husets mini-AGI](../README.md) · **Section:** Research Memory (`memory/`) · **Last updated:** 2026-12-08  
+> **Part of:** [Vittra](../README.md) · **Section:** Research Memory (`memory/`) · **Last updated:** 2026-12-08  
 > **Summary:** Authoritative live status of our production run on `Woody` (**Round 4 `Vittra-R4` LIVE in Phase 3 (`k = 0`)** since `2026-12-04 12:45 CET`: now at `step 4,959,394` · **`1,950.4M` B = `62.17%` of R4**, `720` experts frozen, `ctx = 8,192`, latest `comp18 = 0.6686` / ATH **`0.6653 @ 1,779.3M`**, new **`HO19` ATH `0.6857 @ 1,943.5M`**, Phase 3 5-check mean `0.6894 → 0.6694` [`16/19` lanes improved], **`N_eff(use) = 578.8 / 720` (`80.4%`)**, `117/123` R4-born experts awake [`4.14%` use / `9.87%` gate], ETA `75%` `2026-12-10 ~14:57 CET`), our **completed `Wave G + M + M2 + M3` (`16/16` Wave M arms, `0` failures → `m5_router_nullspace35` LOCKED for Phase 4–5 after 2-seed replication `m5+m15`)**, our **LIVE `Wave N` (`repo_v28`, `n0–n4`)** on `Labb` against fresh `720`-expert Woody weights + the **final 8-eye-audited & 3-way SHA-256-locked Round 5 corpus (`20/20` lanes, `108,813` shards, `1,234,365` docs, `2.964B` chars)**, and our **Vittra (`12.82B`) vs Upstream (`volotat`, `8.06B`)** code/ecology comparison (`83.6%` shared code, `12/25` identical files, `80.4%` vs `11.7%` active expert pool).
 
 ---

@@ -1,6 +1,6 @@
 # Controlled Benchmark Suites (`benchmarks/`)
 
-> **Part of:** [Husets mini-AGI](../README.md) · **Last updated:** 2026-11-30  
+> **Part of:** [Vittra](../README.md) · **Last updated:** 2026-11-30  
 > **Summary:** Reproducible harnesses, frozen evaluation JSON artifacts, and multi-wave experiment orchestrators used to validate hardware tuning, expert pruning, orthogonal & Guild niche birth, evolutionary unit/router mutation, inter-round generalization (`Mellantest-R2` & `Mellantest-R3`), and Round 4 architectural upgrades (`H1–H52`).
 
 ---

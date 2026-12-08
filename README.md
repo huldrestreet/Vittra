@@ -13,11 +13,11 @@
 
 ## 1. Overview & Origin
 
-**Husets mini-AGI** is a developmental continual-learning fork and research companion of [**`volotat/mini-AGI`**](https://github.com/volotat/mini-AGI) — a byte-level (`vocab_size = 265`), weight-shared Recurrent PonderNet (`d_model = 512`, up to `24` adaptive depth passes) paired with a 3-tier **Paged Mixture-of-Experts (`PagedPool`: `Disk ↔ RAM ↔ 32 VRAM slots`)**. Because inactive SwiGLU experts (`d_ff = 2,048`, `18.9 MB` each under single-moment `Muon`) reside in system RAM or SSD and page into VRAM on demand, a single 12–16 GB consumer GPU can train and host hundreds or thousands of specialized experts.
+**Vittra** is a developmental continual-learning fork and research companion of [**`volotat/mini-AGI`**](https://github.com/volotat/mini-AGI) — a byte-level (`vocab_size = 265`), weight-shared Recurrent PonderNet (`d_model = 512`, up to `24` adaptive depth passes) paired with a 3-tier **Paged Mixture-of-Experts (`PagedPool`: `Disk ↔ RAM ↔ 32 VRAM slots`)**. Because inactive SwiGLU experts (`d_ff = 2,048`, `18.9 MB` each under single-moment `Muon`) reside in system RAM or SSD and page into VRAM on demand, a single 12–16 GB consumer GPU can train and host hundreds or thousands of specialized experts.
 
 We give full credit and warm gratitude to **volotat** for the clean PyTorch foundation and transparent single-variable research notebook tradition (`memory/`). While sharing that foundational engine, **our scientific, architectural, and developmental direction diverges fundamentally from upstream**:
 
-| Dimension | Upstream (`volotat/mini-AGI`) | Our Approach (`Husets mini-AGI`) |
+| Dimension | Upstream (`volotat/mini-AGI`) | Our Approach (`Vittra`) |
 |---|---|---|
 | **Core Objective** | Build an autonomous **training engine** optimizing a static mixture from step 0. | Raise a **bilingual digital mind across developmental rounds**, adapting the engine to each stage of her growth. |
 | **Curriculum Structure** | **Monolithic single pass** (`8.0B` English/code/math tokens mixed from step 0). | **8 Developmental Rounds (`Round 1 → Round 8`):** Infancy syntax/stories (`R1`) → Bilingual Swedish/English explosion (`R2`, sealed) → Dialogue, translation & arithmetic (`R3`, `138.1%` sealed) → Middle-school (`Grades 4–6`) Civics, Science, Coding & `<think>` Reasoning (`R4 Vittra-R4`, LIVE at `794.6M` / `702` exp) → `R5` *Högstadiet*. |

@@ -1,6 +1,6 @@
 # Controlled Experiments Catalog (`H1–H52`)
 
-> **Part of:** [Husets mini-AGI](../README.md) · **Section:** Research Memory (`memory/`) · **Last updated:** 2026-11-30  
+> **Part of:** [Vittra](../README.md) · **Section:** Research Memory (`memory/`) · **Last updated:** 2026-11-30  
 > **Summary:** Complete scientific ledger of house experiments **`H1–H52`** — covering hardware/kernel optimization, solving `Muon` newborn extinction, surgical pruning (`Prune-Bench`), two-speed orthogonal niche birth (`Birth-Bench`), out-of-distribution generalization (`Mellantest-R2` & `Mellantest-R3`), hidden-state CKA geometry, Round 3 Phase 1–6 completion (`138.08%` sealed), all `47 / 47` Round 4 architectural benchmark arms (`F0a–F5`, `Wave P`, `Wave Q`, `q4`, `d_auto_p1`, `d2`), completed `Wave G` (`5 / 5`, `g3_guild_k24_m4` winner) + live `Wave M` (`repo_v27`), and live Round 4 (`Vittra-R4`) production forensics at `794.59M` bytes (`702 / 720` experts, `comp18 = 0.6988` `@8k` ATH, `N_eff = 543.1 / 702`, `H52`).
 
 We number our controlled experiments **`H1–H52`** to distinguish them unambiguously from upstream `volotat/mini-AGI`'s `E1–E66`. *(Note: Early exploratory sub-runs `H8–H10` and `H13–H14` were consolidated directly into `H7`, `H11–H12`, and [`pre_round_prune.md`](pre_round_prune.md) when building the repository.)*
