@@ -1,7 +1,7 @@
 # Settled Decisions & Architectural Rules (`decisions.md`)
 
-> **Part of:** [Husets mini-AGI](../README.md) · **Section:** Research Memory (`memory/`) · **Last updated:** 2026-11-30  
-> **Summary:** Authoritative ledger of settled architectural, lifecycle, curriculum, corpus-hygiene, and benchmark decisions — including rejected mechanisms, `Wave G` Guild recombination (`g3`), queued `75%`-restart fixes (`H52a–c`), and forward design commitments for Rounds 4 and 5.
+> **Part of:** [Husets mini-AGI](../README.md) · **Section:** Research Memory (`memory/`) · **Last updated:** 2026-12-08  
+> **Summary:** Authoritative ledger of settled architectural, lifecycle, curriculum, corpus-hygiene, and benchmark decisions — including rejected mechanisms, `Wave M` (`16/16` complete → `m5_router_nullspace35` LOCKED for Phase 4–5), final 8-eye-audited Round 5 corpus (`20/20`, `2.964B` chars), `Wave N` (`repo_v28`, `n0–n4`) + Stage-2 tracks (`Byte-Engram`, `MoR` `arXiv:2507.10524`), and queued `75%`-restart fixes (`H52a–c`).
 
 ---
 

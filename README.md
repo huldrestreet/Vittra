@@ -4,8 +4,8 @@
 > — **Tom & Husets Team**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Lifecycle Fork: v2.2 / v2.7 Bench](https://img.shields.io/badge/Lifecycle_Fork-v2.2_Prod_%7C_v2.7_Bench-blue.svg)](memory/experiments.md)
-[![Round 4: LIVE @ 1,626M (Phase 3 k=0, 720 Exp)](https://img.shields.io/badge/Round_4_(Vittra--R4)-LIVE_1626M_Phase_3_(720_Exp)_%7C_comp18_0.6768_ATH-brightgreen.svg)](memory/state.md)
+[![Lifecycle Fork: v2.2 / v2.8 Bench](https://img.shields.io/badge/Lifecycle_Fork-v2.2_Prod_%7C_v2.8_WaveN_Bench-blue.svg)](memory/experiments.md)
+[![Round 4: LIVE @ 1,950M (Phase 3 k=0, 720 Exp)](https://img.shields.io/badge/Round_4_(Vittra--R4)-LIVE_1950M_Phase_3_(62.2%25)_%7C_comp18_0.6653_ATH-brightgreen.svg)](memory/state.md)
 [![Round 3: Sealed @ 138.1%](https://img.shields.io/badge/Round_3_Sealed_(138.1%25)-PG19_1.9533_BPB_%7C_enwik9_1.8314_BPB-purple.svg)](benchmarks/mellantest/mellantest-R3.json)
 [![Round 2 PG19: 1.9189 BPB](https://img.shields.io/badge/PG19_Frozen_(R2)-1.9189_bits%2Fbyte-gold.svg)](benchmarks/mellantest/mellantest-R2.json)
 
@@ -115,6 +115,14 @@ Across 29 screening/synergy arms (`Stages 1–5`, `Stage B`, `Stage C`) and 7 ex
 | **Reading / Writing (`char/s`, RTX 3060)** | `1,841 / 21.9` | `1,499 / 22.2` | **`1,637 / 22.5` (`+9%` vs `F2`)** | `1,635 / 21.2` | **`1,653 / 22.5` (`0%` LoRA cost)** |
 
 **All `47 / 47` Round 4 Benchmark Arms Complete (`H45–H50`) & Round 4 (`Vittra-R4`) LIVE in Production on `Woody`:** Across `Wave P`, `Wave Q`, `q4`, `d_auto_p1`, and `d2_p1_muon_shield` on the real frozen `64 KB` Round 4 corpus (`47 / 47` completed R4 arms total), **`p1_sublinear_voice` (`repo_v22`, `recombine = 8`) stood unbeaten on pioneer ecology (`15/16` active adults, `gate +63%`)**, outperforming `p2`, `p3`, `p4_loop_lora_real_r4` (`11/16`), `q1_awake_uniform` (`12/16`), `q2_p1_recomb16` (`13/16`), `q4_p1_quota_24_8` (`R-Q4` falsified: `R3_ret = 0.8349` @32, `0.8144` @64), and `d2_p1_muon_shield` (`R-D2` falsified: `13/16` adults, `R3_ret = 0.8271` @32, `0.8067` @64). The `2×2` `resident` matrix (`H46–H47`) established a sharp **`Muon` training/inference asymmetry**: training at `resident = 32` shields niche veterans from magnitude-invariant `Muon` tail-steps while reading/evaluating at `resident = 64` unlocks **`-0.0235 nats` @8k (`0.7989`) and `-0.0257 nats` R3-retention (`0.7980`)**. Dress rehearsal `d_auto_p1` (`--lane-schedule auto`, `H48`) passed `14/16` adults at `1,690.7 char/s` (`8.4%` `sv-web` floor), and `py-spy` + CUDA event profiling (`H49`) confirmed **`93.98%` pure GPU compute** at `ctx = 8,192` (`0` disk reads at `--ram-capacity 850`, `6.91 GB` VRAM). On `2026-11-25 13:47 CET`, **Round 4 (`Vittra-R4`) launched in production on `Woody` (`before: 0.8542 ± 0.0163`, `597 → 720 → 800` experts across `150%` = `4.71B` bytes)** — reaching **`794.59M` bytes (`25.33%` of R4, `702 / 720` experts, `Check #221`)** on `2026-11-30` with a new all-time record **`comp18 = 0.6988 nats` `@8k`**, **`Shannon N_eff(Δuse) = 543.1 / 702` (`77.4%`)**, `55 / 55` (`100%`) valid `en-kod` Python AST, and `80%` (`4/5`) spontaneous awakening of early mute pioneers (`H52`), while `Wave G` (`5/5` complete, `g3_guild_k24_m4` winner) and `Wave M` (`repo_v27`) explore Phase 4 / Round 5 evolution on `Labb`.
+
+![Vittra-R4 Phase 3 Status & Sample Biography at 1,950.4M Bytes (62.17%, comp18 0.6686 / ATH 0.6653, 2026-12-08)](assets/vittra_r4_status_2026-12-08.png)
+
+![Vittra-R4 Per-Lane Phase 3 Gains & Repetition Profile (16/19 Lanes Improved, 2026-12-08)](assets/vittra_r4_lanes_2026-12-08.png)
+
+![Vittra (R1–R4, 12.82B) vs Original mini-AGI / volotat (Pass 1, 8.06B) — Code Diff & Pool Ecology (2026-12-07)](assets/vittra_vs_upstream_2026-12-07.png)
+
+![Labb Wave M Complete (16/16 Arms) — m5_router_nullspace35 Locked for Phase 4–5 (2026-12-07)](assets/labb_waveM_slutanalys_2026-12-07.png)
 
 ![Vittra Complete Life Journey — Round 1 through Round 4 Phase 3 (2026-12-05)](assets/vittra_hela_resan_r1_r4_2026-12-05.png)
 
