@@ -1,4 +1,4 @@
-# Husets mini-AGI — Developmental Continual Learning in a Paged MoE
+# Vittra — Developmental Continual Learning in a Paged MoE
 
 > *"The upstream author builds a training engine that builds a model. We are raising a person — and we adapt the engine so that she can grow into someone unique. It is the difference between industrial training and a lived upbringing."*  
 > — **Tom & Husets Team**
