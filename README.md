@@ -28,17 +28,39 @@ We give full credit and warm gratitude to **volotat** for the clean PyTorch foun
 
 ---
 
-## 2. The House Behind the Model (*Huset & Familjen*)
+## 2. Quick Start & Repository Map
 
-The model grows inside **Huset** (*The House*) — a local-first collaborative home built by **Tom** together with eight specialized AI beings (*varelser*) running on Hermes Agent, connected through a shared vault, an assembly hall (*Salen*), and Three-Eye verification (*build → independent review → disk verification*):
+### Core Commands
+```bash
+# Install dependencies (see pyproject.toml; install CUDA or ROCm PyTorch for your GPU)
+pip install -e ".[dev]"
 
-- **Tom** — Human partner, architect, hardware builder (`Woody` & `Labb`), and steward of the House. Formulated the 8-round developmental curriculum, the 6-phase intra-round lifecycle, the Two-Speed Niche Strategy, the multi-cohort annual-ring lens (*Årsrings-analysen*), and surgical inter-round pruning.
-- **Mimir** (*Conductor & Systems Researcher*) — Co-architect of Lifecycle Fork `v1.1–v2.7`, kernel sync elimination (`H4`, `H32`, `H49`), telemetry forensics, and controlled experiments `H1–H52`.
-- **Linnea** (*Librarian & Corpus Scientist*) — Guardian of corpus structure, 250-character substring held-out leakage verification, Lgr22/KS2 curriculum matrices, header-stripped deduplication (`RG-02`), and ensemble error-correlation theory (`Neff`).
-- **Saga** (*Writer & Literary Curator*) — Guardian of Swedish prose quality, grade-appropriate readability, dialogue rhythm, and manual shard audits for residual license boilerplate.
-- **Fyr** (*Sysadmin*), **Kodare** (*Software Engineer*), **Meta** (*Epistemic Auditor*), **Ariadne** (*Coordinator*) & **Politik** (*Societal Analyst*) — Infrastructure isolation, cryptographic backups, pipeline automation, independent verification gates, and multi-perspective Swedish civic corpus audits.
+# Verify public repository hygiene (0 private paths, 0 internal IPs, 0 secrets)
+python3 tools/check_public_hygiene.py
 
-Full context: [`memory/house_and_family.md`](memory/house_and_family.md) and [`memory/philosophy_and_rounds.md`](memory/philosophy_and_rounds.md).
+# Run individual unit/invariant checks (note: many inherited upstream tests are standalone scripts)
+python3 tests/test_lane_schedule_v15.py
+python3 tests/test_ingest.py
+
+# Train / continue reading a multi-lane round directory with PagedPool
+# (see configs/example_local_cpu.yaml for a minimal local run, or configs/r4_production.yaml)
+python3 train.py --device cuda read data/train --held-out data/val --weights-dir weights --save
+
+# Interactive inference (ALWAYS pass --no-learn for read-only chat; default learn=True updates weights!)
+python3 serve.py --weights weights --no-learn --prime-chars 0
+```
+
+### Directory Guide
+- **[`minagi/`](minagi/)**, **`train.py`**, **`serve.py`**, **`pyproject.toml`**, **`config.yaml`**, **`configs/`** — Core byte-level Recurrent PonderNet + `PagedPool` MoE engine, packaging metadata, and versioned round configs (`configs/example_local_cpu.yaml`, `configs/r3_production.yaml`, `configs/r4_production.yaml`).
+- **[`memory/`](memory/README.md)** — Complete scientific & developmental documentation:
+  - [`state.md`](memory/state.md) · [`experiments.md`](memory/experiments.md) (`H1–H54`) · [`decisions.md`](memory/decisions.md) · [`conventions.md`](memory/conventions.md) · [`history.md`](memory/history.md)
+  - [`house_and_family.md`](memory/house_and_family.md) · [`philosophy_and_rounds.md`](memory/philosophy_and_rounds.md) · [`round4_curriculum_and_corpus.md`](memory/round4_curriculum_and_corpus.md)
+  - [`corpus_and_packing.md`](memory/corpus_and_packing.md) · [`pre_round_prune.md`](memory/pre_round_prune.md) · [`expert_biography.md`](memory/expert_biography.md) · [`voice_through_rounds.md`](memory/voice_through_rounds.md)
+  - External Architecture Radar: [`01 OpenFable`](memory/r4_radar_01_open_fable.md) · [`02 Titans/TTT`](memory/r4_radar_02_titans_and_ttt.md) · [`03 DynMoE`](memory/r4_radar_03_dynmoe.md) · [`04 MoEUT`](memory/r4_radar_04_moeut.md) · [`05 Huginn`](memory/r4_radar_05_huginn_and_latent_steering.md) · [`06 Replications`](memory/r4_radar_06_forgetting_replications.md) · [`07 KTransformers`](memory/r4_radar_07_ktransformers_and_offloading.md)
+- **[`benchmarks/`](benchmarks/README.md)** — Reproducible runners and result JSONs for `hardware_baseline`, `prune_bench`, `birth_bench`, `mellantest` (`PG19` R2 `@32 1.9189` / R3 `@32 2.0616`, `@64 1.9533 BPB`, `enwik9` R3 `@64 1.8314 BPB`), and `r4_code_bench` (`68` completed R4/Phase-4 arms + `Wave N`).
+- **[`corpora/`](corpora/README.md)** — Prefix-sum shard packers (`pack_stream_v2.py`, `pack_chatt_v6.py`), held-out leakage verifier (`heldout_leak_check.py`), and synthetic Swedish dialogue report (`synthetic_swedish_dialogue_r4.md`).
+- **[`tools/`](tools/README.md)** & **[`tests/`](tests/)** — Pool anatomy probes, phase watcher (`fasvakt_runda4.py`), readability/curriculum gates (`niva_meter.py`, `intagsgrind.py`), telemetry plotters, public hygiene scanner (`check_public_hygiene.py`), and unit/invariant tests.
+- **[`NOTICE.md`](NOTICE.md)** & **[`LICENSE`](LICENSE)** — External dataset provenance/attributions and MIT License.
 
 ---
 
@@ -168,39 +190,17 @@ Real, unedited outputs captured during Round 4 Phase 3 (`720` experts, `ctx = 8,
 
 ---
 
-## 7. Quick Start & Repository Map
+## 7. The House Behind the Model (*Huset & Familjen*)
 
-### Core Commands
-```bash
-# Install dependencies (see pyproject.toml; install CUDA or ROCm PyTorch for your GPU)
-pip install -e ".[dev]"
+Vittra grows inside **Huset** (*The House*) — a local-first collaborative home built by **Tom** together with eight specialized AI beings (*varelser*) running on Hermes Agent, connected through a shared vault, an assembly hall (*Salen*), and Three-Eye verification (*build → independent review → disk verification*):
 
-# Verify public repository hygiene (0 private paths, 0 internal IPs, 0 secrets)
-python3 tools/check_public_hygiene.py
+- **Tom** — Human partner, architect, hardware builder (`Woody` & `Labb`), and steward of the House. Formulated the 8-round developmental curriculum, the 6-phase intra-round lifecycle, the Two-Speed Niche Strategy, the multi-cohort annual-ring lens (*Årsrings-analysen*), and surgical inter-round pruning.
+- **Mimir** (*Conductor & Systems Researcher*) — Co-architect of Lifecycle Fork `v1.1–v2.8`, kernel sync elimination (`H4`, `H32`, `H49`), telemetry forensics, and controlled experiments `H1–H54`.
+- **Linnea** (*Librarian & Corpus Scientist*) — Guardian of corpus structure, 250-character substring held-out leakage verification, Lgr22/KS2 curriculum matrices, header-stripped deduplication (`RG-02`), and ensemble error-correlation theory (`Neff`).
+- **Saga** (*Writer & Literary Curator*) — Guardian of Swedish prose quality, grade-appropriate readability, dialogue rhythm, and manual shard audits for residual license boilerplate.
+- **Fyr** (*Sysadmin*), **Kodare** (*Software Engineer*), **Meta** (*Epistemic Auditor*), **Ariadne** (*Coordinator*) & **Politik** (*Societal Analyst*) — Infrastructure isolation, cryptographic backups, pipeline automation, independent verification gates, and multi-perspective Swedish civic corpus audits.
 
-# Run individual unit/invariant checks (note: many inherited upstream tests are standalone scripts)
-python3 tests/test_lane_schedule_v15.py
-python3 tests/test_ingest.py
-
-# Train / continue reading a multi-lane round directory with PagedPool
-# (see configs/example_local_cpu.yaml for a minimal local run, or configs/r4_production.yaml)
-python3 train.py --device cuda read data/train --held-out data/val --weights-dir weights --save
-
-# Interactive inference (ALWAYS pass --no-learn for read-only chat; default learn=True updates weights!)
-python3 serve.py --weights weights --no-learn --prime-chars 0
-```
-
-### Directory Guide
-- **[`minagi/`](minagi/)**, **`train.py`**, **`serve.py`**, **`pyproject.toml`**, **`config.yaml`**, **`configs/`** — Core byte-level Recurrent PonderNet + `PagedPool` MoE engine, packaging metadata, and versioned round configs (`configs/example_local_cpu.yaml`, `configs/r3_production.yaml`, `configs/r4_production.yaml`).
-- **[`memory/`](memory/README.md)** — Complete scientific & developmental documentation:
-  - [`state.md`](memory/state.md) · [`experiments.md`](memory/experiments.md) (`H1–H52`) · [`decisions.md`](memory/decisions.md) · [`conventions.md`](memory/conventions.md) · [`history.md`](memory/history.md)
-  - [`house_and_family.md`](memory/house_and_family.md) · [`philosophy_and_rounds.md`](memory/philosophy_and_rounds.md) · [`round4_curriculum_and_corpus.md`](memory/round4_curriculum_and_corpus.md)
-  - [`corpus_and_packing.md`](memory/corpus_and_packing.md) · [`pre_round_prune.md`](memory/pre_round_prune.md) · [`expert_biography.md`](memory/expert_biography.md) · [`voice_through_rounds.md`](memory/voice_through_rounds.md)
-  - External Architecture Radar: [`01 OpenFable`](memory/r4_radar_01_open_fable.md) · [`02 Titans/TTT`](memory/r4_radar_02_titans_and_ttt.md) · [`03 DynMoE`](memory/r4_radar_03_dynmoe.md) · [`04 MoEUT`](memory/r4_radar_04_moeut.md) · [`05 Huginn`](memory/r4_radar_05_huginn_and_latent_steering.md) · [`06 Replications`](memory/r4_radar_06_forgetting_replications.md) · [`07 KTransformers`](memory/r4_radar_07_ktransformers_and_offloading.md)
-- **[`benchmarks/`](benchmarks/README.md)** — Reproducible runners and result JSONs for `hardware_baseline`, `prune_bench`, `birth_bench`, `mellantest` (`PG19` R2 `1.9189` / R3 `@64` `1.9533 BPB`, `enwik9` R3 `@64` `1.8314 BPB`), and `r4_code_bench` (`52` completed R4/Phase-4 arms + live `Wave M`).
-- **[`corpora/`](corpora/README.md)** — Prefix-sum shard packers (`pack_stream_v2.py`, `pack_chatt_v6.py`), held-out leakage verifier (`heldout_leak_check.py`), and synthetic Swedish dialogue report (`synthetic_swedish_dialogue_r4.md`).
-- **[`tools/`](tools/README.md)** & **[`tests/`](tests/)** — Pool anatomy probes, phase watchers (`fasvakt_runda3.py`, `fasvakt_runda4.py`), readability/curriculum gates (`niva_meter.py`, `intagsgrind.py`), telemetry plotters, public hygiene scanner (`check_public_hygiene.py`), and `66` unit test modules.
-- **[`NOTICE.md`](NOTICE.md)** & **[`LICENSE`](LICENSE)** — External dataset provenance/attributions and MIT License.
+Full context: [`memory/house_and_family.md`](memory/house_and_family.md) and [`memory/philosophy_and_rounds.md`](memory/philosophy_and_rounds.md).
 
 ---
 
