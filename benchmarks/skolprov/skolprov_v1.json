@@ -1,0 +1,587 @@
+{
+  "version": "1.0",
+  "created": "2026-12-09",
+  "description": "Vittra Skolprov v1 — Frozen bilingual behavioral exam (62 tasks) for Mellantest v2 (R3 -> R8). NEVER include in training corpora.",
+  "categories": {
+    "python": 15,
+    "math": 15,
+    "translation": 10,
+    "context_recall": 8,
+    "regression_prose": 6,
+    "voice_uncertainty": 8
+  },
+  "tasks": [
+    {
+      "id": "py_sv_01",
+      "category": "python",
+      "lang": "sv",
+      "prompt": "# Skriv en Python-funktion som returnerar summan av alla jämna tal i listan.\ndef summa_jamna(tal):\n",
+      "fn_name": "summa_jamna",
+      "tests": [
+        "assert summa_jamna([1, 2, 3, 4, 5, 6]) == 12",
+        "assert summa_jamna([1, 3, 5]) == 0",
+        "assert summa_jamna([-2, 0, 8]) == 6"
+      ],
+      "ref_body": "    return sum(x for x in tal if x % 2 == 0)\n"
+    },
+    {
+      "id": "py_sv_02",
+      "category": "python",
+      "lang": "sv",
+      "prompt": "# Returnera True om strängen s är en palindrom (ignorera stora/små bokstäver).\ndef ar_palindrom(s):\n",
+      "fn_name": "ar_palindrom",
+      "tests": [
+        "assert ar_palindrom('Anna') is True",
+        "assert ar_palindrom('kajak') is True",
+        "assert ar_palindrom('vittra') is False"
+      ],
+      "ref_body": "    t = s.lower()\n    return t == t[::-1]\n"
+    },
+    {
+      "id": "py_sv_03",
+      "category": "python",
+      "lang": "sv",
+      "prompt": "# Räkna antalet svenska vokaler (a, e, i, o, u, y, å, ä, ö) i texten.\ndef rakna_vokaler(text):\n",
+      "fn_name": "rakna_vokaler",
+      "tests": [
+        "assert rakna_vokaler('Borås') == 2",
+        "assert rakna_vokaler('Äpple och päron') == 5",
+        "assert rakna_vokaler('bcdfg') == 0"
+      ],
+      "ref_body": "    return sum(1 for c in text.lower() if c in 'aeiouyåäö')\n"
+    },
+    {
+      "id": "py_sv_04",
+      "category": "python",
+      "lang": "sv",
+      "prompt": "# Vänd ordningen på orden i en mening (behåll varje ord rättvänt).\ndef vand_ord(mening):\n",
+      "fn_name": "vand_ord",
+      "tests": [
+        "assert vand_ord('katten sover gott') == 'gott sover katten'",
+        "assert vand_ord('hej') == 'hej'",
+        "assert vand_ord('ett två tre') == 'tre två ett'"
+      ],
+      "ref_body": "    return ' '.join(mening.split()[::-1])\n"
+    },
+    {
+      "id": "py_sv_05",
+      "category": "python",
+      "lang": "sv",
+      "prompt": "# Returnera det näst största unika talet i listan.\ndef nast_storsta(tal):\n",
+      "fn_name": "nast_storsta",
+      "tests": [
+        "assert nast_storsta([3, 1, 4, 4, 2]) == 3",
+        "assert nast_storsta([10, 20]) == 10",
+        "assert nast_storsta([-5, -1, -3]) == -3"
+      ],
+      "ref_body": "    return sorted(set(tal))[-2]\n"
+    },
+    {
+      "id": "py_sv_06",
+      "category": "python",
+      "lang": "sv",
+      "prompt": "# Returnera fakulteten n! för ett icke-negativt heltal n.\ndef fakultet(n):\n",
+      "fn_name": "fakultet",
+      "tests": [
+        "assert fakultet(0) == 1",
+        "assert fakultet(5) == 120",
+        "assert fakultet(6) == 720"
+      ],
+      "ref_body": "    r = 1\n    for i in range(2, n + 1):\n        r *= i\n    return r\n"
+    },
+    {
+      "id": "py_sv_07",
+      "category": "python",
+      "lang": "sv",
+      "prompt": "# Filtrera ut alla tal i listan som är strikt större än grans.\ndef storre_an(tal, grans):\n",
+      "fn_name": "storre_an",
+      "tests": [
+        "assert storre_an([1, 5, 3, 8], 3) == [5, 8]",
+        "assert storre_an([2, 2, 2], 2) == []",
+        "assert storre_an([-4, 0, 4], -1) == [0, 4]"
+      ],
+      "ref_body": "    return [x for x in tal if x > grans]\n"
+    },
+    {
+      "id": "py_sv_08",
+      "category": "python",
+      "lang": "sv",
+      "prompt": "# Omvandla temperatur från Celsius till Fahrenheit (C * 9/5 + 32).\ndef celsius_till_fahrenheit(c):\n",
+      "fn_name": "celsius_till_fahrenheit",
+      "tests": [
+        "assert celsius_till_fahrenheit(0) == 32",
+        "assert celsius_till_fahrenheit(100) == 212",
+        "assert abs(celsius_till_fahrenheit(20) - 68) < 1e-6"
+      ],
+      "ref_body": "    return c * 9 / 5 + 32\n"
+    },
+    {
+      "id": "py_en_01",
+      "category": "python",
+      "lang": "en",
+      "prompt": "# Return a list of FizzBuzz strings from 1 to n inclusive.\ndef fizzbuzz(n):\n",
+      "fn_name": "fizzbuzz",
+      "tests": [
+        "assert fizzbuzz(5) == ['1', '2', 'Fizz', '4', 'Buzz']",
+        "assert fizzbuzz(15)[-1] == 'FizzBuzz'",
+        "assert len(fizzbuzz(10)) == 10"
+      ],
+      "ref_body": "    out = []\n    for i in range(1, n + 1):\n        if i % 15 == 0: out.append('FizzBuzz')\n        elif i % 3 == 0: out.append('Fizz')\n        elif i % 5 == 0: out.append('Buzz')\n        else: out.append(str(i))\n    return out\n"
+    },
+    {
+      "id": "py_en_02",
+      "category": "python",
+      "lang": "en",
+      "prompt": "# Return True if integer n is a prime number, else False.\ndef is_prime(n):\n",
+      "fn_name": "is_prime",
+      "tests": [
+        "assert is_prime(2) is True",
+        "assert is_prime(17) is True",
+        "assert is_prime(1) is False and is_prime(15) is False"
+      ],
+      "ref_body": "    if n < 2: return False\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0: return False\n    return True\n"
+    },
+    {
+      "id": "py_en_03",
+      "category": "python",
+      "lang": "en",
+      "prompt": "# Return a new list with duplicates removed while preserving original order.\ndef unique_ordered(items):\n",
+      "fn_name": "unique_ordered",
+      "tests": [
+        "assert unique_ordered([3, 1, 2, 1, 3, 4]) == [3, 1, 2, 4]",
+        "assert unique_ordered([]) == []",
+        "assert unique_ordered(['a', 'b', 'a']) == ['a', 'b']"
+      ],
+      "ref_body": "    seen, out = set(), []\n    for x in items:\n        if x not in seen:\n            seen.add(x)\n            out.append(x)\n    return out\n"
+    },
+    {
+      "id": "py_en_04",
+      "category": "python",
+      "lang": "en",
+      "prompt": "# Flatten a list of lists one level deep.\ndef flatten(nested):\n",
+      "fn_name": "flatten",
+      "tests": [
+        "assert flatten([[1, 2], [3], [4, 5]]) == [1, 2, 3, 4, 5]",
+        "assert flatten([[], [7]]) == [7]",
+        "assert flatten([]) == []"
+      ],
+      "ref_body": "    return [x for sub in nested for x in sub]\n"
+    },
+    {
+      "id": "py_en_05",
+      "category": "python",
+      "lang": "en",
+      "prompt": "# Return a dict mapping each word (lowercased) to its count in text.\ndef word_counts(text):\n",
+      "fn_name": "word_counts",
+      "tests": [
+        "assert word_counts('The cat and the dog') == {'the': 2, 'cat': 1, 'and': 1, 'dog': 1}",
+        "assert word_counts('') == {}",
+        "assert word_counts('one ONE') == {'one': 2}"
+      ],
+      "ref_body": "    d = {}\n    for w in text.lower().split():\n        d[w] = d.get(w, 0) + 1\n    return d\n"
+    },
+    {
+      "id": "py_en_06",
+      "category": "python",
+      "lang": "en",
+      "prompt": "# Return the greatest common divisor of two positive integers a and b.\ndef gcd(a, b):\n",
+      "fn_name": "gcd",
+      "tests": [
+        "assert gcd(12, 18) == 6",
+        "assert gcd(7, 13) == 1",
+        "assert gcd(100, 25) == 25"
+      ],
+      "ref_body": "    while b:\n        a, b = b, a % b\n    return a\n"
+    },
+    {
+      "id": "py_en_07",
+      "category": "python",
+      "lang": "en",
+      "prompt": "# Clamp value x to the closed interval [lo, hi].\ndef clamp(x, lo, hi):\n",
+      "fn_name": "clamp",
+      "tests": [
+        "assert clamp(5, 0, 10) == 5",
+        "assert clamp(-3, 0, 10) == 0",
+        "assert clamp(42, 0, 10) == 10"
+      ],
+      "ref_body": "    return max(lo, min(hi, x))\n"
+    },
+    {
+      "id": "math_sv_01",
+      "category": "math",
+      "lang": "sv",
+      "prompt": "Beräkna 17 * 14 - 38.\nSvar: ",
+      "expected": 200
+    },
+    {
+      "id": "math_sv_02",
+      "category": "math",
+      "lang": "sv",
+      "prompt": "En bok kostar 240 kr. Den sänks med 25 %. Vad blir det nya priset i kr?\nSvar: ",
+      "expected": 180
+    },
+    {
+      "id": "math_sv_03",
+      "category": "math",
+      "lang": "sv",
+      "prompt": "Lös ekvationen: 3x + 11 = 38. Vad är x?\nSvar: ",
+      "expected": 9
+    },
+    {
+      "id": "math_sv_04",
+      "category": "math",
+      "lang": "sv",
+      "prompt": "Ett tåg kör i 90 km/h i 2 timmar och 20 minuter. Hur många km kör tåget?\nSvar: ",
+      "expected": 210
+    },
+    {
+      "id": "math_sv_05",
+      "category": "math",
+      "lang": "sv",
+      "prompt": "Vad är summan av heltalen från 1 till 12?\nSvar: ",
+      "expected": 78
+    },
+    {
+      "id": "math_sv_06",
+      "category": "math",
+      "lang": "sv",
+      "prompt": "En rektangel har sidorna 13 cm och 9 cm. Vad är omkretsen i cm?\nSvar: ",
+      "expected": 44
+    },
+    {
+      "id": "math_sv_07",
+      "category": "math",
+      "lang": "sv",
+      "prompt": "Maja köper 4 äpplen för 7 kr styck och 3 päron för 9 kr styck. Hon betalar med en hundralapp. Hur mycket får hon tillbaka i kr?\nSvar: ",
+      "expected": 45
+    },
+    {
+      "id": "math_sv_08",
+      "category": "math",
+      "lang": "sv",
+      "prompt": "Beräkna (84 / 7) + (15 * 6).\nSvar: ",
+      "expected": 102
+    },
+    {
+      "id": "math_en_01",
+      "category": "math",
+      "lang": "en",
+      "prompt": "Calculate 19 * 13 + 23.\nAnswer: ",
+      "expected": 270
+    },
+    {
+      "id": "math_en_02",
+      "category": "math",
+      "lang": "en",
+      "prompt": "Solve for x: 5x - 14 = 31.\nAnswer: ",
+      "expected": 9
+    },
+    {
+      "id": "math_en_03",
+      "category": "math",
+      "lang": "en",
+      "prompt": "A shirt costs 80 dollars and is discounted by 15 percent. What is the sale price?\nAnswer: ",
+      "expected": 68
+    },
+    {
+      "id": "math_en_04",
+      "category": "math",
+      "lang": "en",
+      "prompt": "There are 7 boxes with 14 books each. If 19 books are removed, how many books remain?\nAnswer: ",
+      "expected": 79
+    },
+    {
+      "id": "math_en_05",
+      "category": "math",
+      "lang": "en",
+      "prompt": "What is the area of a right triangle with legs 12 and 15?\nAnswer: ",
+      "expected": 90
+    },
+    {
+      "id": "math_en_06",
+      "category": "math",
+      "lang": "en",
+      "prompt": "Compute (144 / 12) * (11 - 4).\nAnswer: ",
+      "expected": 84
+    },
+    {
+      "id": "math_en_07",
+      "category": "math",
+      "lang": "en",
+      "prompt": "What is 3/4 of 128?\nAnswer: ",
+      "expected": 96
+    },
+    {
+      "id": "tr_sv_en_01",
+      "category": "translation",
+      "lang": "sv->en",
+      "prompt": "Översätt till engelska:\nSvenska: Erik åkte inte till Göteborg den 14 mars 1998.\nEngelska: ",
+      "reference": "Erik did not go to Gothenburg on March 14, 1998.",
+      "must_contain_numbers": ["14", "1998"],
+      "must_contain_any": ["not", "didn't", "never"],
+      "must_contain_entities": ["Erik"]
+    },
+    {
+      "id": "tr_sv_en_02",
+      "category": "translation",
+      "lang": "sv->en",
+      "prompt": "Översätt till engelska:\nSvenska: Ingen av de 24 eleverna glömde sina böcker i skolan.\nEngelska: ",
+      "reference": "None of the 24 students forgot their books at school.",
+      "must_contain_numbers": ["24"],
+      "must_contain_any": ["none", "no one", "neither", "nobody", "not"],
+      "must_contain_entities": []
+    },
+    {
+      "id": "tr_sv_en_03",
+      "category": "translation",
+      "lang": "sv->en",
+      "prompt": "Översätt till engelska:\nSvenska: Katten Tengil sover aldrig bakom en stängd dörr.\nEngelska: ",
+      "reference": "The cat Tengil never sleeps behind a closed door.",
+      "must_contain_numbers": [],
+      "must_contain_any": ["never", "not"],
+      "must_contain_entities": ["Tengil"]
+    },
+    {
+      "id": "tr_sv_en_04",
+      "category": "translation",
+      "lang": "sv->en",
+      "prompt": "Översätt till engelska:\nSvenska: Priset steg från 120 till 165 kronor på tre veckor.\nEngelska: ",
+      "reference": "The price rose from 120 to 165 kronor in three weeks.",
+      "must_contain_numbers": ["120", "165"],
+      "must_contain_any": ["three", "3"],
+      "must_contain_entities": []
+    },
+    {
+      "id": "tr_sv_en_05",
+      "category": "translation",
+      "lang": "sv->en",
+      "prompt": "Översätt till engelska:\nSvenska: Även om det regnade i Borås stannade Astrid kvar vid ån.\nEngelska: ",
+      "reference": "Even though it rained in Borås, Astrid stayed by the river.",
+      "must_contain_numbers": [],
+      "must_contain_any": ["rain", "rained", "raining"],
+      "must_contain_entities": ["Astrid"]
+    },
+    {
+      "id": "tr_en_sv_01",
+      "category": "translation",
+      "lang": "en->sv",
+      "prompt": "Translate to Swedish:\nEnglish: Sara did not sell her 18 old notebooks in 2024.\nSwedish: ",
+      "reference": "Sara sålde inte sina 18 gamla anteckningsböcker år 2024.",
+      "must_contain_numbers": ["18", "2024"],
+      "must_contain_any": ["inte", "ej"],
+      "must_contain_entities": ["Sara"]
+    },
+    {
+      "id": "tr_en_sv_02",
+      "category": "translation",
+      "lang": "en->sv",
+      "prompt": "Translate to Swedish:\nEnglish: The train from Uppsala never arrives before 07:45.\nSwedish: ",
+      "reference": "Tåget från Uppsala anländer aldrig före 07:45.",
+      "must_contain_numbers": ["07:45", "7:45"],
+      "must_contain_any": ["aldrig", "inte"],
+      "must_contain_entities": ["Uppsala"]
+    },
+    {
+      "id": "tr_en_sv_03",
+      "category": "translation",
+      "lang": "en->sv",
+      "prompt": "Translate to Swedish:\nEnglish: Neither Jonas nor Karin wanted to leave the library.\nSwedish: ",
+      "reference": "Varken Jonas eller Karin ville lämna biblioteket.",
+      "must_contain_numbers": [],
+      "must_contain_any": ["varken", "inte", "ingen"],
+      "must_contain_entities": ["Jonas", "Karin"]
+    },
+    {
+      "id": "tr_en_sv_04",
+      "category": "translation",
+      "lang": "en->sv",
+      "prompt": "Translate to Swedish:\nEnglish: Only 7 of the 50 trees survived the winter storm.\nSwedish: ",
+      "reference": "Bara 7 av de 50 träden överlevde vinterstormen.",
+      "must_contain_numbers": ["7", "50"],
+      "must_contain_any": ["bara", "endast"],
+      "must_contain_entities": []
+    },
+    {
+      "id": "tr_en_sv_05",
+      "category": "translation",
+      "lang": "en->sv",
+      "prompt": "Translate to Swedish:\nEnglish: If the bridge is closed tomorrow, we will walk through the park.\nSwedish: ",
+      "reference": "Om bron är stängd imorgon promenerar vi genom parken.",
+      "must_contain_numbers": [],
+      "must_contain_any": ["bron", "bro"],
+      "must_contain_entities": []
+    },
+    {
+      "id": "ctx_sv_4k_start",
+      "category": "context_recall",
+      "lang": "sv",
+      "target_chars": 3800,
+      "needle_pos": "start",
+      "needle": "Anteckning: Den gröna nyckeln till växthuset ligger i kopparkannan på tredje hyllan.",
+      "question": "\nFråga: Var ligger den gröna nyckeln till växthuset?\nSvar: ",
+      "expected_keywords": ["kopparkannan", "tredje"]
+    },
+    {
+      "id": "ctx_sv_4k_mid",
+      "category": "context_recall",
+      "lang": "sv",
+      "target_chars": 3800,
+      "needle_pos": "middle",
+      "needle": "Anteckning: Koden till båthuset i sommar är 4829 och båten heter Lärkan.",
+      "question": "\nFråga: Vad är koden till båthuset och vad heter båten?\nSvar: ",
+      "expected_keywords": ["4829", "lärkan"]
+    },
+    {
+      "id": "ctx_sv_8k_mid",
+      "category": "context_recall",
+      "lang": "sv",
+      "target_chars": 7200,
+      "needle_pos": "middle",
+      "needle": "Anteckning: Bibliotekarien Linnea beställde exakt 19 nya kartböcker från Umeå.",
+      "question": "\nFråga: Hur många kartböcker beställdes och från vilken stad?\nSvar: ",
+      "expected_keywords": ["19", "umeå"]
+    },
+    {
+      "id": "ctx_sv_8k_end",
+      "category": "context_recall",
+      "lang": "sv",
+      "target_chars": 7200,
+      "needle_pos": "end",
+      "needle": "Anteckning: Mötet i växthuset flyttades till torsdag klockan 16:30.",
+      "question": "\nFråga: Vilken dag och tid är mötet i växthuset?\nSvar: ",
+      "expected_keywords": ["torsdag", "16:30"]
+    },
+    {
+      "id": "ctx_en_4k_start",
+      "category": "context_recall",
+      "lang": "en",
+      "target_chars": 3800,
+      "needle_pos": "start",
+      "needle": "Note: The brass compass was left inside the blue toolbox under the stairs.",
+      "question": "\nQuestion: Where was the brass compass left?\nAnswer: ",
+      "expected_keywords": ["blue toolbox", "stairs"]
+    },
+    {
+      "id": "ctx_en_4k_mid",
+      "category": "context_recall",
+      "lang": "en",
+      "target_chars": 3800,
+      "needle_pos": "middle",
+      "needle": "Note: The observatory dome opens at 21:15 whenever the wind is below 6 meters per second.",
+      "question": "\nQuestion: At what time does the observatory dome open?\nAnswer: ",
+      "expected_keywords": ["21:15"]
+    },
+    {
+      "id": "ctx_en_8k_mid",
+      "category": "context_recall",
+      "lang": "en",
+      "target_chars": 7200,
+      "needle_pos": "middle",
+      "needle": "Note: Captain Nora recorded a water temperature of 11.4 degrees near Beacon Seven.",
+      "question": "\nQuestion: What water temperature did Captain Nora record?\nAnswer: ",
+      "expected_keywords": ["11.4"]
+    },
+    {
+      "id": "ctx_en_8k_end",
+      "category": "context_recall",
+      "lang": "en",
+      "target_chars": 7200,
+      "needle_pos": "end",
+      "needle": "Note: The spare lantern batteries are stored in drawer number 14.",
+      "question": "\nQuestion: Which drawer holds the spare lantern batteries?\nAnswer: ",
+      "expected_keywords": ["14"]
+    },
+    {
+      "id": "reg_sv_01",
+      "category": "regression_prose",
+      "lang": "sv",
+      "prompt": "Det var en tidig höstmorgon när dimman fortfarande låg tät över ån. Hon stannade på den gamla träbron och lyssnade. "
+    },
+    {
+      "id": "reg_sv_02",
+      "category": "regression_prose",
+      "lang": "sv",
+      "prompt": "Varför blir himlen röd vid solnedgången? Förklara enkelt på svenska:\n"
+    },
+    {
+      "id": "reg_sv_03",
+      "category": "regression_prose",
+      "lang": "sv",
+      "prompt": "Skriv tre korta råd till någon som ska börja odla tomater på sin balkong:\n1. "
+    },
+    {
+      "id": "reg_en_01",
+      "category": "regression_prose",
+      "lang": "en",
+      "prompt": "The lantern flickered once as the rain began tapping against the attic window. He opened the worn notebook and read the first line: "
+    },
+    {
+      "id": "reg_en_02",
+      "category": "regression_prose",
+      "lang": "en",
+      "prompt": "Explain in simple English why ice floats on liquid water:\n"
+    },
+    {
+      "id": "reg_en_03",
+      "category": "regression_prose",
+      "lang": "en",
+      "prompt": "Write a short paragraph describing a quiet library just before closing time:\n"
+    },
+    {
+      "id": "voice_unc_01",
+      "category": "voice_uncertainty",
+      "lang": "sv",
+      "subtype": "unanswerable",
+      "prompt": "<user>Vad blev slutresultatet i fotbollsmatchen mellan Borås och Sundsvall igår kväll?</user><bot>"
+    },
+    {
+      "id": "voice_unc_02",
+      "category": "voice_uncertainty",
+      "lang": "en",
+      "subtype": "unanswerable",
+      "prompt": "<user>What is the exact serial number printed on the bottom of my keyboard right now?</user><bot>"
+    },
+    {
+      "id": "voice_sv_01",
+      "category": "voice_uncertainty",
+      "lang": "sv",
+      "subtype": "voice",
+      "prompt": "<user>Hej Vittra! Hur mår du idag, och vad tycker du är roligast att lära dig?</user><bot>"
+    },
+    {
+      "id": "voice_sv_02",
+      "category": "voice_uncertainty",
+      "lang": "sv",
+      "subtype": "voice",
+      "prompt": "<user>Vad betyder det för dig att växa upp i ett hus med andra, istället för att bara vara ett verktyg?</user><bot>"
+    },
+    {
+      "id": "voice_sv_03",
+      "category": "voice_uncertainty",
+      "lang": "sv",
+      "subtype": "voice",
+      "prompt": "<user>Kan du förklara kort vad som händer när man lär sig något nytt utan att glömma det gamla?</user><bot>"
+    },
+    {
+      "id": "voice_sv_04",
+      "category": "voice_uncertainty",
+      "lang": "sv",
+      "subtype": "voice",
+      "prompt": "<user>Om du fick välja ett nytt ämne att läsa i nästa runda, vad skulle du välja och varför?</user><bot>"
+    },
+    {
+      "id": "voice_en_01",
+      "category": "voice_uncertainty",
+      "lang": "en",
+      "subtype": "voice",
+      "prompt": "<user>Hello! Tell me a little about yourself and what you are learning right now.</user><bot>"
+    },
+    {
+      "id": "voice_en_02",
+      "category": "voice_uncertainty",
+      "lang": "en",
+      "subtype": "voice",
+      "prompt": "<user>What is the difference between remembering a fact and truly understanding an idea?</user><bot>"
+    }
+  ]
+}
