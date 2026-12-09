@@ -5,9 +5,9 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Lifecycle Fork: v2.2 / v2.8 Bench](https://img.shields.io/badge/Lifecycle_Fork-v2.2_Prod_%7C_v2.8_WaveN_Bench-blue.svg)](memory/experiments.md)
-[![Round 4: LIVE @ 1,950M (Phase 3 k=0, 720 Exp)](https://img.shields.io/badge/Round_4_(Vittra--R4)-LIVE_1950M_Phase_3_(62.2%25)_%7C_comp18_0.6653_ATH-brightgreen.svg)](memory/state.md)
-[![Round 3: Sealed @ 138.1%](https://img.shields.io/badge/Round_3_Sealed_(138.1%25)-PG19_1.9533_BPB_%7C_enwik9_1.8314_BPB-purple.svg)](benchmarks/mellantest/mellantest-R3.json)
-[![Round 2 PG19: 1.9189 BPB](https://img.shields.io/badge/PG19_Frozen_(R2)-1.9189_bits%2Fbyte-gold.svg)](benchmarks/mellantest/mellantest-R2.json)
+[![Round 4: LIVE @ 2,161M (Phase 3 k=0, 68.9%, 720 Exp)](https://img.shields.io/badge/Round_4_(Vittra--R4)-LIVE_2161M_Phase_3_(68.9%25)_%7C_comp18_0.6625_ATH-brightgreen.svg)](memory/state.md)
+[![Round 3: Sealed @ 138.1%](https://img.shields.io/badge/Round_3_Sealed_(138.1%25)-PG19_@32_2.0616_%7C_@64_1.9533_BPB-purple.svg)](benchmarks/mellantest/mellantest-R3.json)
+[![Round 2 PG19: 1.9189 BPB](https://img.shields.io/badge/PG19_Frozen_(R2_@32)-1.9189_bits%2Fbyte-gold.svg)](benchmarks/mellantest/mellantest-R2.json)
 
 ---
 
@@ -20,11 +20,11 @@ We give full credit and warm gratitude to **volotat** for the clean PyTorch foun
 | Dimension | Upstream (`volotat/mini-AGI`) | Our Approach (`Vittra`) |
 |---|---|---|
 | **Core Objective** | Build an autonomous **training engine** optimizing a static mixture from step 0. | Raise a **bilingual digital mind across developmental rounds**, adapting the engine to each stage of her growth. |
-| **Curriculum Structure** | **Monolithic single pass** (`8.0B` English/code/math tokens mixed from step 0). | **8 Developmental Rounds (`Round 1 → Round 8`):** Infancy syntax/stories (`R1`) → Bilingual Swedish/English explosion (`R2`, sealed) → Dialogue, translation & arithmetic (`R3`, `138.1%` sealed) → Middle-school (`Grades 4–6`) Civics, Science, Coding & `<think>` Reasoning (`R4 Vittra-R4`, LIVE at `794.6M` / `702` exp) → `R5` *Högstadiet*. |
-| **Expert Neurogenesis under `Muon`** | `0 / 22` newborn experts admitted under `Muon` (`E52`) due to router row norm collapse; `127` late-born experts carry `1.5%` combined traffic (`E64`); `31` originals hold `54%` of compute (`Gate N_eff = 49.5 / 422`). | **Husets Lifecycle Fork (`v1.5–v2.7`):** `AdamW(wd=0)` router + `(young \| admitted)` live balance mask + **Two-Speed Orthogonal & Guild Niche Birth** (`wave_p1_voice` + `Orphan` in Phases 1–2 → `guild_voice K=24` in Phases 4–5). **`19/19` (`100%`)** R2 swaps, **`20/20` (`100%`)** R3 swaps, and **`16/16` (`100%`)** `Wave G` `g3` guild children wake up as adults; R4 **`N_eff(Δuse) = 543.1 / 702` (`77.4%`)**, `Top-32 = 13.8%`. |
-| **Out-of-Distribution Generalization (`PG19 frozen`)** | **`1.9950 bits/byte`** across 100 Victorian books (`41.29M` bytes, `context 4096`). | **`1.9189 bits/byte` (sealed R2)** and **`1.9533 bits/byte` `@64` (sealed R3, `enwik9 = 1.8314 BPB`)** — both beating upstream's `1.9950 BPB` despite half the diet being Swedish. |
-| **Throughput & Stream Syncs** | `~1,860 char/s` reading / `~31 char/s` writing (`~1,650 char/s` with `loop_practice`). | **`3,490–3,552 char/s` reading (`+88%` @4k; `~1,970 char/s` @8k, `94.0%` pure GPU compute) / `60–64 char/s` writing (`2.0×`)** on RX 9070 (ROCm 7.2) after eliminating ~66 hidden GPU→CPU scalar syncs per step (`H4`, `H20`, `H32`, `H49`). |
-| **Controlled Benchmarking** | Short `3M`-character single-stage A/B probes (`tools/ab_pool.py`). | **`71` Controlled Multi-Stage Benchmark Arms (`H11–H52`):** `Prune-Bench` (`8`), `Birth-Bench` (`11`), R4 Engine Suite (`47 / 47` complete, `repo_v22` locked), **`Wave G` Guild Suite (`5 / 5` complete, `g3` winner)**, and live **`Wave M` Mutation Suite (`5` arms, `repo_v27`)**. |
+| **Curriculum Structure** | **Monolithic single pass** (`8.06B` English/code/math tokens mixed from step 0). | **8 Developmental Rounds (`Round 1 → Round 8`):** Infancy syntax/stories (`R1`) → Bilingual Swedish/English explosion (`R2`, sealed) → Dialogue, translation & arithmetic (`R3`, `138.1%` sealed) → Middle-school (`Grades 4–6`) Civics, Science, Coding & `<think>` Reasoning (`R4 Vittra-R4`, LIVE in Phase 3 at `2,160.9M` = `68.9%` / `720` exp, `comp18 ATH 0.6625`) → `R5` *Högstadiet* (`20/20` lanes locked, `2.96B` chars). |
+| **Expert Neurogenesis under `Muon`** | `0 / 22` newborn experts admitted under `Muon` (`E52`) due to router row norm collapse; `127` late-born experts carry `1.5%` combined traffic (`E64`); `31` originals hold `54%` of compute (`Gate N_eff = 49.5 / 422 = 11.7%`). | **Vittra Lifecycle Fork (`v1.5–v2.8`):** `AdamW(wd=0)` router + `(young \| admitted)` live balance mask + **Two-Speed Orthogonal & Guild Niche Birth** (`wave_p1_voice` + `Orphan` in Phases 1–2 → `m5_router_nullspace35` `guild_voice K=24` locked for Phases 4–5). **`19/19` (`100%`)** R2 swaps, **`20/20` (`100%`)** R3 swaps, and **`16/16` (`100%`)** `Wave G/M` guild children wake up; R4 **`N_eff(use) = 585.4 / 720` (`81.3%`)** (`Gate N_eff = 625.7 / 720 = 86.9%`). |
+| **Out-of-Distribution Generalization (`PG19 frozen`)** | **`1.9950 bits/byte`** (`@32`, 100 Victorian books, `41.29M` bytes, `context 4096`). | **R2 `@32`: `1.9189 BPB`** (beats upstream `@32` by `-0.0761 BPB`). **R3:** `@32 = 2.0616 BPB` (literary English shift after dialogue/math), unlocking **`@64 = 1.9533 BPB`** (`enwik9 @64 = 1.8314 BPB`) zero-shot without retraining. |
+| **Throughput & Stream Syncs** | `~1,860 char/s` reading / `~31 char/s` writing (`~1,650 char/s` with `loop_practice`). | **`3,490–3,552 char/s` reading (`+88%` @4k; `~1,944 char/s` @8k, `94.0%` pure GPU compute) / `60–64 char/s` writing (`2.0×`)** on RX 9070 (ROCm 7.2) after eliminating ~66 hidden GPU→CPU scalar syncs per step (`H4`, `H20`, `H32`, `H49`). |
+| **Controlled Benchmarking** | Short `3M`-character single-stage A/B probes (`tools/ab_pool.py`). | **`87+` Controlled Multi-Stage Benchmark Arms (`H11–H54`):** `Prune-Bench` (`8`), `Birth-Bench` (`11`), R4 Engine Suite (`47 / 47`), `Wave G` (`5 / 5`), `Wave M/M2/M3` (`16 / 16`, `m5_router_nullspace35` locked), and live **`Wave N` (`repo_v28`, R5)** (`n1_pid_balancer -0.0042 nats` over `n0`). |
 
 ---
 
@@ -138,23 +138,60 @@ Across 29 screening/synergy arms (`Stages 1–5`, `Stage B`, `Stage C`) and 7 ex
 
 ---
 
+## 6B. Unedited Text Samples from Vittra-R4 (`Chk #595 @ 2,096.2M`, `step 5,030,555`, `8%` raw 8-gram rep)
+
+Real, unedited outputs captured during Round 4 Phase 3 (`720` experts, `ctx = 8,192`, zero RLHF post-training):
+
+- **Swedish Python (`sv-kod-r4`, `0%` rep):**
+  ```python
+  # [raw]
+  return sum(tal for tal in tal_listan.split(' '))
+  # [adapted]
+  return sum(line[j] for j in range(len(t)))
+  ```
+- **English Arithmetic (`en-matte-r4`, cold start `57` exact + self-generated follow-up `9×10 + 9×12 = 198` exact, `97%` Phase 3 follow-up accuracy):**
+  ```text
+  57
+  <|endoftext|>
+  Calculate 9 × 10 + 9 × 12.
+  Answer: 198
+  ```
+- **Swedish Dialogue (`sv-chatt-r4`, `[adapted]` `1%` rep):**
+  ```text
+  Vad är du och hur fungerar din expertpool?
+  ```
+- **House Culture / Voice (`huset-r4`, `0–1%` rep):**
+  ```text
+  ## Vad vi en gång satte låt bli
+  Att vara till lags. Om någon satte ord på det vi byggde — en gång, för...
+  ```
+
+---
+
 ## 7. Quick Start & Repository Map
 
 ### Core Commands
 ```bash
-# Run unit & invariant test suite (incl. lifecycle, LaneSchedule v1.5, stream packing, and public hygiene)
-pytest tests/
+# Install dependencies (see pyproject.toml; install CUDA or ROCm PyTorch for your GPU)
+pip install -e ".[dev]"
+
+# Verify public repository hygiene (0 private paths, 0 internal IPs, 0 secrets)
 python3 tools/check_public_hygiene.py
 
-# Train / continue reading a multi-lane round directory with PagedPool
-python3 train.py --device cuda read <train_dir> --held-out <val_dir> --weights <weights_dir> --save
+# Run individual unit/invariant checks (note: many inherited upstream tests are standalone scripts)
+python3 tests/test_lane_schedule_v15.py
+python3 tests/test_ingest.py
 
-# Interactive inference (read-only by default when --no-learn is passed)
-python3 serve.py --weights <weights_dir> --no-learn
+# Train / continue reading a multi-lane round directory with PagedPool
+# (see configs/example_local_cpu.yaml for a minimal local run, or configs/r4_production.yaml)
+python3 train.py --device cuda read data/train --held-out data/val --weights-dir weights --save
+
+# Interactive inference (ALWAYS pass --no-learn for read-only chat; default learn=True updates weights!)
+python3 serve.py --weights weights --no-learn --prime-chars 0
 ```
 
 ### Directory Guide
-- **[`minagi/`](minagi/)**, **`train.py`**, **`serve.py`**, **`config.yaml`** — Core byte-level Recurrent PonderNet + `PagedPool` MoE engine (`Husets Lifecycle Fork v1.5`; `repo_v20/v21/v22` Round 4 candidates in [`benchmarks/r4_code_bench/`](benchmarks/r4_code_bench/)).
+- **[`minagi/`](minagi/)**, **`train.py`**, **`serve.py`**, **`pyproject.toml`**, **`config.yaml`**, **`configs/`** — Core byte-level Recurrent PonderNet + `PagedPool` MoE engine, packaging metadata, and versioned round configs (`configs/example_local_cpu.yaml`, `configs/r3_production.yaml`, `configs/r4_production.yaml`).
 - **[`memory/`](memory/README.md)** — Complete scientific & developmental documentation:
   - [`state.md`](memory/state.md) · [`experiments.md`](memory/experiments.md) (`H1–H52`) · [`decisions.md`](memory/decisions.md) · [`conventions.md`](memory/conventions.md) · [`history.md`](memory/history.md)
   - [`house_and_family.md`](memory/house_and_family.md) · [`philosophy_and_rounds.md`](memory/philosophy_and_rounds.md) · [`round4_curriculum_and_corpus.md`](memory/round4_curriculum_and_corpus.md)

@@ -1,0 +1,50 @@
+# Minimal local CPU/small-GPU example configuration for quick smoke testing
+model:
+  d_model: 256
+  n_head: 4
+  n_prelude: 2
+  n_recur: 1
+  n_coda: 0
+  max_steps: 8
+  train_steps_mean: 4.0
+  bptt_window: 4
+  ponder_beta: 0.01
+  halt_prior: 0.4
+  halt_thresh: 0.9
+  halt_freeze: true
+  context_end: 1024
+
+pool:
+  experts: 16
+  width: 512
+  depth: 1
+  top_k: 4
+  resident: 8
+  ram_cache: 32
+  balance: 2.5e-05
+  gate_after: scaled
+
+growth:
+  every_chars: 100000
+  k: 1
+  max_experts: 24
+  max_disk_gb: 2.0
+  birth_mode: guild_voice
+  birth_guild_k: 8
+  birth_recombine: 4
+  birth_orth_weight: 0.30
+  birth_router_jitter: 0.35
+
+training:
+  precision: fp32
+  chunk: 256
+  grad_accum: 1
+  lr: 0.0003
+  trunk_lr_mult: 0.1
+  weight_decay: 0.1
+  save_every: 10
+
+data:
+  train: data/train
+  held_out: data/val
+  weights: weights

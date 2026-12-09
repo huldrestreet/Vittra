@@ -82,9 +82,9 @@ prune:
   dying_at: 0.75
 
 data:
-  train: /opt/mini-agi/runda3_train
-  held_out: /opt/mini-agi/runda3_cl_val
-  weights: /opt/mini-agi/weights-runda3
+  train: data/train
+  held_out: data/val
+  weights: weights
   shuffle_seed: 0
   passage: 32768
   lane_schedule: auto

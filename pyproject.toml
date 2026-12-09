@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vittra-mini-agi"
+version = "2.2.0"
+description = "Vittra — Developmental continual-learning byte-level Recurrent PonderNet with a 3-tier Paged MoE (fork of volotat/mini-AGI)."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.4",
+    "numpy>=1.26",
+    "pyyaml>=6.0",
+    "flask>=3.0",
+    "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.urls]
+Repository = "https://github.com/huldrestreet/Vittra"
+Upstream = "https://github.com/volotat/mini-AGI"
+
+[tool.setuptools.packages.find]
+include = ["minagi*"]

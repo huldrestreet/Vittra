@@ -1,0 +1,74 @@
+# Vittra Round 4 ("Middle School / Grades 4-6") Production Reference Config
+# Active production run on Woody (RX 9070 16 GB, ROCm 7.2)
+# Phase 1-2 used wave_p1_voice (orth=0.85, recombine=8, orphan=1);
+# Phase 3 freezes pool at 720 experts (k=0);
+# Phase 4-5 (75% -> 115%) uses locked m5_router_nullspace35 (guild_voice, k=24, m=4, orth=0.30, jitter=0.35) up to 800 experts.
+
+model:
+  d_model: 512
+  n_head: 8
+  n_prelude: 2
+  n_recur: 1
+  n_coda: 0
+  max_steps: 24
+  train_steps_mean: 12.8
+  bptt_window: 24
+  ponder_beta: 0.01
+  halt_prior: 0.4
+  halt_thresh: 0.9
+  halt_freeze: true
+  context_end: 8192
+
+pool:
+  experts: 64
+  width: 2048
+  depth: 1
+  top_k: 8
+  resident: 32          # eval_resident: 64 at frozen benchmarks
+  ram_cache: 850
+  capacity_factor: 0
+  balance: 2.5e-05
+  select_temperature: 0
+  gate_after: scaled
+  route_bias: 0.0
+  route_floor: 0.0
+
+growth:
+  every_chars: 7600000
+  k: 0                  # Phase 3 maturation (set k=1 in Phase 4 up to 800 experts)
+  max_experts: 720      # 800 in Phase 4-5
+  max_disk_gb: 20.0
+  max_gap: 0.4
+  dying_frac_max: 0.35
+  keep_ratio_min: 0.35
+  birth_gate: 0.001
+  birth_gate_parents: 0.0
+  birth_mode: guild_voice
+  birth_guild_k: 24
+  birth_recombine: 4
+  birth_energy_rescale: true
+  birth_orth_weight: 0.30
+  birth_router_jitter: 0.35
+  birth_trial_steps: 4500
+
+prune:
+  survival_chars: 150000000
+  dying_at: 0.75
+
+training:
+  save_every: 30
+  precision: bf16
+  chunk: 2048
+  grad_accum: 2
+  lr: 0.0003
+  trunk_lr_mult: 0.1
+  weight_decay: 0.1
+  loop_practice_every: 16
+  loop_practice_lambda: 0.35
+  loop_practice_reps: 6
+  loop_practice_adaptive: true
+
+data:
+  train: data/train
+  held_out: data/val
+  weights: weights
