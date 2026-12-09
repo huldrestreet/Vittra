@@ -223,18 +223,6 @@ def run_self_test(exam: dict) -> int:
     return 0 if (py_ok == py_tot and tr_ok == tr_tot and ctx_ok == ctx_tot) else 1
 
 
-def generate_with_vittra(weights_dir: Path, device: str, resident: int, exam: dict, max_new: int):
-    sys.path.insert(0, str(REPO_ROOT))
-    import torch
-    from minagi.decode import decode_bytes, encode_bytes
-    from train import load_model_for_eval  # type: ignore
-
-    # Fallback-safe loader: uses train.py / serve.py loader without modifying weights
-    raise RuntimeError(
-        "Live generation hook: invoke via Woody/Labb venv where minagi.model/serve checkpoint loader is installed."
-    )
-
-
 def main() -> int:
     ap = argparse.ArgumentParser(description="Vittra Skolprov v1 runner (Mellantest v2)")
     ap.add_argument("--exam", type=Path, default=DEFAULT_EXAM)
@@ -255,13 +243,11 @@ def main() -> int:
         print("Pass --self-test or --weights-dir <checkpoint_dir>", file=sys.stderr)
         return 2
 
-    # Live read-only generation using minagi.checkpoint + minagi.decode
+    # Live read-only generation via serve.load(..., learn=False) + serve.stream()
     sys.path.insert(0, str(REPO_ROOT))
-    import torch
-    from serve import load_serve_model  # type: ignore
+    import serve  # type: ignore
 
-    model, pool, cfg = load_serve_model(str(args.weights_dir), device=args.device, eval_resident=args.resident)
-    model.eval()
+    serve.load(str(args.weights_dir), device=args.device, learn=False, resident=args.resident)
     args.out_dir.mkdir(parents=True, exist_ok=True)
     raw_path = args.out_dir / f"skolprov-{args.round}-raw.jsonl"
     sum_path = args.out_dir / f"skolprov-{args.round}-summary.json"
@@ -274,20 +260,18 @@ def main() -> int:
         for task in exam["tasks"]:
             cat = task["category"]
             prompt = build_context_prompt(task) if cat == "context_recall" else task["prompt"]
-            with torch.no_grad():
-                ids = list(prompt.encode("utf-8"))
-                out_bytes = bytearray()
-                ctx = torch.tensor([ids], dtype=torch.long, device=args.device)
-                for _ in range(args.max_new):
-                    logits, _ = model(ctx)
-                    nxt = int(logits[0, -1, :256].argmax().item())
-                    out_bytes.append(nxt)
-                    ctx = torch.cat([ctx[:, -(cfg.context_end - 1):], torch.tensor([[nxt]], device=args.device)], dim=1)
-                    if cat in ("math", "translation", "context_recall") and nxt == 10 and len(out_bytes) > 2:
-                        break
-                    if cat == "voice_uncertainty" and b"</bot>" in out_bytes:
-                        break
-                generated = out_bytes.decode("utf-8", errors="replace").split("</bot>")[0]
+            chunks = []
+            for ev in serve.stream(prompt, max_new=args.max_new):
+                if isinstance(ev, str):
+                    chunks.append(ev)
+                elif isinstance(ev, dict) and "text" in ev:
+                    chunks.append(ev["text"])
+                so_far = "".join(chunks)
+                if cat in ("math", "translation", "context_recall") and "\n" in so_far.lstrip():
+                    break
+                if cat == "voice_uncertainty" and "</bot>" in so_far:
+                    break
+            generated = "".join(chunks).split("</bot>")[0]
 
             stats[cat]["total"] += 1
             if cat == "python":
