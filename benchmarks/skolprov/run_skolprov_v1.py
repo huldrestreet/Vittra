@@ -247,7 +247,7 @@ def main() -> int:
     sys.path.insert(0, str(REPO_ROOT))
     import serve  # type: ignore
 
-    serve.load(str(args.weights_dir), device=args.device, learn=False, resident=args.resident)
+    serve.load(str(args.weights_dir), device=args.device, learn=False)
     args.out_dir.mkdir(parents=True, exist_ok=True)
     raw_path = args.out_dir / f"skolprov-{args.round}-raw.jsonl"
     sum_path = args.out_dir / f"skolprov-{args.round}-summary.json"
