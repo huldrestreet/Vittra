@@ -264,8 +264,10 @@ def main() -> int:
             for ev in serve.stream(prompt, max_new=args.max_new):
                 if isinstance(ev, str):
                     chunks.append(ev)
-                elif isinstance(ev, dict) and "text" in ev:
-                    chunks.append(ev["text"])
+                elif isinstance(ev, dict):
+                    tok_s = ev.get("t") if "t" in ev else ev.get("text", "")
+                    if tok_s:
+                        chunks.append(tok_s)
                 so_far = "".join(chunks)
                 if cat in ("math", "translation", "context_recall") and "\n" in so_far.lstrip():
                     break
