@@ -4,8 +4,9 @@
 > — **Tom & Husets Team**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Lifecycle Fork: v2.2 / v2.8 Bench](https://img.shields.io/badge/Lifecycle_Fork-v2.2_Prod_%7C_v2.8_WaveN_Bench-blue.svg)](memory/experiments.md)
-[![Round 4: LIVE @ 2,161M (Phase 3 k=0, 68.9%, 720 Exp)](https://img.shields.io/badge/Round_4_(Vittra--R4)-LIVE_2161M_Phase_3_(68.9%25)_%7C_comp18_0.6625_ATH-brightgreen.svg)](memory/state.md)
+[![Lifecycle Fork: v2.8 Prod](https://img.shields.io/badge/Lifecycle_Fork-v2.8_Prod_(m5__nullspace35)-blue.svg)](memory/experiments.md)
+[![Round 4: LIVE Phase 4 (75%→115%, 720→800 Exp)](https://img.shields.io/badge/Round_4_(Vittra--R4)-LIVE_Phase_4_(720→800)_%7C_R4a_@64_0.938_BPB-brightgreen.svg)](memory/state.md)
+[![Mellantest-R4a enwik9: 1.7620 BPB @32](https://img.shields.io/badge/enwik9_Frozen_(R4a_@32)-1.7620_bits%2Fbyte-teal.svg)](benchmarks/mellantest/mellantest-R4a-clval.json)
 [![Round 3: Sealed @ 138.1%](https://img.shields.io/badge/Round_3_Sealed_(138.1%25)-PG19_@32_2.0616_%7C_@64_1.9533_BPB-purple.svg)](benchmarks/mellantest/mellantest-R3.json)
 [![Round 2 PG19: 1.9189 BPB](https://img.shields.io/badge/PG19_Frozen_(R2_@32)-1.9189_bits%2Fbyte-gold.svg)](benchmarks/mellantest/mellantest-R2.json)
 
@@ -137,6 +138,23 @@ Across 29 screening/synergy arms (`Stages 1–5`, `Stage B`, `Stage C`) and 7 ex
 | **Reading / Writing (`char/s`, RTX 3060)** | `1,841 / 21.9` | `1,499 / 22.2` | **`1,637 / 22.5` (`+9%` vs `F2`)** | `1,635 / 21.2` | **`1,653 / 22.5` (`0%` LoRA cost)** |
 
 **All `47 / 47` Round 4 Benchmark Arms Complete (`H45–H50`) & Round 4 (`Vittra-R4`) LIVE in Production on `Woody`:** Across `Wave P`, `Wave Q`, `q4`, `d_auto_p1`, and `d2_p1_muon_shield` on the real frozen `64 KB` Round 4 corpus (`47 / 47` completed R4 arms total), **`p1_sublinear_voice` (`repo_v22`, `recombine = 8`) stood unbeaten on pioneer ecology (`15/16` active adults, `gate +63%`)**, outperforming `p2`, `p3`, `p4_loop_lora_real_r4` (`11/16`), `q1_awake_uniform` (`12/16`), `q2_p1_recomb16` (`13/16`), `q4_p1_quota_24_8` (`R-Q4` falsified: `R3_ret = 0.8349` @32, `0.8144` @64), and `d2_p1_muon_shield` (`R-D2` falsified: `13/16` adults, `R3_ret = 0.8271` @32, `0.8067` @64). The `2×2` `resident` matrix (`H46–H47`) established a sharp **`Muon` training/inference asymmetry**: training at `resident = 32` shields niche veterans from magnitude-invariant `Muon` tail-steps while reading/evaluating at `resident = 64` unlocks **`-0.0235 nats` @8k (`0.7989`) and `-0.0257 nats` R3-retention (`0.7980`)**. Dress rehearsal `d_auto_p1` (`--lane-schedule auto`, `H48`) passed `14/16` adults at `1,690.7 char/s` (`8.4%` `sv-web` floor), and `py-spy` + CUDA event profiling (`H49`) confirmed **`93.98%` pure GPU compute** at `ctx = 8,192` (`0` disk reads at `--ram-capacity 850`, `6.91 GB` VRAM). On `2026-11-25 13:47 CET`, **Round 4 (`Vittra-R4`) launched in production on `Woody` (`before: 0.8542 ± 0.0163`, `597 → 720 → 800` experts across `150%` = `4.71B` bytes)** — reaching **`794.59M` bytes (`25.33%` of R4, `702 / 720` experts, `Check #221`)** on `2026-11-30` with a new all-time record **`comp18 = 0.6988 nats` `@8k`**, **`Shannon N_eff(Δuse) = 543.1 / 702` (`77.4%`)**, `55 / 55` (`100%`) valid `en-kod` Python AST, and `80%` (`4/5`) spontaneous awakening of early mute pioneers (`H52`), while `Wave G` (`5/5` complete, `g3_guild_k24_m4` winner) and `Wave M` (`repo_v27`) explore Phase 4 / Round 5 evolution on `Labb`.
+
+### 6.3 Sealed Phase 1–3 (`75.05%`, `step 5,156,645`) & Mid-Round Benchmark `Mellantest-R4a` (`2026-12-10`)
+Round 4 Phases 1–3 completed cleanly at **`2,354.39M` bytes (`75.05%`, `720` experts, `669` checkpoints, `16 / 19` lanes improved)** and were frozen into `archive-runda4-fas3-75pct-step5156645` ahead of **Phase 4 (`720 → 800` experts with locked `m5_router_nullspace35`)**:
+
+| Benchmark (`Mellantest-R4a`, `2026-12-10`) | `R3 Final @64` | **`R4a @32`** | **`R4a @64`** | Note |
+|---|---:|---:|---:|---|
+| **`R4` 19 lanes `@8192`** *(comp18)* | `1.2087` *(0-shot)* | `0.66628` (`0.9612 BPB`) | **`0.65022` (`0.9381 BPB`)** | Under `0.94 BPB` across 19 bilingual lanes |
+| **`R5` 20 lanes `@8192`** *(0-shot forward)* | — | `0.83060` (`1.1983 BPB`) | **`0.81248` (`1.1722 BPB`)** | `-0.0181 nats` zero-shot `@64` lift |
+| **`R3` 12 lanes `@4096`** *(retention)* | `0.7013` | `0.78916` (`1.1385 BPB`) | **`0.76696` (`1.1065 BPB`)** | Tracked through Phases 4–6 |
+| **`enwik9 frozen`** (`2,000 × 2,048` B) | `1.8314 BPB` | **`1.7620 ± 0.0066 BPB`** | — | Beats `R3 @32` by `-0.1588 BPB` and beats `R3 @64` |
+| **`PG19 frozen`** (`100` books, `@4096`) | `1.9533 BPB` | `2.1449 BPB` | **`2.1034 BPB`** | Victorian fiction shift under 720 cap |
+| **`Vittra Skolprov v1`** (`62` tasks) | `voice 2/8`, `rep8 49.1%` | — | **`voice 5/8`, `rep8 30.1%`** | `-19.0 pp` lower prose repetition; `0` baseline on cold Python/math/8k-recall |
+| **`EuroEval` (`skolprov`, 1 iter)** | — | — | **`Acc 6.25%`, `MCC -23.06%`** | First external Swedish eval via [`benchmarks/euroeval/`](benchmarks/euroeval/) (`0` failed) |
+
+![Vittra-R4 Complete Phases 1–3 Overview (0 → 2,353.7M Bytes, 75.03%, 597 → 720 Experts, 2026-12-10)](assets/vittra_r4_fas1_till_3_helhet_2026-12-10.png)
+
+![Vittra-R4 Complete Phases 1–3 Per-Lane Journey (16/19 Lanes Improved, 2026-12-10)](assets/vittra_r4_fas1_till_3_lanes_2026-12-10.png)
 
 ![Vittra-R4 Phase 3 Status & Sample Biography at 1,950.4M Bytes (62.17%, comp18 0.6686 / ATH 0.6653, 2026-12-08)](assets/vittra_r4_status_2026-12-08.png)
 

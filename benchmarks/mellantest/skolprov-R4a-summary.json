@@ -1,0 +1,36 @@
+{
+  "exam_version": "1.0",
+  "round": "R4a",
+  "weights_dir": "eval_view_r4a_sp_64",
+  "resident": 64,
+  "elapsed_s": 212.8,
+  "scores": {
+    "python": {
+      "pass": 0,
+      "total": 15
+    },
+    "math": {
+      "pass": 0,
+      "total": 15
+    },
+    "translation": {
+      "pass": 0,
+      "total": 10
+    },
+    "context_recall": {
+      "pass": 0,
+      "total": 8
+    },
+    "regression_prose": {
+      "pass": 1,
+      "total": 6
+    },
+    "voice_uncertainty": {
+      "pass": 5,
+      "total": 8
+    }
+  },
+  "mean_translation_chrf": 0.1615,
+  "mean_prose_rep8": 0.3006,
+  "raw_jsonl": "skolprov-R4a-raw.jsonl"
+}
