@@ -1,0 +1,126 @@
+{
+  "o1_n2c_mat6000": {
+    "status": "done",
+    "metrics": {
+      "after_ho": 0.8577,
+      "after_se": 0.0182,
+      "mean_train_loss": 0.7136,
+      "last_cps": 2385,
+      "max_vram_mb": 7363,
+      "step": 4963332,
+      "n_experts": 704,
+      "read_chars": 1976926208,
+      "context_now": 8192,
+      "r5_comp19": 0.85763,
+      "r5_all20": 0.8684
+    }
+  },
+  "o2_AB_pid_chunk4096": {
+    "status": "done",
+    "elapsed_min": 360.9,
+    "spec": {
+      "name": "o2_AB_pid_chunk4096",
+      "desc": "Synergi AB: PID (K_I=0.05) + Chunk4096 (ga=1, mat=6000, ctx=8192)",
+      "chunk": 4096,
+      "grad_accum": 1,
+      "context_end": 8192,
+      "router_pid_ki": 0.05,
+      "maturation_after_steps": 6000,
+      "birth_trial_steps": 2250
+    },
+    "metrics": {
+      "after_ho": 0.8591,
+      "after_se": 0.0183,
+      "mean_train_loss": 0.7132,
+      "last_cps": 2381,
+      "max_vram_mb": 7344,
+      "step": 4963332,
+      "n_experts": 704,
+      "read_chars": 1976926208,
+      "context_now": 8192,
+      "r5_comp19": 0.85905,
+      "r5_all20": 0.87165
+    }
+  },
+  "o3_AC_pid_ctx16k": {
+    "status": "done",
+    "elapsed_min": 705.4,
+    "spec": {
+      "name": "o3_AC_pid_ctx16k",
+      "desc": "Synergi AC: PID (K_I=0.05) + Ctx16k (chunk=2048, ga=2, mat=12000)",
+      "chunk": 2048,
+      "grad_accum": 2,
+      "context_end": 16384,
+      "router_pid_ki": 0.05,
+      "maturation_after_steps": 12000,
+      "birth_trial_steps": 4500
+    },
+    "metrics": {
+      "after_ho": 0.8631,
+      "after_se": 0.0186,
+      "mean_train_loss": 0.7085,
+      "last_cps": 1116,
+      "max_vram_mb": 9112,
+      "step": 4972327,
+      "n_experts": 704,
+      "read_chars": 1976905728,
+      "context_now": 10437,
+      "r5_comp19": 0.86321,
+      "r5_all20": 0.8753
+    }
+  },
+  "o4_BC_chunk4096_ctx16k": {
+    "status": "done",
+    "elapsed_min": 387.7,
+    "spec": {
+      "name": "o4_BC_chunk4096_ctx16k",
+      "desc": "Synergi BC: Chunk4096 (ga=1, mat=6000) + Ctx16k (12GB VRAM watch)",
+      "chunk": 4096,
+      "grad_accum": 1,
+      "context_end": 16384,
+      "router_pid_ki": 0.0,
+      "maturation_after_steps": 6000,
+      "birth_trial_steps": 2250
+    },
+    "metrics": {
+      "after_ho": 0.8549,
+      "after_se": 0.0181,
+      "mean_train_loss": 0.7095,
+      "last_cps": 2084,
+      "max_vram_mb": 8348,
+      "step": 4963327,
+      "n_experts": 704,
+      "read_chars": 1976905728,
+      "context_now": 10436,
+      "r5_comp19": 0.855,
+      "r5_all20": 0.8674
+    }
+  },
+  "o5_ABC_all3": {
+    "status": "done",
+    "elapsed_min": 391.8,
+    "spec": {
+      "name": "o5_ABC_all3",
+      "desc": "Synergi ABC: PID (0.05) + Chunk4096 (ga=1, mat=6000) + Ctx16k",
+      "chunk": 4096,
+      "grad_accum": 1,
+      "context_end": 16384,
+      "router_pid_ki": 0.05,
+      "maturation_after_steps": 6000,
+      "birth_trial_steps": 2250
+    },
+    "metrics": {
+      "after_ho": 0.8558,
+      "after_se": 0.0184,
+      "mean_train_loss": 0.7096,
+      "last_cps": 2064,
+      "max_vram_mb": 8296,
+      "step": 4963327,
+      "n_experts": 704,
+      "read_chars": 1976905728,
+      "context_now": 10436,
+      "r5_comp19": 0.85574,
+      "r5_all20": 0.87315
+    }
+  }
+}

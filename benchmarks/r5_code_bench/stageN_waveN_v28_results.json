@@ -1,0 +1,132 @@
+{
+  "n0_baseline_r5": {
+    "status": "done",
+    "elapsed_min": 647.6,
+    "spec": {
+      "name": "n0_baseline_r5",
+      "desc": "Baslinje R5: l\u00e5sta m5_router_nullspace35 (ctx=8192, chunk=2048, ga=2)",
+      "chunk": 2048,
+      "grad_accum": 2,
+      "context_end": 8192,
+      "router_pid_ki": 0.0,
+      "loop_step_mod": 0
+    },
+    "metrics": {
+      "after_ho": 0.8691,
+      "after_se": 0.0176,
+      "mean_train_loss": 0.7109,
+      "last_cps": 1292,
+      "step": 4972328,
+      "n_experts": 704,
+      "read_chars": 1976907776,
+      "context_now": 8192,
+      "r5_comp19": 0.86905,
+      "r5_all20": 0.88425,
+      "n_lanes": 20
+    }
+  },
+  "n1_pid_balancer": {
+    "status": "done",
+    "elapsed_min": 649.7,
+    "spec": {
+      "name": "n1_pid_balancer",
+      "desc": "PID-Balancer (arXiv:2611.09252): ren integral-kontroller K_I=0.05 p\u00e5 router-bias",
+      "chunk": 2048,
+      "grad_accum": 2,
+      "context_end": 8192,
+      "router_pid_ki": 0.05,
+      "loop_step_mod": 0
+    },
+    "metrics": {
+      "after_ho": 0.8649,
+      "after_se": 0.0179,
+      "mean_train_loss": 0.7106,
+      "last_cps": 1299,
+      "step": 4972328,
+      "n_experts": 704,
+      "read_chars": 1976907776,
+      "context_now": 8192,
+      "r5_comp19": 0.86495,
+      "r5_all20": 0.87875,
+      "n_lanes": 20
+    }
+  },
+  "n2_chunk4096": {
+    "status": "done",
+    "elapsed_min": 381.0,
+    "spec": {
+      "name": "n2_chunk4096",
+      "desc": "Dubbel chunk (4096) med matchad tokenbudget (grad_accum=1)",
+      "chunk": 4096,
+      "grad_accum": 1,
+      "context_end": 8192,
+      "router_pid_ki": 0.0,
+      "loop_step_mod": 0
+    },
+    "metrics": {
+      "after_ho": 0.8586,
+      "after_se": 0.0178,
+      "mean_train_loss": 0.7138,
+      "last_cps": 2093,
+      "step": 4963332,
+      "n_experts": 696,
+      "read_chars": 1976926208,
+      "context_now": 8192,
+      "r5_comp19": 0.85874,
+      "r5_all20": 0.87085,
+      "n_lanes": 20
+    }
+  },
+  "n3_ctx16k": {
+    "status": "done",
+    "elapsed_min": 730.0,
+    "spec": {
+      "name": "n3_ctx16k",
+      "desc": "16k kontext-probe (context_end=16384) p\u00e5 R5-korpusen",
+      "chunk": 2048,
+      "grad_accum": 2,
+      "context_end": 16384,
+      "router_pid_ki": 0.0,
+      "loop_step_mod": 0
+    },
+    "metrics": {
+      "after_ho": 0.8616,
+      "after_se": 0.0175,
+      "mean_train_loss": 0.7088,
+      "last_cps": 1064,
+      "step": 4972328,
+      "n_experts": 704,
+      "read_chars": 1976907776,
+      "context_now": 10438,
+      "r5_comp19": 0.86163,
+      "r5_all20": 0.8748,
+      "n_lanes": 20
+    }
+  },
+  "n4_loop_step_mod": {
+    "status": "done",
+    "elapsed_min": 652.7,
+    "spec": {
+      "name": "n4_loop_step_mod",
+      "desc": "LoopFormer-inspirerad noll-initierad stegmodulering i recur",
+      "chunk": 2048,
+      "grad_accum": 2,
+      "context_end": 8192,
+      "router_pid_ki": 0.0,
+      "loop_step_mod": 1
+    },
+    "metrics": {
+      "after_ho": 0.8758,
+      "after_se": 0.0179,
+      "mean_train_loss": 0.7165,
+      "last_cps": 1291,
+      "step": 4972328,
+      "n_experts": 704,
+      "read_chars": 1976907776,
+      "context_now": 8192,
+      "r5_comp19": 0.87579,
+      "r5_all20": 0.8914,
+      "n_lanes": 20
+    }
+  }
+}
