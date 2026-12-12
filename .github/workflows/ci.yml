@@ -1,0 +1,38 @@
+name: Vittra CI (CPU hygiene & self-tests)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Public hygiene check
+        run: python3 tools/check_public_hygiene.py
+
+      - name: Python syntax check (core + benchmarks)
+        run: |
+          python3 -m py_compile train.py serve.py \
+            benchmarks/skolprov/run_skolprov_v1.py \
+            benchmarks/euroeval/vittra_openai_server.py
+
+      - name: Skolprov v1 self-test (62 frozen tasks & graders)
+        run: python3 benchmarks/skolprov/run_skolprov_v1.py --self-test
+
+      - name: EuroEval OpenAI server self-test (completions, chat, logprobs, special tokens)
+        run: python3 benchmarks/euroeval/vittra_openai_server.py --self-test
+
+      - name: Install CPU torch + pytest & run verified unit tests
+        run: |
+          pip install --quiet --index-url https://download.pytorch.org/whl/cpu torch
+          pip install --quiet -e ".[dev]"
+          pytest

@@ -1,0 +1,26 @@
+# Round 5 Code Bench (`benchmarks/r5_code_bench/`)
+
+Controlled single-GPU (`RTX 3060 12 GB`) factorial experiments evaluating Round 5 engine candidates against the locked 20-lane Round 5 corpus (`2.97B` chars) starting from `base_weights_r4_fresh_720`.
+
+## Files
+
+- `run_r5_waveN_v28.py` — Runner for **Wave N** (`repo_v28`): `n0_baseline_r5`, `n1_pid_balancer`, `n2_chunk4096`, `n3_ctx16k`, `n4_loop_step_mod`.
+- `stageN_waveN_v28_results.json` — Raw results from Wave N (`5` arms).
+- `run_r5_waveO_v29.py` — Runner for **Wave O** (`repo_v29`): completes the `2³` factorial cube (`o1_n2c_mat6000`, `o2_AB`, `o3_AC`, `o4_BC`, `o5_ABC`).
+- `stageO_waveO_v29_results.json` — Raw results from Wave O (`5` arms).
+- `run_r5_waveP_v30.py` — Runner for **`R5-Wave-P`** (`repo_v30`, LIVE): `2×2` Sparrow (`arXiv:2611.31513`) × Polar Express matrix on locked `o4_BC@12k`.
+
+## Start Pool & Prune Alignment Note
+
+All arms start from `base_weights_r4_fresh_720` (`720` experts). During the `36.86M`-character benchmark window with `--grow-k 0` and active pruning, arms settle at `704` experts (`16` prunes) when maturation matches the `chunk=2048` / `mat=6000` step horizon (`n0`, `n1`, `n3`, `o1–o5`). Arm `n2_chunk4096` ran before `--maturation-after-steps 6000` was halved to match the `2×` larger chunk, resulting in `24` prunes (`696` experts) — which is why `o1_n2c_mat6000` (`704` experts) serves as the clean `B`-corner `(0,1,0)` in the `2³` Yates analysis.
+
+## Running Locally
+
+All runners are parameterized via environment variables (no hardcoded host paths):
+
+```bash
+VITTRA_R5_BENCH_DIR=/path/to/r5_code_bench \
+VITTRA_R5_VAL_DIR=/path/to/runda5_cl_val \
+VITTRA_PYTHON=/path/to/venv/bin/python \
+python3 benchmarks/r5_code_bench/run_r5_waveO_v29.py
+```

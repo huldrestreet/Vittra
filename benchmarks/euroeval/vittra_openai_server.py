@@ -36,12 +36,30 @@ from typing import Any
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
 
+SPECIAL_ID_MAP = {
+    256: "<think>",
+    257: "</think>",
+    258: "<user>",
+    259: "</user>",
+    260: "<bot>",
+    261: "</bot>",
+    262: "<g>",
+    263: "</g>",
+    264: "<|endoftext|>",
+}
+EOT_TOKEN_ID = 264
+
+
 def _byte_to_str(b: int) -> str:
-    """Decode a single byte (0..255) into a JSON-safe UTF-8 string."""
-    try:
-        return bytes([b]).decode("utf-8")
-    except UnicodeDecodeError:
-        return f"<0x{b:02x}>"
+    """Decode a single token ID (0..255 bytes or 256..264 specials) into a JSON-safe string."""
+    if b in SPECIAL_ID_MAP:
+        return SPECIAL_ID_MAP[b]
+    if 0 <= b < 256:
+        try:
+            return bytes([b]).decode("utf-8")
+        except UnicodeDecodeError:
+            return f"<0x{b:02x}>"
+    return f"<tok:{b}>"
 
 
 def _apply_stop(text: str, stops: list[str]) -> tuple[str, str]:
@@ -89,7 +107,7 @@ class MockBackend:
             token_logprobs.append(-0.05)
             if top_logprobs > 0:
                 alts = {ch: -0.05}
-                for alt_b in (ord("b"), ord("c"), ord("d"), ord(" ")):
+                for alt_b in (ord("b"), ord("c"), ord("d"), ord("e"), ord("f"), ord("g"), ord("h"), ord(" ")):
                     alt_ch = _byte_to_str(alt_b)
                     if alt_ch not in alts and len(alts) < top_logprobs:
                         alts[alt_ch] = -2.5 - 0.1 * len(alts)
@@ -171,7 +189,7 @@ class VittraBackend:
             caches = self.model.empty_caches()
             cur = torch.tensor([ids], dtype=torch.long, device=self.dev)
             offset = 0
-            out_bytes = bytearray()
+            out_ids: list[int] = []
             tokens_out: list[str] = []
             token_logprobs: list[float] = []
             top_lp_list: list[dict[str, float]] = []
@@ -181,7 +199,7 @@ class VittraBackend:
             for _ in range(max(1, int(max_tokens))):
                 if offset + cur.shape[1] > block:
                     caches = self.model.empty_caches()
-                    keep = (ids + list(out_bytes))[-(block // 2) :]
+                    keep = (ids + out_ids)[-(block // 2) :]
                     cur = torch.tensor([keep], dtype=torch.long, device=self.dev)
                     offset = 0
                 with self.amp(self.dev):
@@ -196,7 +214,6 @@ class VittraBackend:
                 else:
                     nxt_id = int(torch.argmax(last_logits).item())
 
-                out_bytes.append(nxt_id)
                 ch = _byte_to_str(nxt_id)
                 tokens_out.append(ch)
                 token_logprobs.append(float(lp[nxt_id].item()))
@@ -208,7 +225,20 @@ class VittraBackend:
                         {_byte_to_str(int(i.item())): float(v.item()) for v, i in zip(vals, idxs)}
                     )
 
-                decoded = out_bytes.decode("utf-8", errors="replace")
+                if nxt_id == EOT_TOKEN_ID:
+                    finish_reason = "stop"
+                    return {
+                        "text": self.tok.decode(out_ids),
+                        "finish_reason": finish_reason,
+                        "prompt_tokens": prompt_tokens,
+                        "completion_tokens": len(tokens_out),
+                        "tokens": tokens_out,
+                        "token_logprobs": token_logprobs,
+                        "top_logprobs": top_lp_list,
+                    }
+
+                out_ids.append(nxt_id)
+                decoded = self.tok.decode(out_ids)
                 trimmed, fr = _apply_stop(decoded, stops)
                 if fr == "stop":
                     finish_reason = "stop"
@@ -225,7 +255,7 @@ class VittraBackend:
                 cur = torch.tensor([[nxt_id]], dtype=torch.long, device=self.dev)
 
         return {
-            "text": out_bytes.decode("utf-8", errors="replace"),
+            "text": self.tok.decode(out_ids),
             "finish_reason": finish_reason,
             "prompt_tokens": prompt_tokens,
             "completion_tokens": len(tokens_out),
@@ -296,7 +326,14 @@ def make_handler(backend: Any):
                 prompt = req.get("prompt", "")
                 if isinstance(prompt, list):
                     prompt = prompt[0] if prompt else ""
-                lp_n = int(req.get("logprobs") or 0)
+                raw_lp = req.get("logprobs")
+                raw_top = req.get("top_logprobs")
+                if isinstance(raw_lp, bool):
+                    lp_n = int(raw_top or 5) if raw_lp else 0
+                elif raw_lp is not None:
+                    lp_n = max(int(raw_lp), int(raw_top or 0))
+                else:
+                    lp_n = int(raw_top or 0)
                 res = backend.complete(
                     prompt=str(prompt),
                     max_tokens=max_tokens,
@@ -443,7 +480,36 @@ def run_self_test() -> int:
         assert cch["message"]["content"] == "a", cch
         assert len(cch["logprobs"]["content"][0]["top_logprobs"]) == 3, cch["logprobs"]
 
-        print("EuroEval OpenAI server self-test PASS: /v1/models, /v1/completions (logprobs+stop), /v1/chat/completions")
+        # EuroEval /v1/completions pattern: logprobs=True + top_logprobs=8
+        req1b = urllib.request.Request(
+            f"{base}/v1/completions",
+            data=json.dumps(
+                {
+                    "model": "vittra-mock",
+                    "prompt": "Fråga: 2+2?\nSvar: ",
+                    "max_tokens": 16,
+                    "stop": ["\n"],
+                    "logprobs": True,
+                    "top_logprobs": 8,
+                }
+            ).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+        )
+        with urllib.request.urlopen(req1b, timeout=5) as resp:
+            c1b = json.loads(resp.read().decode("utf-8"))
+        ch1b = c1b["choices"][0]
+        assert len(ch1b["logprobs"]["top_logprobs"][0]) == 8, ch1b["logprobs"]
+
+        # Special tokens (256..264) and Swedish UTF-8 decoding safety
+        assert _byte_to_str(256) == "<think>"
+        assert _byte_to_str(264) == "<|endoftext|>"
+        sys.path.insert(0, str(REPO_ROOT))
+        from minagi.tokenizer import ByteTokenizer  # type: ignore
+
+        bt = ByteTokenizer()
+        assert bt.decode([256, *list("åäö".encode("utf-8")), 257]) == "<think>åäö</think>"
+
+        print("EuroEval OpenAI server self-test PASS: /v1/models, /v1/completions (int + bool/top_logprobs=8), /v1/chat/completions, special tokens 256..264 + UTF-8")
         return 0
     finally:
         srv.shutdown()

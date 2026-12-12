@@ -231,7 +231,10 @@ def main() -> int:
     ap.add_argument("--round", default="R4")
     ap.add_argument("--out-dir", type=Path, default=REPO_ROOT / "benchmarks" / "mellantest")
     ap.add_argument("--device", default="cuda")
-    ap.add_argument("--resident", type=int, default=64)
+    ap.add_argument("--resident", type=int, default=64,
+                    help="Expected resident VRAM slots; verified against loaded pool (fails on mismatch unless --allow-resident-mismatch)")
+    ap.add_argument("--allow-resident-mismatch", action="store_true",
+                    help="Log actual resident slots without aborting if checkpoint resident != --resident")
     ap.add_argument("--max-new", type=int, default=220)
     args = ap.parse_args()
 
@@ -247,7 +250,21 @@ def main() -> int:
     sys.path.insert(0, str(REPO_ROOT))
     import serve  # type: ignore
 
-    serve.load(str(args.weights_dir), device=args.device, learn=False)
+    model = serve.load(str(args.weights_dir), device=args.device, learn=False)
+    pool = getattr(model, "pool", None)
+    actual_resident = int(pool.n_resident()) if (pool is not None and hasattr(pool, "n_resident")) else (
+        int(getattr(pool, "resident", 0)) if pool is not None else None
+    )
+    if actual_resident is not None and args.resident and actual_resident != args.resident:
+        msg = (
+            f"Resident slot mismatch: requested --resident={args.resident}, "
+            f"but loaded checkpoint pool has resident={actual_resident}. "
+            f"Prepare a {args.resident}-slot eval view or pass --allow-resident-mismatch."
+        )
+        if not args.allow_resident_mismatch:
+            print(f"ERROR: {msg}", file=sys.stderr)
+            return 2
+        print(f"WARN: {msg}", file=sys.stderr)
     args.out_dir.mkdir(parents=True, exist_ok=True)
     raw_path = args.out_dir / f"skolprov-{args.round}-raw.jsonl"
     sum_path = args.out_dir / f"skolprov-{args.round}-summary.json"
@@ -290,7 +307,12 @@ def main() -> int:
             else:
                 r8 = rep_8gram(generated)
                 rep_vals.append(r8)
-                grade = {"pass": r8 < 0.25 and len(generated.strip()) >= 20, "rep_8gram": r8, "chars": len(generated)}
+                grade = {
+                    "pass": r8 < 0.25 and len(generated.strip()) >= 20,
+                    "metric": "prose_fluency_r8",
+                    "rep_8gram": r8,
+                    "chars": len(generated),
+                }
 
             if grade.get("pass"):
                 stats[cat]["pass"] += 1
@@ -303,12 +325,17 @@ def main() -> int:
         "exam_version": exam["version"],
         "round": args.round,
         "weights_dir": str(args.weights_dir),
-        "resident": args.resident,
+        "resident": actual_resident if actual_resident is not None else args.resident,
+        "resident_requested": args.resident,
+        "resident_actual": actual_resident,
         "elapsed_s": round(time.time() - t0, 1),
         "scores": stats,
         "mean_translation_chrf": round(sum(chrf_vals) / max(1, len(chrf_vals)), 4),
         "mean_prose_rep8": round(sum(rep_vals) / max(1, len(rep_vals)), 4),
         "raw_jsonl": str(raw_path.name),
+        "grading_notes": {
+            "voice_uncertainty": "Automatic gate measures prose_fluency_r8 (rep_8gram < 0.25 and chars >= 20), not calibrated epistemic uncertainty."
+        },
     }
     sum_path.write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps(summary, indent=2, ensure_ascii=False))

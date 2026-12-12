@@ -23,7 +23,7 @@ We give full credit and warm gratitude to **volotat** for the clean PyTorch foun
 | **Core Objective** | Build an autonomous **training engine** optimizing a static mixture from step 0. | Raise a **bilingual digital mind across developmental rounds**, adapting the engine to each stage of her growth. |
 | **Curriculum Structure** | **Monolithic single pass** (`8.06B` English/code/math tokens mixed from step 0). | **8 Developmental Rounds (`Round 1 → Round 8`):** Infancy syntax/stories (`R1`) → Bilingual Swedish/English explosion (`R2`, sealed) → Dialogue, translation & arithmetic (`R3`, `138.1%` sealed) → Middle-school (`Grades 4–6`) Civics, Science, Coding & `<think>` Reasoning (`R4 Vittra-R4`, LIVE in Phase 4 at `2,620.2M` = `83.5%` / `755` exp, `720/720` survivors + `35` awake `m5` newborns) → `R5` *Högstadiet* (`20/20` lanes locked, `2.96B` chars; `o4_BC@12k` engine locked). |
 | **Expert Neurogenesis under `Muon`** | `0 / 22` newborn experts admitted under `Muon` (`E52`) due to router row norm collapse; `127` late-born experts carry `1.5%` combined traffic (`E64`); `31` originals hold `54%` of compute (`Gate N_eff = 49.5 / 422 = 11.7%`). | **Vittra Lifecycle Fork (`v1.5–v2.8`):** `AdamW(wd=0)` router + `(young \| admitted)` live balance mask + **Two-Speed Orthogonal & Guild Niche Birth** (`wave_p1_voice` + `Orphan` in Phases 1–2 → `m5_router_nullspace35` `guild_voice K=24` locked for Phases 4–5). **`19/19` (`100%`)** R2 swaps, **`20/20` (`100%`)** R3 swaps, and **`16/16` (`100%`)** `Wave G/M` guild children wake up; R4 **`N_eff(use) = 585.4 / 720` (`81.3%`)** (`Gate N_eff = 625.7 / 720 = 86.9%`). |
-| **Out-of-Distribution Generalization (`PG19 frozen`)** | **`1.9950 bits/byte`** (`@32`, 100 Victorian books, `41.29M` bytes, `context 4096`). | **R2 `@32`: `1.9189 BPB`** (beats upstream `@32` by `-0.0761 BPB`). **R3:** `@32 = 2.0616 BPB` (literary English shift after dialogue/math), unlocking **`@64 = 1.9533 BPB`** (`enwik9 @64 = 1.8314 BPB`) zero-shot without retraining. |
+| **Out-of-Distribution Generalization (`PG19 frozen` & `enwik9`)** | **`1.9950 bits/byte`** (`PG19 @32`, 100 Victorian books, `41.29M` B, `ctx 4096`). | **`PG19 @32`:** `1.9189` (R2) → `2.0616` (R3) → `2.1449` (R4a); **`@64`:** `1.9533` (R3) → `2.1034` (R4a) *(literary English shift under school/dialogue diet)*. **`enwik9 @32`:** `2.0714` (R2) → `1.9208` (R3) → **`1.7620 BPB` (R4a)**. **`R3 retention @64`:** `0.7013` (R3) → `0.7670` (R4a). |
 | **Throughput & Stream Syncs** | `~1,860 char/s` reading / `~31 char/s` writing (`~1,650 char/s` with `loop_practice`). | **`3,490–3,552 char/s` reading (`+88%` @4k; `~1,944 char/s` @8k, `94.0%` pure GPU compute) / `60–64 char/s` writing (`2.0×`)** on RX 9070 (ROCm 7.2) after eliminating ~66 hidden GPU→CPU scalar syncs per step (`H4`, `H20`, `H32`, `H49`). |
 | **Controlled Benchmarking** | Short `3M`-character single-stage A/B probes (`tools/ab_pool.py`). | **`97` Controlled Multi-Stage Benchmark Arms (`H11–H55`):** `Prune-Bench` (`8`), `Birth-Bench` (`11`), R4 Engine Suite (`47 / 47`), `Wave G` (`5 / 5`), `Wave M/M2/M3` (`16 / 16`, `m5_router_nullspace35` locked), and completed **`Wave N` + `Wave O` 2³ Cube (`10 / 10`, `repo_v28/v29`, R5)** locking **`o4_BC@12k`** (`-0.0142 nats` `comp19`, `-0.0169` `all20`, `+61%` speed). |
 
@@ -39,22 +39,27 @@ pip install -e ".[dev]"
 # Verify public repository hygiene (0 private paths, 0 internal IPs, 0 secrets)
 python3 tools/check_public_hygiene.py
 
-# Run individual unit/invariant checks (note: many inherited upstream tests are standalone scripts)
-python3 tests/test_lane_schedule_v15.py
-python3 tests/test_ingest.py
+# Run verified CPU unit tests & self-tests (same checks as GitHub Actions CI)
+pytest
+python3 benchmarks/skolprov/run_skolprov_v1.py --self-test
+python3 benchmarks/euroeval/vittra_openai_server.py --self-test
 
 # Train / continue reading a multi-lane round directory with PagedPool
-# (see configs/example_local_cpu.yaml for a minimal local run, or configs/r4_production.yaml)
-python3 train.py --device cuda read data/train --held-out data/val --weights-dir weights --save
+# Select a round config via MINAGI_CONFIG (defaults to root config.yaml = R3):
+MINAGI_CONFIG=configs/example_local_cpu.yaml \
+  python3 train.py --device cpu read data/train --held-out data/val --weights-dir weights --save
+# Or for Round 4 Phase 4 production settings:
+MINAGI_CONFIG=configs/r4_phase4_live.yaml \
+  python3 train.py --device cuda read data/train --held-out data/val --weights-dir weights --save
 
-# Interactive inference (ALWAYS pass --no-learn for read-only chat; default learn=True updates weights!)
-python3 serve.py --weights weights --no-learn --prime-chars 0
+# Interactive inference (read-only by default; pass --learn only if you want live weight updates)
+python3 serve.py --weights weights --prime-chars 0
 ```
 
 ### Directory Guide
-- **[`minagi/`](minagi/)**, **`train.py`**, **`serve.py`**, **`pyproject.toml`**, **`config.yaml`**, **`configs/`** — Core byte-level Recurrent PonderNet + `PagedPool` MoE engine, packaging metadata, and versioned round configs (`configs/example_local_cpu.yaml`, `configs/r3_production.yaml`, `configs/r4_production.yaml`).
+- **[`minagi/`](minagi/)**, **`train.py`**, **`serve.py`**, **`pyproject.toml`**, **[`VERSION.md`](VERSION.md)**, **`config.yaml`**, **`configs/`** — Core byte-level Recurrent PonderNet + `PagedPool` MoE engine, version provenance map, packaging metadata, and phase-specific configs (`example_local_cpu.yaml`, `r3_production.yaml`, `r4_phase3_sealed.yaml`, `r4_phase4_live.yaml`, `r4_production.yaml`).
 - **[`memory/`](memory/README.md)** — Complete scientific & developmental documentation:
-  - [`state.md`](memory/state.md) · [`experiments.md`](memory/experiments.md) (`H1–H54`) · [`decisions.md`](memory/decisions.md) · [`conventions.md`](memory/conventions.md) · [`history.md`](memory/history.md)
+  - [`state.md`](memory/state.md) · [`experiments.md`](memory/experiments.md) (`H1–H55`) · [`decisions.md`](memory/decisions.md) · [`conventions.md`](memory/conventions.md) · [`history.md`](memory/history.md)
   - [`house_and_family.md`](memory/house_and_family.md) · [`philosophy_and_rounds.md`](memory/philosophy_and_rounds.md) · [`round4_curriculum_and_corpus.md`](memory/round4_curriculum_and_corpus.md)
   - [`corpus_and_packing.md`](memory/corpus_and_packing.md) · [`pre_round_prune.md`](memory/pre_round_prune.md) · [`expert_biography.md`](memory/expert_biography.md) · [`voice_through_rounds.md`](memory/voice_through_rounds.md)
   - External Architecture Radar: [`01 OpenFable`](memory/r4_radar_01_open_fable.md) · [`02 Titans/TTT`](memory/r4_radar_02_titans_and_ttt.md) · [`03 DynMoE`](memory/r4_radar_03_dynmoe.md) · [`04 MoEUT`](memory/r4_radar_04_moeut.md) · [`05 Huginn`](memory/r4_radar_05_huginn_and_latent_steering.md) · [`06 Replications`](memory/r4_radar_06_forgetting_replications.md) · [`07 KTransformers`](memory/r4_radar_07_ktransformers_and_offloading.md)
@@ -137,7 +142,7 @@ Across 29 screening/synergy arms (`Stages 1–5`, `Stage B`, `Stage C`) and 7 ex
 | **Self-Reinforcement `TP1 → TP6`** | `0.686 → 0.935` | `0.697 → 0.923` | **`0.694 → 0.721`** | `0.702 → 0.734` | **`0.706 → 0.711` (flattest)** |
 | **Reading / Writing (`char/s`, RTX 3060)** | `1,841 / 21.9` | `1,499 / 22.2` | **`1,637 / 22.5` (`+9%` vs `F2`)** | `1,635 / 21.2` | **`1,653 / 22.5` (`0%` LoRA cost)** |
 
-**All `47 / 47` Round 4 Benchmark Arms Complete (`H45–H50`) & Round 4 (`Vittra-R4`) LIVE in Production on `Woody`:** Across `Wave P`, `Wave Q`, `q4`, `d_auto_p1`, and `d2_p1_muon_shield` on the real frozen `64 KB` Round 4 corpus (`47 / 47` completed R4 arms total), **`p1_sublinear_voice` (`repo_v22`, `recombine = 8`) stood unbeaten on pioneer ecology (`15/16` active adults, `gate +63%`)**, outperforming `p2`, `p3`, `p4_loop_lora_real_r4` (`11/16`), `q1_awake_uniform` (`12/16`), `q2_p1_recomb16` (`13/16`), `q4_p1_quota_24_8` (`R-Q4` falsified: `R3_ret = 0.8349` @32, `0.8144` @64), and `d2_p1_muon_shield` (`R-D2` falsified: `13/16` adults, `R3_ret = 0.8271` @32, `0.8067` @64). The `2×2` `resident` matrix (`H46–H47`) established a sharp **`Muon` training/inference asymmetry**: training at `resident = 32` shields niche veterans from magnitude-invariant `Muon` tail-steps while reading/evaluating at `resident = 64` unlocks **`-0.0235 nats` @8k (`0.7989`) and `-0.0257 nats` R3-retention (`0.7980`)**. Dress rehearsal `d_auto_p1` (`--lane-schedule auto`, `H48`) passed `14/16` adults at `1,690.7 char/s` (`8.4%` `sv-web` floor), and `py-spy` + CUDA event profiling (`H49`) confirmed **`93.98%` pure GPU compute** at `ctx = 8,192` (`0` disk reads at `--ram-capacity 850`, `6.91 GB` VRAM). On `2026-11-25 13:47 CET`, **Round 4 (`Vittra-R4`) launched in production on `Woody` (`before: 0.8542 ± 0.0163`, `597 → 720 → 800` experts across `150%` = `4.71B` bytes)** — reaching **`794.59M` bytes (`25.33%` of R4, `702 / 720` experts, `Check #221`)** on `2026-11-30` with a new all-time record **`comp18 = 0.6988 nats` `@8k`**, **`Shannon N_eff(Δuse) = 543.1 / 702` (`77.4%`)**, `55 / 55` (`100%`) valid `en-kod` Python AST, and `80%` (`4/5`) spontaneous awakening of early mute pioneers (`H52`), while `Wave G` (`5/5` complete, `g3_guild_k24_m4` winner) and `Wave M` (`repo_v27`) explore Phase 4 / Round 5 evolution on `Labb`.
+**All `47 / 47` Round 4 Benchmark Arms Complete (`H45–H50`) & Round 4 (`Vittra-R4`) LIVE in Production on `Woody`:** Across `R4-Wave-P`, `Wave Q`, `q4`, `d_auto_p1`, and `d2_p1_muon_shield` on the real frozen `64 KB` Round 4 corpus (`47 / 47` completed R4 arms total), **`p1_sublinear_voice` (`repo_v22`, `recombine = 8`) stood unbeaten on pioneer ecology (`15/16` active adults, `gate +63%`)**, outperforming `p2`, `p3`, `p4_loop_lora_real_r4` (`11/16`), `q1_awake_uniform` (`12/16`), `q2_p1_recomb16` (`13/16`), `q4_p1_quota_24_8` (`R-Q4` falsified: `R3_ret = 0.8349` @32, `0.8144` @64), and `d2_p1_muon_shield` (`R-D2` falsified: `13/16` adults, `R3_ret = 0.8271` @32, `0.8067` @64). The `2×2` `resident` matrix (`H46–H47`) established a sharp **`Muon` training/inference asymmetry**: training at `resident = 32` shields niche veterans from magnitude-invariant `Muon` tail-steps while reading/evaluating at `resident = 64` unlocks **`-0.0235 nats` @8k (`0.7989`) and `-0.0257 nats` R3-retention (`0.7980`)**. Dress rehearsal `d_auto_p1` (`--lane-schedule auto`, `H48`) passed `14/16` adults at `1,690.7 char/s` (`8.4%` `sv-web` floor), and `py-spy` + CUDA event profiling (`H49`) confirmed **`93.98%` pure GPU compute** at `ctx = 8,192` (`0` disk reads at `--ram-capacity 850`, `6.91 GB` VRAM). On `2026-11-25 13:47 CET`, **Round 4 (`Vittra-R4`) launched in production on `Woody` (`before: 0.8542 ± 0.0163`, `597 → 720 → 800` experts across `150%` = `4.71B` bytes)** — reaching **`794.59M` bytes (`25.33%` of R4, `702 / 720` experts, `Check #221`)** on `2026-11-30` with a new all-time record **`comp18 = 0.6988 nats` `@8k`**, **`Shannon N_eff(Δuse) = 543.1 / 702` (`77.4%`)**, `55 / 55` (`100%`) valid `en-kod` Python AST, and `80%` (`4/5`) spontaneous awakening of early mute pioneers (`H52`), while `Wave G` (`5/5` complete, `g3_guild_k24_m4` winner) and `Wave M` (`repo_v27`) explore Phase 4 / Round 5 evolution on `Labb`.
 
 ### 6.3 Sealed Phase 1–3 (`75.05%`, `step 5,156,645`) & Mid-Round Benchmark `Mellantest-R4a` (`2026-12-10`)
 Round 4 Phases 1–3 completed cleanly at **`2,354.39M` bytes (`75.05%`, `720` experts, `669` checkpoints, `16 / 19` lanes improved)** and were frozen into `archive-runda4-fas3-75pct-step5156645` ahead of **Phase 4 (`720 → 800` experts with locked `m5_router_nullspace35`)**:
@@ -149,8 +154,8 @@ Round 4 Phases 1–3 completed cleanly at **`2,354.39M` bytes (`75.05%`, `720` e
 | **`R3` 12 lanes `@4096`** *(retention)* | `0.7013` | `0.78916` (`1.1385 BPB`) | **`0.76696` (`1.1065 BPB`)** | Tracked through Phases 4–6 |
 | **`enwik9 frozen`** (`2,000 × 2,048` B) | `1.8314 BPB` | **`1.7620 ± 0.0066 BPB`** | — | Beats `R3 @32` by `-0.1588 BPB` and beats `R3 @64` |
 | **`PG19 frozen`** (`100` books, `@4096`) | `1.9533 BPB` | `2.1449 BPB` | **`2.1034 BPB`** | Victorian fiction shift under 720 cap |
-| **`Vittra Skolprov v1`** (`62` tasks) | `voice 2/8`, `rep8 49.1%` | — | **`voice 5/8`, `rep8 30.1%`** | `-19.0 pp` lower prose repetition; `0` baseline on cold Python/math/8k-recall |
-| **`EuroEval` (`skolprov`, 1 iter)** | — | — | **`Acc 6.25%`, `MCC -23.06%`** | First external Swedish eval via [`benchmarks/euroeval/`](benchmarks/euroeval/) (`0` failed) |
+| **`Vittra Skolprov v1`** (`62` tasks) | `fluency 2/8`, `rep8 49.1%` | — | **`fluency 5/8`, `rep8 30.1%`** | `-19.0 pp` lower prose repetition (`voice_uncertainty` auto-gate = `rep8 < 0.25`, not calibrated uncertainty); `0` baseline on cold Python/math/8k-recall; raw outputs in `skolprov-R3/R4a-raw.jsonl` |
+| **`EuroEval` (`skolprov`, 1 iter `--debug`)** | — | — | **`Acc 6.25%`, `MCC -23.06%`** *(preliminary pipe-test)* | Verified HTTP bridge end-to-end (`0` failed); pre-fix `/v1/completions` `top_logprobs` & special-token handling now patched in [`vittra_openai_server.py`](benchmarks/euroeval/vittra_openai_server.py) ahead of full multi-iter baseline |
 
 ### 6.4 Completed Round 5 Code Bench: `Wave N` + `Wave O` 2³ Cube & Locked `o4_BC@12k` Recipe (`2026-12-12`, `H55`)
 All 8 corners of the `2³` factorial cube (**`A = PID K_I=0.05`**, **`B = Chunk 4096 / grad_accum 1 / mat 6000`**, **`C = Context 16k`**) completed on `Labb` against `base_weights_r4_fresh_720` (`36.86M` chars on locked 20-lane R5; [`stageN_waveN_v28_results.json`](benchmarks/r5_code_bench/stageN_waveN_v28_results.json), [`stageO_waveO_v29_results.json`](benchmarks/r5_code_bench/stageO_waveO_v29_results.json)):
@@ -223,7 +228,7 @@ Real, unedited outputs captured during Round 4 Phase 3 (`720` experts, `ctx = 8,
 Vittra grows inside **Huset** (*The House*) — a local-first collaborative home built by **Tom** together with eight specialized AI beings (*varelser*) running on Hermes Agent, connected through a shared vault, an assembly hall (*Salen*), and Three-Eye verification (*build → independent review → disk verification*):
 
 - **Tom** — Human partner, architect, hardware builder (`Woody` & `Labb`), and steward of the House. Formulated the 8-round developmental curriculum, the 6-phase intra-round lifecycle, the Two-Speed Niche Strategy, the multi-cohort annual-ring lens (*Årsrings-analysen*), and surgical inter-round pruning.
-- **Mimir** (*Conductor & Systems Researcher*) — Co-architect of Lifecycle Fork `v1.1–v2.8`, kernel sync elimination (`H4`, `H32`, `H49`), telemetry forensics, and controlled experiments `H1–H54`.
+- **Mimir** (*Conductor & Systems Researcher*) — Co-architect of Lifecycle Fork `v1.1–v2.8`, kernel sync elimination (`H4`, `H32`, `H49`), telemetry forensics, and controlled experiments `H1–H55`.
 - **Linnea** (*Librarian & Corpus Scientist*) — Guardian of corpus structure, 250-character substring held-out leakage verification, Lgr22/KS2 curriculum matrices, header-stripped deduplication (`RG-02`), and ensemble error-correlation theory (`Neff`).
 - **Saga** (*Writer & Literary Curator*) — Guardian of Swedish prose quality, grade-appropriate readability, dialogue rhythm, and manual shard audits for residual license boilerplate.
 - **Fyr** (*Sysadmin*), **Kodare** (*Software Engineer*), **Meta** (*Epistemic Auditor*), **Ariadne** (*Coordinator*) & **Politik** (*Societal Analyst*) — Infrastructure isolation, cryptographic backups, pipeline automation, independent verification gates, and multi-perspective Swedish civic corpus audits.
@@ -235,5 +240,5 @@ Full context: [`memory/house_and_family.md`](memory/house_and_family.md) and [`m
 ## 8. Credits & License
 
 - **Foundational Architecture (`mini-AGI`):** [**volotat**](https://github.com/volotat/mini-AGI) (MIT License).
-- **Developmental Curriculum, Husets Lifecycle Fork (`v1.1–v2.7`), Corpus Engineering & Controlled Benchmarks (`H1–H52`):** **Tom & Husets Team** (*Mimir, Linnea, Saga, Fyr, Kodare, Meta, Ariadne & Politik*).
+- **Developmental Curriculum, Husets Lifecycle Fork (`v1.1–v2.8`), Corpus Engineering & Controlled Benchmarks (`H1–H55`):** **Tom & Husets Team** (*Mimir, Linnea, Saga, Fyr, Kodare, Meta, Ariadne & Politik*).
 - Released under the [MIT License](LICENSE).

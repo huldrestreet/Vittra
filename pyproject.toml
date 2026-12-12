@@ -28,3 +28,12 @@ Upstream = "https://github.com/volotat/mini-AGI"
 
 [tool.setuptools.packages.find]
 include = ["minagi*"]
+
+[tool.pytest.ini_options]
+# Many inherited upstream tests under tests/ are standalone scripts; run the
+# verified CPU-safe unit tests by default in pytest/CI.
+testpaths = [
+    "tests/test_lane_schedule_v15.py",
+    "tests/test_ingest.py",
+    "tests/test_plasticity.py",
+]

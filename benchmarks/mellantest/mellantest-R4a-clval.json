@@ -1,7 +1,19 @@
 {
   "date": "2026-12-10",
   "r4a_weights": "weights",
+  "r4a_provenance": {
+    "archive": "archive-runda4-fas3-75pct-step5156645",
+    "step": 5156645,
+    "n_experts": 720,
+    "core_npz_sha256": "fb0e04ab8a5e71bee4d630eeee3b8265493277754713996bde77332c2b419da3"
+  },
   "r3_weights": "weights",
+  "r3_provenance": {
+    "archive": "archive-runda3-final-4007041",
+    "step": 4007041,
+    "n_experts": 600,
+    "archive_sha256": "c17396d52355cf4ec7d56e8237370c16ac22dd2f635589b31dd7856754398d45"
+  },
   "cl_val": {
     "eval_resident_32": {
       "r3_12lanes_4096": {

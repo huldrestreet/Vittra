@@ -1,8 +1,7 @@
-# Vittra Round 4 ("Middle School / Grades 4-6") Production Reference Config
-# Active production run on Woody (RX 9070 16 GB, ROCm 7.2)
-# Phase 1-2 used wave_p1_voice (orth=0.85, recombine=8, orphan=1);
-# Phase 3 freezes pool at 720 experts (k=0);
-# Phase 4-5 (75% -> 115%) uses locked m5_router_nullspace35 (guild_voice, k=24, m=4, orth=0.30, jitter=0.35) up to 800 experts.
+# Vittra Round 4 ("Middle School / Grades 4-6") Active Production Config
+# Matches configs/r4_phase4_live.yaml (Phase 4-5, 720 -> 800 experts, m5_router_nullspace35).
+# For the sealed Phase 3 maturation config (k=0, 720 experts), see configs/r4_phase3_sealed.yaml.
+# Select with: MINAGI_CONFIG=configs/r4_production.yaml python3 train.py ...
 
 model:
   d_model: 512
@@ -35,8 +34,8 @@ pool:
 
 growth:
   every_chars: 7600000
-  k: 0                  # Phase 3 maturation (set k=1 in Phase 4 up to 800 experts)
-  max_experts: 720      # 800 in Phase 4-5
+  k: 1                  # Phase 4-5 active growth (720 -> 800 experts)
+  max_experts: 800
   max_disk_gb: 20.0
   max_gap: 0.4
   dying_frac_max: 0.35
@@ -56,6 +55,8 @@ prune:
   dying_at: 0.75
 
 training:
+  optimizer: muon
+  muon_params: all
   save_every: 30
   precision: bf16
   chunk: 2048

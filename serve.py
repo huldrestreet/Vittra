@@ -16,10 +16,12 @@ IT LEARNS WHILE YOU TALK TO IT, and this CHANGES THE WEIGHTS ON DISK. The
 exchange joins one continuous stream and the model takes an optimiser step
 every `training.chunk` characters of it - the same path minagi/stream.py
 takes through a corpus, which is why there is no second mechanism to reason
-about - at the rate training would take its next step at: the run's base
-rate times the plasticity controller's factor, where training left it. Read
-minagi/live.py for what it costs; it is not free, and on short chat it is a
-far denser diet than documents. `--no-learn` serves read-only.
+By default `serve.py` opens weights **read-only** so interactive queries never
+mutate a sealed checkpoint on disk. Pass `--learn` to enable live learning at
+the rate training would take its next step at (the run's base rate times the
+plasticity controller's factor, where training left it). Read minagi/live.py
+for what live learning costs; it is not free, and on short chat it is a far
+denser diet than documents. `--no-learn` is kept as a backwards-compatible alias.
 
 Binds to localhost.
 """
@@ -126,7 +128,7 @@ def _manifest(path):
         return {}
 
 
-def load(weights, device=None, learn=True, lr=None, save_every=8,
+def load(weights, device=None, learn=False, lr=None, save_every=8,
          chunk=None):
     dev = torch.device(device) if device else torch.device(
         "cuda" if torch.cuda.is_available() else "cpu")
@@ -849,9 +851,13 @@ def main():
     ap.add_argument("--device", default=None,
                     help="cuda / cpu; default auto, falling back to CPU if "
                          "the card is full")
+    ap.add_argument("--learn", dest="learn", action="store_true",
+                    default=False,
+                    help="enable live learning during serving (mutates weights "
+                         "on disk; default is read-only)")
     ap.add_argument("--no-learn", dest="learn", action="store_false",
-                    help="serve without learning. The weights are then opened "
-                         "read-only and nothing is written back")
+                    help="serve read-only without learning (now the default; "
+                         "kept for backwards compatibility)")
     ap.add_argument("--learn-lr", type=float, default=None,
                     help="the base rate the live stream learns at, which "
                          "the plasticity controller scales as it does in "
@@ -895,8 +901,11 @@ def main():
 
     if args.learn:
         print(f"\n  LEARNING IS ON. Talking to this model CHANGES "
-              f"{args.weights}/ on disk.\n  Use --no-learn to serve it "
-              f"read-only.\n")
+              f"{args.weights}/ on disk.\n  Omit --learn (or pass --no-learn) "
+              f"to serve read-only.\n")
+    else:
+        print(f"\n  [read-only] Serving {args.weights}/ without weight updates "
+              f"(pass --learn to enable live learning).\n")
     model = load(args.weights, args.device, learn=args.learn,
                  lr=args.learn_lr, save_every=args.save_every,
                  chunk=args.learn_chunk)
