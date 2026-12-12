@@ -10,9 +10,9 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 
@@ -36,3 +36,5 @@ jobs:
           pip install --quiet --index-url https://download.pytorch.org/whl/cpu torch
           pip install --quiet -e ".[dev]"
           pytest
+          python3 tests/test_ingest.py
+          python3 tests/test_plasticity.py
