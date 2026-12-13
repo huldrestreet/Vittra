@@ -79,6 +79,35 @@ class ByteTokenizer:
         return b[0] if len(b) == 1 else None
 
 
+class IncrementalByteDecoder:
+    """Stateful UTF-8 + special-token streaming decoder.
+
+    Buffers multi-byte UTF-8 sequences (such as Swedish å/ä/ö or emoji) until
+    complete instead of decoding one byte at a time into U+FFFD replacement
+    characters. Flushes any incomplete byte buffer before emitting a special
+    token or at end-of-stream.
+    """
+
+    def __init__(self):
+        import codecs
+        self._dec = codecs.getincrementaldecoder("utf-8")(errors="replace")
+
+    def step(self, tok_id: int) -> str:
+        tok_id = int(tok_id)
+        if tok_id in ID_SPECIAL:
+            flushed = self._dec.decode(b"", final=True)
+            self._dec.reset()
+            return flushed + ID_SPECIAL[tok_id]
+        if 0 <= tok_id < 256:
+            return self._dec.decode(bytes([tok_id]), final=False)
+        return ""
+
+    def finish(self) -> str:
+        out = self._dec.decode(b"", final=True)
+        self._dec.reset()
+        return out
+
+
 def load_tokenizer(data_dir):
     meta_path = os.path.join(data_dir, "meta.json")
     if os.path.exists(meta_path):

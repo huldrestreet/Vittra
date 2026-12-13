@@ -13,7 +13,7 @@
 | **Round 4 Phases 1–3 Production** | `repo_v22` (`v2.2`) | `Woody` + `configs/r4_phase3_sealed.yaml` | Produced sealed `archive-runda4-fas3-75pct-step5156645` (`step 5,156,645`, `720` experts, `75.05%`, `Mellantest-R4a`). |
 | **Round 4 Phase 4–5 Production (LIVE)** | `repo_v28` (`v2.8`) | `Woody` + `configs/r4_phase4_live.yaml` | Active Phase 4 run (`720 → 800` experts) with locked `m5_router_nullspace35` (`guild_voice K=24, m=4, orth=0.30, jitter=0.35`) and H52a–c fixes. |
 | **Round 5 Engine Bench — Wave N / O** | `repo_v28` / `repo_v29` | `Labb` + `benchmarks/r5_code_bench/` | Completed `2³` factorial cube (`n0–n4`, `o1–o5`), locking `o4_BC@12k` (`--chunk 4096 --grad-accum 1 --context-end 12288`, no PID). |
-| **Round 5 Optimizer Bench — `R5-Wave-P`** | `repo_v30` | `Labb` + `benchmarks/r5_code_bench/run_r5_waveP_v30.py` | Live `2×2` Sparrow × Polar Express matrix on locked `o4_BC@12k`. |
+| **Round 5 Optimizer Bench — `R5-Wave-P`** | `repo_v30` | `Labb` + `benchmarks/r5_code_bench/run_r5_waveP_v30.py` | Complete `2×2` Sparrow × Polar Express matrix (`4/4` done): Polar Express rejected (`+0.0129 nats`), Sparrow neutral (`+0.0007`), **`o4_BC@12k + Muon NS5` LOCKED**. |
 
 ## Sealed Checkpoint Anchors
 

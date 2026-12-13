@@ -1,7 +1,7 @@
 # Controlled Benchmark Suites (`benchmarks/`)
 
-> **Part of:** [Vittra](../README.md) · **Last updated:** 2026-11-30  
-> **Summary:** Reproducible harnesses, frozen evaluation JSON artifacts, and multi-wave experiment orchestrators used to validate hardware tuning, expert pruning, orthogonal & Guild niche birth, evolutionary unit/router mutation, inter-round generalization (`Mellantest-R2` & `Mellantest-R3`), and Round 4 architectural upgrades (`H1–H52`).
+> **Part of:** [Vittra](../README.md) · **Last updated:** 2026-12-13  
+> **Summary:** Reproducible harnesses, frozen evaluation JSON artifacts, behavioral exams, and multi-wave experiment orchestrators (`101` controlled arms, `H1–H56`) used to validate hardware tuning, expert pruning, orthogonal & Guild niche birth, inter-round generalization (`Mellantest-R2/R3/R4a`), behavioral/external benchmarks (`Skolprov v1` & `EuroEval`), and Round 4/5 engine upgrades.
 
 ---
 
@@ -19,4 +19,10 @@
 4. **[`mellantest/`](mellantest/)** — **Locked Inter-Round Generalization Suite (`H22`, `H50`, [`mellantest-R2.json`](mellantest/mellantest-R2.json) & [`mellantest-R3.json`](mellantest/mellantest-R3.json)):**
    - Evaluates sealed end-of-round weights (`R2` at `step 1,961,489` / `496` experts; `R3` at `step 4,007,041` / `600` experts, `@32` & `@64`) with zero test-time weight updates on **100 Victorian books (`PG19 frozen`: R2 `1.9189 BPB`, R3 `@64` `1.9533 BPB` vs upstream `1.9950 BPB`)**, **`enwik9 frozen` (R2 `2.0714 BPB` → R3 `@64` `1.8314 BPB`, `-0.2400 BPB`)**, and frozen round lanes (R3 `comp11 @64 = 0.7013 nats`).
 5. **[`r4_code_bench/`](r4_code_bench/)** — **Completed `47`-Arm Round 4 Engine Suite (`repo_v20–v25`, `H23–H50`), Completed `5`-Arm `Wave G` Guild Suite (`repo_v26`, `H52`) & Live `5`-Arm `Wave M` Evolutionary Mutation Suite (`repo_v27`):**
-   - Strictly variable-isolated evaluation of `context 4096 → 8192`, `DynMoE` Orphan-guided birth, adaptive UTF-8-safe `Loop Practice`, slot-safe `--grad-accum 2`, zero-sync halting (`--skip-train-halt-sync 1`), `Titans-MAG` (rejected), `Loop-LoRA(r=8)` (rejected in `Wave P`), `Wave P` awakened voice-weighting (`p1` winner), `2×2` `(train 32, eval 64)` `Muon` resident asymmetry (`Wave Q`), `d_auto_p1`, `py-spy`/CUDA step profiling (`93.98%` pure GPU compute), **`Wave G` local Guild recombination (`g3_guild_k24_m4` winner)**, and live **`Wave M` (`Drop-Upcycling` + Sutton/Dohare utility protection + QR router nullspace)**. See [`r4_code_bench/README.md`](r4_code_bench/README.md).
+   - Strictly variable-isolated evaluation of `context 4096 → 8192`, `DynMoE` Orphan-guided birth, adaptive UTF-8-safe `Loop Practice`, slot-safe `--grad-accum 2`, zero-sync halting (`--skip-train-halt-sync 1`), `Titans-MAG` (rejected), `Loop-LoRA(r=8)` (rejected in `R4-Wave-P`), `R4-Wave-P` awakened voice-weighting (`p1` winner), `2×2` `(train 32, eval 64)` `Muon` resident asymmetry (`Wave Q`), `d_auto_p1`, `py-spy`/CUDA step profiling (`93.98%` pure GPU compute), **`Wave G` local Guild recombination (`g3_guild_k24_m4` winner)**, and completed **`Wave M/M2/M3` (`16/16` arms → `m5_router_nullspace35` locked for R4 Phase 4–5)**. See [`r4_code_bench/README.md`](r4_code_bench/README.md).
+6. **[`r5_code_bench/`](r5_code_bench/)** — **Completed Round 5 Engine Suite (`Wave N + O` `2³` Cube & `R5-Wave-P` Sparrow `2×2`, `14` arms, `H55–H56`):**
+   - Environment-parameterized runners (`run_r5_waveN_v28.py`, `run_r5_waveO_v29.py`, `run_r5_waveP_v30.py`) and raw result JSONs locking **`o4_BC@12k + Muon NS5`** (`chunk=4096, grad_accum=1, context_end=12288`, no PID, no Polar Express). See [`r5_code_bench/README.md`](r5_code_bench/README.md).
+7. **[`skolprov/`](skolprov/)** — **Frozen Bilingual Behavioral Exam (`Vittra Skolprov v1`, `62` tasks):**
+   - Execution-tested Python, cold arithmetic, Swedish↔English translation, 8k context recall, and prose fluency (`--self-test` verified in CI). Raw outputs and summaries live in [`mellantest/`](mellantest/).
+8. **[`euroeval/`](euroeval/)** — **Read-Only OpenAI-Compatible EuroEval Bridge (`vittra_openai_server.py`):**
+   - Byte-level `/v1/completions` + `/v1/chat/completions` server with `top_logprobs` and special-token (`256..264`) handling (`--self-test` verified in CI). See [`euroeval/README.md`](euroeval/README.md).

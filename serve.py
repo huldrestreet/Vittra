@@ -299,8 +299,10 @@ def stream(prompt, max_new):
     logits = read(out)
     pos = out.shape[1]                       # where the next character sits
 
+    from minagi.tokenizer import IncrementalByteDecoder
     cur = out[:, -1:]
     produced = []
+    inc_dec = IncrementalByteDecoder()
     # The prompt's forwards have admitted its experts. Report them, so the
     # page starts the reply showing what is actually answering it.
     yield {"swap": {"at": 0, "moved": None, "pool": resident_experts()}}
@@ -333,11 +335,21 @@ def stream(prompt, max_new):
         out = torch.cat([out, nxt], dim=1)
         cur = nxt
         logits = None                       # spent; the next pass recomputes
-        produced.append(int(nxt[0, 0]))
+        tok_id = int(nxt[0, 0])
+        produced.append(tok_id)
         text = tok.decode(produced)
         if text.endswith(B1):
+            tail = inc_dec.finish()
+            if tail:
+                yield {"t": tail}
             break
-        yield {"t": tok.decode([produced[-1]])}
+        piece = inc_dec.step(tok_id)
+        if piece:
+            yield {"t": piece}
+    else:
+        tail = inc_dec.finish()
+        if tail:
+            yield {"t": tail}
 
 
 def remember(user_text, bot_text):

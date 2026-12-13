@@ -34,4 +34,5 @@ include = ["minagi*"]
 # sys.exit() (run directly via python3 in CI); run unittest/pytest-native modules here.
 testpaths = [
     "tests/test_lane_schedule_v15.py",
+    "tests/test_stream_utf8.py",
 ]
