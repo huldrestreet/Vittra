@@ -8,7 +8,8 @@ Controlled single-GPU (`RTX 3060 12 GB`) factorial experiments evaluating Round 
 - `stageN_waveN_v28_results.json` — Raw results from Wave N (`5` arms).
 - `run_r5_waveO_v29.py` — Runner for **Wave O** (`repo_v29`): completes the `2³` factorial cube (`o1_n2c_mat6000`, `o2_AB`, `o3_AC`, `o4_BC`, `o5_ABC`).
 - `stageO_waveO_v29_results.json` — Raw results from Wave O (`5` arms).
-- `run_r5_waveP_v30.py` — Runner for **`R5-Wave-P`** (`repo_v30`, LIVE): `2×2` Sparrow (`arXiv:2611.31513`) × Polar Express matrix on locked `o4_BC@12k`.
+- `run_r5_waveP_v30.py` — Runner for **`R5-Wave-P`** (`repo_v30`, COMPLETE): `2×2` Sparrow (`arXiv:2611.31513`) × Polar Express matrix on locked `o4_BC@12k`.
+- `stageP_waveP_v30_results.json` — Raw results from `R5-Wave-P` (`4` arms: Polar Express rejected `+0.0129 nats`, Sparrow neutral `+0.0007`, **`o4_BC@12k + Muon NS5` LOCKED**).
 
 ## Start Pool & Prune Alignment Note
 

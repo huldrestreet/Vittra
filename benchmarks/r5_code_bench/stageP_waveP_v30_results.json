@@ -1,0 +1,94 @@
+{
+  "p0_muon_ns5": {
+    "status": "done",
+    "elapsed_min": 386.7,
+    "spec": {
+      "name": "p0_muon_ns5",
+      "desc": "Control (0,0): Muon + NS5 on locked o4_BC@12k",
+      "sparrow_gate_value": 0,
+      "muon_polar": "ns5"
+    },
+    "metrics": {
+      "after_ho": 0.8542,
+      "after_se": 0.0187,
+      "mean_train_loss": 0.7096,
+      "last_cps": 2099,
+      "max_vram_mb": 8278,
+      "step": 4963327,
+      "n_experts": 704,
+      "read_chars": 1976905728,
+      "context_now": 10436,
+      "r5_comp19": 0.85421,
+      "r5_all20": 0.86935
+    }
+  },
+  "p1_sparrow_ns5": {
+    "status": "done",
+    "elapsed_min": 396.8,
+    "spec": {
+      "name": "p1_sparrow_ns5",
+      "desc": "Sparrow only (1,0): Sparrow gate_value (w1/w3) + NS5 on o4_BC@12k",
+      "sparrow_gate_value": 1,
+      "muon_polar": "ns5"
+    },
+    "metrics": {
+      "after_ho": 0.8528,
+      "after_se": 0.0185,
+      "mean_train_loss": 0.7098,
+      "last_cps": 2077,
+      "max_vram_mb": 8185,
+      "step": 4963327,
+      "n_experts": 704,
+      "read_chars": 1976905728,
+      "context_now": 10436,
+      "r5_comp19": 0.85279,
+      "r5_all20": 0.8691
+    }
+  },
+  "p2_muon_polarexpress": {
+    "status": "done",
+    "elapsed_min": 407.0,
+    "spec": {
+      "name": "p2_muon_polarexpress",
+      "desc": "Polar Express only (0,1): Muon + Polar Express (5 steps) on o4_BC@12k",
+      "sparrow_gate_value": 0,
+      "muon_polar": "polarexpress"
+    },
+    "metrics": {
+      "after_ho": 0.8649,
+      "after_se": 0.0177,
+      "mean_train_loss": 0.7179,
+      "last_cps": 2024,
+      "max_vram_mb": 8464,
+      "step": 4963327,
+      "n_experts": 704,
+      "read_chars": 1976905728,
+      "context_now": 10436,
+      "r5_comp19": 0.86495,
+      "r5_all20": 0.87635
+    }
+  },
+  "p3_sparrow_polarexpress": {
+    "status": "done",
+    "elapsed_min": 404.9,
+    "spec": {
+      "name": "p3_sparrow_polarexpress",
+      "desc": "Synergy (1,1): Sparrow gate_value (w1/w3) + Polar Express on o4_BC@12k",
+      "sparrow_gate_value": 1,
+      "muon_polar": "polarexpress"
+    },
+    "metrics": {
+      "after_ho": 0.8679,
+      "after_se": 0.0186,
+      "mean_train_loss": 0.7159,
+      "last_cps": 2082,
+      "max_vram_mb": 8184,
+      "step": 4963327,
+      "n_experts": 704,
+      "read_chars": 1976905728,
+      "context_now": 10436,
+      "r5_comp19": 0.86779,
+      "r5_all20": 0.8826
+    }
+  }
+}

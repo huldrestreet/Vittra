@@ -1,0 +1,118 @@
+{
+  "diag_A_causality": {
+    "prefix_len": 1024,
+    "chunk_len": 4096,
+    "chunk_forward_max_logit_diff": 2.831625,
+    "chunk_forward_kl_div": 0.185247,
+    "chunk_slot_overlap_of_32": 7,
+    "kv_cache_prefix_max_logit_diff": 0.00519
+  },
+  "diag_C2_context_ladder_p0_12k": {
+    "64": 1.3006,
+    "256": 1.0296,
+    "512": 0.9935,
+    "1024": 1.0129,
+    "2048": 1.0043,
+    "4096": 0.9826,
+    "8192": 0.9939,
+    "12288": 1.3334
+  },
+  "diag_C2_context_ladder_r4_8k": {
+    "64": 1.2637,
+    "256": 0.8971,
+    "512": 0.8855,
+    "1024": 0.9036,
+    "2048": 0.8788,
+    "4096": 0.877,
+    "8192": 0.8632
+  },
+  "diag_C1_answer_only_loss": {
+    "sv-matte-r5": {
+      "n_problems": 48,
+      "total_loss": 0.4287,
+      "answer_only_loss": 0.6077,
+      "ratio_ans_to_tot": 1.42
+    },
+    "en-matte-r5": {
+      "n_problems": 22,
+      "total_loss": 0.4496,
+      "answer_only_loss": 1.6374,
+      "ratio_ans_to_tot": 3.64
+    }
+  },
+  "diag_B_format_control_math": {
+    "n": 8,
+    "scores": {
+      "skolprov_cold": 0,
+      "corpus_plain": 2,
+      "one_shot": 3,
+      "three_shot": 4
+    },
+    "examples": [
+      {
+        "expr": "14 + 23",
+        "ans": "37",
+        "skol": "14  18\n",
+        "plain": "37",
+        "1shot": "37",
+        "3shot": "37"
+      },
+      {
+        "expr": "50 - 18",
+        "ans": "32",
+        "skol": "18 - 18 = 18 - 18 = 1 - ",
+        "plain": "108",
+        "1shot": "68",
+        "3shot": "68"
+      },
+      {
+        "expr": "7 * 8",
+        "ans": "56",
+        "skol": "1. Like the first two st",
+        "plain": "18",
+        "1shot": "66",
+        "3shot": "56"
+      },
+      {
+        "expr": "81 / 9",
+        "ans": "9",
+        "skol": "Summan av två potention",
+        "plain": "8",
+        "1shot": "8",
+        "3shot": "85"
+      },
+      {
+        "expr": "12 + 15",
+        "ans": "27",
+        "skol": "1. \"The Boy wins the Boy",
+        "plain": "27",
+        "1shot": "27",
+        "3shot": "27"
+      },
+      {
+        "expr": "100 - 35",
+        "ans": "65",
+        "skol": "100 - 35 = 65 mot tanken",
+        "plain": "11",
+        "1shot": "450",
+        "3shot": "450"
+      },
+      {
+        "expr": "6 * 9",
+        "ans": "54",
+        "skol": "1. Like the Book of the ",
+        "plain": "104",
+        "1shot": "54",
+        "3shot": "54"
+      },
+      {
+        "expr": "48 / 6",
+        "ans": "8",
+        "skol": "Summan av the framtidagh",
+        "plain": "12",
+        "1shot": "11",
+        "3shot": "11"
+      }
+    ]
+  }
+}

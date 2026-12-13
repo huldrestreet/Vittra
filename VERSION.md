@@ -1,6 +1,6 @@
 # Vittra Version & Provenance Map (`VERSION.md`)
 
-> **Last updated:** 2026-12-12  
+> **Last updated:** 2026-12-13  
 > Maps the repository's packaging version, root reference engine, production lifecycle fork revisions, and sealed checkpoints so external readers can trace which engine produced each published result.
 
 ## Engine & Fork Provenance
