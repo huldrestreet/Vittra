@@ -1,0 +1,86 @@
+{
+  "r1_answeight_2x": {
+    "status": "done",
+    "elapsed_min": 412.8,
+    "spec": {
+      "name": "r1_answeight_2x",
+      "desc": "Answer-Only Weighting 2.0x on locked o4_BC@12k + m5 (720 -> 736)",
+      "answer_loss_weight": 2.0
+    },
+    "metrics": {
+      "after_ho": 0.8507,
+      "after_se": 0.0177,
+      "mean_train_loss": 0.7106,
+      "last_cps": 2081,
+      "max_vram_mb": 8290,
+      "step": 4963327,
+      "n_experts": 736,
+      "context_now": 10436,
+      "r5_comp19": 0.85068,
+      "r5_all20": 0.8644,
+      "n_born": 16,
+      "n_awake": 16,
+      "answer_eval": {
+        "sv-matte-r5": {
+          "n": 48,
+          "total_loss": 0.9057,
+          "answer_only_loss": 1.0742,
+          "ratio": 1.19
+        },
+        "en-matte-r5": {
+          "n": 22,
+          "total_loss": 0.6977,
+          "answer_only_loss": 2.995,
+          "ratio": 4.29
+        },
+        "math_format_8": {
+          "plain": 2,
+          "1shot": 4,
+          "3shot": 3
+        }
+      }
+    }
+  },
+  "r2_answeight_4x": {
+    "status": "done",
+    "elapsed_min": 410.5,
+    "spec": {
+      "name": "r2_answeight_4x",
+      "desc": "Answer-Only Weighting 4.0x on locked o4_BC@12k + m5 (720 -> 736)",
+      "answer_loss_weight": 4.0
+    },
+    "metrics": {
+      "after_ho": 0.861,
+      "after_se": 0.0192,
+      "mean_train_loss": 0.7111,
+      "last_cps": 2099,
+      "max_vram_mb": 8192,
+      "step": 4963327,
+      "n_experts": 736,
+      "context_now": 10436,
+      "r5_comp19": 0.861,
+      "r5_all20": 0.8738,
+      "n_born": 16,
+      "n_awake": 16,
+      "answer_eval": {
+        "sv-matte-r5": {
+          "n": 48,
+          "total_loss": 0.6453,
+          "answer_only_loss": 1.3938,
+          "ratio": 2.16
+        },
+        "en-matte-r5": {
+          "n": 22,
+          "total_loss": 0.5824,
+          "answer_only_loss": 2.9047,
+          "ratio": 4.99
+        },
+        "math_format_8": {
+          "plain": 3,
+          "1shot": 3,
+          "3shot": 2
+        }
+      }
+    }
+  }
+}

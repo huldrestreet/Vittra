@@ -5,7 +5,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![CI](https://github.com/huldrestreet/Vittra/actions/workflows/ci.yml/badge.svg)](https://github.com/huldrestreet/Vittra/actions/workflows/ci.yml)
-[![Round 4: LIVE (89.2%, 779 Experts)](https://img.shields.io/badge/Round_4-LIVE_89.2%25_%7C_779_Experts-brightgreen.svg)](memory/state.md)
+[![Round 4: LIVE (98.9%, 800 Experts)](https://img.shields.io/badge/Round_4-LIVE_98.9%25_%7C_800_Experts-brightgreen.svg)](memory/state.md)
 [![enwik9 @32: 1.7620 BPB](https://img.shields.io/badge/enwik9_(R4a_@32)-1.7620_BPB-teal.svg)](benchmarks/mellantest/mellantest-R4a-clval.json)
 
 ---
@@ -17,10 +17,10 @@
 Instead of feeding the entire internet in one static mix from step 0, Vittra grows across **8 developmental rounds ("school years")**:
 - **Rounds 1–2 (sealed):** Basic syntax, stories & Swedish/English bilingual foundation
 - **Round 3 (sealed, `138%`):** Dialogue, translation & basic arithmetic (`600` experts)
-- **Round 4 (LIVE, `89.2%`, `779 / 800` experts):** Middle school (Grades 4–6) — civics, science, math, Python & `<think>` reasoning
-- **Round 5 (corpus & engine locked):** High school (`20` balanced Swedish/English lanes, `2.97B` chars, `12k` context)
+- **Round 4 (LIVE Phase 5, `98.9%`, `800 / 800` experts):** Middle school (Grades 4–6) — civics, science, math, Python & `<think>` reasoning
+- **Round 5 (corpus & engine `v2.3.0` locked):** High school (`20` balanced Swedish/English lanes, `2.97B` chars, `12k` context; consolidated in root `main` & tagged `v2.3.0-r5-engine`)
 
-**Hardware:** Production training runs nonstop on a single **AMD RX 9070 16 GB (ROCm 7.2, 64 GB RAM)**; controlled multi-arm ablations (`101` completed arms so far) run on a separate **RTX 3060 12 GB** before any change touches production.
+**Hardware:** Production training runs nonstop on a single **AMD RX 9070 16 GB (ROCm 7.2, 64 GB RAM)**; controlled multi-arm ablations (`108` completed arms so far) run on a separate **RTX 3060 12 GB** before any change touches production.
 
 ---
 
@@ -37,16 +37,16 @@ We owe deep thanks to **volotat** for the clean PyTorch foundation and transpare
 | **Throughput & Syncs** | `~1,860 char/s` reading / `~31 char/s` writing (`~1,650 char/s` with `loop_practice`). | **`+88%` faster (`3,552 char/s` @4k; `~1,910 char/s` @8k, `94%` pure GPU compute)** after eliminating ~66 implicit GPU→CPU scalar syncs per step (`--skip-train-halt-sync`, `H4/H32/H49`). |
 | **Evaluation & Verification** | Held-out loss, `PG19`, `enwik9`, short `3M`-char A/B probes (`ab_pool.py`). | `101` multi-stage controlled lab arms (`36.9M` chars/arm, factorial `2³` & `2×2` designs), **in-memory pre-softmax expert ablation**, a frozen 62-task bilingual exam (`Skolprov v1`), a read-only **EuroEval** OpenAI bridge, and CPU GitHub Actions CI. |
 
-![Vittra-R4 Trajectory & Phase 4 Breakthrough (2026-12-13)](assets/vittra_r4_djupdyk_2026-12-13.png)
+![Vittra-R4 Live 6-Panel Dashboard — Phase 5, 98.9%, 800 Experts, ATH 0.6373 (2026-12-15)](assets/vittra_r4_fas5_dashboard_2026-12-15.png)
 
 ---
 
 ## 3. Honest Results: What Works — and What Doesn't Yet
 
 ### What worked
-- **Breaking the Phase 3 plateau:** Launching Phase 4 (`720 → 800` experts) with cosine-guild nullspace birth woke `59/59` (`100%`) newborns (carrying `9.1%` of recent traffic) and dropped held-out loss `-0.0194 nats` from `0.6682 → 0.6488` (new ATH **`0.6472`** at `2,788.5M`).
+- **Breaking the Phase 3 plateau & Phase 5 consolidation:** Growing `720 → 800` experts with cosine-guild nullspace birth (`m5_router_nullspace35`) and continuing through `6` clean `+1/-1` live swaps in Phase 5 dropped held-out loss to a new ATH of **`0.6373`** at `3,102.2M` (`98.9%` of R4).
 - **Steady Wikipedia & bilingual gains:** `enwik9 @32` dropped `2.0714` (R2) → `1.9208` (R3) → **`1.7620 BPB`** (R4a), and Round 4's 19 bilingual lanes reached **`0.6502 nats` (`0.938 BPB`)** at `@64`.
-- **Round 5 engine locked via factorial testing:** A `2³` cube + `2×2` optimizer matrix (`14` arms) locked `chunk=4096`, `12k` context (`+61%` speed, `-0.0169 nats` on R5) with classic `Muon NS5`, while cleanly falsifying and rejecting PID router balancing and Polar Express (`+0.0129 nats` harm).
+- **Round 5 engine (`v2.3.0`) locked & consolidated:** Across `Wave N/O/P/Q/R` (`21` R5 arms, `108` total), `o4_BC@12k` (`chunk=4096`, `12k` context, `Muon NS5`, `m5_router_nullspace35`, `PID=0`) won both speed (`+61%`) and accuracy (**`-0.0134 nats` vs `chunk=2048` even under strict matched streaming `512 B` evaluation**). `Answer-Only Weighting` `2×` cut Swedish math answer-only loss `-0.224 nats` (`1.298 → 1.074`) with neutral breadth (`4×` rejected at `+0.0097 nats`) and is shipped as an optional `--answer-loss-weight` flag (default `1.0`). Historical round checkpoints are preserved via Git tags (`v2.2.0-r4-ref`, `v2.3.0-r5-engine`).
 
 ### What does *not* work yet
 - **Out-of-distribution literary drift (`PG19`):** `1.9189` (R2 @32) → `2.0616` (R3) → `2.1449` (R4a @32; `2.1034` @64), now behind upstream's `1.9950` as the diet shifted away from Victorian fiction toward Swedish/English school material and dialogue.

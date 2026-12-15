@@ -10,6 +10,9 @@ Controlled single-GPU (`RTX 3060 12 GB`) factorial experiments evaluating Round 
 - `stageO_waveO_v29_results.json` — Raw results from Wave O (`5` arms).
 - `run_r5_waveP_v30.py` — Runner for **`R5-Wave-P`** (`repo_v30`, COMPLETE): `2×2` Sparrow (`arXiv:2611.31513`) × Polar Express matrix on locked `o4_BC@12k`.
 - `stageP_waveP_v30_results.json` — Raw results from `R5-Wave-P` (`4` arms: Polar Express rejected `+0.0129 nats`, Sparrow neutral `+0.0007`, **`o4_BC@12k + Muon NS5` LOCKED**).
+- `stageQ_waveQ_v30_results.json` — Raw results from **`R5-Wave-Q`** (`5` Phase 1–2 pioneer arms: `q0_m5_control` `0.85132` beat all 4 pioneer variants by `-0.0042` to `-0.0058 nats` → **`m5_router_nullspace35` LOCKED**).
+- `stageR_waveR_v31_results.json` — Raw results from **`R5-Wave-R`** (`Answer-Only Weighting` `2×` & `4×`: `2×` neutral breadth `0.85068` & `-0.224 nats` on `sv-matte` answer-only; `4×` rejected at `0.86100`).
+- `post_waveR_controls_20261215.json` — Post-Wave-R controls: `q0` baseline `answer_eval` + matched streaming `512 B` / `2048 B` / `4096 B` causal chunk audit proving `o4_BC@12k` (`chunk=4096`) beats `n0` (`chunk=2048`) by `-0.01337 nats` even at `eval_chunk = 512 B`.
 
 ## Start Pool & Prune Alignment Note
 
