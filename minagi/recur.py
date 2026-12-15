@@ -51,10 +51,52 @@ class RecurConfig(Config):
     # a halted character stops being computed, in training and inference
     # alike, and later characters read its final state at deeper passes
     halt_freeze: bool = False
+    cross_depth_balance: bool = False
+    use_step_emb: bool = False
+    use_loop_lora: bool = False
+    use_input_anchor: bool = False
+    use_sel_o: bool = False
+    use_titans_mem: bool = False
+    skip_train_halt_sync: bool = False
 
     @property
     def n_layer_effective(self):
         return self.n_prelude + self.max_steps * (self.n_recur + self.n_coda)
+
+
+
+def _answer_weight_mask(idx, targets, weight: float):
+    """Build a [B, T] mean-1.0 weight mask emphasizing answer spans during training:
+    (a) tokens between </think> (257) and </bot> (261) / <|endoftext|> (264),
+    (b) bytes after 'Svar:', 'Answer:', or '####' up to newline (10) / EOT (264).
+    """
+    B, T = targets.shape
+    arr = idx.detach().cpu().tolist()
+    mask = [[1.0] * T for _ in range(B)]
+    PATTERNS = (b"Svar:", b"Answer:", b"####")
+    for b in range(B):
+        seq = arr[b]
+        in_post_think = False
+        in_ans_line = False
+        for t in range(T):
+            tok = seq[t]
+            if tok == 257:  # </think>
+                in_post_think = True
+            elif tok in (261, 264):  # </bot>, <|endoftext|>
+                in_post_think = False
+                in_ans_line = False
+            elif tok == 10 and in_ans_line:  # newline ends Svar:/Answer:/#### line
+                in_ans_line = False
+            if not in_ans_line and tok in (58, 35):  # ':' or '#'
+                for pat in PATTERNS:
+                    L = len(pat)
+                    if t + 1 >= L and all(seq[t - L + 1 + j] == pat[j] for j in range(L)):
+                        in_ans_line = True
+                        break
+            if in_post_think or in_ans_line:
+                mask[b][t] = weight
+    w = torch.tensor(mask, dtype=torch.float32, device=targets.device)
+    return w / w.mean().clamp_min(1e-6)
 
 
 class RecurCoder(nn.Module):
@@ -84,6 +126,22 @@ class RecurCoder(nn.Module):
         # merges the running latent state with the original embedded input, so
         # the loop cannot drift away from what it is actually reading
         self.adapter = nn.Linear(2 * cfg.d_model, cfg.d_model, bias=False)
+        self.step_emb = (nn.Embedding(cfg.max_steps, cfg.d_model)
+                         if getattr(cfg, "use_step_emb", False) else None)
+        self.loop_lora_a = (nn.Parameter(torch.randn(cfg.max_steps, cfg.d_model, 8) * 0.02)
+                            if getattr(cfg, "use_loop_lora", False) else None)
+        self.loop_lora_b = (nn.Parameter(torch.zeros(cfg.max_steps, 8, cfg.d_model))
+                            if getattr(cfg, "use_loop_lora", False) else None)
+        self.input_anchor = (nn.Parameter(torch.zeros(cfg.d_model))
+                             if getattr(cfg, "use_input_anchor", False) else None)
+        if getattr(cfg, "use_sel_o", False):
+            for _blk in self.recur:
+                _blk.attn.sel_o = nn.Linear(cfg.d_model, cfg.n_head, bias=True)
+        if getattr(cfg, "use_titans_mem", False):
+            from .titans import TitansEpisodicMemory
+            self.titans_mem = TitansEpisodicMemory(cfg.d_model, d_mem=128)
+        else:
+            self.titans_mem = None
         self.ln_f = RMSNorm(cfg.d_model)
         self.head = nn.Linear(cfg.d_model, cfg.vocab_size, bias=False)
         self.halt = nn.Linear(cfg.d_model, 1)
@@ -93,6 +151,8 @@ class RecurCoder(nn.Module):
         cos, sin = build_rope(cfg.block, cfg.d_model // cfg.n_head,
                               cfg.rope_theta, torch.device("cpu"))
         self.register_buffer("rope_cos", cos, persistent=False)
+        self.loop_step_mod_on = False
+        self.step_mod = nn.Parameter(torch.zeros(max(int(getattr(cfg, "max_steps", 32)), 32), cfg.d_model))
         self.register_buffer("rope_sin", sin, persistent=False)
 
         self.apply(self._init)
@@ -120,6 +180,23 @@ class RecurCoder(nn.Module):
             # start biased toward pondering rather than halting instantly
             self.halt.bias.fill_(-2.0)
             self.halt.weight.mul_(0.01)
+            if self.step_emb is not None:
+                self.step_emb.weight.zero_()
+            if self.loop_lora_b is not None:
+                self.loop_lora_b.zero_()
+            if self.input_anchor is not None:
+                self.input_anchor.zero_()
+            if getattr(cfg, "use_sel_o", False):
+                for _blk in self.recur:
+                    if _blk.attn.sel_o is not None:
+                        _blk.attn.sel_o.weight.zero_()
+                        _blk.attn.sel_o.bias.zero_()
+            if self.titans_mem is not None:
+                self.titans_mem.w_out.weight.zero_()
+                self.titans_mem.w_alpha.weight.zero_()
+                self.titans_mem.w_alpha.bias.fill_(-2.0)
+                self.titans_mem.w_theta.weight.zero_()
+                self.titans_mem.w_theta.bias.fill_(-1.5)
 
     @staticmethod
     def _init(m):
@@ -136,6 +213,11 @@ class RecurCoder(nn.Module):
 
     def pool_aux(self):
         from .pool import PooledMLP
+        if bool(getattr(self.cfg, "cross_depth_balance", False)):
+            t = [torch.stack(m._aux_steps).mean() for m in self.modules()
+                 if isinstance(m, PooledMLP) and getattr(m, "_aux_steps", None)]
+            if t:
+                return torch.stack(t).mean()
         t = [m.aux for m in self.modules() if isinstance(m, PooledMLP)]
         return torch.stack(t).mean() if t else torch.zeros(
             (), device=self.tok_emb.weight.device)
@@ -176,6 +258,18 @@ class RecurCoder(nn.Module):
     def n_slots(self):
         c = self.cfg
         return c.n_prelude + c.max_steps * (c.n_recur + c.n_coda)
+
+    @torch.no_grad()
+    def advance_titans_no_grad(self, idx, pos_offset=0):
+        if self.titans_mem is None:
+            return
+        B, T = idx.shape
+        x = self.tok_emb(idx)
+        cos = self.rope_cos[pos_offset:pos_offset + T]
+        sin = self.rope_sin[pos_offset:pos_offset + T]
+        for blk in self.prelude:
+            x = blk(x, cos, sin, None)
+        self.titans_mem(x)
 
     def empty_caches(self):
         return [{"k": None, "v": None} for _ in range(self.n_slots())]
@@ -244,6 +338,8 @@ class RecurCoder(nn.Module):
         for blk in self.prelude:
             x = blk(x, cos, sin, slot(ci))
             ci += 1
+        if self.titans_mem is not None:
+            x = x + self.titans_mem(x)
 
         h = torch.zeros_like(x)
         cum = torch.ones(B, T, 1, device=x.device, dtype=torch.float32)
@@ -268,6 +364,11 @@ class RecurCoder(nn.Module):
                 "halt_freeze carries a halted character's final state to the "
                 "deeper passes through the one recurrent block, so it needs "
                 f"n_recur 1 and n_coda 0, not {cfg.n_recur} and {cfg.n_coda}")
+        if bool(getattr(cfg, "cross_depth_balance", False)):
+            from .pool import PooledMLP
+            for _m in self.modules():
+                if isinstance(_m, PooledMLP):
+                    _m._aux_steps = []
         carried = None            # every character's final keys and values
         for n in range(n_steps):
             # truncated backprop: only the last few passes carry gradient, so
@@ -275,15 +376,18 @@ class RecurCoder(nn.Module):
             if (targets is not None and cfg.bptt_window > 0
                     and n < n_steps - cfg.bptt_window):
                 h = h.detach()
+            if getattr(self, "loop_step_mod_on", False) and n < self.step_mod.shape[0]:
+                h = h + self.step_mod[n].to(h.dtype)
             active = (~halted).squeeze(-1) if freeze and n >= cfg.min_steps else None
+            live = -1
             if active is not None:
-                # one read-back settles the row: nobody left, everybody, or
-                # some. Only "some" needs the mask below - everybody runs as
-                # if there were none, so a reply's character, which is
-                # everybody until it halts, costs no more waits than that
-                live = int(active.sum())
-                if live == active.numel():
-                    active = None
+                if targets is not None and getattr(cfg, "skip_train_halt_sync", False):
+                    # Fix A1: During training, avoid synchronous GPU->CPU int(active.sum()) wait on every pass!
+                    live = 1
+                else:
+                    live = int(active.sum())
+                    if live == active.numel():
+                        active = None
             if active is not None and live == 0:
                 # every character has halted. What is left is what the
                 # characters after them will read at this pass.
@@ -298,9 +402,19 @@ class RecurCoder(nn.Module):
                     continue
             else:
                 hn = self.adapter(torch.cat([h, x], dim=-1))
+                if self.step_emb is not None:
+                    n_idx = min(n, self.step_emb.num_embeddings - 1)
+                    hn = hn + self.step_emb.weight[n_idx].to(hn.dtype)
                 for blk in self.recur:
                     hn = blk(hn, cos, sin, slot(ci), active=active)
                     ci += 1
+                if self.loop_lora_a is not None and self.loop_lora_b is not None:
+                    n_idx = min(n, self.loop_lora_a.shape[0] - 1)
+                    la = self.loop_lora_a[n_idx].to(hn.dtype)
+                    lb = self.loop_lora_b[n_idx].to(hn.dtype)
+                    hn = hn + (hn @ la) @ lb
+                if self.input_anchor is not None:
+                    hn = hn + self.input_anchor.to(hn.dtype) * x
                 h = (hn if active is None
                      else torch.where(active.unsqueeze(-1), hn, h))
             y = h
@@ -364,7 +478,11 @@ class RecurCoder(nn.Module):
         # pull toward a geometric prior so it does not simply always run long.
         P = torch.stack(p_terms, 0)                              # [N,B,T]
         L = torch.stack(loss_terms, 0)
-        loss = L.sum(0).mean()
+        aw = float(getattr(cfg, 'answer_loss_weight', 1.0) or 1.0)
+        if self.training and aw > 1.0:
+            loss = (L.sum(0) * _answer_weight_mask(idx, targets, aw)).mean()
+        else:
+            loss = L.sum(0).mean()
         prior = torch.tensor(
             [cfg.halt_prior * (1 - cfg.halt_prior) ** n
              for n in range(len(p_terms))], device=x.device)
@@ -380,7 +498,8 @@ class RecurCoder(nn.Module):
 
     def generate(self, idx, max_new_tokens, temperature=0.0, top_k=0,
                  top_p=1.0, collect=False, rep_penalty=1.0,
-                 no_repeat_ngram=0, adapt_strength=2.5, adapt_decay=0.88):
+                 no_repeat_ngram=0, adapt_strength=2.5, adapt_decay=0.88,
+                 sampler=None):
         # The prompt's forward admits the experts its characters ask for most,
         # and then every character of the reply is a forward of its own that
         # adds its requests to the vote and routes among what the prompt and
@@ -404,10 +523,14 @@ class RecurCoder(nn.Module):
             offset += cur.shape[1]
             if collect and extra is not None:
                 steps_log.append(float(extra["steps"][0, -1]))
-            nxt = pick_next(logits[:, -1, :].float(), out, temperature, top_k,
-                            top_p, rep_penalty, no_repeat_ngram,
-                            adapt_strength=adapt_strength,
-                            adapt_decay=adapt_decay)
+            if sampler is not None:
+                nxt = torch.tensor([[sampler(logits[0, -1], out[0].tolist())]],
+                                   device=out.device)
+            else:
+                nxt = pick_next(logits[:, -1, :].float(), out, temperature,
+                                top_k, top_p, rep_penalty, no_repeat_ngram,
+                                adapt_strength=adapt_strength,
+                                adapt_decay=adapt_decay)
             out = torch.cat([out, nxt], dim=1)
             cur = nxt
         return (out, steps_log) if collect else out

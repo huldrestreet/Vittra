@@ -367,6 +367,7 @@ class Attention(nn.Module):
         self.head_dim = cfg.d_model // cfg.n_head
         self.qkv = nn.Linear(cfg.d_model, 3 * cfg.d_model, bias=False)
         self.proj = nn.Linear(cfg.d_model, cfg.d_model, bias=False)
+        self.sel_o = None
         self.watching, self.largest = False, None     # see watch_logits
 
     def forward(self, x, cos, sin, cache=None):
@@ -430,6 +431,10 @@ class Attention(nn.Module):
                 q, k, v, attn_mask=causal_lower_right(T, kv_len))
         else:
             y = blocked_attention(q, k, v, kv_len - T)
+        if self.sel_o is not None:
+            # MoEUT per-head output gate: 2 * sigmoid(0) == 1.0 at zero-init!
+            o_g = 2.0 * torch.sigmoid(self.sel_o(x)).transpose(1, 2).unsqueeze(-1).to(y.dtype)
+            y = y * o_g
         y = y.transpose(1, 2).contiguous().view(B, T, C)
         return self.proj(y)
 

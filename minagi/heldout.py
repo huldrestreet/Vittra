@@ -43,7 +43,7 @@ PARTS = "with each file's leftover part-block, as read before"
 
 _LINE = re.compile(r"^# held-out at the start, ([^:\n]+): ([\d.]+)([^\n]*)$",
                    re.M)
-_PAIR = re.compile(r"([a-z_-]+) ([\d.]+)")
+_PAIR = re.compile(r"([a-z0-9_-]+) ([\d.]+)")
 
 
 def banner(spread, checks=None, top=None, parts=None):
@@ -149,7 +149,7 @@ def parse_log(path):
     heads = list(LOG_HEAD.finditer(txt))
     for i, m in enumerate(heads):
         end = heads[i + 1].start() if i + 1 < len(heads) else len(txt)
-        blk = txt[m.end():min(m.end() + 700, end)]
+        blk = txt[m.end():min(m.end() + 1400, end)]
         r = {"step": int(m.group(1).replace(",", "")),
              "chars": float(m.group(2)),
              "corpus": (float(m.group(3).replace(",", ""))
@@ -174,7 +174,7 @@ def parse_log(path):
         g = re.search(r"held-out loss ([\d.]+) \+/-([\d.]+)", blk)
         if g:
             r["val"], r["se"] = float(g.group(1)), float(g.group(2))
-        g = re.search(r"^  ([a-z_-]+ [\d.]+(?:   [a-z_-]+ [\d.]+)*)\s*$", blk,
+        g = re.search(r"^  ([a-z0-9_-]+ [\d.]+(?:   [a-z0-9_-]+ [\d.]+)*)\s*$", blk,
                       re.M)
         if g:
             parts = g.group(1).split()

@@ -26,6 +26,9 @@ import collections
 import math
 import time
 import argparse
+import atexit
+import shutil
+import tempfile
 from dataclasses import asdict
 
 # BEFORE torch, because the allocator reads this once at CUDA init and ignores
@@ -451,6 +454,13 @@ class _Tracer:
               f"({len(self.ids)} chunks of real training)", flush=True)
 
 
+def _ends_in_eot(ids, eot_id):
+    k = len(ids) - 1
+    while k >= 0 and int(ids[k]) in (9, 10, 13, 32):
+        k -= 1
+    return k >= 0 and int(ids[k]) == eot_id
+
+
 class _Lane:
     """
     One subject, sampled a window at a time.
@@ -461,46 +471,70 @@ class _Lane:
     to reach back over and the context window would be decoration.
     """
 
-    def __init__(self, name, paths, rng):
+    def __init__(self, name, paths, rng, join_files=False):
         self.name, self.paths, self.rng = name, paths, rng
+        self.join_files = bool(join_files)
         self.r = None
         self.visits = 0
 
     def open(self, model, chunk, block, device, span=None):
-        """
-        Open a file for this visit.
-
-        `block` is the context window; `span` is how much will be read before
-        the reader moves to another subject, which may be several windows. The
-        offset has to leave room for the whole visit, not just the first
-        window, or the file runs out part way through and the visit is cut
-        short.
-        """
         from minagi.stream import FileReader
         from minagi.ingest import as_stream
+        from minagi.tokenizer import SPECIAL_ID
         span = max(span or block, block)
-        for _ in range(8):                       # a few tries for short files
+        if not self.join_files:
+            for _ in range(8):
+                path = self.paths[int(self.rng.integers(0, len(self.paths)))]
+                try:
+                    data = as_stream(path)
+                except OSError:
+                    continue
+                if len(data) < 8:
+                    continue
+                r = FileReader(model, data, path, chunk, block, device)
+                if len(data) > span + 1:
+                    r.pos = int(self.rng.integers(0, len(data) - span - 1))
+                self.r = r
+                self.visits += 1
+                return r
+            return None
+        eot_id = SPECIAL_ID["<|endoftext|>"]
+        parts, files, n, misses = [], [], 0, 0
+        while n < span + 1 and misses < 8:
             path = self.paths[int(self.rng.integers(0, len(self.paths)))]
             try:
                 data = as_stream(path)
             except OSError:
-                # The corpus can change under a run that lasts days. The
-                # self-knowledge lane in particular is REGENERATED from the
-                # source, which deletes and rewrites every file in it, and the
-                # path list was taken at startup. A vanished file is a reason
-                # to pick another one, not to end a week of reading.
+                misses += 1
                 continue
             if len(data) < 8:
+                misses += 1
                 continue
-            r = FileReader(model, data, path, chunk, block, device)
-            if len(data) > span + 1:
+            if not parts and len(data) > span + 1:
+                r = FileReader(model, data, path, chunk, block, device)
                 r.pos = int(self.rng.integers(0, len(data) - span - 1))
-            self.r = r
-            self.visits += 1
-            return r
-        return None
+                r.files = [[path, r.pos]]
+                self.r = r
+                self.visits += 1
+                return r
+            if parts and not _ends_in_eot(parts[-1], eot_id):
+                parts.append(np.array([eot_id], dtype=data.dtype))
+                n += 1
+            files.append([path, n])
+            parts.append(data)
+            n += len(data)
+        if not parts:
+            return None
+        data = np.concatenate(parts)[:span + 1]
+        r = FileReader(model, data, files[0][0], chunk, block, device)
+        r.files = files
+        self.r = r
+        self.visits += 1
+        return r
 
     def rest(self, model):
+        if getattr(model, "titans_mem", None) is not None:
+            model.titans_mem.reset_state()
         """
         Drop the KV cache between visits.
 
@@ -611,15 +645,12 @@ def _window_bounds(saved, start, block, ceiling):
 
 def _window_gain(by_pos, ctx, chunk):
     """How much better the model predicts deep into the window than early in
-    it: the mean loss over the first half of the window's chunk positions
-    minus the mean over its last quarter, from `by_pos` (chunk position ->
-    losses). Positive means it is using the distance it has, and would use
-    more; near zero, the far end of the window is carried for nothing. None
-    with fewer than 8 losses at either end."""
+    it: compares warm-up chunks (p == 0, where context is <= chunk) against
+    full-window chunks (p >= n - 1, where the model sees the full `ctx`)."""
     n = max(2, int(ctx) // int(chunk))
-    early = [l for p, ls in by_pos.items() if p < n * 0.5 for l in ls]
-    late = [l for p, ls in by_pos.items() if p >= n * 0.75 for l in ls]
-    if len(early) < 8 or len(late) < 8:
+    early = [l for p, ls in by_pos.items() if p == 0 for l in ls]
+    late = [l for p, ls in by_pos.items() if p >= max(1, n - 1) for l in ls]
+    if len(early) < 4 or len(late) < 4:
         return None
     return float(np.mean(early) - np.mean(late))
 
@@ -705,6 +736,123 @@ def confirm_drop(n, wdir, ask=input):
     return False
 
 
+DRY_READ = ".dry-read-"
+
+
+def _dry_read_dir(wdir):
+    """
+    Where a read without --save does its writing.
+
+    A dry read still learns, in memory, and the paged pool writes an expert it
+    trained back to disk whenever RAM has to make room for another - there is
+    nowhere else to keep it. Pointed at weights/, those writes went into the
+    very files a dry read promises to leave alone: a twelve-minute dry read
+    rewrote 399 of the 425 expert files there, while the trunk and the routers,
+    which only --save writes, stayed as they were.
+
+    So a dry read runs on a scratch directory next to the real one, made of
+    hard links. That costs nothing to make, and it is safe because nothing here
+    writes a weights file in place: every write goes to a temporary file that
+    is then renamed over the old name (minagi/store.py, minagi/paged.py). The
+    rename gives the scratch directory a new file and leaves the linked
+    original alone. What the read writes takes disk until it ends - up to the
+    pool's size on a long read - and the directory is deleted when the process
+    exits. Where hard links cannot be made, the files are copied.
+    """
+    real = os.path.realpath(wdir)
+    parent, base = os.path.split(real)
+    prefix = f".{base}{DRY_READ}"
+    _sweep_dry_reads(parent, prefix)
+    try:
+        scratch = tempfile.mkdtemp(prefix=f"{prefix}{os.getpid()}-", dir=parent)
+    except OSError as e:
+        raise SystemExit(
+            f"a read without --save works on a scratch copy next to {real}, "
+            f"and {parent} cannot hold one ({e}). Pass --save to read in "
+            f"place, or point --weights-dir at a copy somewhere writable.")
+    # Registered before the read starts anything, so it runs after all of it
+    # at exit (atexit runs the last registered first) - after the pool's
+    # writer has landed every expert it was handed.
+    atexit.register(_drop_dry_read_dir, scratch, real)
+    if not os.path.exists(os.path.join(real, "core.npz")):
+        return scratch                # no model yet: one is made in the scratch
+    copied = 0
+    for root, _, names in os.walk(real):
+        dst_root = os.path.join(scratch, os.path.relpath(root, real))
+        os.makedirs(dst_root, exist_ok=True)
+        for n in names:
+            src, dst = os.path.join(root, n), os.path.join(dst_root, n)
+            try:
+                os.link(src, dst)
+                continue
+            except OSError:
+                pass
+            if not copied:
+                need = sum(os.path.getsize(os.path.join(r, f))
+                           for r, _, fs in os.walk(real) for f in fs)
+                free = shutil.disk_usage(parent).free
+                if free < need:
+                    raise SystemExit(
+                        f"a read without --save works on a copy of {real}. "
+                        f"Hard links are not possible here and a full copy "
+                        f"needs {need/1e9:.1f} GB, with {free/1e9:.1f} GB "
+                        f"free. Pass --save to read in place.")
+            shutil.copy2(src, dst)
+            copied += os.path.getsize(dst)
+    pool = sum(os.path.getsize(os.path.join(r, f))
+               for r, _, fs in os.walk(os.path.join(real, "experts")) for f in fs)
+    print(f"  without --save this read works on a copy of {base}/ "
+          + (f"({copied/1e9:.1f} GB copied: hard links are not possible here)"
+             if copied else "made of hard links")
+          + f" - {os.path.basename(scratch)}, deleted when it ends", flush=True)
+    free = shutil.disk_usage(parent).free
+    if free < pool:
+        print(f"  (it can write up to {pool/1e9:.1f} GB of experts there "
+              f"before it ends, and the disk has {free/1e9:.1f} GB free)",
+              flush=True)
+    return scratch
+
+
+def _sweep_dry_reads(parent, prefix):
+    """
+    Scratch directories of dry reads that never reached their exit - a kill
+    -9, a crash, a power cut. Their process is gone, so nothing is using them.
+    Only POSIX can ask whether a process is alive without disturbing it.
+    """
+    if os.name != "posix":
+        return
+    try:
+        names = os.listdir(parent)
+    except OSError:
+        return
+    for name in names:
+        if not name.startswith(prefix):
+            continue
+        try:
+            pid = int(name[len(prefix):].split("-", 1)[0])
+        except ValueError:
+            continue
+        try:
+            os.kill(pid, 0)
+            continue                   # alive: a dry read still running
+        except ProcessLookupError:
+            pass
+        except PermissionError:
+            continue                   # alive, and someone else's
+        shutil.rmtree(os.path.join(parent, name), ignore_errors=True)
+        print(f"  removed {name}, left by a dry read that did not finish",
+              flush=True)
+
+
+def _drop_dry_read_dir(scratch, real):
+    # never the weights themselves, whatever happened before this point
+    if (os.path.realpath(scratch) == os.path.realpath(real)
+            or DRY_READ not in os.path.basename(scratch)):
+        return
+    shutil.rmtree(scratch, ignore_errors=True)
+
+
+
 def cmd_read(args):
     """
     Point the model at files and let it read them.
@@ -758,20 +906,12 @@ def cmd_read(args):
           + (f", {args.passes} passes" if args.passes > 1 else ""))
 
     wdir = args.weights_dir
-    # No model here yet is a model that has not been made yet, not an error.
-    # Everything about its shape is in config.yaml, so there is nothing to ask.
-    #
-    # The test is core.npz, NOT whether the directory exists. The repository
-    # ships weights/manifest.json - it records what the released model is - so
-    # weights/ is already there on a fresh clone, and testing the directory
-    # sent every new reader straight into a missing core.npz.
+    run_dir = wdir if args.save else _dry_read_dir(wdir)
     if not os.path.exists(os.path.join(wdir, "core.npz")):
         from minagi.create import create
         leftovers = ([f for f in os.listdir(wdir) if f != "manifest.json"]
                      if os.path.isdir(wdir) else [])
         if leftovers:
-            # Something is in there, but not a model. Wiping it is not this
-            # function's decision to make.
             raise SystemExit(
                 f"{wdir} has no core.npz but is not empty: "
                 f"{', '.join(sorted(leftovers)[:6])}. That is a partial or "
@@ -784,10 +924,24 @@ def cmd_read(args):
         else:
             print(f"{wdir} does not exist - creating a fresh model from "
                   f"config.yaml")
-        create(wdir, force=True)
+        if not args.save:
+            print("  (in the scratch copy: without --save it is gone when "
+                  "the read ends)")
+        create(run_dir, force=True)
         print()
+    wdir = run_dir
+    _ovr = {}
+    if getattr(args, "use_step_emb", 0): _ovr["use_step_emb"] = True
+    if getattr(args, "use_loop_lora", 0): _ovr["use_loop_lora"] = True
+    if getattr(args, "use_input_anchor", 0): _ovr["use_input_anchor"] = True
+    if getattr(args, "use_sel_o", 0): _ovr["use_sel_o"] = True
+    if getattr(args, "use_titans_mem", 0): _ovr["use_titans_mem"] = True
+    if getattr(args, "skip_train_halt_sync", 0): _ovr["skip_train_halt_sync"] = True
+    if float(getattr(args, "answer_loss_weight", 1.0) or 1.0) > 1.0:
+        _ovr["answer_loss_weight"] = float(args.answer_loss_weight)
     model, cfg, pool, man = build_paged(wdir, device, args.resident,
-                                        args.ram_capacity, args.context)
+                                        args.ram_capacity, args.context,
+                                        cfg_overrides=_ovr)
     # the best held-out this run has seen, for the optional notifier below.
     # Reads the manifest, so it cannot move above build_paged.
     best_val = float(man.get("val") or float("inf"))
@@ -887,7 +1041,9 @@ def cmd_read(args):
     opt = muon.build(model, trunk, pool_ps, args.lr,
                      args.lr * args.trunk_lr_mult, args.wd,
                      kind=args.optimizer, fused=(device.type == "cuda"),
-                     which=args.muon_params)
+                     which=args.muon_params,
+                     sparrow_gv=bool(getattr(args, "sparrow_gate_value", 0)),
+                     polar=str(getattr(args, "muon_polar", "ns5")))
     print(f"  {muon.describe(opt)}")
     if hasattr(pool, "keep_second_moment"):
         # said now, before the start's held-out check reads experts into RAM:
@@ -896,12 +1052,24 @@ def cmd_read(args):
     # Apply CLI overrides for Birth-Bench if provided
     if getattr(args, "birth_mode", None) is not None:
         pool.birth_mode = str(args.birth_mode)
+    if getattr(args, "birth_guild_k", None) is not None:
+        pool.birth_guild_k = int(args.birth_guild_k)
+    if getattr(args, "birth_drop_ratio", None) is not None:
+        pool.birth_drop_ratio = float(args.birth_drop_ratio)
+    if getattr(args, "birth_drop_protected", None) is not None:
+        pool.birth_drop_protected = bool(int(args.birth_drop_protected))
+    if getattr(args, "birth_router_jitter", None) is not None:
+        pool.birth_router_jitter = float(args.birth_router_jitter)
     if getattr(args, "birth_orth_weight", None) is not None:
         pool.birth_orth_weight = float(args.birth_orth_weight)
     if getattr(args, "birth_parent_top_k", None) is not None:
         pool.birth_parent_top_k = int(args.birth_parent_top_k)
     if getattr(args, "birth_gate_parents", None) is not None:
         pool.birth_gate_parents = float(args.birth_gate_parents)
+    if getattr(args, "router_pid_ki", 0.0) and float(args.router_pid_ki) > 0.0:
+        pool.router_pid_ki = float(args.router_pid_ki)
+    if getattr(args, "loop_step_mod", 0):
+        model.loop_step_mod_on = True
     if getattr(args, "route_bias", None) is not None:
         pool.route_bias = float(args.route_bias)
     if getattr(args, "route_floor", None) is not None:
@@ -912,26 +1080,36 @@ def cmd_read(args):
         pool.birth_energy_rescale = bool(int(args.birth_energy_rescale))
     if getattr(args, "birth_recombine", None) is not None:
         pool.birth_recombine = int(args.birth_recombine)
+    if getattr(args, "birth_orphan_guided", None) is not None:
+        pool.birth_orphan_guided = bool(int(args.birth_orphan_guided))
+    if getattr(args, "nucleus_routing", None) is not None:
+        pool.nucleus_p = float(args.nucleus_routing)
+    if getattr(args, "cross_depth_balance", None) is not None:
+        cfg.cross_depth_balance = bool(int(args.cross_depth_balance))
+    trunk_anchor_lam = float(getattr(args, "trunk_anchor_lambda", 0.0) or 0.0)
+    trunk_anchor = [p.detach().clone() for p in trunk] if trunk_anchor_lam > 0 else None
     snr = GradSNR()
     print(f"  trunk learns at {args.trunk_lr_mult:g}x the pool's rate "
           f"({sum(q.numel() for q in trunk)/1e6:.1f}M trunk, "
           f"{sum(q.numel() for q in pool_ps)/1e6:.1f}M pool)")
 
-    # Scored at the window the model is actually reading at. A fixed
-    # reference window would be steadier, but it would stop describing the
-    # model as it grows; and because the window moves one character at a time,
-    # two consecutive scores are effectively at the same length anyway. The
-    # sample log states the window with every entry so no comparison is made
-    # blind.
-    # held-out is configured in CHARACTERS per domain and read in chunks
-    eval_steps = steps_of(args.eval_chunks, args.chunk)
-    sample_eval_steps = steps_of(args.sample_eval_chunks, args.chunk)
-    ev = (FolderEvaluator(model, args.held_out, args.chunk, cfg.block, device)
+    # Husets Fork v1.7: Compute initial ctx_now before FolderEvaluator so that
+    # when --context 8192 is used with --context-start 4096, the reference
+    # evaluator scores at --eval-context (defaulting to initial ctx_now = 4096)
+    # rather than scoring untrained 8192 positions at step 0.
+    _init_ctx_now, _ = _window_bounds((man or {}).get("context_now"),
+                                      args.context_start, cfg.block,
+                                      args.context)
+    eval_ctx = int(getattr(args, "eval_context", 0) or 0) or _init_ctx_now
+    eval_chunk = int(getattr(args, "eval_chunk", 0) or 0) or args.chunk
+    eval_steps = steps_of(args.eval_chunks, eval_chunk)
+    sample_eval_steps = steps_of(args.sample_eval_chunks, eval_chunk)
+    ev = (FolderEvaluator(model, args.held_out, eval_chunk, eval_ctx, device)
           if args.held_out and os.path.isdir(args.held_out) else None)
     # THE CHECK AND WHAT IT DOES TO THE RATE go through minagi/governor.py,
     # the one path chat and the benchmarks' learning take as well. Its
     # controller is put in below, once restored.
-    gov = (Governor(None, ev, args.chunk, every=args.sample_every,
+    gov = (Governor(None, ev, eval_chunk, every=args.sample_every,
                     check_chars=args.sample_eval_chunks,
                     eval_chars=args.eval_chunks)
            if ev is not None else None)
@@ -954,7 +1132,8 @@ def cmd_read(args):
     level, held, parts = {}, None, None
     if ev is not None:
         v, se, c = gov.start()
-        before = float(np.mean(list(v.values())))
+        _cv = [val for k, val in v.items() if not k.startswith("huset")]
+        before = float(np.mean(_cv if _cv else list(v.values())))
         top = ev.run(sample_eval_steps); top.pop("stderr", None)
         level = gov.level
         # The first session to count whole blocks only reads the old blocks
@@ -1038,6 +1217,7 @@ def cmd_read(args):
     # A newborn is safe from pruning for the survival window - the same
     # number prune deletes on, so there is one window to reason about.
     pool.trial = survival_steps
+    pool.chunk_chars = args.chunk
     from minagi.tokenizer import ByteTokenizer
     tok = ByteTokenizer()
     model.train()
@@ -1057,6 +1237,7 @@ def cmd_read(args):
     # first batch after every restart.
     pool.now = step
     base_chars = int(man.get("read_chars", 0) or 0)
+    pool.read_chars_total = base_chars
     seen = 0
     did = 0                                    # steps taken in THIS session
     losses = []
@@ -1099,7 +1280,8 @@ def cmd_read(args):
     # context 4,151 -> 4,492 over two hours while VRAM went 7,271 -> 7,790 MB,
     # and it died on the way. That looks exactly like a leak from the outside,
     # which is what it was reported as.
-    ctx_now, ctx_max = _window_bounds(man.get("context_now"),
+    saved_ctx = None if getattr(args, "force_context_start", 0) else man.get("context_now")
+    ctx_now, ctx_max = _window_bounds(saved_ctx,
                                       args.context_start, cfg.block,
                                       args.context)
     if ctx_now < int(man.get("context_now") or 0):
@@ -1130,6 +1312,8 @@ def cmd_read(args):
     # One lane per subject, rotated a window at a time.
     lanes = _lanes(files, args.shuffle_seed, args.paths,
                    resume=int(man.get("read_chars", 0) or 0))
+    if int(getattr(args, 'passage_joint', 0) or 0):
+        for _l in lanes: _l.join_files = True
     # WHICH SUBJECT NEXT - minagi/lanes.py. By default the share each gets
     # follows where reading still lowers held-out most, read off the run's
     # own checks; fixed weights pin it; `equal` is the old even rotation.
@@ -1247,6 +1431,11 @@ def cmd_read(args):
     recent = collections.deque(maxlen=400)     # the training loss lately
     loss_log = (open(args.loss_log, "a", buffering=1)
                 if getattr(args, "loss_log", None) else None)
+    practice_every = int(getattr(args, "loop_practice_every", 0) or 0)
+    prng = np.random.default_rng([max(0, int(args.seed)), 7041,
+                                   max(0, int(step))])
+    practiced = collections.deque(maxlen=400)
+    practiced_gn = collections.deque(maxlen=400)
     last_gap = None                            # held-out minus train, when known
     # How much information has been read, as against how many characters were
     # passed over: the loss IS the information content of what was read, so
@@ -1274,7 +1463,10 @@ def cmd_read(args):
                   f"held-out readings in {args.sample_log}", flush=True)
         except OSError:
             pass
-    if args.lr_reset:
+    if getattr(args, "plasticity_fresh", 0):
+        plast = Plasticity(scale=1.0)
+        print("  plasticity FRESH: clean controller initialized at scale=1.0 (no prior prev/S/F)", flush=True)
+    elif args.lr_reset:
         plast.scale = 1.0
         print("  plasticity RESET: full learning rate restored", flush=True)
     print(f"  {plast.describe()}", flush=True)
@@ -1360,10 +1552,12 @@ def cmd_read(args):
                 # plateau, back up when the ground moves - so there is no
                 # horizon to be wrong about and no count of characters
                 # anywhere in it.
+                grad_accum = max(1, int(getattr(args, "grad_accum", 1) or 1))
                 scale = plast.factor()
                 for gg in opt.param_groups:
                     gg["lr"] = gg.get("base_lr", gg["lr"]) * scale
-                opt.zero_grad(set_to_none=True)
+                if did % grad_accum == 0:
+                    opt.zero_grad(set_to_none=True)
                 # the reader wraps its own forward in the process-wide
                 # precision; backward runs outside it on purpose, replaying
                 # the dtypes the forward recorded into the parameters' fp32
@@ -1384,12 +1578,16 @@ def cmd_read(args):
                     tracer.write(cfg, args.precision, args.chunk)
                 if loss is None:
                     break
-                loss.backward()
-                # Husets Fork v1.3: keep gnorm on GPU across opt.step() so we do not
-                # force a GPU->CPU stream sync bubble before queuing Muon/AdamW kernels.
-                gnorm_t = torch.nn.utils.clip_grad_norm_(
-                    model.parameters(), args.clip)
-                opt.step()
+                if trunk_anchor is not None and trunk_anchor_lam > 0:
+                    anchor_pen = sum((p - p0).pow(2).sum() for p, p0 in zip(trunk, trunk_anchor))
+                    loss = loss + trunk_anchor_lam * anchor_pen
+                (loss / grad_accum).backward()
+                if (did + 1) % grad_accum == 0:
+                    gnorm_t = torch.nn.utils.clip_grad_norm_(
+                        model.parameters(), args.clip)
+                    opt.step()
+                else:
+                    gnorm_t = torch.tensor(0.0, device=device)
                 if step % 8 == 0:
                     # how much of the trunk gradient is signal. Reported only:
                     # a signal is watched before it is trusted with anything.
@@ -1422,11 +1620,26 @@ def cmd_read(args):
                                    else None),
                          "t": round(time.time(), 2)},
                         separators=(",", ":")) + "\n")
+                if (practice_every
+                        and (did + 1) % grad_accum == 0
+                        and ((did + 1) // grad_accum) % practice_every == 0):
+                    opt.zero_grad(set_to_none=True)
+                    pl = r.practice(args.loop_practice_lambda,
+                                    args.loop_practice_reps, prng,
+                                    adaptive=bool(getattr(args, 'loop_practice_adaptive', 0)))
+                    if pl is not None:
+                        pl.backward()
+                        practiced_gn_t = torch.nn.utils.clip_grad_norm_(
+                            model.parameters(), args.clip)
+                        opt.step()
+                        practiced.append(float(pl.detach()))
+                        practiced_gn.append(float(practiced_gn_t.detach()))
                 by_pos[j].append(loss_f)
                 seen += args.chunk
                 nats += loss_f * args.chunk
                 step += 1
                 pool.now = step          # the clock the expert trial reads
+                pool.read_chars_total = base_chars + seen
                 plast.tick()
                 did += 1
                 if args.sample_every and (
@@ -1490,6 +1703,7 @@ def cmd_read(args):
                     print(f"    samples -> {args.sample_log}"
                           + (f"  train {float(np.mean(recent)):.4f}"
                              if recent else "")
+                          + (f"  loop practice {float(np.mean(practiced)):.4f} (grad {float(np.mean(practiced_gn)):.2f})" if practiced else "")
                           + (f"  held-out {v_:.4f}" if v_ is not None else "")
                           + (f"  logit {max(logits.values()):.1f}"
                              if logits else "")
@@ -1563,7 +1777,7 @@ def cmd_read(args):
                         import yaml
                         with open("config.yaml") as _cf:
                             _g = (yaml.safe_load(_cf) or {}).get("growth", {})
-                            if "k" in _g:
+                            if "k" in _g and not getattr(grower, "_maturation_locked", False):
                                 grower.grow_k = int(_g["k"])
                             if "max_experts" in _g and _g["max_experts"]:
                                 grower.max_experts = int(_g["max_experts"])
@@ -1573,10 +1787,25 @@ def cmd_read(args):
                                 pool.birth_recombine = int(_g["birth_recombine"])
                             if "birth_orth_weight" in _g and _g["birth_orth_weight"] is not None:
                                 pool.birth_orth_weight = float(_g["birth_orth_weight"])
+                            if "birth_mode" in _g and _g["birth_mode"]:
+                                pool.birth_mode = str(_g["birth_mode"])
+                            if "birth_guild_k" in _g and _g["birth_guild_k"] is not None:
+                                pool.birth_guild_k = int(_g["birth_guild_k"])
+                            if "birth_drop_ratio" in _g and _g["birth_drop_ratio"] is not None:
+                                pool.birth_drop_ratio = float(_g["birth_drop_ratio"])
+                            if "birth_drop_protected" in _g and _g["birth_drop_protected"] is not None:
+                                pool.birth_drop_protected = bool(_g["birth_drop_protected"])
+                            if "birth_router_jitter" in _g and _g["birth_router_jitter"] is not None:
+                                pool.birth_router_jitter = float(_g["birth_router_jitter"])
                             if "birth_energy_rescale" in _g and _g["birth_energy_rescale"] is not None:
                                 pool.birth_energy_rescale = bool(_g["birth_energy_rescale"])
                     except Exception:
                         pass
+                    mat_after = int(getattr(args, "maturation_after_steps", 0) or 0)
+                    if mat_after > 0 and did >= mat_after and not getattr(grower, "_maturation_locked", False):
+                        print(f"    [Phase Switch @ step {step:,} (did={did:,})]: maturation_after_steps={mat_after:,} reached -> locking grow_k=0!", flush=True)
+                        grower._maturation_locked = True
+                        grower.grow_k = 0
                     disk_fn = getattr(pool, "disk_bytes", None)
                     at_ceiling = bool(grower.grow_k > 0 and (
                         (grower.max_experts and pool.n_experts() + grower.grow_k > grower.max_experts)
@@ -1744,6 +1973,10 @@ def cmd_read(args):
                     print(f"    weights/ checkpointed at step {step:,} "
                           f"({seen/1e6:.1f}M characters)", flush=True)
                 stop = True
+            if max(1, int(getattr(args, "grad_accum", 1) or 1)) > 1 and did % max(1, int(getattr(args, "grad_accum", 1) or 1)) != 0:
+                gnorm_t = torch.nn.utils.clip_grad_norm_(model.parameters(), args.clip)
+                opt.step()
+                opt.zero_grad(set_to_none=True)
             lane.rest(model)               # the window is done; free its cache
             sched.note_read(lane.name, seen - visit_from)
             if fl:
@@ -1764,7 +1997,8 @@ def cmd_read(args):
 
     if ev is not None:
         v = ev.run(eval_steps, spread=True); se = v.pop("stderr", 0.0)
-        after = float(np.mean(list(v.values())))
+        _cva = [val for k, val in v.items() if not k.startswith("huset")]
+        after = float(np.mean(_cva if _cva else list(v.values())))
         d = after - before
         print(f"  after:  {after:.4f} +/-{se:.4f}   {d:+.4f}")
         if d > 2 * se:
@@ -2262,7 +2496,7 @@ def _split_trunk_pool(model):
 
 
 def build_paged(wdir, device, resident=None, ram_capacity=256, ceiling=None,
-                read_only=False):
+                read_only=False, cfg_overrides=None):
     """
     Load the model with its pool on disk rather than in VRAM.
 
@@ -2281,6 +2515,10 @@ def build_paged(wdir, device, resident=None, ram_capacity=256, ceiling=None,
     with open(os.path.join(wdir, "manifest.json")) as f:
         man = json.load(f)
     cfgd = dict(man["cfg"])
+    if cfg_overrides:
+        for _k, _v in cfg_overrides.items():
+            if _v is not None:
+                cfgd[_k] = _v
     resident = resident or cfgd.get("pool_resident") or cfgd["pool_top_k"]
     cfg = RecurConfig(**{k: v for k, v in cfgd.items()
                          if k in RecurConfig.__dataclass_fields__})
@@ -2350,6 +2588,10 @@ def build_paged(wdir, device, resident=None, ram_capacity=256, ceiling=None,
         pool.birth_gate_parents = float(
             _get_cfg(_c, "growth.birth_gate_parents", 0.0) or 0.0)
         pool.birth_mode = str(_get_cfg(_c, "growth.birth_mode", "fork_v14") or "fork_v14")
+        pool.birth_guild_k = int(_get_cfg(_c, "growth.birth_guild_k", 24) or 24)
+        pool.birth_drop_ratio = float(_get_cfg(_c, "growth.birth_drop_ratio", 0.0) or 0.0)
+        pool.birth_drop_protected = bool(_get_cfg(_c, "growth.birth_drop_protected", False))
+        pool.birth_router_jitter = float(_get_cfg(_c, "growth.birth_router_jitter", 0.0) or 0.0)
         pool.birth_orth_weight = float(_get_cfg(_c, "growth.birth_orth_weight", 0.60) or 0.60)
         pool.birth_parent_top_k = int(_get_cfg(_c, "growth.birth_parent_top_k", 0) or 0)
     except Exception:
@@ -2459,6 +2701,21 @@ def main():
                     default=_cfg(_c, "training.weight_decay", 0.1))
     rd.add_argument("--clip", type=float,
                     default=_cfg(_c, "training.clip", 1.0))
+    rd.add_argument("--loop-practice-every", type=int,
+                    default=_cfg(_c, "training.loop_practice_every", 0),
+                    help="after every this many steps, one more on a loop-practice window (minagi/practice.py); 0 is off")
+    rd.add_argument("--loop-practice-lambda", type=float,
+                    default=_cfg(_c, "training.loop_practice_lambda", 0.5),
+                    help="each copy of a practised span at most this times as likely as the one before")
+    rd.add_argument("--loop-practice-reps", type=int,
+                    default=_cfg(_c, "training.loop_practice_reps", 6),
+                    help="copies of the span in a practice window")
+    rd.add_argument("--loop-practice-adaptive", type=int, default=0,
+                    help="1 = E61+H34 self-brake and recurring-window guard on loop practice")
+    rd.add_argument("--passage-joint", type=int, default=0,
+                    help="1 = E63 join short files in a lane with <|endoftext|> up to passage")
+    rd.add_argument("--maturation-after-steps", type=int, default=0,
+                    help="automatically switch grow_k to 0 once `did` reaches this many steps in the session")
     rd.add_argument("--seed", type=int, default=0)
     rd.add_argument("--save", action="store_true",
                     help="keep what it learned; without this the run is a dry "
@@ -2604,6 +2861,10 @@ def main():
     rd.add_argument("--muon-params", choices=("all", "trunk", "pool"),
                     default=str(_cfg(_c, "training.muon_params", "all")),
                     help="which weight matrices muon steps")
+    rd.add_argument("--sparrow-gate-value", type=int, default=0, choices=(0, 1),
+                    help="Sparrow gate_value row+spectral constraint on tall (m>d) matrices (arXiv:2611.31513)")
+    rd.add_argument("--muon-polar", choices=("ns5", "polarexpress"), default="ns5",
+                    help="polar factor method for Muon/Sparrow (ns5 or polarexpress)")
     rd.add_argument("--loss-log", default=None,
                     help="write every step's loss, subject and file to this "
                          "file, one JSON line each - for comparing runs that "
@@ -2620,7 +2881,11 @@ def main():
                     help="JSONL log recording every ceiling swap decision")
     rd.add_argument("--ceiling-turn-mod", type=int, default=3,
                     help="run ceiling prune every Nth growth interval (default 3; set 1 for every interval)")
-    rd.add_argument("--birth-mode", choices=("fork_v14", "pioneer_explore", "r3_experienced"),
+    rd.add_argument("--birth-guild-k", type=int, default=None, help="neighborhood K for guild_voice recombination (default 24)")
+    rd.add_argument("--birth-drop-ratio", type=float, default=None, help="Drop-Upcycling fraction r (0..1) of FFN units statistically re-initialized at birth")
+    rd.add_argument("--birth-drop-protected", type=int, default=None, help="1 = protect top-utility half of inherited units during Drop-Upcycling mutation")
+    rd.add_argument("--birth-router-jitter", type=float, default=None, help="nullspace random compass fraction beta (0..1) on newborn router row")
+    rd.add_argument("--birth-mode", choices=("fork_v14", "pioneer_explore", "r3_experienced", "wave_p1_voice", "wave_p2_agefair", "wave_p3_quartet", "wave_q1_uniform", "guild_voice"),
                     default=None, help="birth mode override for Birth-Bench")
     rd.add_argument("--birth-orth-weight", type=float, default=None,
                     help="orthogonal difference weight for newborn router row (default 0.60)")
@@ -2628,6 +2893,10 @@ def main():
                     help="top-K experienced parents pool for r3_experienced mode (0 = all weighted)")
     rd.add_argument("--birth-gate-parents", type=float, default=None,
                     help="newborn gate as a share of parents' gates (0 = fixed birth_gate)")
+    rd.add_argument("--router-pid-ki", type=float, default=0.0,
+                    help="PID-Balancer pure integral gain K_I on router bias (arXiv:2611.09252)")
+    rd.add_argument("--loop-step-mod", type=int, default=0,
+                    help="Enable zero-init per-step latent modulation in recur (LoopFormer)")
     rd.add_argument("--route-bias", type=float, default=None,
                     help="per-step routing offset step size (0 = disabled)")
     rd.add_argument("--route-floor", type=float, default=None,
@@ -2744,6 +3013,29 @@ def main():
                          "forgetting happens; it learns slower on purpose")
     rd.add_argument("--grow-mem-frac", type=float,
                     default=_cfg(_c, "growth.mem_frac", 0.85))
+    rd.add_argument("--eval-context", type=int, default=0,
+                    help="reference context length for FolderEvaluator (0 = initial ctx_now)")
+    rd.add_argument("--eval-chunk", type=int, default=0,
+                    help="chunk size for FolderEvaluator (0 = use training --chunk)")
+    rd.add_argument("--force-context-start", type=int, default=0,
+                    help="if 1, start at --context-start ignoring manifest context_now")
+    rd.add_argument("--cross-depth-balance", type=int, default=0,
+                    help="MoEUT Cross-Depth Router Balance across all recurrence steps")
+    rd.add_argument("--birth-orphan-guided", type=int, default=0,
+                    help="DynMoE Orphan-Guided Niche Birth pointing to bottom-10pct poorly covered tokens")
+    rd.add_argument("--plasticity-fresh", type=int, default=0,
+                    help="Initialize a clean Plasticity(scale=1.0) controller with no prior round history")
+    rd.add_argument("--trunk-anchor-lambda", type=float, default=0.0,
+                    help="L2 Trunk Anchor regularization weight towards initial trunk weights")
+    rd.add_argument("--use-step-emb", type=int, default=0)
+    rd.add_argument("--use-loop-lora", type=int, default=0)
+    rd.add_argument("--nucleus-routing", type=float, default=0.0)
+    rd.add_argument("--use-input-anchor", type=int, default=0)
+    rd.add_argument("--use-sel-o", type=int, default=0)
+    rd.add_argument("--use-titans-mem", type=int, default=0)
+    rd.add_argument("--grad-accum", type=int, default=1)
+    rd.add_argument("--answer-loss-weight", type=float, default=1.0, help="Loss weight multiplier (>1.0) on answer spans during training")
+    rd.add_argument("--skip-train-halt-sync", type=int, default=0)
     rd.set_defaults(fn=cmd_read)
 
     st = sub.add_parser(

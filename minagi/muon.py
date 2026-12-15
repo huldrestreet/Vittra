@@ -46,23 +46,54 @@ import torch
 
 # the quintic Newton-Schulz coefficients of Jordan et al.
 NS = (3.4445, -4.7750, 2.0315)
+# Polar Express minimax-optimal quintic coefficients (Amsel et al. 2025 / Pethick Sparrow arXiv:2611.31513, MIT)
+POLAR_EXPRESS = (
+    (8.237312490495558, -23.15774741455821, 16.68056841144592),
+    (4.082441999064829, -2.8930477353325825, 0.525284925697564),
+    (3.926347992254658, -2.854746803476532, 0.5318022422894996),
+    (3.2982187133085143, -2.424541981026707, 0.48632008358844103),
+    (2.297036943455258, -1.636625581259032, 0.4002628455953631),
+)
 SLOTS_AT_ONCE = 8          # experts orthogonalised together: memory, not maths
 
 
-def orthogonalise(G, steps=5, eps=1e-7):
+def orthogonalise(G, steps=5, eps=1e-7, polar="ns5"):
     """The matrix (or each of a stack of them, over the leading dimension)
     nearest to G with every singular value about one - in bfloat16, as Muon
     computes it."""
-    a, b, c = NS
     X = G.to(torch.bfloat16)
     tall = G.size(-2) > G.size(-1)
     if tall:
         X = X.mT
-    X = X / (X.norm(dim=(-2, -1), keepdim=True) + eps)
-    for _ in range(steps):
-        A = X @ X.mT
-        X = a * X + (b * A + c * (A @ A)) @ X
+    if polar == "polarexpress":
+        X = X / (1.01 * X.norm(dim=(-2, -1), keepdim=True) + eps)
+        coeffs = (POLAR_EXPRESS + POLAR_EXPRESS[-1:] * steps)[:steps]
+        for a, b, c in coeffs:
+            A = X @ X.mT
+            X = a * X + (b * A + c * (A @ A)) @ X
+    else:
+        a, b, c = NS
+        X = X / (X.norm(dim=(-2, -1), keepdim=True) + eps)
+        for _ in range(steps):
+            A = X @ X.mT
+            X = a * X + (b * A + c * (A @ A)) @ X
     return X.mT if tall else X
+
+
+def sparrow_direction(G, steps=5, polar="ns5", sparrow_gv=False):
+    """Muon or Sparrow gate_value direction (arXiv:2611.31513).
+    Only tall matrices (m > d, i.e. SwiGLU w1/w3) differ from standard Muon:
+    D = RowClip_r(Spectral_1(Row_1(G))) with r = sqrt(d / m), before outer scale."""
+    m, d = G.size(-2), G.size(-1)
+    if not sparrow_gv or m <= d:
+        return orthogonalise(G, steps, polar=polar)
+    r = math.sqrt(d / m)
+    # Row_1(G) in float32 for numerical stability before bfloat16 orthogonalise
+    X = G.float()
+    Y = X / X.norm(dim=-1, keepdim=True).clamp_min(1e-12)
+    Z = orthogonalise(Y, steps, polar=polar).float()
+    clip = (r / Z.norm(dim=-1, keepdim=True).clamp_min(1e-12)).clamp(max=1.0)
+    return (Z * clip).to(torch.bfloat16)
 
 
 def second_moment(m):
@@ -96,18 +127,22 @@ def takes_muon(name, p, which="all", pool_ids=()):
     if p.dim() != 2 or min(p.shape) < 2:
         return False
     return not any(s in name for s in ("tok_emb", "head", "halt",
-                                       "depth_emb", "router"))
+                                       "depth_emb", "router", "step_emb",
+                                       "sel_o", "loop_lora", "w_alpha", "w_theta"))
 
 
 class MuonAdamW(torch.optim.Optimizer):
     """Muon for the groups marked `muon`, AdamW for the rest."""
 
     def __init__(self, params, lr=3e-4, betas=(0.9, 0.95), eps=1e-8,
-                 weight_decay=0.0, momentum=0.95, nesterov=True, ns_steps=5):
+                 weight_decay=0.0, momentum=0.95, nesterov=True, ns_steps=5,
+                 sparrow_gv=False, polar="ns5"):
         super().__init__(params, dict(lr=lr, betas=betas, eps=eps,
                                       weight_decay=weight_decay, muon=False,
                                       momentum=momentum, nesterov=nesterov,
-                                      ns_steps=ns_steps))
+                                      ns_steps=ns_steps,
+                                      sparrow_gv=bool(sparrow_gv),
+                                      polar=str(polar)))
 
     def _state(self, p, second=True):
         st = self.state[p]
@@ -166,6 +201,8 @@ class MuonAdamW(torch.optim.Optimizer):
     def _muon(self, g):
         lr, wd = g["lr"], g["weight_decay"]
         mom, nest, ns = g["momentum"], g["nesterov"], g["ns_steps"]
+        sparrow_gv = bool(g.get("sparrow_gv", False))
+        polar = str(g.get("polar", "ns5"))
         k = int(g.get("split", 1))
         for p in g["params"]:
             if p.grad is None:
@@ -182,7 +219,8 @@ class MuonAdamW(torch.optim.Optimizer):
             if P.dim() == 2:
                 buf.lerp_(grad, 1.0 - mom)
                 u = grad.lerp(buf, mom) if nest else buf
-                P.add_(orthogonalise(u, ns).to(p.dtype), alpha=-lr * scale)
+                P.add_(sparrow_direction(u, ns, polar=polar, sparrow_gv=sparrow_gv).to(p.dtype),
+                       alpha=-lr * scale)
                 continue
             for i in range(0, P.shape[0], SLOTS_AT_ONCE):
                 sl = slice(i, i + SLOTS_AT_ONCE)
@@ -193,12 +231,12 @@ class MuonAdamW(torch.optim.Optimizer):
                 live = live.view(-1, 1, 1)
                 bf.lerp_(gr, live * (1.0 - mom))
                 u = gr.lerp(bf, mom) if nest else bf
-                P[sl].add_(orthogonalise(u, ns).to(p.dtype) * live,
+                P[sl].add_(sparrow_direction(u, ns, polar=polar, sparrow_gv=sparrow_gv).to(p.dtype) * live,
                            alpha=-lr * scale)
 
 
 def build(model, trunk, pool, lr, trunk_lr, wd, kind="adamw", fused=False,
-          which="all"):
+          which="all", sparrow_gv=False, polar="ns5"):
     """The optimiser for a model split into `trunk` and `pool` parameters
     (minagi/pool.py, split_trunk_pool), each group at its own rate with its
     schedule's anchor beside it: AdamW, or Muon for the weight matrices."""
@@ -227,7 +265,8 @@ def build(model, trunk, pool, lr, trunk_lr, wd, kind="adamw", fused=False,
     # the pool's AdamW group last: the progress line reads the last group's
     # rate as the pool's
     opt = MuonAdamW(split(trunk, "trunk", trunk_lr) + split(pool, "pool", lr),
-                    lr=lr, betas=(0.9, 0.95), weight_decay=wd)
+                    lr=lr, betas=(0.9, 0.95), weight_decay=wd,
+                    sparrow_gv=sparrow_gv, polar=polar)
     opt.which = which
     return opt
 
@@ -255,5 +294,8 @@ def describe(opt):
              for p in g["params"])
     ad = sum(p.numel() for g in opt.param_groups if not g["muon"]
              for p in g["params"])
-    return (f"Muon for the weight matrices ({mu / 1e6:.1f}M on the card), "
+    mg = next((g for g in opt.param_groups if g["muon"]), {})
+    mode = "Sparrow(gate_value)" if mg.get("sparrow_gv") else "Muon"
+    pol = mg.get("polar", "ns5")
+    return (f"{mode}[{pol}] for the weight matrices ({mu / 1e6:.1f}M on the card), "
             f"AdamW for the rest ({ad / 1e6:.2f}M)")

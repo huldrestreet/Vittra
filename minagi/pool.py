@@ -406,6 +406,7 @@ class PooledMLP(nn.Module):
         # see capture_routes() at the bottom of this file
         B, T, D = x.shape
         if B * T == 0:
+            # Keep previous pass self.aux intact (matches live==0 branch in recur.py)
             if not hasattr(self, "aux") or self.aux is None:
                 self.aux = x.sum() * 0.0
             return torch.zeros_like(x)
@@ -526,13 +527,32 @@ class PooledMLP(nn.Module):
             w = probs.gather(1, idx)
         else:
             w, idx = torch.topk(probs, k, dim=-1)
+        nuc_p = float(getattr(p, "nucleus_p", 0.0) or 0.0)
+        if nuc_p > 0.0 and k > 2:
+            # DynMoE / Nucleus Routing: keep experts until cumulative share of top-k mass reaches nuc_p
+            # (always keeping at least min_k = 2 experts so gradients & capacity stay smooth)
+            w_rel = w / w.sum(dim=-1, keepdim=True).clamp_min(1e-9)
+            cum_prev = w_rel.cumsum(dim=-1) - w_rel
+            keep_mask = cum_prev < nuc_p
+            keep_mask[:, :2] = True
+            w = w * keep_mask.to(w.dtype)
         # the share of the router's distribution that top-k actually captures,
         # measured BEFORE normalisation - afterwards it sums to 1 by
         # construction and carries no information
         with torch.no_grad():
             # kept on the device: a float() here would make every row wait for
             # the GPU, for a number that is only ever reported
-            kept = w.sum(-1).mean() if w.numel() > 0 else torch.zeros((), device=w.device, dtype=w.dtype)
+            w_tok = w.sum(-1)
+            kept = w_tok.mean() if w_tok.numel() > 0 else torch.zeros((), device=w.device, dtype=w.dtype)
+            if bool(getattr(p, "birth_orphan_guided", False)) and self.training and w_tok.numel() >= 16:
+                k_orph = max(1, w_tok.numel() // 10)
+                orph_idx = torch.topk(w_tok, k_orph, largest=False).indices
+                q_orph = (flat.detach()[orph_idx] + self.depth_emb.detach()).float().mean(0)
+                q_orph = q_orph / q_orph.norm().clamp_min(1e-6)
+                if getattr(p, "_orphan_dir", None) is None:
+                    p._orphan_dir = q_orph.detach().clone()
+                else:
+                    p._orphan_dir = (0.95 * p._orphan_dir.to(q_orph.device) + 0.05 * q_orph).detach()
             # How many experts the router actually wants: the smallest number
             # covering 90% of its probability mass. If that exceeds k, the
             # router is being forced to discard experts it would have used, and
@@ -607,6 +627,8 @@ class PooledMLP(nn.Module):
         frac = F.one_hot(idx[:, 0], n).float().mean(0)
         self.aux = ((frac * probs.mean(0)).sum() * n
                     + self.z_weight * torch.logsumexp(logits, -1).pow(2).mean())
+        if hasattr(self, "_aux_steps") and isinstance(self._aux_steps, list) and self.aux.requires_grad:
+            self._aux_steps.append(self.aux)
 
         # capacity-based batched dispatch (Switch-Transformer style): every
         # expert gets a fixed-size slot buffer, so the whole pool runs as three
@@ -956,7 +978,7 @@ class AutoGrow:
             import yaml
             with open('config.yaml') as _cf:
                 _g = (yaml.safe_load(_cf) or {}).get('growth', {})
-                if 'k' in _g:
+                if 'k' in _g and not getattr(self, '_maturation_locked', False):
                     self.grow_k = int(_g['k'])
                 if 'max_experts' in _g and _g['max_experts']:
                     self.max_experts = int(_g['max_experts'])

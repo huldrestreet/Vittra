@@ -252,6 +252,8 @@ class FileReader:
         self.caches = None            # only the measuring path carries one
         self.pos = 0
         self.seen = 0
+        self._titans_cursor = 0
+        self._titans_state = None
 
     def done(self):
         return self.pos + 1 >= len(self.data)
@@ -280,6 +282,18 @@ class FileReader:
         # early in a file it is short and grows - which is the warm-up, and
         # needs no special case
         start = max(0, end - self.context)
+        tm = getattr(self.model, "titans_mem", None)
+        if tm is not None:
+            if start > self._titans_cursor:
+                tm.set_state(self._titans_state)
+                adv_a = self.data[self._titans_cursor:start].astype(np.int64)
+                with amp(self.device):
+                    for s0 in range(0, len(adv_a), self.context):
+                        sub_x = torch.from_numpy(adv_a[s0:s0 + self.context]).to(self.device).unsqueeze(0)
+                        self.model.advance_titans_no_grad(sub_x, pos_offset=0)
+                self._titans_state = tm.get_state()
+                self._titans_cursor = start
+            tm.set_state(self._titans_state)
         a = self.data[start:end + 1].astype(np.int64)
         x = torch.from_numpy(a[:-1]).to(self.device).unsqueeze(0)
         y = torch.from_numpy(a[1:]).to(self.device).unsqueeze(0)
@@ -288,6 +302,8 @@ class FileReader:
             # are relative, so a character sliding from index 16,383 to 15,871
             # keeps every offset that matters.
             logits, loss = self.model(x, y, caches=None, pos_offset=0)
+        if tm is not None:
+            tm.set_state(self._titans_state)
         # the model's own loss, as held-out reads it - what is added below
         # only steers the router
         self.model_loss = loss.detach()
@@ -297,6 +313,36 @@ class FileReader:
             loss = loss + self.model.pool_balance()
         self.pos = end
         self.seen += n
+        return loss
+
+    def practice(self, lam=0.5, reps=6, rng=None, adaptive=False):
+        from .practice import practice_term
+        tm = getattr(self.model, "titans_mem", None)
+        saved_tm = tm.get_state() if tm is not None else None
+        if tm is not None:
+            tm.reset_state()
+        try:
+            end = self.pos
+            ids = self.data[max(0, end - self.context):end + 1].astype(np.int64)
+            got = practice_term(self.model, ids, self.context, self.device,
+                                lam, reps, rng, adaptive=adaptive)
+        finally:
+            if tm is not None:
+                tm.set_state(saved_tm)
+        if got is None:
+            return None
+        loss, self.practiced = got
+        return loss
+
+    def self_play(self, chars=64, rng=None, sample=False):
+        from .practice import self_play_term
+        end = self.pos
+        ids = self.data[max(0, end - self.context):end + 1].astype(np.int64)
+        got = self_play_term(self.model, ids, self.context, self.device,
+                             chars, rng, sample)
+        if got is None:
+            return None
+        loss, self.played = got
         return loss
 
     def _measure(self, n):
@@ -430,6 +476,8 @@ class FolderEvaluator:
 
     def score_block(self, data, name):
         """The chunk losses of one block, read alone."""
+        if getattr(self.model, "titans_mem", None) is not None:
+            self.model.titans_mem.reset_state()
         r = FileReader(self.model, data, name, self.chunk, self.context,
                        self.device)
         out = []

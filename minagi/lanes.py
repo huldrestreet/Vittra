@@ -77,6 +77,7 @@ class LaneSchedule:
     MIN_EFF = 8.0       # Husets Fork v1.5: activate auto-steering after ~8 effective checks (~50M chars in Phase 1)
     ROUND_OFFSET = 2e8  # 200M char offset in log-decay so early Phase 1 checks do not decay before MIN_EFF is reached
     FLOOR = 0.25        # no subject below a quarter of an even share
+    MIN_SIZE_FRAC = 0.25  # nor below 25% of its own corpus-size share (prevents starving 1B lanes in 19-lane R4)
     CEIL = 3.0          # nor above three times one
     STEP = 0.05         # most a share moves at one check, in log terms
     R_STAR = 15.4       # how fast re-reading loses value (Muennighoff et al.)
@@ -157,6 +158,8 @@ class LaneSchedule:
             return None
         size = self.sizes.get(lane, 0.0)
         epochs = (self.read[lane] / size) if size > 0 else 0.0
+        if epochs >= 10.0:
+            return 0.0
         # Husets Fork v1.5: allow full exploration during the first FREE_EPOCHS
         # passes; once a lane has been read >= 2.0 full passes, do not reward a
         # rising held-out loss (al < 0 = overfitting on a small lane), and
@@ -189,13 +192,17 @@ class LaneSchedule:
                 val[k] = typical * self.reread(k)
         tot = sum(val.values())
         t = {k: val[k] / tot for k in self.names}
-        return self._clip(t, self.FLOOR / n, self.CEIL / n)
+        tot_sz = sum(self.sizes.values())
+        lo_map = {k: max(self.FLOOR / n, (self.MIN_SIZE_FRAC * self.sizes.get(k, 0.0) / tot_sz) if tot_sz > 0 else 0.0)
+                  for k in self.names}
+        return self._clip(t, lo_map, self.CEIL / n)
 
     @staticmethod
     def _clip(t, lo, hi):
-        """Shares held inside [lo, hi], the rest spread over the others in
-        proportion, until nothing moves."""
+        """Shares held inside [lo_k, hi], the rest spread over the others in
+        proportion, until nothing moves. `lo` may be a scalar or a dict per lane."""
         t = dict(t)
+        lo_d = lo if isinstance(lo, dict) else {k: float(lo) for k in t}
         fixed = {}
         for _ in range(len(t) + 1):
             free = {k: v for k, v in t.items() if k not in fixed}
@@ -206,8 +213,8 @@ class LaneSchedule:
                     t[k] = room / max(len(free), 1)
                 break
             t.update({k: v * room / s for k, v in free.items()})
-            out = {k: (lo if t[k] < lo else hi) for k in free
-                   if t[k] < lo or t[k] > hi}
+            out = {k: (lo_d[k] if t[k] < lo_d[k] else hi) for k in free
+                   if t[k] < lo_d[k] or t[k] > hi}
             if not out:
                 break
             fixed.update(out)

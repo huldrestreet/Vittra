@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "vittra-mini-agi"
-version = "2.2.0"
+version = "2.3.0"
 description = "Vittra — Developmental continual-learning byte-level Recurrent PonderNet with a 3-tier Paged MoE (fork of volotat/mini-AGI)."
 readme = "README.md"
 license = { file = "LICENSE" }
@@ -35,4 +35,5 @@ include = ["minagi*"]
 testpaths = [
     "tests/test_lane_schedule_v15.py",
     "tests/test_stream_utf8.py",
+    "tests/test_r5_engine.py",
 ]

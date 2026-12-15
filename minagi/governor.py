@@ -104,12 +104,14 @@ class Governor:
 
     def reading(self):
         """One check: the checks' blocks, at the start's level. Returns the
-        subjects' readings, their mean - what the controller sees - and its
-        standard error."""
+        subjects' readings, their competence mean (excluding tiny house lanes,
+        H28f) - what the controller sees - and its standard error."""
         d = self.ev.run(self.check_steps, spread=True)
         se = d.pop("stderr", None)
         d = {k: x + self.level.get(k, 0.0) for k, x in d.items()}
-        return d, float(np.mean(list(d.values()))), se
+        comp_vals = [x for k, x in d.items() if not k.startswith("huset")]
+        mean_v = float(np.mean(comp_vals if comp_vals else list(d.values())))
+        return d, mean_v, se
 
     def govern(self, v, se):
         """What a reading does to the rate: the controller observes it.

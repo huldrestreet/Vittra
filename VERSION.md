@@ -1,13 +1,13 @@
 # Vittra Version & Provenance Map (`VERSION.md`)
 
-> **Last updated:** 2026-12-13  
+> **Last updated:** 2026-12-15  
 > Maps the repository's packaging version, root reference engine, production lifecycle fork revisions, and sealed checkpoints so external readers can trace which engine produced each published result.
 
 ## Engine & Fork Provenance
 
 | Artifact / Label | Version | Location / Host | Scope & What It Produced |
 |---|---|---|---|
-| **Python package (`pyproject.toml`)** | `2.2.0` | Repo root (`minagi/`, `train.py`, `serve.py`) | Clean CPU/GPU reference engine (`Lifecycle Fork v1.5` base + `configs/example_local_cpu.yaml`, `serve.py` read-only by default, Skolprov v1 & EuroEval bridge). |
+| **Python package (`pyproject.toml`)** | `2.3.0` | Repo root (`minagi/`, `train.py`, `serve.py`) | **Consolidated Round 5 Production Engine** (`o4_BC@12k`, `Muon NS5`, `m5_router_nullspace35`, `Loop Practice`, `--answer-loss-weight`, `--eval-chunk`, `IncrementalByteDecoder` UTF-8 streaming in `serve.py`, `configs/r5_production.yaml`). |
 | **Round 3 Sealed Production Engine** | `v1.5` | Repo root + `configs/r3_production.yaml` | Produced sealed `archive-runda3-final-4007041` (`step 4,007,041`, `600` adult experts, `138.08%`, `Mellantest-R3`). |
 | **Round 4 Code Bench Snapshot** | `repo_v20` | `benchmarks/r4_code_bench/repo_v20/` | Frozen R4 benchmark snapshot (`minagi/practice.py`, `Loop Practice`, `ctx 8192`). |
 | **Round 4 Phases 1–3 Production** | `repo_v22` (`v2.2`) | `Woody` + `configs/r4_phase3_sealed.yaml` | Produced sealed `archive-runda4-fas3-75pct-step5156645` (`step 5,156,645`, `720` experts, `75.05%`, `Mellantest-R4a`). |

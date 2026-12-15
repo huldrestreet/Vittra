@@ -1,0 +1,82 @@
+# Vittra Round 5 ("Junior High / Högstadiet") Locked Production Engine Config
+# Locked via R5-Wave-N/O/P/Q/R + matched 512 B causal chunk audit (2026-12-15):
+#   o4_BC@12k (chunk=4096, grad_accum=1, maturation=6000, birth_trial=2250, context_end=12288)
+#   + Muon NS5 + m5_router_nullspace35 + PID=0.0.
+# Select with: MINAGI_CONFIG=configs/r5_production.yaml python3 train.py ...
+
+model:
+  d_model: 512
+  n_head: 8
+  n_prelude: 2
+  n_recur: 1
+  n_coda: 0
+  max_steps: 24
+  train_steps_mean: 12.8
+  bptt_window: 24
+  ponder_beta: 0.01
+  halt_prior: 0.4
+  halt_thresh: 0.9
+  halt_freeze: true
+  context_end: 12288
+
+pool:
+  experts: 64
+  width: 2048
+  depth: 1
+  top_k: 8
+  resident: 32          # eval_resident: 64 at frozen benchmarks
+  ram_cache: 1000
+  capacity_factor: 0
+  balance: 2.5e-05
+  router_pid_ki: 0.0    # PID rejected in Wave O (-0.00010 main effect)
+  select_temperature: 0
+  gate_after: scaled
+  route_bias: 0.0
+  route_floor: 0.0
+
+growth:
+  every_chars: 7600000
+  k: 1
+  max_experts: 960      # R5 target ceiling (adjust per phase when launching)
+  max_disk_gb: 24.0
+  max_gap: 0.4
+  dying_frac_max: 0.35
+  keep_ratio_min: 0.35
+  birth_gate: 0.001
+  birth_gate_parents: 0.0
+  birth_mode: guild_voice
+  birth_guild_k: 24
+  birth_recombine: 4
+  birth_energy_rescale: true
+  birth_orth_weight: 0.30
+  birth_router_jitter: 0.35
+  birth_trial_steps: 2250       # halved for chunk=4096 (same chars as 4500@2048)
+  maturation_after_steps: 6000  # halved for chunk=4096 (same chars as 12000@2048)
+
+prune:
+  survival_chars: 150000000
+  dying_at: 0.75
+
+training:
+  optimizer: muon
+  muon_params: all
+  muon_polar: ns5               # Polar Express rejected (+0.0129 nats in Wave P)
+  sparrow_gate_value: 0         # Sparrow neutral (+0.0007 nats in Wave P)
+  save_every: 30
+  precision: bf16
+  chunk: 4096                   # +61% throughput & -0.0134 nats even at matched 512 B eval
+  eval_chunk: 0                 # 0 = training chunk; set 512 or 2048 for cross-round causal eval
+  grad_accum: 1
+  lr: 0.0003
+  trunk_lr_mult: 0.1
+  weight_decay: 0.1
+  answer_loss_weight: 1.0       # optional 2.0: -0.224 nats on sv-matte answer-only, neutral breadth
+  loop_practice_every: 16
+  loop_practice_lambda: 0.35
+  loop_practice_reps: 6
+  loop_practice_adaptive: true
+
+data:
+  train: data/train
+  held_out: data/val
+  weights: weights
