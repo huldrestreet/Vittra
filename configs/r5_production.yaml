@@ -20,7 +20,7 @@ model:
   context_end: 12288
 
 pool:
-  experts: 64
+  experts: 64           # Bootstrap only; overridden by resumed checkpoint (R5 resumes from sealed R4 pool)
   width: 2048
   depth: 1
   top_k: 8

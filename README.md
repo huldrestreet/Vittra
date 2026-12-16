@@ -5,7 +5,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![CI](https://github.com/huldrestreet/Vittra/actions/workflows/ci.yml/badge.svg)](https://github.com/huldrestreet/Vittra/actions/workflows/ci.yml)
-[![Round 4: LIVE (98.9%, 800 Experts)](https://img.shields.io/badge/Round_4-LIVE_98.9%25_%7C_800_Experts-brightgreen.svg)](memory/state.md)
+[![Round 4: LIVE (100.5% pass 1 | 800 Experts)](https://img.shields.io/badge/Round_4-LIVE_100.5%25_(pass_1)_%7C_800_Experts-brightgreen.svg)](memory/state.md)
 [![enwik9 @32: 1.7620 BPB](https://img.shields.io/badge/enwik9_(R4a_@32)-1.7620_BPB-teal.svg)](benchmarks/mellantest/mellantest-R4a-clval.json)
 
 ---
@@ -17,8 +17,8 @@
 Instead of feeding the entire internet in one static mix from step 0, Vittra grows across **8 developmental rounds ("school years")**:
 - **Rounds 1–2 (sealed):** Basic syntax, stories & Swedish/English bilingual foundation
 - **Round 3 (sealed, `138%`):** Dialogue, translation & basic arithmetic (`600` experts)
-- **Round 4 (LIVE Phase 5, `98.9%`, `800 / 800` experts):** Middle school (Grades 4–6) — civics, science, math, Python & `<think>` reasoning
-- **Round 5 (corpus & engine `v2.3.0` locked):** High school (`20` balanced Swedish/English lanes, `2.97B` chars, `12k` context; consolidated in root `main` & tagged `v2.3.0-r5-engine`)
+- **Round 4 (LIVE Phase 5, `100.5%` of 1 corpus pass / `67.0%` of `150%` round budget, `800 / 800` experts):** Middle school (Grades 4–6) — civics, science, math, Python & `<think>` reasoning
+- **Round 5 (corpus & engine `v2.3.0` locked):** Junior High / *Högstadiet* (`20` balanced Swedish/English lanes, `2.97B` chars, `12k` context target; consolidated in root `main` & tagged `v2.3.0-r5-engine`)
 
 **Hardware:** Production training runs nonstop on a single **AMD RX 9070 16 GB (ROCm 7.2, 64 GB RAM)**; controlled multi-arm ablations (`108` completed arms so far) run on a separate **RTX 3060 12 GB** before any change touches production.
 
@@ -32,21 +32,21 @@ We owe deep thanks to **volotat** for the clean PyTorch foundation and transpare
 |---|---|---|
 | **Core Objective** | Build an autonomous **training engine** that optimizes a static corpus mix from step 0. | Raise a **bilingual digital mind across developmental stages**, adapting the engine and expert lifecycle to each stage of growth. |
 | **Curriculum** | Monolithic single pass (`8.06B` English/code/math tokens mixed from step 0). | **8 sequential developmental rounds** (~50/50 Swedish & English), with explicit intra-round phases (growth → consolidation → maturation → surgical pre-round pruning). |
-| **Expert Birth & Evolution under `Muon`** | Uniform `Muon` collapsed newborn router norms (`0/22` admitted in `E52`), leaving `31` originals carrying `54%` of compute (`Gate N_eff = 49.5 / 422 = 11.7%`). | Decoupled `AdamW(wd=0)` router + `(young \| admitted)` balance mask + **two-regime birth policy**: higher exploration/mutation in early phases (welcoming evolutionary selection & mortality) and cosine-neighborhood guild birth in late consolidation phases. Pool breadth: **`N_eff(use) = 610 / 779` (`78.3%`)**, `Gate N_eff = 83.1%`. |
+| **Expert Birth & Evolution under `Muon`** | Uniform `Muon` collapsed newborn router norms (`0/22` admitted in `E52`), leaving `31` originals carrying `54%` of compute (`Gate N_eff = 49.5 / 422 = 11.7%`). | Decoupled `AdamW(wd=0)` router + `(young \| admitted)` balance mask + cosine-neighborhood guild birth (`m5_router_nullspace35`, which also won `R5-Wave-Q` over exploratory pioneer variants). Pool breadth: **`N_eff(use) = 610 / 779` (`78.3%`, Phase 4)**, `Gate N_eff = 83.1%`; pool now at `800 / 800`. |
 | **Resident Slot Asymmetry** | Same `resident = 32` for training and evaluation. | **`train_resident = 32`, `eval_resident = 64`:** Training narrow protects niche veterans from full-size Muon tail-steps (`1.53×` less veteran drift), while opening 64 slots during read-only eval/inference (~400 MB extra VRAM in bf16, no gradients) unlocks a free **`-0.0235 nats`** gain without retraining. |
 | **Throughput & Syncs** | `~1,860 char/s` reading / `~31 char/s` writing (`~1,650 char/s` with `loop_practice`). | **`+88%` faster (`3,552 char/s` @4k; `~1,910 char/s` @8k, `94%` pure GPU compute)** after eliminating ~66 implicit GPU→CPU scalar syncs per step (`--skip-train-halt-sync`, `H4/H32/H49`). |
-| **Evaluation & Verification** | Held-out loss, `PG19`, `enwik9`, short `3M`-char A/B probes (`ab_pool.py`). | `101` multi-stage controlled lab arms (`36.9M` chars/arm, factorial `2³` & `2×2` designs), **in-memory pre-softmax expert ablation**, a frozen 62-task bilingual exam (`Skolprov v1`), a read-only **EuroEval** OpenAI bridge, and CPU GitHub Actions CI. |
+| **Evaluation & Verification** | Held-out loss, `PG19`, `enwik9`, short `3M`-char A/B probes (`ab_pool.py`). | `108` multi-stage controlled lab arms (`36.9M` chars/arm, factorial `2³` & `2×2` designs), **in-memory pre-softmax expert ablation**, a frozen 62-task bilingual exam (`Skolprov v1`), a read-only **EuroEval** OpenAI bridge, and CPU GitHub Actions CI. |
 
-![Vittra-R4 Live 6-Panel Dashboard — Phase 5, 98.9%, 800 Experts, ATH 0.6373 (2026-12-15)](assets/vittra_r4_fas5_dashboard_2026-12-15.png)
+![Vittra-R4 Live 6-Panel Dashboard — Phase 5, 800 Experts (2026-12-15)](assets/vittra_r4_fas5_dashboard_2026-12-15.png)
 
 ---
 
 ## 3. Honest Results: What Works — and What Doesn't Yet
 
 ### What worked
-- **Breaking the Phase 3 plateau & Phase 5 consolidation:** Growing `720 → 800` experts with cosine-guild nullspace birth (`m5_router_nullspace35`) and continuing through `6` clean `+1/-1` live swaps in Phase 5 dropped held-out loss to a new ATH of **`0.6373`** at `3,102.2M` (`98.9%` of R4).
+- **Breaking the Phase 3 plateau & Phase 5 consolidation:** Growing `720 → 800` experts with cosine-guild nullspace birth (`m5_router_nullspace35`) and continuing through `9` clean `+1/-1` live swaps in Phase 5 dropped held-out loss to a new ATH of **`0.6324`** at `3,153.0M` (`100.5%` of 1 corpus pass / `67.0%` of the `150%` round budget).
 - **Steady Wikipedia & bilingual gains:** `enwik9 @32` dropped `2.0714` (R2) → `1.9208` (R3) → **`1.7620 BPB`** (R4a), and Round 4's 19 bilingual lanes reached **`0.6502 nats` (`0.938 BPB`)** at `@64`.
-- **Round 5 engine (`v2.3.0`) locked & consolidated:** Across `Wave N/O/P/Q/R` (`21` R5 arms, `108` total), `o4_BC@12k` (`chunk=4096`, `12k` context, `Muon NS5`, `m5_router_nullspace35`, `PID=0`) won both speed (`+61%`) and accuracy (**`-0.0134 nats` vs `chunk=2048` even under strict matched streaming `512 B` evaluation**). `Answer-Only Weighting` `2×` cut Swedish math answer-only loss `-0.224 nats` (`1.298 → 1.074`) with neutral breadth (`4×` rejected at `+0.0097 nats`) and is shipped as an optional `--answer-loss-weight` flag (default `1.0`). Historical round checkpoints are preserved via Git tags (`v2.2.0-r4-ref`, `v2.3.0-r5-engine`).
+- **Round 5 engine (`v2.3.0`) locked & consolidated:** Across `Wave N/O/P/Q/R` (`21` R5 arms, `108` total), the full `o4_BC@12k` package (`chunk=4096`, `12k` target context, `Muon NS5`, `m5_router_nullspace35`, `PID=0`) won both speed (`+61%`) and accuracy under matched `512 B` evaluation (**`-0.0134 nats` for the full R5 package `q0` vs `n0`; `-0.0038 nats` for isolated `o1` chunk+maturation vs `n0`**). `Answer-Only Weighting` (`Wave-R`) showed language asymmetry at `2×` (Swedish math answer-only `-0.224 nats` `1.298 → 1.074`, but English math answer-only `+0.497 nats` `2.498 → 2.995` and flat format `8 → 9/24`; `4×` rejected at `+0.0097 nats`), so `--answer-loss-weight` ships disabled by default (`1.0`). Historical round checkpoints are preserved via Git tags (`v2.2.0-r4-ref`, `v2.3.0-r5-engine`).
 
 ### What does *not* work yet
 - **Out-of-distribution literary drift (`PG19`):** `1.9189` (R2 @32) → `2.0616` (R3) → `2.1449` (R4a @32; `2.1034` @64), now behind upstream's `1.9950` as the diet shifted away from Victorian fiction toward Swedish/English school material and dialogue.
@@ -67,7 +67,7 @@ We owe deep thanks to **volotat** for the clean PyTorch foundation and transpare
 | **`Vittra Skolprov v1`** (`62` tasks) | — | — | `rep8 49.1%`, cold `0` | **`rep8 30.1%`**, cold `0` *(3-shot math: `4/8`)* |
 | **`EuroEval` (`skolprov`, 1 iter `--debug`)** | — | — | — | `Acc 25.00%`, `MCC -0.74%` *(chance baseline)* |
 
-*Live R4 Phase 4 (`89.2%`, `779` experts) currently sits at `held-out = 0.6488` (ATH `0.6472`). Next planned research once Round 4 seals at `800` experts: **Leave-One-Generation-Out (LOGO) ablation** (masking entire expert generations — R1/R2 vs. R3 vs. R4 pioneers vs. R4 guild children) and a **Memory Recovery Probe** to separate true forgetting from dormant memory.*
+*Live R4 Phase 5 (`100.5%` of 1 corpus pass / `67.0%` of `150%` round budget, `800 / 800` experts) currently sits at ATH `held-out = 0.6324`. Next planned research on a frozen 800-expert snapshot: **`Mellantest-R4b`** (including clean 11-lane R3 retention excluding `huset-r3`), **Leave-One-Generation-Out (LOGO) ablation**, and a **Memory Recovery Probe** to separate true forgetting from dormant memory.*
 
 ---
 
@@ -97,7 +97,7 @@ python3 serve.py --weights weights --prime-chars 0
 
 - **[`memory/detailed_overview.md`](memory/detailed_overview.md)** — Full long-form project chronicle, round-by-round tables & all 14 historical plots (preserved from the original README).
 - **[`memory/state.md`](memory/state.md)** — Live production telemetry & current lab wave.
-- **[`memory/experiments.md`](memory/experiments.md)** — Complete controlled experiment ledger (`H1–H56`, `101` arms, including rejected hypotheses).
+- **[`memory/experiments.md`](memory/experiments.md)** — Complete controlled experiment ledger (`H1–H56+`, `108` arms, including rejected hypotheses).
 - **[`memory/decisions.md`](memory/decisions.md)** — Settled architectural & lifecycle rules.
 - **[`VERSION.md`](VERSION.md)** — Maps root reference code, active lab/production forks (`repo_v20–v30`) and sealed checkpoint hashes.
 - **[`benchmarks/`](benchmarks/README.md)** — Skolprov v1, EuroEval OpenAI bridge, R4/R5 bench runners & raw JSON outputs.

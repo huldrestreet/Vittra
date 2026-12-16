@@ -1190,13 +1190,21 @@ def cmd_read(args):
     # (PagedPool._own_moments), over whatever the restore wrote in its slot.
     # `pool.gate` is per-expert and full width, so it restores exactly; a pool
     # that changed size is caught by the shape guard in _load_optim.
-    try:
-        weights_store._load_optim(opt, model, wdir)
-        t_seen = max((float(st.get("step", 0))
-                      for st in opt.state.values() if "step" in st), default=0)
-        print(f"  optimiser moments restored ({t_seen:,.0f} steps of history)")
-    except Exception as e:                     # never let this stop a run
-        print(f"  [note] optimiser moments not restored: {e}")
+    if getattr(args, "fresh_optimizer", False):
+        print("  optimiser moments: fresh start (--fresh-optimizer)")
+    else:
+        try:
+            weights_store._load_optim(opt, model, wdir)
+            t_seen = max((float(st.get("step", 0))
+                          for st in opt.state.values() if "step" in st), default=0)
+            print(f"  optimiser moments restored ({t_seen:,.0f} steps of history)")
+        except FileNotFoundError:
+            print("  optimiser moments: none on disk (starting fresh)")
+        except Exception as e:
+            raise RuntimeError(
+                f"Failed to restore optimiser moments from {wdir}: {e}. "
+                f"Pass --fresh-optimizer to explicitly start with fresh moments."
+            ) from e
     grower = AutoGrow(grow_k=args.grow_k, max_experts=int(getattr(args, "max_experts", 10_000_000) or 10_000_000),
                       mem_frac_max=args.grow_mem_frac,
                       dying_frac_max=args.grow_dying_frac,
@@ -2710,11 +2718,13 @@ def main():
     rd.add_argument("--loop-practice-reps", type=int,
                     default=_cfg(_c, "training.loop_practice_reps", 6),
                     help="copies of the span in a practice window")
-    rd.add_argument("--loop-practice-adaptive", type=int, default=0,
+    rd.add_argument("--loop-practice-adaptive", type=int,
+                    default=int(bool(_cfg(_c, "training.loop_practice_adaptive", 0))),
                     help="1 = E61+H34 self-brake and recurring-window guard on loop practice")
     rd.add_argument("--passage-joint", type=int, default=0,
                     help="1 = E63 join short files in a lane with <|endoftext|> up to passage")
-    rd.add_argument("--maturation-after-steps", type=int, default=0,
+    rd.add_argument("--maturation-after-steps", type=int,
+                    default=int(_cfg(_c, "growth.maturation_after_steps", 0)),
                     help="automatically switch grow_k to 0 once `did` reaches this many steps in the session")
     rd.add_argument("--seed", type=int, default=0)
     rd.add_argument("--save", action="store_true",
@@ -2861,9 +2871,11 @@ def main():
     rd.add_argument("--muon-params", choices=("all", "trunk", "pool"),
                     default=str(_cfg(_c, "training.muon_params", "all")),
                     help="which weight matrices muon steps")
-    rd.add_argument("--sparrow-gate-value", type=int, default=0, choices=(0, 1),
+    rd.add_argument("--sparrow-gate-value", type=int,
+                    default=int(bool(_cfg(_c, "training.sparrow_gate_value", 0))), choices=(0, 1),
                     help="Sparrow gate_value row+spectral constraint on tall (m>d) matrices (arXiv:2611.31513)")
-    rd.add_argument("--muon-polar", choices=("ns5", "polarexpress"), default="ns5",
+    rd.add_argument("--muon-polar", choices=("ns5", "polarexpress"),
+                    default=str(_cfg(_c, "training.muon_polar", "ns5")),
                     help="polar factor method for Muon/Sparrow (ns5 or polarexpress)")
     rd.add_argument("--loss-log", default=None,
                     help="write every step's loss, subject and file to this "
@@ -2893,7 +2905,8 @@ def main():
                     help="top-K experienced parents pool for r3_experienced mode (0 = all weighted)")
     rd.add_argument("--birth-gate-parents", type=float, default=None,
                     help="newborn gate as a share of parents' gates (0 = fixed birth_gate)")
-    rd.add_argument("--router-pid-ki", type=float, default=0.0,
+    rd.add_argument("--router-pid-ki", type=float,
+                    default=float(_cfg(_c, "pool.router_pid_ki", 0.0)),
                     help="PID-Balancer pure integral gain K_I on router bias (arXiv:2611.09252)")
     rd.add_argument("--loop-step-mod", type=int, default=0,
                     help="Enable zero-init per-step latent modulation in recur (LoopFormer)")
@@ -2901,8 +2914,9 @@ def main():
                     help="per-step routing offset step size (0 = disabled)")
     rd.add_argument("--route-floor", type=float, default=None,
                     help="floor rule target share for newborns on trial (0 = curve rule)")
-    rd.add_argument("--birth-trial-steps", type=int, default=4500,
-                    help="trial window in steps for R3 newborns (born > 1431841), default 4500")
+    rd.add_argument("--birth-trial-steps", type=int,
+                    default=int(_cfg(_c, "growth.birth_trial_steps", 4500)),
+                    help="trial window in steps for R3+ newborns, default 4500 (2250 at chunk=4096)")
     rd.add_argument("--birth-energy-rescale", type=int, default=None,
                     help="1 to rescale newborn w1/w2 Frobenius norm to match parents, 0 to disable")
     rd.add_argument("--birth-recombine", type=int, default=None,
@@ -3015,8 +3029,11 @@ def main():
                     default=_cfg(_c, "growth.mem_frac", 0.85))
     rd.add_argument("--eval-context", type=int, default=0,
                     help="reference context length for FolderEvaluator (0 = initial ctx_now)")
-    rd.add_argument("--eval-chunk", type=int, default=0,
+    rd.add_argument("--eval-chunk", type=int,
+                    default=int(_cfg(_c, "training.eval_chunk", 0)),
                     help="chunk size for FolderEvaluator (0 = use training --chunk)")
+    rd.add_argument("--fresh-optimizer", action="store_true",
+                    help="explicitly start with fresh optimiser moments instead of requiring restore")
     rd.add_argument("--force-context-start", type=int, default=0,
                     help="if 1, start at --context-start ignoring manifest context_now")
     rd.add_argument("--cross-depth-balance", type=int, default=0,
@@ -3033,8 +3050,11 @@ def main():
     rd.add_argument("--use-input-anchor", type=int, default=0)
     rd.add_argument("--use-sel-o", type=int, default=0)
     rd.add_argument("--use-titans-mem", type=int, default=0)
-    rd.add_argument("--grad-accum", type=int, default=1)
-    rd.add_argument("--answer-loss-weight", type=float, default=1.0, help="Loss weight multiplier (>1.0) on answer spans during training")
+    rd.add_argument("--grad-accum", type=int,
+                    default=int(_cfg(_c, "training.grad_accum", 1)))
+    rd.add_argument("--answer-loss-weight", type=float,
+                    default=float(_cfg(_c, "training.answer_loss_weight", 1.0)),
+                    help="Loss weight multiplier (>1.0) on answer spans during training")
     rd.add_argument("--skip-train-halt-sync", type=int, default=0)
     rd.set_defaults(fn=cmd_read)
 

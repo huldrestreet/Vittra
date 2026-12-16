@@ -40,17 +40,42 @@ def test_answer_weight_mask_mean_one():
     assert float(w[0, 19].item()) > float(w[0, 0].item())
 
 
-def test_train_cli_has_r5_flags():
+def test_train_cli_wires_r5_yaml_keys():
+    """Verify train.py binds all R5 YAML keys via _cfg(_c, ...) rather than hardcoded defaults."""
     src = (ROOT / "train.py").read_text(encoding="utf-8")
-    for flag in (
-        "--eval-chunk",
-        "--answer-loss-weight",
-        "--muon-polar",
-        "--sparrow-gate-value",
-        "--maturation-after-steps",
-        "--birth-router-jitter",
-    ):
-        assert flag in src, f"Missing CLI flag in train.py: {flag}"
+    required_bindings = (
+        '"training.loop_practice_adaptive"',
+        '"growth.maturation_after_steps"',
+        '"training.sparrow_gate_value"',
+        '"training.muon_polar"',
+        '"pool.router_pid_ki"',
+        '"growth.birth_trial_steps"',
+        '"training.eval_chunk"',
+        '"training.grad_accum"',
+        '"training.answer_loss_weight"',
+        '"--fresh-optimizer"',
+    )
+    for binding in required_bindings:
+        assert binding in src, f"Missing YAML binding or flag in train.py: {binding}"
+
+
+def test_effective_r5_cli_defaults_with_torch():
+    """When torch is available, verify MINAGI_CONFIG=configs/r5_production.yaml resolves exact defaults."""
+    pytest.importorskip("torch")
+    import os
+    env = os.environ.copy()
+    env["MINAGI_CONFIG"] = str(ROOT / "configs" / "r5_production.yaml")
+    code = (
+        "import sys, train; "
+        "import argparse; "
+        "sys.argv = ['train.py', 'read', 'data/train']; "
+        "import minagi.config as mc; c = mc.load(); "
+        "assert mc.get(c, 'growth.maturation_after_steps') == 6000; "
+        "assert mc.get(c, 'growth.birth_trial_steps') == 2250; "
+        "assert bool(mc.get(c, 'training.loop_practice_adaptive')) is True; "
+        "assert mc.get(c, 'training.chunk') == 4096"
+    )
+    subprocess.run([sys.executable, "-c", code], cwd=str(ROOT), env=env, check=True)
 
 
 def test_practice_module_importable():

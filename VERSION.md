@@ -24,4 +24,4 @@
 
 ## Note on Root Code vs. Active Lab/Production Forks
 
-The root `minagi/` and `train.py` provide the clean, self-contained reference implementation (`v1.5` / `pyproject.toml 2.2.0`) verified by CI (`pytest`, `check_public_hygiene.py`, `run_skolprov_v1.py --self-test`, `vittra_openai_server.py --self-test`). Incremental lab forks (`repo_v21–v30`) are developed and isolated on `Woody` and `Labb` during active waves and will be consolidated back to root after Round 5 engine freeze.
+The root `minagi/` and `train.py` now contain the **consolidated Round 5 production engine (`v2.3.0`, tagged `v2.3.0-r5-engine`)**, verified by CPU CI (`pytest`, `check_public_hygiene.py`, `run_skolprov_v1.py --self-test`, `vittra_openai_server.py --self-test`) and GPU smoke tests. The prior Round 3/4 reference engine is preserved via Git tag `v2.2.0-r4-ref`; `Woody` completes Round 4 Phases 5–6 on its existing `repo_v28` snapshot without mid-round code changes.
