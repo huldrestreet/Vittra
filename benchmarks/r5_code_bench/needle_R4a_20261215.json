@@ -1,0 +1,335 @@
+{
+  "ts": "2026-12-16T05:41:28Z",
+  "by_length": {
+    "512": {
+      "hits": 0,
+      "total": 6,
+      "mean_target_nll": 1.9709,
+      "probes": [
+        {
+          "hit": false,
+          "gen": "\n\n",
+          "target_nll": 2.0542,
+          "prompt_bytes": 514,
+          "lang": "sv",
+          "pos": 0.15
+        },
+        {
+          "hit": false,
+          "gen": "\n\n",
+          "target_nll": 2.2083,
+          "prompt_bytes": 514,
+          "lang": "sv",
+          "pos": 0.5
+        },
+        {
+          "hit": false,
+          "gen": "\n\n",
+          "target_nll": 2.0061,
+          "prompt_bytes": 514,
+          "lang": "sv",
+          "pos": 0.85
+        },
+        {
+          "hit": false,
+          "gen": "The secret c",
+          "target_nll": 1.9989,
+          "prompt_bytes": 514,
+          "lang": "en",
+          "pos": 0.15
+        },
+        {
+          "hit": false,
+          "gen": "The secret c",
+          "target_nll": 1.7726,
+          "prompt_bytes": 514,
+          "lang": "en",
+          "pos": 0.5
+        },
+        {
+          "hit": false,
+          "gen": "The secret c",
+          "target_nll": 1.7855,
+          "prompt_bytes": 514,
+          "lang": "en",
+          "pos": 0.85
+        }
+      ]
+    },
+    "1024": {
+      "hits": 0,
+      "total": 6,
+      "mean_target_nll": 1.6961,
+      "probes": [
+        {
+          "hit": false,
+          "gen": "Vilken är d",
+          "target_nll": 1.8593,
+          "prompt_bytes": 1026,
+          "lang": "sv",
+          "pos": 0.15
+        },
+        {
+          "hit": false,
+          "gen": "Koden för s",
+          "target_nll": 1.8457,
+          "prompt_bytes": 1026,
+          "lang": "sv",
+          "pos": 0.5
+        },
+        {
+          "hit": false,
+          "gen": "Svar: Svar: ",
+          "target_nll": 1.658,
+          "prompt_bytes": 1026,
+          "lang": "sv",
+          "pos": 0.85
+        },
+        {
+          "hit": false,
+          "gen": "The secret c",
+          "target_nll": 1.6091,
+          "prompt_bytes": 1026,
+          "lang": "en",
+          "pos": 0.15
+        },
+        {
+          "hit": false,
+          "gen": "The secret c",
+          "target_nll": 1.7708,
+          "prompt_bytes": 1026,
+          "lang": "en",
+          "pos": 0.5
+        },
+        {
+          "hit": false,
+          "gen": "The secret c",
+          "target_nll": 1.4338,
+          "prompt_bytes": 1026,
+          "lang": "en",
+          "pos": 0.85
+        }
+      ]
+    },
+    "2048": {
+      "hits": 0,
+      "total": 6,
+      "mean_target_nll": 2.4548,
+      "probes": [
+        {
+          "hit": false,
+          "gen": "Vinden blås",
+          "target_nll": 2.6018,
+          "prompt_bytes": 2050,
+          "lang": "sv",
+          "pos": 0.15
+        },
+        {
+          "hit": false,
+          "gen": "Vinden blås",
+          "target_nll": 1.7459,
+          "prompt_bytes": 2050,
+          "lang": "sv",
+          "pos": 0.5
+        },
+        {
+          "hit": false,
+          "gen": "Vinden blås",
+          "target_nll": 1.7237,
+          "prompt_bytes": 2050,
+          "lang": "sv",
+          "pos": 0.85
+        },
+        {
+          "hit": false,
+          "gen": "Along the gr",
+          "target_nll": 3.0828,
+          "prompt_bytes": 2050,
+          "lang": "en",
+          "pos": 0.15
+        },
+        {
+          "hit": false,
+          "gen": "All the ston",
+          "target_nll": 2.7547,
+          "prompt_bytes": 2050,
+          "lang": "en",
+          "pos": 0.5
+        },
+        {
+          "hit": false,
+          "gen": "Along the gr",
+          "target_nll": 2.82,
+          "prompt_bytes": 2050,
+          "lang": "en",
+          "pos": 0.85
+        }
+      ]
+    },
+    "4096": {
+      "hits": 0,
+      "total": 6,
+      "mean_target_nll": 4.1515,
+      "probes": [
+        {
+          "hit": false,
+          "gen": "Svar visar s",
+          "target_nll": 5.2732,
+          "prompt_bytes": 4098,
+          "lang": "sv",
+          "pos": 0.15
+        },
+        {
+          "hit": false,
+          "gen": "Svar visar s",
+          "target_nll": 4.3025,
+          "prompt_bytes": 4098,
+          "lang": "sv",
+          "pos": 0.5
+        },
+        {
+          "hit": false,
+          "gen": "Svar visar s",
+          "target_nll": 3.4836,
+          "prompt_bytes": 4098,
+          "lang": "sv",
+          "pos": 0.85
+        },
+        {
+          "hit": false,
+          "gen": "Along the st",
+          "target_nll": 4.8696,
+          "prompt_bytes": 4098,
+          "lang": "en",
+          "pos": 0.15
+        },
+        {
+          "hit": false,
+          "gen": "Along the st",
+          "target_nll": 4.0804,
+          "prompt_bytes": 4098,
+          "lang": "en",
+          "pos": 0.5
+        },
+        {
+          "hit": false,
+          "gen": "Along the st",
+          "target_nll": 2.8996,
+          "prompt_bytes": 4098,
+          "lang": "en",
+          "pos": 0.85
+        }
+      ]
+    },
+    "6144": {
+      "hits": 0,
+      "total": 6,
+      "mean_target_nll": 4.4239,
+      "probes": [
+        {
+          "hit": false,
+          "gen": "Svar visar s",
+          "target_nll": 5.7649,
+          "prompt_bytes": 6146,
+          "lang": "sv",
+          "pos": 0.15
+        },
+        {
+          "hit": false,
+          "gen": "Svar visar s",
+          "target_nll": 5.1173,
+          "prompt_bytes": 6146,
+          "lang": "sv",
+          "pos": 0.5
+        },
+        {
+          "hit": false,
+          "gen": "Vinden blås",
+          "target_nll": 3.7057,
+          "prompt_bytes": 6146,
+          "lang": "sv",
+          "pos": 0.85
+        },
+        {
+          "hit": false,
+          "gen": "Answer the s",
+          "target_nll": 4.6314,
+          "prompt_bytes": 6146,
+          "lang": "en",
+          "pos": 0.15
+        },
+        {
+          "hit": false,
+          "gen": "Answer the s",
+          "target_nll": 4.6565,
+          "prompt_bytes": 6146,
+          "lang": "en",
+          "pos": 0.5
+        },
+        {
+          "hit": false,
+          "gen": "Along the gr",
+          "target_nll": 2.6677,
+          "prompt_bytes": 6146,
+          "lang": "en",
+          "pos": 0.85
+        }
+      ]
+    },
+    "8000": {
+      "hits": 0,
+      "total": 6,
+      "mean_target_nll": 4.4384,
+      "probes": [
+        {
+          "hit": false,
+          "gen": "Vinden blås",
+          "target_nll": 5.3172,
+          "prompt_bytes": 8002,
+          "lang": "sv",
+          "pos": 0.15
+        },
+        {
+          "hit": false,
+          "gen": "Vinden blås",
+          "target_nll": 5.3544,
+          "prompt_bytes": 8002,
+          "lang": "sv",
+          "pos": 0.5
+        },
+        {
+          "hit": false,
+          "gen": "Vinden blås",
+          "target_nll": 3.9562,
+          "prompt_bytes": 8002,
+          "lang": "sv",
+          "pos": 0.85
+        },
+        {
+          "hit": false,
+          "gen": "Answer the s",
+          "target_nll": 4.6638,
+          "prompt_bytes": 8002,
+          "lang": "en",
+          "pos": 0.15
+        },
+        {
+          "hit": false,
+          "gen": "Answer the s",
+          "target_nll": 4.5631,
+          "prompt_bytes": 8002,
+          "lang": "en",
+          "pos": 0.5
+        },
+        {
+          "hit": false,
+          "gen": "Answer the s",
+          "target_nll": 2.7756,
+          "prompt_bytes": 8002,
+          "lang": "en",
+          "pos": 0.85
+        }
+      ]
+    }
+  }
+}

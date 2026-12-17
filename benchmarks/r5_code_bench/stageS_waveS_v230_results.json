@@ -1,0 +1,92 @@
+{
+  "s1_m5_jitter20": {
+    "status": "done",
+    "elapsed_min": 334.3,
+    "spec": {
+      "name": "s1_m5_jitter20",
+      "desc": "Bank B (Fas 4-5): milder spark \u2014 guild_voice (K=24, m=4, orth=0.30, jitter=0.20, drop=0)",
+      "birth_mode": "guild_voice",
+      "birth_guild_k": 24,
+      "birth_recombine": 4,
+      "birth_orth_weight": 0.3,
+      "birth_orphan_guided": 0,
+      "birth_router_jitter": 0.2,
+      "birth_drop_ratio": 0.0,
+      "birth_drop_protected": 0
+    },
+    "metrics": {
+      "after_ho": 0.8235,
+      "after_se": 0.0184,
+      "mean_train_loss": 0.6974,
+      "last_cps": 2242,
+      "max_vram_mb": 9199,
+      "step": 4963327,
+      "n_experts": 736,
+      "context_now": 12288,
+      "r5_comp19": 0.82347,
+      "r5_all20": 0.8373,
+      "n_born": 16,
+      "n_awake": 16
+    }
+  },
+  "s2_m5_drop05": {
+    "status": "done",
+    "elapsed_min": 334.0,
+    "spec": {
+      "name": "s2_m5_drop05",
+      "desc": "Bank B (Fas 4-5): protected micro-mutation \u2014 guild_voice (K=24, m=4, orth=0.30, jitter=0.25, drop=0.05 prot=1)",
+      "birth_mode": "guild_voice",
+      "birth_guild_k": 24,
+      "birth_recombine": 4,
+      "birth_orth_weight": 0.3,
+      "birth_orphan_guided": 0,
+      "birth_router_jitter": 0.25,
+      "birth_drop_ratio": 0.05,
+      "birth_drop_protected": 1
+    },
+    "metrics": {
+      "after_ho": 0.8239,
+      "after_se": 0.0186,
+      "mean_train_loss": 0.6975,
+      "last_cps": 2250,
+      "max_vram_mb": 9184,
+      "step": 4963327,
+      "n_experts": 736,
+      "context_now": 12288,
+      "r5_comp19": 0.82379,
+      "r5_all20": 0.83825,
+      "n_born": 16,
+      "n_awake": 16
+    }
+  },
+  "s3_m5_guild12": {
+    "status": "done",
+    "elapsed_min": 335.3,
+    "spec": {
+      "name": "s3_m5_guild12",
+      "desc": "Bank B (Fas 4-5): tighter domain guild \u2014 guild_voice (K=12, m=4, orth=0.20, jitter=0.30, drop=0)",
+      "birth_mode": "guild_voice",
+      "birth_guild_k": 12,
+      "birth_recombine": 4,
+      "birth_orth_weight": 0.2,
+      "birth_orphan_guided": 0,
+      "birth_router_jitter": 0.3,
+      "birth_drop_ratio": 0.0,
+      "birth_drop_protected": 0
+    },
+    "metrics": {
+      "after_ho": 0.8246,
+      "after_se": 0.0185,
+      "mean_train_loss": 0.6978,
+      "last_cps": 2253,
+      "max_vram_mb": 9162,
+      "step": 4963327,
+      "n_experts": 736,
+      "context_now": 12288,
+      "r5_comp19": 0.82474,
+      "r5_all20": 0.83845,
+      "n_born": 16,
+      "n_awake": 16
+    }
+  }
+}
