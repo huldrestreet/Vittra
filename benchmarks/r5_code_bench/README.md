@@ -16,6 +16,7 @@ Controlled single-GPU (`RTX 3060 12 GB`) factorial experiments evaluating Round 
 - `stageS_waveS_v230_results.json` — Raw results from **`R5-Wave-S` (Bänk B — Phase 4–5 expert variants on consolidated `v2.3.0`)**: `3/3` arms reached full `context_now = 12,288` (`s1_m5_jitter20 = 0.82347`, `s2_m5_drop05 = 0.82379`, `s3_m5_guild12 = 0.82474`, `~2,250 char/s`, `16/16` awake).
 - `needle_R4a_20261215.json` — `R4a-720` (`chunk=2048`, `ctx=8k`) Needle-in-a-Haystack baseline (`512 → 8,000 B`, `2k→4k` cliff `2.45 → 4.15`).
 - `ctx12k_audit_20261217.json` — `12k` Context Ladder + Needle-in-a-Haystack (`512 → 12,000 B`) + matched `8192/4096` audit on `s1_m5_jitter20`: `12k` (`0.8481`) beats `8k` (`0.8651`) by `-0.0170 nats`, Needle NLL improves `-0.83 nats` at `6k–8k` (flat through `12k`), and `s1` beats `q0` by `-0.0259 nats` at matched `8192/4096`.
+- `part1_parity_causal_grok_20261217.json` — Pre-R5 verification pack: `v2.3.0` vs `repo_v28` parity (`Δ = +0.000173`), strict causal curve down to `chunk = 1` (`s1` beats `n0` by `-0.0178 ± 0.0457` at `chunk=1`), and falsified eval-only `pass ≥ 2` slot reservation (`+0.00552` worse).
 
 ## Start Pool & Prune Alignment Note
 
