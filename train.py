@@ -889,6 +889,36 @@ def cmd_read(args):
     survival_steps = _in_steps(args.prune_survival)
     ctx_every_steps = _in_steps(args.context_every)
     ctx_grow_every_steps = _in_steps(args.context_grow_every)
+    resolved_cfg = {
+        "chunk": args.chunk,
+        "eval_chunk": int(getattr(args, "eval_chunk", 0) or 0) or args.chunk,
+        "grad_accum": args.grad_accum,
+        "context_start": args.context_start,
+        "context_end": args.context,
+        "optimizer": args.optimizer,
+        "muon_polar": args.muon_polar,
+        "sparrow_gate_value": args.sparrow_gate_value,
+        "router_pid_ki": args.router_pid_ki,
+        "answer_loss_weight": args.answer_loss_weight,
+        "loop_practice_every": args.loop_practice_every,
+        "loop_practice_adaptive": args.loop_practice_adaptive,
+        "birth_trial_steps": args.birth_trial_steps,
+        "maturation_after_steps": args.maturation_after_steps,
+        "grow_k": args.grow_k,
+        "max_experts": getattr(args, "max_experts", None),
+        "resident": args.resident,
+        "seed": args.seed,
+        "fresh_optimizer": bool(getattr(args, "fresh_optimizer", False)),
+    }
+    if getattr(args, "print_effective_config", False):
+        print(json.dumps(resolved_cfg, indent=2, sort_keys=True))
+        return 0
+    if args.save and os.path.isdir(args.weights_dir):
+        try:
+            with open(os.path.join(args.weights_dir, "config_resolved.json"), "w", encoding="utf-8") as _rf:
+                json.dump(resolved_cfg, _rf, indent=2, sort_keys=True)
+        except OSError:
+            pass
     from minagi.ingest import collect, summarise
     from minagi.stream import FolderEvaluator
     from minagi.precision import set_compute_dtype
@@ -3034,6 +3064,8 @@ def main():
                     help="chunk size for FolderEvaluator (0 = use training --chunk)")
     rd.add_argument("--fresh-optimizer", action="store_true",
                     help="explicitly start with fresh optimiser moments instead of requiring restore")
+    rd.add_argument("--print-effective-config", action="store_true",
+                    help="print resolved effective YAML+CLI training config as JSON and exit 0")
     rd.add_argument("--force-context-start", type=int, default=0,
                     help="if 1, start at --context-start ignoring manifest context_now")
     rd.add_argument("--cross-depth-balance", type=int, default=0,

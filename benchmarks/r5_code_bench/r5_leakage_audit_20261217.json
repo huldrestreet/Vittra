@@ -1,0 +1,130 @@
+{
+  "ts": "2026-12-17T06:44:11Z",
+  "val_dir": "runda5_cl_val",
+  "block_bytes": 256,
+  "max_overlap_pct": 1.0,
+  "scans": {
+    "lanes-r5": {
+      "en-chatt-r5": {
+        "matched_blocks": 24,
+        "total_blocks": 3937,
+        "overlap_pct": 0.61,
+        "status": "OK"
+      },
+      "en-edu-r5": {
+        "matched_blocks": 0,
+        "total_blocks": 5146,
+        "overlap_pct": 0.0,
+        "status": "OK"
+      },
+      "en-kod-r5": {
+        "matched_blocks": 0,
+        "total_blocks": 2219,
+        "overlap_pct": 0.0,
+        "status": "OK"
+      },
+      "en-matte-r5": {
+        "matched_blocks": 0,
+        "total_blocks": 1605,
+        "overlap_pct": 0.0,
+        "status": "OK"
+      },
+      "en-no-r5": {
+        "matched_blocks": 0,
+        "total_blocks": 5132,
+        "overlap_pct": 0.0,
+        "status": "OK"
+      },
+      "en-reasoning-r5": {
+        "matched_blocks": 0,
+        "total_blocks": 2811,
+        "overlap_pct": 0.0,
+        "status": "OK"
+      },
+      "en-so-r5": {
+        "matched_blocks": 0,
+        "total_blocks": 7201,
+        "overlap_pct": 0.0,
+        "status": "OK"
+      },
+      "en-stories-r5": {
+        "matched_blocks": 0,
+        "total_blocks": 1169,
+        "overlap_pct": 0.0,
+        "status": "OK"
+      },
+      "en-wiki-r5": {
+        "matched_blocks": 0,
+        "total_blocks": 5076,
+        "overlap_pct": 0.0,
+        "status": "OK"
+      },
+      "huset-r5": {
+        "matched_blocks": 0,
+        "total_blocks": 969,
+        "overlap_pct": 0.0,
+        "status": "OK"
+      },
+      "sv-chatt-r5": {
+        "matched_blocks": 1,
+        "total_blocks": 8428,
+        "overlap_pct": 0.012,
+        "status": "OK"
+      },
+      "sv-en-par-r5": {
+        "matched_blocks": 0,
+        "total_blocks": 1115,
+        "overlap_pct": 0.0,
+        "status": "OK"
+      },
+      "sv-kod-r5": {
+        "matched_blocks": 0,
+        "total_blocks": 1076,
+        "overlap_pct": 0.0,
+        "status": "OK"
+      },
+      "sv-matte-r5": {
+        "matched_blocks": 0,
+        "total_blocks": 1728,
+        "overlap_pct": 0.0,
+        "status": "OK"
+      },
+      "sv-no-r5": {
+        "matched_blocks": 0,
+        "total_blocks": 4816,
+        "overlap_pct": 0.0,
+        "status": "OK"
+      },
+      "sv-reasoning-r5": {
+        "matched_blocks": 0,
+        "total_blocks": 1701,
+        "overlap_pct": 0.0,
+        "status": "OK"
+      },
+      "sv-so-r5": {
+        "matched_blocks": 2,
+        "total_blocks": 6875,
+        "overlap_pct": 0.029,
+        "status": "OK"
+      },
+      "sv-stories-r5": {
+        "matched_blocks": 0,
+        "total_blocks": 1316,
+        "overlap_pct": 0.0,
+        "status": "OK"
+      },
+      "sv-web-r5": {
+        "matched_blocks": 0,
+        "total_blocks": 11746,
+        "overlap_pct": 0.0,
+        "status": "OK"
+      },
+      "sv-wiki-r5": {
+        "matched_blocks": 0,
+        "total_blocks": 1697,
+        "overlap_pct": 0.0,
+        "status": "OK"
+      }
+    }
+  }
+}

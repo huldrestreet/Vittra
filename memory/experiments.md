@@ -1,9 +1,9 @@
-# Controlled Experiments Catalog (`H1–H56`)
+# Controlled Experiments Catalog (`H1–H58`)
 
-> **Part of:** [Vittra](../README.md) · **Section:** Research Memory (`memory/`) · **Last updated:** 2026-12-13  
-> **Summary:** Complete scientific ledger of house experiments **`H1–H56`** — covering hardware/kernel optimization, solving `Muon` newborn extinction, surgical pruning (`Prune-Bench`), two-speed orthogonal niche birth (`Birth-Bench`), out-of-distribution generalization (`Mellantest-R2`, `Mellantest-R3`, `Mellantest-R4a`), hidden-state CKA geometry, Round 3 Phase 1–6 completion (`138.08%` sealed), all `47 / 47` Round 4 architectural benchmark arms (`F0a–F5`, `R4-Wave-P`, `Wave Q`, `q4`, `d_auto_p1`, `d2`), completed `Wave G` (`5 / 5`, `g3_guild_k24_m4` winner) + completed `Wave M/M2/M3` (`16 / 16`, `m5_router_nullspace35` locked), sealed Round 4 Phases 1–3 (`75.05%`), and completed Round 5 `Wave N + Wave O` 2³ cube (`o4_BC@12k` locked, `H55`).
+> **Part of:** [Vittra](../README.md) · **Section:** Research Memory (`memory/`) · **Last updated:** 2026-12-17  
+> **Summary:** Complete scientific ledger of house experiments **`H1–H58`** (`111+` controlled lab arms) — covering hardware/kernel optimization, solving `Muon` newborn extinction, surgical pruning (`Prune-Bench`), two-speed orthogonal niche birth (`Birth-Bench`), out-of-distribution generalization (`Mellantest-R2`, `Mellantest-R3`, `Mellantest-R4a`), hidden-state CKA geometry, Round 3 Phase 1–6 completion (`138.08%` sealed), all `47 / 47` Round 4 architectural benchmark arms (`F0a–F5`, `R4-Wave-P`, `Wave Q`, `q4`, `d_auto_p1`, `d2`), completed `Wave G` (`5 / 5`) + `Wave M/M2/M3` (`16 / 16`, `m5_router_nullspace35` locked), sealed Round 4 Phases 1–3 (`75.05%`), live Phase 5 (`105.2%` pass 1, `800` experts, ATH `0.6319`), and the full Round 5 Engine Suite (**`Wave N/O/P/Q/R/S`** + active 3-seed noise floor **`Wave-T`**, `o4_BC@12k + Muon NS5 + m5` consolidated in root `main` as `v2.3.0`, verified `12,288` context & `Skolprov v2`).
 
-We number our controlled experiments **`H1–H55`** to distinguish them unambiguously from upstream `volotat/mini-AGI`'s `E1–E66`. *(Note: Early exploratory sub-runs `H8–H10` and `H13–H14` were consolidated directly into `H7`, `H11–H12`, and [`pre_round_prune.md`](pre_round_prune.md) when building the repository.)*
+We number our controlled experiments **`H1–H58`** to distinguish them unambiguously from upstream `volotat/mini-AGI`'s `E1–E66`. *(Note: Early exploratory sub-runs `H8–H10` and `H13–H14` were consolidated directly into `H7`, `H11–H12`, and [`pre_round_prune.md`](pre_round_prune.md) when building the repository.)*
 
 ---
 
