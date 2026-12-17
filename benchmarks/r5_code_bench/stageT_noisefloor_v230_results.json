@@ -1,0 +1,144 @@
+{
+  "seed0_ref": {
+    "name": "s1_m5_jitter20",
+    "seed": 0,
+    "r5_comp19": 0.82347,
+    "r5_all20": 0.8373,
+    "skolprov_v2_math_pct": 36.5,
+    "skolprov_v2_mc_pct": 54.17
+  },
+  "t1_s1_seed1": {
+    "status": "done",
+    "elapsed_min": 336.4,
+    "spec": {
+      "name": "t1_s1_seed1",
+      "seed": 1,
+      "desc": "Noise-floor replicate 1 of s1_m5_jitter20 (seed=1, shuffle_seed=1)"
+    },
+    "metrics": {
+      "after_ho": 0.8303,
+      "after_se": 0.0189,
+      "mean_train_loss": 0.6995,
+      "last_cps": 2246,
+      "max_vram_mb": 9299,
+      "step": 4963330,
+      "n_experts": 736,
+      "context_now": 12288,
+      "r5_comp19": 0.83016,
+      "r5_all20": 0.8503,
+      "n_born": 16,
+      "n_awake": 16,
+      "skolprov_v2": {
+        "sec": 67.4,
+        "math_200": {
+          "correct": 59,
+          "total": 200,
+          "acc_pct": 29.5,
+          "by_op": {
+            "add": "42/50 (84%)",
+            "sub": "1/50 (2%)",
+            "mul": "9/50 (18%)",
+            "div": "7/50 (14%)"
+          },
+          "by_lang": {
+            "sv": "36/100 (36%)",
+            "en": "23/100 (23%)"
+          }
+        },
+        "mc_48_logprob": {
+          "correct": 27,
+          "total": 48,
+          "acc_pct": 56.25,
+          "chance_pct": 25.0,
+          "mean_margin": -0.1445,
+          "by_cat": {
+            "sv_fact": {
+              "score": "9/16 (56.2%)",
+              "mean_margin": -0.054
+            },
+            "en_fact": {
+              "score": "13/16 (81.2%)",
+              "mean_margin": 0.173
+            },
+            "python": {
+              "score": "5/16 (31.2%)",
+              "mean_margin": -0.5525
+            }
+          }
+        }
+      }
+    }
+  },
+  "t2_s1_seed2": {
+    "status": "done",
+    "elapsed_min": 334.6,
+    "spec": {
+      "name": "t2_s1_seed2",
+      "seed": 2,
+      "desc": "Noise-floor replicate 2 of s1_m5_jitter20 (seed=2, shuffle_seed=2)"
+    },
+    "metrics": {
+      "after_ho": 0.8394,
+      "after_se": 0.0203,
+      "mean_train_loss": 0.6898,
+      "last_cps": 2250,
+      "max_vram_mb": 9304,
+      "step": 4963329,
+      "n_experts": 736,
+      "context_now": 12288,
+      "r5_comp19": 0.83953,
+      "r5_all20": 0.8568,
+      "n_born": 16,
+      "n_awake": 16,
+      "skolprov_v2": {
+        "sec": 68.6,
+        "math_200": {
+          "correct": 72,
+          "total": 200,
+          "acc_pct": 36.0,
+          "by_op": {
+            "add": "47/50 (94%)",
+            "sub": "1/50 (2%)",
+            "mul": "24/50 (48%)",
+            "div": "0/50 (0%)"
+          },
+          "by_lang": {
+            "sv": "38/100 (38%)",
+            "en": "34/100 (34%)"
+          }
+        },
+        "mc_48_logprob": {
+          "correct": 22,
+          "total": 48,
+          "acc_pct": 45.83,
+          "chance_pct": 25.0,
+          "mean_margin": -0.1545,
+          "by_cat": {
+            "sv_fact": {
+              "score": "6/16 (37.5%)",
+              "mean_margin": -0.0648
+            },
+            "en_fact": {
+              "score": "9/16 (56.2%)",
+              "mean_margin": 0.041
+            },
+            "python": {
+              "score": "7/16 (43.8%)",
+              "mean_margin": -0.4397
+            }
+          }
+        }
+      }
+    }
+  },
+  "summary_3seed": {
+    "comp19_values": [
+      0.82347,
+      0.83016,
+      0.83953
+    ],
+    "mean": 0.83105,
+    "std_sigma": 0.00807,
+    "decision_threshold_2sigma": 0.01613
+  }
+}

@@ -20,7 +20,7 @@ Instead of feeding the entire internet in one static mix from step 0, Vittra gro
 - **Round 4 (LIVE Phase 5, `105.2%` of 1 corpus pass / `70.1%` of `150%` round budget, `800 / 800` experts):** Middle school (Grades 4–6) — civics, science, math, Python & `<think>` reasoning
 - **Round 5 (corpus & engine `v2.3.0` locked):** Junior High / *Högstadiet* (`20` balanced Swedish/English lanes, `2.97B` chars, `12k` context verified; consolidated in root `main` & tagged `v2.3.0-r5-engine`)
 
-**Hardware:** Production training runs nonstop on a single **AMD RX 9070 16 GB (ROCm 7.2, 64 GB RAM)**; controlled multi-arm ablations (`111` completed arms so far) run on a separate **RTX 3060 12 GB** before any change touches production.
+**Hardware:** Production training runs nonstop on a single **AMD RX 9070 16 GB (ROCm 7.2, 64 GB RAM)**; controlled multi-arm ablations (`113` completed arms so far, 3-seed noise floor `σ = ±0.0081 nats`) run on a separate **RTX 3060 12 GB** before any change touches production.
 
 ---
 

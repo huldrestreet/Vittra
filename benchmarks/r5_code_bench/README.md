@@ -17,6 +17,8 @@ Controlled single-GPU (`RTX 3060 12 GB`) factorial experiments evaluating Round 
 - `needle_R4a_20261215.json` — `R4a-720` (`chunk=2048`, `ctx=8k`) Needle-in-a-Haystack baseline (`512 → 8,000 B`, `2k→4k` cliff `2.45 → 4.15`).
 - `ctx12k_audit_20261217.json` — `12k` Context Ladder + Needle-in-a-Haystack (`512 → 12,000 B`) + matched `8192/4096` audit on `s1_m5_jitter20`: `12k` (`0.8481`) beats `8k` (`0.8651`) by `-0.0170 nats`, Needle NLL improves `-0.83 nats` at `6k–8k` (flat through `12k`), and `s1` beats `q0` by `-0.0259 nats` at matched `8192/4096`.
 - `part1_parity_causal_grok_20261217.json` — Pre-R5 verification pack: `v2.3.0` vs `repo_v28` parity (`Δ = +0.000173`), strict causal curve down to `chunk = 1` (`s1` beats `n0` by `-0.0178 ± 0.0457` at `chunk=1`), and falsified eval-only `pass ≥ 2` slot reservation (`+0.00552` worse).
+- `r5_leakage_audit_20261217.json` — Automated Cross-Round Leakage Audit (`tools/check_cross_round_leakage.py`): `20/20` R5 val lanes PASS (`17/20` at `0.000%`, max `0.610%`).
+- `stageT_noisefloor_v230_results.json` — **`R5-Wave-T` 3-seed noise floor** on consolidated `v2.3.0` (`seed 0/1/2` varying both `--seed` and `--shuffle-seed`): `mean = 0.83105 ± σ = 0.00807 nats` (`2σ` decision threshold `= 0.0161 nats`); `Skolprov v2` 3-seed `MC = 52.1% ± 5.5%`.
 
 ## Start Pool & Prune Alignment Note
 
