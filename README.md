@@ -63,16 +63,26 @@ We owe deep thanks to **volotat** for the clean PyTorch foundation and transpare
 | **`enwik9` frozen (`@32`, BPB)** | — | `2.0714` | `1.9208` | **`1.7620`** |
 | **`PG19` frozen (`@32` / `@64`, BPB)** | `1.9950` / — | **`1.9189`** / — | `2.0616` / `1.9533` | `2.1449` / `2.1034` |
 | **`R4` 19 lanes (`@8k`, `@64`, nats)** | — | — | `1.2087` *(0-shot)* | **`0.6502`** (`0.938 BPB`) |
-| **`R3` retention (`@4k`, `@64`, nats)** | — | — | `0.7013` | `0.7670` |
+| **`R3` retention (`@4k`, `@64`, nats)** | — | — | `0.7013` | `0.7670` *(incl. `huset-r3` overlap; clean 11-lane audit in R4b)* |
 | **`Vittra Skolprov v1`** (`62` tasks) | — | — | `rep8 49.1%`, cold `0` | **`rep8 28.5%`** *(UTF-8 fix: `U+FFFD 286→4`, prose `3/6`, 3-shot math `4/8`)* |
-| **`Vittra Skolprov v2`** (`200` 3-shot math + `48` 4-way MC) | — | — | — | **`Math 48.0%`** (`add 98%`, `mul 80%`, `sub 4%`, `div 10%`) · **`MC 45.8%`** *(R5 `s1@12k`: **`MC 54.2%`**, `en_fact 75%`, **`python 25%→56.2%`**)* |
+| **`Vittra Skolprov v2`** (`200` 3-shot math + `48` 4-way MC) | — | — | — | **`Math 48.0%`** (`add 98%`, `mul 80%`, `sub 4%`, `div 10%`) · **`MC 45.8%`** *(R5 `s1@12k`: **`MC 54.2%`**, `en_fact 75%`, **`python 25%→56.2%`**, `Math 36.5%`)* |
 | **`EuroEval` (`skolprov`, 1 iter `--debug`)** | — | — | — | `Acc 25.00%`, `MCC -0.74%` *(chance baseline)* |
 
 *Live R4 Phase 5 (`105.2%` of 1 corpus pass / `70.1%` of `150%` round budget, `800 / 800` experts) currently sits at ATH `held-out = 0.6319`. Next planned research on a frozen 800-expert snapshot: **`Mellantest-R4b`** (including clean 11-lane R3 retention excluding `huset-r3`), **Leave-One-Generation-Out (LOGO) ablation**, and a **Memory Recovery Probe** to separate true forgetting from dormant memory.*
 
 ---
 
-## 5. Quick Start
+## 5. Developmental Scope, Public Weights & Reproducibility
+
+- **Mid-Development Checkpoint (Not a Finished Assistant):** Round 4 is **stage 4 of 8** (*Middle School / Grades 4–6*), trained as a raw byte-level base model with **zero instruction tuning or RLHF**. Its capabilities are intentionally mid-growth and should be evaluated as a developmental milestone — not compared to a finished assistant.
+- **Public Weights Coming on Hugging Face (`huldrestreet/Vittra-R4`):** As soon as Round 4 seals (Phases 5–6 complete at `800` experts), we will publish the full sealed **Round 4 checkpoint (`weights/` including optimizer state)** on Hugging Face alongside a formal GitHub Release (`r4-final`) and full `Mellantest-R4b` evaluation.
+- **Verifiability & Forking from R4 (vs. From-Step-0 Reproduction):** Exact bit-for-bit reproduction of Vittra's Rounds 1–4 from step 0 is neither possible nor the goal — parts of the curated training corpus cannot be redistributed, the engine itself evolved across rounds, spam/ads were cleaned live whenever spotted in samples, and evolutionary stochasticity in the expert pool creates a unique biography. What **is** fully open and reproducible once `Vittra-R4` is published:
+  1. **Independent verification** of the sealed R4 checkpoint (`serve.py`, `Skolprov v1/v2`, `EuroEval`, `PG19`, `enwik9`, and custom expert ablations).
+  2. **Continued training & reproducible forks from the R4 weights** — anyone will be able to resume from `Vittra-R4` with our consolidated `v2.3.0` engine and train their own continuation using their own training data and custom lanes.
+
+---
+
+## 6. Quick Start
 
 ```bash
 git clone https://github.com/huldrestreet/Vittra.git && cd Vittra
@@ -84,7 +94,7 @@ pytest && python3 tests/test_ingest.py && python3 tests/test_plasticity.py
 python3 benchmarks/skolprov/run_skolprov_v1.py --self-test
 python3 benchmarks/euroeval/vittra_openai_server.py --self-test
 
-# Minimal local CPU test run (see configs/ for R3 & R4 Phase 3/4 configs)
+# Minimal local CPU test run (see configs/ for R3, R4 & R5 configs)
 MINAGI_CONFIG=configs/example_local_cpu.yaml \
   python3 train.py --device cpu read data/train --held-out data/val --weights-dir weights --save
 
@@ -94,20 +104,20 @@ python3 serve.py --weights weights --prime-chars 0
 
 ---
 
-## 6. Where to Dig Deeper & The House
+## 7. Where to Dig Deeper & The House
 
 - **[`memory/detailed_overview.md`](memory/detailed_overview.md)** — Full long-form project chronicle, round-by-round tables & all 14 historical plots (preserved from the original README).
 - **[`memory/state.md`](memory/state.md)** — Live production telemetry & current lab wave.
-- **[`memory/experiments.md`](memory/experiments.md)** — Complete controlled experiment ledger (`H1–H56+`, `111` arms, including rejected hypotheses).
+- **[`memory/experiments.md`](memory/experiments.md)** — Complete controlled experiment ledger (`H1–H58`, `111+` arms, including rejected hypotheses).
 - **[`memory/decisions.md`](memory/decisions.md)** — Settled architectural & lifecycle rules.
-- **[`VERSION.md`](VERSION.md)** — Maps root reference code, active lab/production forks (`repo_v20–v30`) and sealed checkpoint hashes.
-- **[`benchmarks/`](benchmarks/README.md)** — Skolprov v1, EuroEval OpenAI bridge, R4/R5 bench runners & raw JSON outputs.
+- **[`VERSION.md`](VERSION.md)** — Maps root reference code (`v2.3.0`), Git tags (`v2.2.0-r4-ref`, `v2.3.0-r5-engine`) and sealed checkpoint hashes.
+- **[`benchmarks/`](benchmarks/README.md)** — Skolprov v1/v2, EuroEval OpenAI bridge, R4/R5 bench runners & raw JSON outputs.
 - **[`memory/house_and_family.md`](memory/house_and_family.md)** & **[`memory/philosophy_and_rounds.md`](memory/philosophy_and_rounds.md)** — Vittra grows inside **Huset** (*The House*), a local-first collaborative home where Tom and eight specialized AI agents (*Mimir, Linnea, Saga, Fyr, Kodare, Meta, Ariadne & Politik*) curate corpora, run ablations, and verify each other's work under Three-Eye review.
 
 ---
 
-## 7. Credits & License
+## 8. Credits & License
 
 - **Foundational Architecture (`mini-AGI`):** [**volotat**](https://github.com/volotat/mini-AGI) (MIT License).
-- **Developmental Curriculum, Lifecycle Fork & Experiments (`H1–H56`):** **Tom & Husets Team**.
+- **Developmental Curriculum, Lifecycle Fork & Experiments (`H1–H58`):** **Tom & Husets Team**.
 - Released under the [MIT License](LICENSE).
