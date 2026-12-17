@@ -20,7 +20,7 @@ Instead of feeding the entire internet in one static mix from step 0, Vittra gro
 - **Round 4 (LIVE Phase 5, `105.2%` of 1 corpus pass / `70.1%` of `150%` round budget, `800 / 800` experts):** Middle school (Grades 4–6) — civics, science, math, Python & `<think>` reasoning
 - **Round 5 (corpus & engine `v2.3.0` locked):** Junior High / *Högstadiet* (`20` balanced Swedish/English lanes, `2.97B` chars, `12k` context verified; consolidated in root `main` & tagged `v2.3.0-r5-engine`)
 
-**Hardware:** Production training runs nonstop on a single **AMD RX 9070 16 GB (ROCm 7.2, 64 GB RAM)**; controlled multi-arm ablations (`113` completed arms so far, 3-seed noise floor `σ = ±0.0081 nats`) run on a separate **RTX 3060 12 GB** before any change touches production.
+**Hardware:** Production training runs nonstop on a single **AMD RX 9070 16 GB (ROCm 7.2, 64 GB RAM)**; controlled multi-arm ablations (`114` completed arms so far, 3-seed noise floor `σ = ±0.0081 nats`) run on a separate **RTX 3060 12 GB** before any change touches production.
 
 ---
 
@@ -65,7 +65,7 @@ We owe deep thanks to **volotat** for the clean PyTorch foundation and transpare
 | **`R4` 19 lanes (`@8k`, `@64`, nats)** | — | — | `1.2087` *(0-shot)* | **`0.6502`** (`0.938 BPB`) |
 | **`R3` retention (`@4k`, `@64`, nats)** | — | — | `0.7013` | `0.7670` *(incl. `huset-r3` overlap; clean 11-lane audit in R4b)* |
 | **`Vittra Skolprov v1`** (`62` tasks) | — | — | `rep8 49.1%`, cold `0` | **`rep8 28.5%`** *(UTF-8 fix: `U+FFFD 286→4`, prose `3/6`, 3-shot math `4/8`)* |
-| **`Vittra Skolprov v2`** (`200` 3-shot math + `48` 4-way MC) | — | — | — | **`Math 48.0%`** (`add 98%`, `mul 80%`, `sub 4%`, `div 10%`) · **`MC 45.8%`** *(R5 `s1@12k`: **`MC 54.2%`**, `en_fact 75%`, **`python 25%→56.2%`**, `Math 36.5%`)* |
+| **`Vittra Skolprov v2`** (`200` 3-shot math + `48` 4-way MC) | — | — | — | **`Math 48.0%`** (`add 98%`, `mul 80%`, `sub 4%`, `div 10%`) · **`MC 45.8%`** *(R5 balanced `u1@12k`: **`Math 58.0%`** `sub 6%→56%`, `div 12%→58%` · **`MC 62.5%`**)* |
 | **`EuroEval` (`skolprov`, 1 iter `--debug`)** | — | — | — | `Acc 25.00%`, `MCC -0.74%` *(chance baseline)* |
 
 *Live R4 Phase 5 (`105.2%` of 1 corpus pass / `70.1%` of `150%` round budget, `800 / 800` experts) currently sits at ATH `held-out = 0.6319`. Next planned research on a frozen 800-expert snapshot: **`Mellantest-R4b`** (including clean 11-lane R3 retention excluding `huset-r3`), **Leave-One-Generation-Out (LOGO) ablation**, and a **Memory Recovery Probe** to separate true forgetting from dormant memory.*

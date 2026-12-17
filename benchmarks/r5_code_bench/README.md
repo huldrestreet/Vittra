@@ -19,6 +19,7 @@ Controlled single-GPU (`RTX 3060 12 GB`) factorial experiments evaluating Round 
 - `part1_parity_causal_grok_20261217.json` — Pre-R5 verification pack: `v2.3.0` vs `repo_v28` parity (`Δ = +0.000173`), strict causal curve down to `chunk = 1` (`s1` beats `n0` by `-0.0178 ± 0.0457` at `chunk=1`), and falsified eval-only `pass ≥ 2` slot reservation (`+0.00552` worse).
 - `r5_leakage_audit_20261217.json` — Automated Cross-Round Leakage Audit (`tools/check_cross_round_leakage.py`): `20/20` R5 val lanes PASS (`17/20` at `0.000%`, max `0.610%`).
 - `stageT_noisefloor_v230_results.json` — **`R5-Wave-T` 3-seed noise floor** on consolidated `v2.3.0` (`seed 0/1/2` varying both `--seed` and `--shuffle-seed`): `mean = 0.83105 ± σ = 0.00807 nats` (`2σ` decision threshold `= 0.0161 nats`); `Skolprov v2` 3-seed `MC = 52.1% ± 5.5%`.
+- `stageU_mattecheck_v230_results.json` — **`R5-Wave-U` 1-arm balanced R5 math diet validation** (`u1_matte_balanced_seed0` vs `s1` at identical `seed=0`): `comp19 = 0.82326` (zero breadth cost), `Skolprov v2` **`Math 36.5% → 58.0%`** (`sub 6% → 56%`, `div 12% → 58%`, `add 94%`) and **`MC 54.2% → 62.5%` (ATH)**.
 
 ## Start Pool & Prune Alignment Note
 

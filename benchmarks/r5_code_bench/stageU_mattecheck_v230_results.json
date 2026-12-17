@@ -1,0 +1,59 @@
+{
+  "u1_matte_balanced_seed0": {
+    "status": "done",
+    "elapsed_min": 334.8,
+    "metrics": {
+      "after_ho": 0.8233,
+      "after_se": 0.0185,
+      "mean_train_loss": 0.6992,
+      "last_cps": 2240,
+      "max_vram_mb": 9251,
+      "step": 4963331,
+      "n_experts": 736,
+      "context_now": 12288,
+      "r5_comp19": 0.82326,
+      "r5_all20": 0.83685,
+      "n_born": 16,
+      "n_awake": 16,
+      "skolprov_v2": {
+        "sec": 65.7,
+        "math_200": {
+          "correct": 116,
+          "total": 200,
+          "acc_pct": 58.0,
+          "by_op": {
+            "add": "47/50 (94%)",
+            "sub": "28/50 (56%)",
+            "mul": "12/50 (24%)",
+            "div": "29/50 (58%)"
+          },
+          "by_lang": {
+            "sv": "48/100 (48%)",
+            "en": "68/100 (68%)"
+          }
+        },
+        "mc_48_logprob": {
+          "correct": 30,
+          "total": 48,
+          "acc_pct": 62.5,
+          "chance_pct": 25.0,
+          "mean_margin": 0.0085,
+          "by_cat": {
+            "sv_fact": {
+              "score": "9/16 (56.2%)",
+              "mean_margin": 0.0171
+            },
+            "en_fact": {
+              "score": "12/16 (75.0%)",
+              "mean_margin": 0.1952
+            },
+            "python": {
+              "score": "9/16 (56.2%)",
+              "mean_margin": -0.1868
+            }
+          }
+        }
+      }
+    }
+  }
+}
