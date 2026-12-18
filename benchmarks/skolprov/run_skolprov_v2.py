@@ -146,7 +146,7 @@ def gen_short(m, prompt_str, max_new=10):
 
 def eval_model(label, wpath):
     t0 = time.time()
-    m, _ = load_recur(str(wpath), device=dev)
+    m, _ = load_recur(str(wpath), device=dev, read_only=True)
     m.eval()
 
     # Part A: 200 3-shot arithmetic

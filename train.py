@@ -68,7 +68,7 @@ from minagi.lanes import LaneSchedule
 from minagi.optim import GradSNR
 from minagi import heldout
 from minagi import store as weights_store
-from minagi.safety import assert_model_finite, snapshot_weights_dir
+from minagi.safety import assert_model_finite, assert_optimizer_finite, snapshot_weights_dir
 
 
 def lr_at(step, total, base, warmup, floor_frac=0.1):
@@ -1445,6 +1445,7 @@ def cmd_read(args):
         # at random, so what carries forward is how much has been read, not
         # where the reader had got to.
         assert_model_finite(model, val=val)
+        assert_optimizer_finite(opt)
         if val is not None:
             _last_val[0] = val
         weights_store.save(model, wdir, step=step,
