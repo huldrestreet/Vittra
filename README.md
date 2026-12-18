@@ -5,7 +5,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![CI](https://github.com/huldrestreet/Vittra/actions/workflows/ci.yml/badge.svg)](https://github.com/huldrestreet/Vittra/actions/workflows/ci.yml)
-[![Round 4: LIVE (75% Restart | 720->800 Experts)](https://img.shields.io/badge/Round_4-LIVE_75%25_Restart_%7C_720->800_Experts-brightgreen.svg)](memory/state.md)
+[![Round 4: LIVE (75% Restart | 720 to 800 Experts)](https://img.shields.io/badge/Round_4-LIVE_75%25_Restart_%7C_720_to_800_Experts-brightgreen.svg)](memory/state.md)
 [![enwik9 @32: 1.7620 BPB](https://img.shields.io/badge/enwik9_(R4a_@32)-1.7620_BPB-teal.svg)](benchmarks/mellantest/mellantest-R4a-clval.json)
 
 ---
