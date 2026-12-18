@@ -5,7 +5,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![CI](https://github.com/huldrestreet/Vittra/actions/workflows/ci.yml/badge.svg)](https://github.com/huldrestreet/Vittra/actions/workflows/ci.yml)
-[![Round 4: LIVE (105.2% pass 1 | 800 Experts)](https://img.shields.io/badge/Round_4-LIVE_105.2%25_(pass_1)_%7C_800_Experts-brightgreen.svg)](memory/state.md)
+[![Round 4: LIVE (75% Restart | 720->800 Experts)](https://img.shields.io/badge/Round_4-LIVE_75%25_Restart_%7C_720->800_Experts-brightgreen.svg)](memory/state.md)
 [![enwik9 @32: 1.7620 BPB](https://img.shields.io/badge/enwik9_(R4a_@32)-1.7620_BPB-teal.svg)](benchmarks/mellantest/mellantest-R4a-clval.json)
 
 ---
@@ -17,10 +17,10 @@
 Instead of feeding the entire internet in one static mix from step 0, Vittra grows across **8 developmental rounds ("school years")**:
 - **Rounds 1–2 (sealed):** Basic syntax, stories & Swedish/English bilingual foundation
 - **Round 3 (sealed, `138%`):** Dialogue, translation & basic arithmetic (`600` experts)
-- **Round 4 (LIVE Phase 5, `105.2%` of 1 corpus pass / `70.1%` of `150%` round budget, `800 / 800` experts):** Middle school (Grades 4–6) — civics, science, math, Python & `<think>` reasoning
-- **Round 5 (corpus & engine `v2.3.0` locked):** Junior High / *Högstadiet* (`20` balanced Swedish/English lanes, `2.97B` chars, `12k` context verified; consolidated in root `main` & tagged `v2.3.0-r5-engine`)
+- **Round 4 (LIVE Phase 4 clean restart from sealed `75.05%` archive, `720 → 800` experts):** Middle school (Grades 4–6) — civics, science, math, Python & `<think>` reasoning *(restarted `2026-12-18` after a `bf16` NaN-checkpoint incident at `109.9%`; see Section 3 & `minagi/safety.py`)*
+- **Round 5 (corpus & engine `v2.3.0` locked):** Junior High / *Högstadiet* (`20` balanced Swedish/English lanes, `2.97B` chars, `12k` context verified; consolidated in root `main` & tagged `v2.3.0-r5-engine`, now protected by 3-layer NaN-guard + rolling hardlink snapshots)
 
-**Hardware:** Production training runs nonstop on a single **AMD RX 9070 16 GB (ROCm 7.2, 64 GB RAM)**; controlled multi-arm ablations (`114` completed arms so far, 3-seed noise floor `σ = ±0.0081 nats`) run on a separate **RTX 3060 12 GB** before any change touches production.
+**Hardware:** Production training runs nonstop on a single **AMD RX 9070 16 GB (ROCm 7.2, 64 GB RAM)**; controlled multi-arm ablations (`117` completed arms so far, 3-seed noise floor `σ = ±0.0081 nats`) run on a separate **RTX 3060 12 GB** before any change touches production.
 
 ---
 
@@ -48,7 +48,12 @@ We owe deep thanks to **volotat** for the clean PyTorch foundation and transpare
 - **Steady Wikipedia & bilingual gains:** `enwik9 @32` dropped `2.0714` (R2) → `1.9208` (R3) → **`1.7620 BPB`** (R4a), and Round 4's 19 bilingual lanes reached **`0.6502 nats` (`0.938 BPB`)** at `@64`.
 - **Round 5 engine (`v2.3.0`) locked, consolidated & `12k`-verified:** Across `Wave N/O/P/Q/R/S` (`24` R5 arms, `111` total), `o4_BC@12k` (`chunk=4096`, `12k` context, `Muon NS5`, `m5_router_nullspace35`, `PID=0`) won both speed (`+61%`) and accuracy (`-0.0134 nats` for the full `q0` package vs `n0` at matched `512 B` eval; `-0.0038` isolated `o1` vs `n0`). In `R5-Wave-S` (`s1/s2/s3` on `v2.3.0`, reaching full `context_now = 12,288`), the `12k` RoPE spike disappeared: **`12,288 B` (`0.8481`) beat `8,192 B` (`0.8651`) by `-0.0170 nats`**, Needle-in-a-Haystack target NLL improved **`-0.71` to `-0.83 nats`** at `4k–8k` (flat through `12,000 B`), and matched `8192/4096` beat `q0` by `-0.0259 nats`. `Answer-Only Weighting` (`Wave-R`) showed language asymmetry at `2×` (`sv` `-0.224`, `en` `+0.497`, format `8 → 9/24`; `4×` rejected) so `--answer-loss-weight` ships disabled by default (`1.0`). Historical round checkpoints are preserved via Git tags (`v2.2.0-r4-ref`, `v2.3.0-r5-engine`).
 
-### What does *not* work yet
+- **Controlled 3-Arm Curriculum Proof (`2026-12-18`, `40M` chars from identical `seed=42` fresh init, `64 → 96` experts, `v2.3.0`):** Direct test of Vittra's core thesis comparing **Arm A (Hard Curriculum:** `20M` Foundation → `20M` Advanced, `0%` replay), **Arm B (Mixed from step 0:** `40M` all 12 lanes equally), and **Arm C (Spiral/Replay Curriculum:** `20M` Foundation → `20M` `70%` Advanced + `30%` Foundation replay). **Arm C won decisively:** `all_12 = 1.53520` (beating Mixed `1.60453` by **`-0.06933 nats`** and Hard `1.73504` by **`-0.19984 nats`**), `advanced_6 = 1.42414` (beating both Hard `1.47734` and Mixed `1.59507`), `foundation_6 = 1.64627` (recovering `-0.346` of Hard's forgetting), and `Skolprov v2` **`MC 33.3%`** (`+10.41 pp` over Mixed's sub-chance `22.9%`, while Hard hit `37.5%`).
+
+![Vittra Controlled 3-Arm Curriculum Proof — Hard vs. Mixed vs. Spiral/Replay (2026-12-18)](assets/vittra_r5_curriculum_abc_2026-12-18.png)
+
+### What does *not* work yet (and honest incident log)
+- **Production NaN-checkpoint incident (`2026-12-18`, 8 days of Phase 4–5 lost & permanently fixed):** At `step 5,689,955` (`109.9%` pass 1, `800` experts, ATH `0.6319`), a single `bf16` gradient/loss spike turned into `NaN` shortly after a `+1/-1` swap (`loop_practice grad = 74.15`). Because `train.py` had zero `isfinite` guards and wrote checkpoints in place, 8 consecutive `NaN` checkpoints overwrote `core.npz` (`24/25`), `routers.npz` (`3/3`), and the `32` resident experts (`767` non-resident experts remained finite), while the live dashboard silently hid the `NaN` rows. **Permanent fix (`minagi/safety.py`, commit `f9f3984`, deployed to both R4 and R5):** (1) pre-`opt.step()` `isfinite` NaN-skip guard (abort without saving after 5 consecutive skips), (2) fail-closed `assert_model_finite()` refusing to overwrite `weights/` on any non-finite value, (3) automatic atomic `cp -al` hardlink snapshots after every clean checkpoint (`6` recent + `1/day` for `7` days → max loss capped at `30 min`), and (4) red `NaN` alert banner in the Woody dashboard. Round 4 restarted cleanly from the verified read-only `75.05%` archive (`step 5,156,645`, `720` experts, `0` NaN).
 - **Out-of-distribution literary drift (`PG19`):** `1.9189` (R2 @32) → `2.0616` (R3) → `2.1449` (R4a @32; `2.1034` @64), now behind upstream's `1.9950` as the diet shifted away from Victorian fiction toward Swedish/English school material and dialogue.
 - **Loss vs. cold task competence:** On our frozen 62-task bilingual exam ([`benchmarks/skolprov/`](benchmarks/skolprov/)), prose repetition fell `-19 pp` (`49.1% → 30.1%`), **but cold Python (`0/15`), cold math (`0/15`), and 8k context recall (`0/8`) remain at zero** (raw outputs committed). A follow-up format control on simple arithmetic jumped **`0/8 → 4/8 (50%)`** with 3-shot formatting — showing that part of the floor is uninstructed base-model format mismatch — and `Answer-Only Loss` on English math is **`3.64×`** higher than total loss.
 
