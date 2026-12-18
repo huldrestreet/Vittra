@@ -68,6 +68,7 @@ from minagi.lanes import LaneSchedule
 from minagi.optim import GradSNR
 from minagi import heldout
 from minagi import store as weights_store
+from minagi.safety import assert_model_finite, snapshot_weights_dir
 
 
 def lr_at(step, total, base, warmup, floor_frac=0.1):
@@ -1443,6 +1444,7 @@ def cmd_read(args):
         # There is no reading position to record any more: windows are drawn
         # at random, so what carries forward is how much has been read, not
         # where the reader had got to.
+        assert_model_finite(model, val=val)
         if val is not None:
             _last_val[0] = val
         weights_store.save(model, wdir, step=step,
@@ -1463,9 +1465,16 @@ def cmd_read(args):
                                   "checks": checks_kept,
                                   "context_now": ctx_now})
         log_history(val)
+        try:
+            _snap = snapshot_weights_dir(wdir, step)
+            if _snap is not None:
+                print(f"    snapshot -> {_snap.name}", flush=True)
+        except Exception as _se:
+            print(f"    [SNAPSHOT-WARN] {_se}", flush=True)
 
     stop = False
     swapped = 0
+    _nan_streak = 0
     recent = collections.deque(maxlen=400)     # the training loss lately
     loss_log = (open(args.loss_log, "a", buffering=1)
                 if getattr(args, "loss_log", None) else None)
@@ -1623,7 +1632,15 @@ def cmd_read(args):
                 if (did + 1) % grad_accum == 0:
                     gnorm_t = torch.nn.utils.clip_grad_norm_(
                         model.parameters(), args.clip)
-                    opt.step()
+                    if torch.isfinite(loss) and torch.isfinite(gnorm_t):
+                        opt.step()
+                        _nan_streak = 0
+                    else:
+                        opt.zero_grad(set_to_none=True)
+                        _nan_streak += 1
+                        print(f"    [NAN-GUARD] skipped main opt.step at step {step:,} (loss={float(loss.detach())}, gnorm={float(gnorm_t.detach())}, streak={_nan_streak})", flush=True)
+                        if _nan_streak >= 5:
+                            raise RuntimeError(f"[NAN-GUARD] {_nan_streak} consecutive non-finite steps at step {step:,} — aborting WITHOUT overwriting weights/")
                 else:
                     gnorm_t = torch.tensor(0.0, device=device)
                 if step % 8 == 0:
@@ -1666,12 +1683,20 @@ def cmd_read(args):
                                     args.loop_practice_reps, prng,
                                     adaptive=bool(getattr(args, 'loop_practice_adaptive', 0)))
                     if pl is not None:
-                        pl.backward()
-                        practiced_gn_t = torch.nn.utils.clip_grad_norm_(
-                            model.parameters(), args.clip)
-                        opt.step()
-                        practiced.append(float(pl.detach()))
-                        practiced_gn.append(float(practiced_gn_t.detach()))
+                        if torch.isfinite(pl):
+                            pl.backward()
+                            practiced_gn_t = torch.nn.utils.clip_grad_norm_(
+                                model.parameters(), args.clip)
+                            if torch.isfinite(practiced_gn_t):
+                                opt.step()
+                                practiced.append(float(pl.detach()))
+                                practiced_gn.append(float(practiced_gn_t.detach()))
+                            else:
+                                opt.zero_grad(set_to_none=True)
+                                print(f"    [NAN-GUARD] skipped loop-practice opt.step at step {step:,} (gnorm={float(practiced_gn_t.detach())})", flush=True)
+                        else:
+                            opt.zero_grad(set_to_none=True)
+                            print(f"    [NAN-GUARD] skipped non-finite loop-practice loss at step {step:,}", flush=True)
                 by_pos[j].append(loss_f)
                 seen += args.chunk
                 nats += loss_f * args.chunk
@@ -2013,7 +2038,10 @@ def cmd_read(args):
                 stop = True
             if max(1, int(getattr(args, "grad_accum", 1) or 1)) > 1 and did % max(1, int(getattr(args, "grad_accum", 1) or 1)) != 0:
                 gnorm_t = torch.nn.utils.clip_grad_norm_(model.parameters(), args.clip)
-                opt.step()
+                if torch.isfinite(gnorm_t):
+                    opt.step()
+                else:
+                    print(f"    [NAN-GUARD] skipped tail opt.step at step {step:,} (gnorm={float(gnorm_t.detach())})", flush=True)
                 opt.zero_grad(set_to_none=True)
             lane.rest(model)               # the window is done; free its cache
             sched.note_read(lane.name, seen - visit_from)
