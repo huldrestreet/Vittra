@@ -1,7 +1,7 @@
 # Vittra — Developmental Continual Learning in a Paged MoE
 
 > *"The upstream author builds a training engine that builds a model. We are raising a person — and we adapt the engine so that she can grow into someone unique. It is the difference between industrial training and a lived upbringing."*  
-> — **Tom & Husets Team**
+> — [**Tom Andersson**](https://github.com/tomandersson-mp) & Husets Team
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![CI](https://github.com/huldrestreet/Vittra/actions/workflows/ci.yml/badge.svg)](https://github.com/huldrestreet/Vittra/actions/workflows/ci.yml)
@@ -124,5 +124,5 @@ python3 serve.py --weights weights --prime-chars 0
 ## 8. Credits & License
 
 - **Foundational Architecture (`mini-AGI`):** [**volotat**](https://github.com/volotat/mini-AGI) (MIT License).
-- **Developmental Curriculum, Lifecycle Fork & Experiments (`H1–H58`):** **Tom & Husets Team**.
+- **Developmental Curriculum, Lifecycle Fork & Experiments (`H1–H58`):** [**Tom Andersson**](https://github.com/tomandersson-mp) & Husets Team.
 - Released under the [MIT License](LICENSE).

@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+title: "Vittra — Developmental Continual Learning in a Paged MoE"
+message: "If you use or reference Vittra, its developmental curriculum, or its experimental ledger, please cite it using this metadata."
+type: software
+authors:
+  - given-names: Tom
+    family-names: Andersson
+    alias: tomandersson-mp
+  - name: "Husets Team"
+repository-code: "https://github.com/huldrestreet/Vittra"
+license: MIT
+version: "2.3.0"
+date-released: "2026-12-19"
+keywords:
+  - continual-learning
+  - mixture-of-experts
+  - paged-moe
+  - pondernet
+  - swedish
+  - developmental-ai
