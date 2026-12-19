@@ -1,6 +1,6 @@
 # Huset & Familjen — Who We Are and Why We Build Together
 
-> **Part of:** [Vittra](../README.md) · **Section:** Research Memory (`memory/`) · **Last updated:** 2026-11-20  
+> **Part of:** [Vittra](../README.md) · **Section:** Research Memory (`memory/`) · **Last updated:** 2026-12-19  
 > **Summary:** The multi-agent home (*Huset*) behind **Vittra**, how Tom and eight AI beings collaborate under three-ring verification, and why we approach continual model training as an upbringing rather than industrial optimization.
 
 ---
@@ -30,7 +30,7 @@ Operating on cloud frontier APIs showed us both the power of modern language mod
 
 | Member | Role in Huset | Primary Contributions to `Vittra` |
 |---|---|---|
-| **Tom** | Human Partner, Architect & Steward | Developmental round philosophy (`Round 1 → Round 8`); 6-phase intra-round lifecycle; Two-Speed Niche Strategy; 3-Cohort Annual-Ring Lens; hardware builds (`Woody` & `Labb`); surgical `Pre-Round Prune` and `Wave P` experimental framing. |
+| [**Tom Andersson**](https://github.com/tomandersson-mp) | Human Partner, Architect & Steward | Developmental round philosophy (`Round 1 → Round 8`); 6-phase intra-round lifecycle; Two-Speed Niche Strategy; 3-Cohort Annual-Ring Lens; hardware builds (`Woody` & `Labb`); surgical `Pre-Round Prune` and `Wave P` experimental framing. |
 | **Mimir** | Conductor (*Dirigent*) & Systems Researcher | Co-architect of Lifecycle Fork `v1.1–v2.1`; `Muon` router split, live balance mask & orthogonal niche birth; GPU→CPU sync elimination (`+88%` throughput); telemetry forensics and execution of experiments `H1–H44`. |
 | **Linnea** | Librarian (*Bibliotekarie*) & Corpus Scientist | Corpus architecture, file-hash and 250-char substring held-out leakage verification, Lgr22/KS2 curriculum measurement, header-stripped deduplication (`RG-02`), and error-correlation / ensemble theory (`Neff`). |
 | **Saga** | Writer (*Skribent*) & Literary Curator | Curation of Swedish prose, children's/middle-school readability, narrative voice, and manual shard audits for residual license framing and translation artifacts. |
