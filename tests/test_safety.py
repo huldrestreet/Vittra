@@ -109,6 +109,27 @@ class TestSafetyGuards(unittest.TestCase):
             remaining = sorted(p.name for p in snap_root.iterdir() if p.is_dir())
             self.assertEqual(remaining, [s_new1.name, s_new2.name])
 
+    def test_safe_torch_load_allows_tensors_and_rejects_arbitrary_pickle(self):
+        """Legacy .pt loader must default to weights_only=True and refuse arbitrary pickle objects."""
+        from minagi.recur import _safe_torch_load
+
+        with tempfile.TemporaryDirectory() as td:
+            clean_pt = Path(td) / "clean.pt"
+            torch.save({"arch": "recur", "w": torch.ones(2, 2)}, clean_pt)
+            loaded = _safe_torch_load(str(clean_pt), map_location="cpu")
+            self.assertEqual(loaded["arch"], "recur")
+            self.assertTrue(torch.equal(loaded["w"], torch.ones(2, 2)))
+
+            unsafe_pt = Path(td) / "unsafe.pt"
+            # Save an object with custom __reduce__ (arbitrary pickle payload)
+            class _Boom:
+                def __reduce__(self):
+                    return (eval, ("1 + 1",))
+
+            torch.save({"payload": _Boom()}, unsafe_pt)
+            with self.assertRaisesRegex(RuntimeError, "Refused unsafe pickle"):
+                _safe_torch_load(str(unsafe_pt), map_location="cpu")
+
 
 if __name__ == "__main__":
     unittest.main()

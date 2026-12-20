@@ -536,18 +536,36 @@ class RecurCoder(nn.Module):
         return (out, steps_log) if collect else out
 
 
-def load_recur(path, device, read_only=False):
-    """
-    Load a model from the weights directory, or from a .pt checkpoint.
+def _safe_torch_load(path, map_location="cpu", allow_unsafe_pickle=False):
+    """Load a legacy single-file .pt checkpoint with weights_only=True by default.
 
-    The directory is the model, so `weights` is the normal thing to pass. A
-    .pt path still works because older checkpoints and invocations use one,
-    and there is no reason to break them.
+    Modern Vittra directory checkpoints (`weights/` with manifest.json + .npz)
+    never use pickle or torch.load at all. For legacy .pt files, arbitrary pickle
+    deserialization is refused unless the caller explicitly passes
+    `allow_unsafe_pickle=True`.
+    """
+    if allow_unsafe_pickle:
+        return torch.load(path, map_location=map_location, weights_only=False)
+    try:
+        return torch.load(path, map_location=map_location, weights_only=True)
+    except Exception as exc:
+        raise RuntimeError(
+            f"Refused unsafe pickle deserialization for legacy checkpoint {path!r} "
+            f"(weights_only=True failed: {exc}). Modern Vittra directory checkpoints "
+            f"(manifest.json + .npz) are pickle-free; pass allow_unsafe_pickle=True "
+            f"only for trusted legacy .pt files."
+        ) from exc
+
+
+def load_recur(path, device, read_only=False, allow_unsafe_pickle=False):
+    """
+    Load a model from the weights directory (pickle-free .npz + JSON), or from
+    a legacy .pt checkpoint (`weights_only=True` by default).
     """
     import os
     if os.path.isdir(path) and os.path.exists(os.path.join(path, "manifest.json")):
         return _load_dir(path, device, read_only=read_only)
-    ck = torch.load(path, map_location=device, weights_only=False)
+    ck = _safe_torch_load(path, map_location=device, allow_unsafe_pickle=allow_unsafe_pickle)
     cfg = RecurConfig(**ck["cfg"])
     m = RecurCoder(cfg).to(device)
     # cfg.pool_experts is the size the pool was BUILT at; growth and pruning
@@ -579,9 +597,9 @@ def load_recur(path, device, read_only=False):
 
 
 
-def load_any(ckpt_path, device, read_only=True):
+def load_any(ckpt_path, device, read_only=True, allow_unsafe_pickle=False):
     """
-    Load whatever is at this path: a weights DIRECTORY or an older .pt file.
+    Load whatever is at this path: a pickle-free weights DIRECTORY or a legacy .pt file.
 
     The directory is the normal case now, and it is what every benchmark
     should be pointed at. A paged model arrives with an EMPTY card - every
@@ -592,9 +610,9 @@ def load_any(ckpt_path, device, read_only=True):
     import os
     if os.path.isdir(ckpt_path):
         return load_recur(ckpt_path, device, read_only=read_only)
-    head = torch.load(ckpt_path, map_location="cpu", weights_only=False)
+    head = _safe_torch_load(ckpt_path, map_location="cpu", allow_unsafe_pickle=allow_unsafe_pickle)
     if head.get("arch") == "recur":
-        return load_recur(ckpt_path, device)
+        return load_recur(ckpt_path, device, allow_unsafe_pickle=allow_unsafe_pickle)
     return load_model(ckpt_path, device)
 
 def load_model(ckpt_path, device):
