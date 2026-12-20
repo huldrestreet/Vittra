@@ -259,8 +259,11 @@ def stream(prompt, max_new):
     from minagi.precision import amp
 
     c = _lc()
+    adapt_mode = _g(c, "decoding.adapt_mode", "ngram4_ws")
     strength = _g(c, "decoding.adapt_strength", 2.5)
     decay = _g(c, "decoding.adapt_decay", 0.88)
+    ngram_window = _g(c, "decoding.adapt_ngram_window", 160)
+    ngram_decay = _g(c, "decoding.adapt_ngram_decay", 0.985)
 
     model, tok = STATE["model"], STATE["tok"]
     device = next(model.parameters()).device
@@ -331,7 +334,10 @@ def stream(prompt, max_new):
                 yield {"swap": {"at": i, "moved": int(moved),
                                 "pool": resident_experts()}}
         nxt = pick_next(logits[:, -1, :].float(), out, temperature=0.0,
-                        adapt_strength=strength, adapt_decay=decay)
+                        adapt_strength=strength, adapt_decay=decay,
+                        adapt_mode=adapt_mode,
+                        adapt_ngram_window=ngram_window,
+                        adapt_ngram_decay=ngram_decay)
         out = torch.cat([out, nxt], dim=1)
         cur = nxt
         logits = None                       # spent; the next pass recomputes

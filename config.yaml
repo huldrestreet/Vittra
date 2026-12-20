@@ -91,8 +91,11 @@ data:
   lane_weights: {}
 
 decoding:
+  adapt_mode: ngram4_ws
   adapt_strength: 2.5
   adapt_decay: 0.88
+  adapt_ngram_window: 160
+  adapt_ngram_decay: 0.985
   rep_penalty: 1.0
 
 plots:
