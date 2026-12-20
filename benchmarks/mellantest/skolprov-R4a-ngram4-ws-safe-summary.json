@@ -1,0 +1,41 @@
+{
+  "exam_version": "1.0",
+  "round": "R4a-ngram4-ws-safe",
+  "weights_dir": "/home/tomtom/r5_code_bench/base_weights_r4_fresh_720",
+  "resident": 32,
+  "resident_requested": 64,
+  "resident_actual": 32,
+  "elapsed_s": 423.8,
+  "scores": {
+    "python": {
+      "pass": 1,
+      "total": 15
+    },
+    "math": {
+      "pass": 0,
+      "total": 15
+    },
+    "translation": {
+      "pass": 0,
+      "total": 10
+    },
+    "context_recall": {
+      "pass": 0,
+      "total": 8
+    },
+    "regression_prose": {
+      "pass": 6,
+      "total": 6
+    },
+    "voice_uncertainty": {
+      "pass": 8,
+      "total": 8
+    }
+  },
+  "mean_translation_chrf": 0.1805,
+  "mean_prose_rep8": 0.0854,
+  "raw_jsonl": "skolprov-R4a-ngram4-ws-safe-raw.jsonl",
+  "grading_notes": {
+    "voice_uncertainty": "Automatic gate measures prose_fluency_r8 (rep_8gram < 0.25 and chars >= 20), not calibrated epistemic uncertainty."
+  }
+}

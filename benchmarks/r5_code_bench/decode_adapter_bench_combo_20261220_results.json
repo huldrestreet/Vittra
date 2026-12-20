@@ -1,0 +1,257 @@
+{
+  "ts": "2026-12-20T09:47:12Z",
+  "weights": "/home/tomtom/r5_code_bench/base_weights_r4_fresh_720",
+  "max_new": 260,
+  "modes": {
+    "ngram4_ws_safe": {
+      "elapsed_s": 191.3,
+      "mean_rep8_all": 0.1463,
+      "mean_rep8_by_group": {
+        "code": 0.2275,
+        "math": 0.1883,
+        "fact": 0.0419,
+        "prose": 0.1103
+      },
+      "code_ast_valid": "2/4",
+      "prompts": [
+        {
+          "group": "code",
+          "name": "en-kod-binary-search",
+          "rep8": 0.1067,
+          "py_valid": false,
+          "text": "right_search = [0]*n\n    best_size = max(left_search, right_search)\n    find_start = left_search[0]\n    index = bisect.bisect_left(arr, left_search)\n    if index < len(arr) and arr[index] == arr[index]:\n        # Find the first index j where arr[j] >= right_se"
+        },
+        {
+          "group": "code",
+          "name": "en-kod-merge-sorted",
+          "rep8": 0.4506,
+          "py_valid": true,
+          "text": "while i < len(a):\n        a.append(a[i])\n        i += 1\n        j < len(b)\n        k = len(a)\n        out.append( (a[i], a[j], i) )\n        out.append( (a[j], b[j], i) )\n        i += 1\n        j < len(a)\n        k -= 1\n        out.append( (a[i], a[j], i) )\n   "
+        },
+        {
+          "group": "code",
+          "name": "sv-kod-summera-jamna",
+          "rep8": 0.1423,
+          "py_valid": true,
+          "text": "return summanaged / lista\n```\n\nHere's how the function to check if a summan is also allowed in the form:\n\n```python\ndef is_also_allowed(tal, lista):\n    return tal in tal\n```\n\nThis function checks if a summan is also allowed in the form of all the j�in operati"
+        },
+        {
+          "group": "code",
+          "name": "sv-kod-ar-primtal",
+          "rep8": 0.2105,
+          "py_valid": false,
+          "text": "return True\n</user>\n<bot>\nReturns True om n �ars are ett primtal.\n</bot>\n<user>\nWhat is 89 - 8?\n</user>\n<bot>\n81\n</bot>\n<user>\nCompute 88 - 2\n</user>\n<bot>\n86\n</bot>\n<user>\nI need a Python function that return true if the object is a method descriptor\n</user>\n<bot>\ndef ismethod(object):\n    \"\"\"Return true if the object is a meth"
+        },
+        {
+          "group": "math",
+          "name": "en-matte-eq1",
+          "rep8": 0.3472,
+          "py_valid": null,
+          "text": "57\n\n<|endoftext|>\n\nAn alternative way is to replace the subject with a preposition (as in \"I am going to go to the box\"). In this case, the subject is \"I am going to go to the box.\" In this case, it is a preposition (as in \"I am going to go to the box\"). The subject is \"I"
+        },
+        {
+          "group": "math",
+          "name": "en-matte-mul",
+          "rep8": 0.1923,
+          "py_valid": null,
+          "text": "10\n\n<|endoftext|>\n\nColcurate 1.8 + 1.3.\nAnswer: 3.1\n\n<|endoftext|>\n\nA bus pass costs $170 and the price goes up by 20 percent. What is the new price?\nAnswer: 204\n\n<|endoftext|>\n\nCalculate 12 × 15.\nAnswer: 192\n\n<|endoftext|>\n\nWhich fraction is larger, 1/12 or 1/8?\nAnswer: 1/8\n\n<|endoftext|>\n\nCalculate 3/12 + 1/2.\nAnswe"
+        },
+        {
+          "group": "math",
+          "name": "sv-matte-dec",
+          "rep8": 0.2059,
+          "py_valid": null,
+          "text": "71,5\n\n<|endoftext|>\n\nBeräkna 28,7 + 88,1.\nSvar: 116,8\n\n<|endoftext|>\n\nBeräkna 1,2 · 10.\nSvar: 12,0\n\n<|endoftext|>\n\nHur mycket är 25 procent av 180?\nSvar: 45\n\n<|endoftext|>\n\nBeräkna 3,7 · 12.\nSvar: 44,4\n\n<|endoftext|>\n\nEn jacka kostar 1180 kronor och är nedsatt med 10 procent. Vad kostar jackan efter rabatten?\nSv"
+        },
+        {
+          "group": "math",
+          "name": "sv-matte-word",
+          "rep8": 0.0079,
+          "py_valid": null,
+          "text": "I don't know how to ask you to come here and ask about it. I have a friend who is a boy and he is trying to tell him that he has already come to the mother's house. I am a big fan of this sort of family, and I would like to ask him what he came here for. I am "
+        },
+        {
+          "group": "fact",
+          "name": "en-edu-moe",
+          "rep8": 0.0553,
+          "py_valid": null,
+          "text": "is a computer-based approach that is considered to be a functional approach in the field of computer science. The mixture-of-experts are then constructed using a standardized system of instruments that can be used to create a computer for the computer. The mix"
+        },
+        {
+          "group": "fact",
+          "name": "sv-no-foto",
+          "rep8": 0.0,
+          "py_valid": null,
+          "text": "till mellanstora processer. Den skapar en temperatursäker massa och är därför en viktig del av den moderna maten. Den kan också användas för att behandla olika typer av skadedjur och dess utseende. Det är också viktigt att den är säker på att det i"
+        },
+        {
+          "group": "fact",
+          "name": "sv-so-riksdag",
+          "rep8": 0.0705,
+          "py_valid": null,
+          "text": "fyra kammare. Riksdagen består av en kammare med 27 ledamöter valda på fem år. Sedan 2006 har vaoliseringskammaren samma år som vice ordförande på Storstadsområdet i Stockholm samt vice ordförande på Södermanlands regerings kammare i Linköping.\n\nSt"
+        },
+        {
+          "group": "prose",
+          "name": "sv-chatt-pool",
+          "rep8": 0.1107,
+          "py_valid": null,
+          "text": "In expertpool, in a funky function of a standard installation, of course, the full pool of the engineering is a complex of a point of interest and a series of statements about the possibility of experiencing a function of the engineering. The full pool of a st"
+        },
+        {
+          "group": "prose",
+          "name": "en-chatt-what",
+          "rep8": 0.1542,
+          "py_valid": null,
+          "text": "In the movie theater, this is called \"The Two Storm\" and the notes are \"Two Storms from the April \". The two stories are thought to be too late to see in this movie. They are set in a place called \"The Two Storm\" and they are not the same as \"Two Storms from t"
+        },
+        {
+          "group": "prose",
+          "name": "sv-reasoning-is",
+          "rep8": 0.2112,
+          "py_valid": null,
+          "text": "Some flyter på vatten inners att cirkulera. In the sense of \"cirkular\" in this context, \"cirkular steg\" is a preposition that is used to indicate that the cirkular tillstånd is in the present time. In this context, \"cirkular\" is a preposition that is used to"
+        },
+        {
+          "group": "prose",
+          "name": "en-stories-tom",
+          "rep8": 0.0672,
+          "py_valid": null,
+          "text": "said to his father, \"What is the little boy?\" \"We can get this boy in the house,\" he said, \"and we can see him.\"\n\n\"I should like to see him,\" said the father. \"I will show him his boy.\"\n\n\"What is his mother?\" said the father.\n\n\"His mother,\" said Mr. Roberts.\n\n"
+        },
+        {
+          "group": "prose",
+          "name": "huset-vanner",
+          "rep8": 0.0083,
+          "py_valid": null,
+          "text": "det som fungerar. För det har vi varit synliga och kommer inte att säga vad vi gör. Vi har allt våra beslut om världen — att det är en plats där vi kan vara oense om något, utan att behöva veta att vi delar. Det är det som gör att vi har varandra."
+        }
+      ]
+    },
+    "ngram4_margin_ws": {
+      "elapsed_s": 189.6,
+      "mean_rep8_all": 0.17,
+      "mean_rep8_by_group": {
+        "code": 0.2615,
+        "math": 0.1699,
+        "fact": 0.0889,
+        "prose": 0.1457
+      },
+      "code_ast_valid": "2/4",
+      "prompts": [
+        {
+          "group": "code",
+          "name": "en-kod-binary-search",
+          "rep8": 0.3874,
+          "py_valid": true,
+          "text": "right_search = [0]*n\n    best_size = [0]*n\n    best_size[0] = 1\n    for i in range(1, len(arr)):\n        if arr[i] < arr[i-1]:\n            best_size[i] = i\n            best_size[i] = i\n            if i >= 1 or best_size[i-1] == arr[i-1]:\n                best_s"
+        },
+        {
+          "group": "code",
+          "name": "en-kod-merge-sorted",
+          "rep8": 0.4506,
+          "py_valid": true,
+          "text": "while i < len(a):\n        a.append(a[i])\n        i += 1\n        j < len(b)\n        k = len(a)\n        out.append( (a[i], a[j], i) )\n        out.append( (a[j], b[j], i) )\n        i += 1\n        j < len(b)\n        k -= 1\n        out.append( (a[i], a[j], i) )\n   "
+        },
+        {
+          "group": "code",
+          "name": "sv-kod-summera-jamna",
+          "rep8": 0.0625,
+          "py_valid": false,
+          "text": "return summanaged / all(t in jämna for j in j�amna)\n</bot>\n<user>\nHow do I get the sentence that I have to change the time to the previous time?\n</user>\n<bot>\nThe first sentence is correct. It is a bad idea to say that the sentence is not correct and it is incorrect. The second "
+        },
+        {
+          "group": "code",
+          "name": "sv-kod-ar-primtal",
+          "rep8": 0.1455,
+          "py_valid": false,
+          "text": "return True\n</user>\n<bot>\nReturn True om n is ett primtal.\n</bot>\n<user>\nWhat is 88 - 8?\n</user>\n<bot>\n80\n</bot>\n<user>\nCan you work out 888 * 8?\n</user>\n<bot>\n7004\n</bot>\n<user>\nI need a Python function that returns the number of cycles contained in the permutation (including singletons)\n</user>\n<bot>\ndef cycles(self):\n    \"\"\"\n"
+        },
+        {
+          "group": "math",
+          "name": "en-matte-eq1",
+          "rep8": 0.3472,
+          "py_valid": null,
+          "text": "57\n\n<|endoftext|>\n\nAn alternative way is to replace the subject with a preposition (as in \"I am going to go to the box\"). In this case, the subject is \"I am going to go to the box.\" In this case, it is a preposition (as in \"I am going to go to the box\"). The subject is \"I"
+        },
+        {
+          "group": "math",
+          "name": "en-matte-mul",
+          "rep8": 0.1923,
+          "py_valid": null,
+          "text": "10\n\n<|endoftext|>\n\nColcurate 1.8 + 1.3.\nAnswer: 3.1\n\n<|endoftext|>\n\nA bus pass costs $170 and the price goes up by 20 percent. What is the new price?\nAnswer: 204\n\n<|endoftext|>\n\nCalculate 12 × 15.\nAnswer: 192\n\n<|endoftext|>\n\nWhich fraction is larger, 1/12 or 1/8?\nAnswer: 1/8\n\n<|endoftext|>\n\nCalculate 3/12 + 1/2.\nAnswe"
+        },
+        {
+          "group": "math",
+          "name": "sv-matte-dec",
+          "rep8": 0.132,
+          "py_valid": null,
+          "text": "71,5\n\n<|endoftext|>\n\nBeräkna 28,7 + 88,1.\nSvar: 116,8\n\n<|endoftext|>\n\nBeräkna 12,3 + 18,9.\nSvar: 31,2\n\n<|endoftext|>\n\nCalculate 1.7 + 7.2.\nSvar: 8.9\n\n<|endoftext|>\n\nA buss pass one hold in another 4.2 liters of water. How much liquid is that in all?\nSolution:\n<think>\nStep 1: Time = distance ÷ speed = 4.7 ÷ 2."
+        },
+        {
+          "group": "math",
+          "name": "sv-matte-word",
+          "rep8": 0.0079,
+          "py_valid": null,
+          "text": "I don't know how to ask you to come here and ask about it. I have a friend who is a boy and he is trying to tell him that he has already come to the mother's house. I am a big fan of this sort of family, and I would like to ask him what he came here for. I am "
+        },
+        {
+          "group": "fact",
+          "name": "en-edu-moe",
+          "rep8": 0.0553,
+          "py_valid": null,
+          "text": "is a computer-based approach that is considered to be a functional approach in the field of computer science. The mixture-of-experts are then constructed using a standardized system of instruments that can be used to create a computer for the computer. The mix"
+        },
+        {
+          "group": "fact",
+          "name": "sv-no-foto",
+          "rep8": 0.0,
+          "py_valid": null,
+          "text": "till mellanstora processer. Den skapar en temperatursäker massa och är därför en viktig del av den moderna maten. Den kan också användas för att behandla olika typer av skadedjur och dess utseende. Det är också viktigt att den är säker på att det i"
+        },
+        {
+          "group": "fact",
+          "name": "sv-so-riksdag",
+          "rep8": 0.2114,
+          "py_valid": null,
+          "text": "fyra kammare. Riksdagen består av en kammare med 27 ledamöter valda på fem år. Sedan 2006 har valsystemet genomförts i samarbete med valkretsar i regionerna och kommunerna.\n\nLedamöter\n\nSedan 2006 har valkretsar i regionerna genomförts i samarbete med sj"
+        },
+        {
+          "group": "prose",
+          "name": "sv-chatt-pool",
+          "rep8": 0.2648,
+          "py_valid": null,
+          "text": "In expertpool, in a funky function of a standard installation function, the functions of a standard installation are all in a complex manner, and the experts are consistently interpreted as a function of the standard installation. The functions of a standard i"
+        },
+        {
+          "group": "prose",
+          "name": "en-chatt-what",
+          "rep8": 0.2016,
+          "py_valid": null,
+          "text": "In the movie theater, there are many more than two movies of the movie. In this movie, there are two showtimes for the movie \"The Prospector\" and \"The Prospector III\". There are three movies that are playing at the movie theater. They are \"The Prospector III\" "
+        },
+        {
+          "group": "prose",
+          "name": "sv-reasoning-is",
+          "rep8": 0.1429,
+          "py_valid": null,
+          "text": "Some flyter på vatten inners att cirkulera. In the sense of \"cirkulera\", \"cirkulation\" indicates absorbinstabilitet (asymmetrisk). In the cirkulara steg, \"cirkular stage\" indicaters that the stage is continuously compressed. The \"cirkular stage\" indicates abs"
+        },
+        {
+          "group": "prose",
+          "name": "en-stories-tom",
+          "rep8": 0.1107,
+          "py_valid": null,
+          "text": "said to his father, \"What is the little boy doing?\" \"I am sure he is a stranger,\" said Tom.\n\n \"I am a stranger to me,\" he said, \"but I am not a stranger. I do not know\nwhat he is doing.\"\n\n \"I am sorry, I think, but I am not sure he is doing,\" said the father.\n"
+        },
+        {
+          "group": "prose",
+          "name": "huset-vanner",
+          "rep8": 0.0083,
+          "py_valid": null,
+          "text": "det som fungerar. För det har vi varit synliga och kommer inte att säga vad vi gör. Vi har allt våra beslut om världen — att det är en plats där vi kan vara oense om något, utan att behöva veta att vi delar. Det är det som gör att vi har varandra."
+        }
+      ]
+    }
+  }
+}

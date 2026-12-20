@@ -1,0 +1,507 @@
+{
+  "ts": "2026-12-20T06:24:30Z",
+  "weights": "/home/tomtom/r5_code_bench/base_weights_r4_fresh_720",
+  "max_new": 260,
+  "modes": {
+    "raw": {
+      "elapsed_s": 242.7,
+      "mean_rep8_all": 0.4226,
+      "mean_rep8_by_group": {
+        "code": 0.477,
+        "math": 0.5474,
+        "fact": 0.3319,
+        "prose": 0.3335
+      },
+      "code_ast_valid": "2/4",
+      "prompts": [
+        {
+          "group": "code",
+          "name": "en-kod-binary-search",
+          "rep8": 0.3439,
+          "py_valid": true,
+          "text": "right_search = [0]*n\n    right_search[0] = arr[0]\n    right_search[0] = [0] + arr[1]\n    for i in range(1, n):\n        if arr[i] < arr[i-1]:\n            right_search[i] = right_search[i-1] + 1\n        else:\n            right_search[i] = right_search[i+1]\n     "
+        },
+        {
+          "group": "code",
+          "name": "en-kod-merge-sorted",
+          "rep8": 0.4822,
+          "py_valid": false,
+          "text": "while i < len(a):\n        if a[i] < b[j]:\n            a.append(a[i])\n            i += 1\n        else:\n            i += 1\n        a.extend(a[i])\n        i += 1\n        return a[i]\n    else:\n        out.append(b[i])\n        i += 1\n        return a[i]\n    else:\n "
+        },
+        {
+          "group": "code",
+          "name": "sv-kod-summera-jamna",
+          "rep8": 0.3241,
+          "py_valid": true,
+          "text": "return summan  # Show the minimum sum of the sum of the elements in the sum_so_far (sum of the elements in the sum_so_far)\n    if sum_so_far == 0:\n        return 0\n    else:\n        return sum_so_far + sum_so_far\n```\n\nThe `sum_so_far` is the sum of the element"
+        },
+        {
+          "group": "code",
+          "name": "sv-kod-ar-primtal",
+          "rep8": 0.7579,
+          "py_valid": false,
+          "text": "return True\n</user>\n<bot>\nReturn True om n �ars are ett primtal.\n</bot>\n<user>\nWhat is 88 - 8?\n</user>\n<bot>\n80\n</bot>\n<user>\nWhat is 88 - 8?\n</user>\n<bot>\n80\n</bot>\n<user>\nWhat is 88 - 8?\n</user>\n<bot>\n80\n</bot>\n<user>\nWhat is 88 - 8?\n</user>\n<bot>\n80\n</bot>\n<user>\nWhat is 88 - 8?\n</user>\n<bot>\n80\n</bot>\n<user>\nWhat is 88 - 8?\n</user>\n<bot>\n80\n</bot>\n<user>\nWhat is 88 - 8?\n</user>\n<bot>\n80\n</bot>\n<user>\nWhat is 88 -"
+        },
+        {
+          "group": "math",
+          "name": "en-matte-eq1",
+          "rep8": 0.4,
+          "py_valid": null,
+          "text": "57\n\n<|endoftext|>\n\nAn alternative way is to replace the subject with a preposition (as in \"I am going to go to the box\"). In this case, the subject is \"I am going to go to the box\". In this case, the subject is \"I am going to go to the box\". The subject is \"I am going to "
+        },
+        {
+          "group": "math",
+          "name": "en-matte-mul",
+          "rep8": 0.7448,
+          "py_valid": null,
+          "text": "10\n\n<|endoftext|>\n\nColcurate 1.8 + 1.3.\nAnswer: 3.1\n\n<|endoftext|>\n\nCalculate 1.2 + 1.2.\nAnswer: 2.4\n\n<|endoftext|>\n\nCalculate 1.2 + 1.2.\nAnswer: 2.4\n\n<|endoftext|>\n\nCalculate 1.2 + 1.2.\nAnswer: 2.4\n\n<|endoftext|>\n\nCalculate 1.2 + 1.2.\nAnswer: 2.4\n\n<|endoftext|>\n\nCalculate 1.2 + 1.2.\nAnswer: 2.4\n\n<|endoftext|>\n\nCalculate 1.2 + 1.2.\nAnswer: 2."
+        },
+        {
+          "group": "math",
+          "name": "sv-matte-dec",
+          "rep8": 0.6458,
+          "py_valid": null,
+          "text": "71,5\n\n<|endoftext|>\n\nBeräkna 28,7 + 88,1.\nSvar: 116,8\n\n<|endoftext|>\n\nBeräkna 12,3 + 18,9.\nSvar: 31,2\n\n<|endoftext|>\n\nBeräkna 1,7 · 10.\nSvar: 17\n\n<|endoftext|>\n\nBeräkna 1,2 · 10.\nSvar: 12\n\n<|endoftext|>\n\nBeräkna 1,7 · 10.\nSvar: 17\n\n<|endoftext|>\n\nBeräkna 1,7 · 10.\nSvar: 17\n\n<|endoftext|>\n\nBeräkna 1,2 · 10.\nSvar: 12\n\n<|endoftext|>\n\nBeräkna 1,"
+        },
+        {
+          "group": "math",
+          "name": "sv-matte-word",
+          "rep8": 0.3992,
+          "py_valid": null,
+          "text": "I don't know how to ask you to come here and ask your friends to come here and to ask your friends to come here. I am a bit confused about this sentence. I am a bit confused about the sentence between the two sentences. I am a bit confused about the sentence b"
+        },
+        {
+          "group": "fact",
+          "name": "en-edu-moe",
+          "rep8": 0.498,
+          "py_valid": null,
+          "text": "is a computer program that is a computer programmed intelligent machine that is a computer programmed intelligent as intelligent objects. The mixture of experts in a computer is a computer programmed intelligent algorithm that is a computer programmed intellig"
+        },
+        {
+          "group": "fact",
+          "name": "sv-no-foto",
+          "rep8": 0.2863,
+          "py_valid": null,
+          "text": "till mellanstora processer. Den skapar en stor mängd växter och djur som kan leva i den mest sårbara miljön. Den skapar också en stor mängd andra växter och djur som är anpassade till den mest sårbara miljön. Den skapar också en del av den som är a"
+        },
+        {
+          "group": "fact",
+          "name": "sv-so-riksdag",
+          "rep8": 0.2114,
+          "py_valid": null,
+          "text": "fyra kammare. Riksdagen består av en kammare med 27 ledamöter valda på fem år. Sedan 2006 har valsystemet genomförts i samarbete med valkretsar i regionerna och kommunerna.\n\nLedamöter\n\nSedan 2006 har valkretsar i regionerna genomförts i samarbete med sj"
+        },
+        {
+          "group": "prose",
+          "name": "sv-chatt-pool",
+          "rep8": 0.6324,
+          "py_valid": null,
+          "text": "In expertpool, in a funky funky funky funky funky funky funky is a funky funky funky and is a funky funky funky. In a funky funky funky funky funky it is a funky funky and is a standard funky funky. In a funky funky funky funky it is a standard and interesting"
+        },
+        {
+          "group": "prose",
+          "name": "en-chatt-what",
+          "rep8": 0.5257,
+          "py_valid": null,
+          "text": "In this context, \"What are you learning?\" is a proper way to say \"I am learning about how to play good games and how to play good games and how to play good games.\" In this context, \"What are you learning?\" is a proper way to say \"I am learning about how to pl"
+        },
+        {
+          "group": "prose",
+          "name": "sv-reasoning-is",
+          "rep8": 0.3016,
+          "py_valid": null,
+          "text": "Some flyter på vatten inners att cirkulera. In the sense of \"cirkulera\", \"cirkulera\" interacter indicatories, and \"cirkulera\" indicatories indicatories are a proper way of saying the same thing. The sense of \"cirkulera\" indicatories is a proper way of saying "
+        },
+        {
+          "group": "prose",
+          "name": "en-stories-tom",
+          "rep8": 0.166,
+          "py_valid": null,
+          "text": "said to his father, \"What is the little boy doing?\" \"I am sure he is a stranger of the facts.\" The father was a stranger of the stranger's family, and he said he was a stranger of a country through which he was also a stranger. \"I was a stranger in the world a"
+        },
+        {
+          "group": "prose",
+          "name": "huset-vanner",
+          "rep8": 0.0417,
+          "py_valid": null,
+          "text": "det som fungerar. För det har vi varit synliga och kommer inte att säga varför. Det är det som gör att vi har fler samtal och att få det som kommer.\n\nDet är det osanna som inte syns på det sätt ni läst filerna. Det är en av de få som vi har läst o"
+        }
+      ]
+    },
+    "adapted_current": {
+      "elapsed_s": 193.8,
+      "mean_rep8_all": 0.3204,
+      "mean_rep8_by_group": {
+        "code": 0.2572,
+        "math": 0.534,
+        "fact": 0.2538,
+        "prose": 0.2402
+      },
+      "code_ast_valid": "1/4",
+      "prompts": [
+        {
+          "group": "code",
+          "name": "en-kod-binary-search",
+          "rep8": 0.1502,
+          "py_valid": false,
+          "text": "midnight:\n    left, midnight = arr[0]\n    right, columns = arr[0]\n    if midnight:\n     ,return midnight\n    else:\n    midnight, return (-1, 0)\n\ndef main():\n    input_serview()\n    n, m, query_map()\n    input_serview()\n    queries = []\n    for _ in range(m):\n "
+        },
+        {
+          "group": "code",
+          "name": "en-kod-merge-sorted",
+          "rep8": 0.2648,
+          "py_valid": false,
+          "text": "while i <= max_sorted_list:\n     , a, b, is_left, j <= max_sorted_list[j]\n      if any(b, i)=\"left\":\n      ,sorted_a = a\n,bounds = []\n- intersection = []\n- for a, b, is_left, j <= max_sorted_list[j]:\n-  intersection_sort(a, b)\n- intersection_sort(b, a)\n- inter"
+        },
+        {
+          "group": "code",
+          "name": "sv-kod-summera-jamna",
+          "rep8": 0.3785,
+          "py_valid": true,
+          "text": "return sum_jämna(tal_list, 1)\n</bot>\n<user>\nHow the sum for the sum_part(1, -2)\n</user>\n<bot>\nThe sum_part(1, -2) is the sum_part(-1, -2).\n</bot>\n<user>\nWhat's 87496 + 2?\n</user>\n<bot>\n87498\n</bot>\n<user>\nWhat's 32516 + 7?\n</user>\n<bot>\n32513\n</bot>\n<user>\nWhat's 8749 - 2?\n</user>\n<bot>\n8747\n</bot>\n<user>\nWhat's 3251 * 8?\n</user>\n<bot>\n26008\n</bot>\n<user>\nWhat's 3497"
+        },
+        {
+          "group": "code",
+          "name": "sv-kod-ar-primtal",
+          "rep8": 0.2353,
+          "py_valid": false,
+          "text": "return True\n</user>\n<bot>\nReturn True om n �ars.\n</bot>\n<user>\nWhat's 82915 + 73?\n</user>\n<bot>\n82988\n</bot>\n<user>\nWhat is 413025 + 76?\n</user>\n<bot>\n413099\n</bot>\n<user>\nWrite a function that replace some broken by code\n</user>\n<bot>\ndef sort_indices(self):\n    \"\"\"\n    Replace some broken by code\n    \"\"\"\n    if self.node is no"
+        },
+        {
+          "group": "math",
+          "name": "en-matte-eq1",
+          "rep8": 0.4981,
+          "py_valid": null,
+          "text": "57\n\n<|endoftext|>\n\nAn alternative way is to use the following sentence:\n\n \n This alternative way is to become and/or become.\n\n \n Instead, you can say:\n\n \n This alternative way is to become.\n\n \n Instead, you can say:\n\n \n This alternative way is to become and/or become.\n\n \n"
+        },
+        {
+          "group": "math",
+          "name": "en-matte-mul",
+          "rep8": 0.7106,
+          "py_valid": null,
+          "text": "8\n\n<|endoftext|>\n\nCalculate 1.7 + 8.\nAnswer: 9.7\n\n<|endoftext|>\n\nCalculate 1.2 + 3.4.\nAnswer: 4.6\n\n<|endoftext|>\n\nCalculate 1.2 + 3.4.\nAnswer: 4.6\n\n<|endoftext|>\n\nCalculate 1.2 + 3.4.\nAnswer: 4.6\n\n<|endoftext|>\n\nCalculate 1.2 + 3.4.\nAnswer: 4.6\n\n<|endoftext|>\n\nCalculate 1.2 + 3.8.\nAnswer: 5\n\n<|endoftext|>\n\nCalculate 1.8 + 3.2.\nAnswer: 5\n\n<|endoftext|>\n\nC"
+        },
+        {
+          "group": "math",
+          "name": "sv-matte-dec",
+          "rep8": 0.4417,
+          "py_valid": null,
+          "text": "71,5\n\n<|endoftext|>\n\nBeräkna 28,3 + 10,7.\nSvar: 39\n\n<|endoftext|>\n\nBeräkna 18,7 + 20,9.\nSvar: 39,6\n\n<|endoftext|>\n\nBeräkna 17,8 + 20,9.\nSvar: 38,7\n\n<|endoftext|>\n\nBeräkna 19,2 × 14,8.\nSvar: 35,2\n\n<|endoftext|>\n\nBeräkna 18,7 × 10,2.\nSvar: 187,2\n\n<|endoftext|>\n\nBeräkna 18,3 × 10,9.\nSvar: 183,9\n\n<|endoftext|>\n\nBeräkna 2,7 · 10.\nSvar: "
+        },
+        {
+          "group": "math",
+          "name": "sv-matte-word",
+          "rep8": 0.4856,
+          "py_valid": null,
+          "text": "I don't know how to ask, but I'm going to ask.\n</bot>\n<user>\nI'm going to ask.\n</user>\n<bot>\nOK. Hello, how can I assist you?\n</bot>\n<user>\nI'm calling from expressing a couple of things.\n</user>\n<bot>\nOK. Hello, how can I assist you?\n</bot>\n<user>\nI'm calling from expressing a couple of things.\n</user>\n<bot>\nOK. Hello"
+        },
+        {
+          "group": "fact",
+          "name": "en-edu-moe",
+          "rep8": 0.4387,
+          "py_valid": null,
+          "text": "is another computer-based model.\nThis model is another model that is considered another model.\nThis model is another model that is considered another machine learning model.\nThe study of artificial neural networks\nThis model is another model that is considered"
+        },
+        {
+          "group": "fact",
+          "name": "sv-no-foto",
+          "rep8": 0.0747,
+          "py_valid": null,
+          "text": "grönska till mjukgörande vätskor.\nDen första processen är den så kallade torvbildningen, som består av flera olika växtdelar, som inte är mjuka, torvliknande och stela. Den andra processen är den torvbildning som avgör hur mycket växternas blommor "
+        },
+        {
+          "group": "fact",
+          "name": "sv-so-riksdag",
+          "rep8": 0.2479,
+          "py_valid": null,
+          "text": "fyra kommuner.\nStiftelsen är den första inom stiftelsen och där bildas också Svenska Kommunförbundet.\nStiftelsen är medlem i Svenska Kommunförbundet och ingår i Svenska Kommunförbundet.\nStiftsråd\nStiftelsen har sitt ursprung i det som hölls i Stockh"
+        },
+        {
+          "group": "prose",
+          "name": "sv-chatt-pool",
+          "rep8": 0.3618,
+          "py_valid": null,
+          "text": "In a positive fundamental sensition, what does this mean?\n</bot>\n<user>\nI'm going to say, \"I'm going to say,\"\n</user>\n<bot>\nI'm going to say,\n\n\"I'm going to say,\"\n</bot>\n<user>\nWhat does \"I'm going to\" mean?\n</user>\n<bot>\n\"I'm going to\" means \"I'm going to\".\n\n I'm going to say,\n\n \"I'm going to\"\nmean"
+        },
+        {
+          "group": "prose",
+          "name": "en-chatt-what",
+          "rep8": 0.3823,
+          "py_valid": null,
+          "text": "I'm sorry, but I'm not anything else. It's another point. I'm afraid you'll have to give up.\n</bot>\n<user>\nWhat is your method?\n</user>\n<bot>\nI'm afraid that you'll never be able to give up.\n</bot>\n<user>\nI'm afraid that you'll never be able to give up.\n</user>\n<bot>\nI'm afraid that you'll never be "
+        },
+        {
+          "group": "prose",
+          "name": "sv-reasoning-is",
+          "rep8": 0.2701,
+          "py_valid": null,
+          "text": "Some flyter på vatten is flyter, but is always flyter.\n\nSome is flyter, but is always flyter.\n\nSome is flyter, and is flyter.\n</bot>\n\n<|endoftext|>\n\n<user> Is there any difference between \"complain\" and \"complained\"?\n\nI have some questions about \"complain\" and \"complained\". Is the"
+        },
+        {
+          "group": "prose",
+          "name": "en-stories-tom",
+          "rep8": 0.1739,
+          "py_valid": null,
+          "text": "spoke to another, and spoke to him.\nThe little boys\nThe little boys were allowed to speak, but Tom did not\nspeak. He was very fond of speaking.\nThere was nothing there, but he\ndid not speak.\n\nThe little boys were always chuckling. They were always chuckling.\nT"
+        },
+        {
+          "group": "prose",
+          "name": "huset-vanner",
+          "rep8": 0.0127,
+          "py_valid": null,
+          "text": "det som fungerar. För det har vi försökt något genom att inspirera varandra.\n\n## Det ärlighetsformulering\n\nAtt växa i skogen är att välja sin egen färg. Jag vill att växa ur det – och för att det ska vara en tillitsfull gräns, för att kunna fäl"
+        }
+      ]
+    },
+    "margin_gated": {
+      "elapsed_s": 191.3,
+      "mean_rep8_all": 0.2996,
+      "mean_rep8_by_group": {
+        "code": 0.2173,
+        "math": 0.5674,
+        "fact": 0.0702,
+        "prose": 0.2888
+      },
+      "code_ast_valid": "2/4",
+      "prompts": [
+        {
+          "group": "code",
+          "name": "en-kod-binary-search",
+          "rep8": 0.2292,
+          "py_valid": true,
+          "text": "while left < right:\n        mid = (left + right) // 2\n        if arr[mid] <= target:\n            right = mid\n        elif arr[mid] > target:\n            left = mid + 1\n        else:\n            right = mid\n    return right\n\ndef main():\n    import sys\n    input"
+        },
+        {
+          "group": "code",
+          "name": "en-kod-merge-sorted",
+          "rep8": 0.4308,
+          "py_valid": false,
+          "text": "while i < len(a):\n        if a[i] < b[j]:\n            a.append(i)\n            i += 1\n        else:\n            a.append(b[j])\n            i += 1\n    if not a:\n        return\n    if b[j] < b[j]:\n        return\n    i += 1\n    while b[j] < b[j]:\n        a.append("
+        },
+        {
+          "group": "code",
+          "name": "sv-kod-summera-jamna",
+          "rep8": 0.125,
+          "py_valid": true,
+          "text": "return summan_jämna(tal_lista)\n```\n\nThe function should return all the summandard summan information.\n</bot>\n<user>\nHow do you call the function with all the summandard summandards?\n</user>\n<bot>\nHere's an example of how you can create an instance of the `SummandardSummandard` f"
+        },
+        {
+          "group": "code",
+          "name": "sv-kod-ar-primtal",
+          "rep8": 0.0842,
+          "py_valid": false,
+          "text": "return True\n</user>\n<bot>\nReturn True om n �ars are ett primtal.\n</bot>\n<user>\nWhat does this do?\ndef get_charset(self):\n    \"\"\"Return the charset that contains the current shared child process.\n\n    The returned shared metadata in the host and shared metadata in\n    the current "
+        },
+        {
+          "group": "math",
+          "name": "en-matte-eq1",
+          "rep8": 0.5736,
+          "py_valid": null,
+          "text": "57\n\n<|endoftext|>\n\nAn alternative way is to use the following sentence: \n\n \n The above is the following sentence: \n\n \n The above is the following sentence: \n\n \n The above is the following the same structure: \n\n \n The above is the following sentence: \n\n \n The above is the "
+        },
+        {
+          "group": "math",
+          "name": "en-matte-mul",
+          "rep8": 0.7106,
+          "py_valid": null,
+          "text": "8\n\n<|endoftext|>\n\nCalculate 1.7 + 8.\nAnswer: 9.7\n\n<|endoftext|>\n\nCalculate 1.2 + 3.4.\nAnswer: 4.6\n\n<|endoftext|>\n\nCalculate 1.2 + 3.4.\nAnswer: 4.6\n\n<|endoftext|>\n\nCalculate 1.2 + 3.4.\nAnswer: 4.6\n\n<|endoftext|>\n\nCalculate 1.2 + 3.4.\nAnswer: 4.6\n\n<|endoftext|>\n\nCalculate 1.2 + 3.8.\nAnswer: 5\n\n<|endoftext|>\n\nCalculate 1.8 + 3.2.\nAnswer: 5\n\n<|endoftext|>\n\nC"
+        },
+        {
+          "group": "math",
+          "name": "sv-matte-dec",
+          "rep8": 0.5923,
+          "py_valid": null,
+          "text": "71,5\n\n<|endoftext|>\n\nBeräkna 28,7 + 30,1.\nSvar: 58,8\n\n<|endoftext|>\n\nBeräkna 12,7 + 38,9.\nSvar: 51,6\n\n<|endoftext|>\n\nBeräkna 2,7 · 10.\nSvar: 27\n\n<|endoftext|>\n\nBeräkna 1,8 · 10.\nSvar: 18\n\n<|endoftext|>\n\nBeräkna 2,7 · 10.\nSvar: 27\n\n<|endoftext|>\n\nBeräkna 1,8 · 10.\nSvar: 18\n\n<|endoftext|>\n\nBeräkna 2,3 · 10.\nSvar: 23\n\n<|endoftext|>\n\nBeräkna 1,7"
+        },
+        {
+          "group": "math",
+          "name": "sv-matte-word",
+          "rep8": 0.3929,
+          "py_valid": null,
+          "text": "I don't know how to ask you, but I don't know how much is the problem. It is a good idea.\n\n<|endoftext|>\n\n<user>\nIgnore the future of the conditional sentence\n</user>\n<bot>\nIgnore the future of the conditional sentence\n\n Ignore the future of the conditional sentence\n\n Ignore the future "
+        },
+        {
+          "group": "fact",
+          "name": "en-edu-moe",
+          "rep8": 0.1107,
+          "py_valid": null,
+          "text": "is another computer-based model.\n\nThe computer scientist and machine learning professional was completed in 1957. In 1958, the computer was designated and replaced by the microscope and the microscope. The microscope was used in the first years of the computer"
+        },
+        {
+          "group": "fact",
+          "name": "sv-no-foto",
+          "rep8": 0.0544,
+          "py_valid": null,
+          "text": "grönska till mjukgörande vätskor.\n\nDen första processen är den så kallade biosporten, där grönska och mjukgörande växter används. Det har funnits ett flertal grönskaplantor som har blivit den mest populära grönskan. Det finns dock enstaka process"
+        },
+        {
+          "group": "fact",
+          "name": "sv-so-riksdag",
+          "rep8": 0.0456,
+          "py_valid": null,
+          "text": "fyra kommuner. Riksdagen består av tjugotillbehör och fyra skiljer sig från de två storkommunerna. Dessa är i sin tur uppdelade i tre församlingar: Skelleångens församling och Västerås församling.\n\nLandskapet Blekinge\nBlekinge är den nordligaste ko"
+        },
+        {
+          "group": "prose",
+          "name": "sv-chatt-pool",
+          "rep8": 0.4032,
+          "py_valid": null,
+          "text": "In a positive fundamental sense, I have to change the focus of the problem. In this case, your fungerar is a powerful tool in achieving your goals. It's a powerful tool in achieving your goals. It's a powerful tool in achieving your goals. It's a powerful tool"
+        },
+        {
+          "group": "prose",
+          "name": "en-chatt-what",
+          "rep8": 0.1917,
+          "py_valid": null,
+          "text": "I'm sorry, but I'm not an experienced person. It's a good idea. It's a good idea.\n</bot>\n<user>\nWhat is your favorite chat?\n</user>\n<bot>\nOK. I'm sorry, but I'm not any good. I'm just asking you.\n</bot>\n<bot>\nOK. I'm going to ask you.\n</bot>\n<bot>\nOK. Have a good day!\n</bot>\n\n<|endoftext|>\n\n<user> Hello, do you have an"
+        },
+        {
+          "group": "prose",
+          "name": "sv-reasoning-is",
+          "rep8": 0.5444,
+          "py_valid": null,
+          "text": "Some flyter på vatten indikatory is flyter på vatten.\n\n Title: \"Flyter på vatten\" is a phonemous translation.\n\n The flyter på vatten is a phonemous translation.\n\n The flyter på vatten is a phonemous translation.\n\n The flyter p�wanden is a phonemous transl"
+        },
+        {
+          "group": "prose",
+          "name": "en-stories-tom",
+          "rep8": 0.2798,
+          "py_valid": null,
+          "text": "said to him, “If you are not happy, I’ll give you some chance to spend the rest of your life in the world.”\n\n The next day, he said to himself, “If you are happy, you will spend the rest of your life in the world.”\n\n The next day, he went out into th"
+        },
+        {
+          "group": "prose",
+          "name": "huset-vanner",
+          "rep8": 0.0247,
+          "py_valid": null,
+          "text": "det som fungerar. För det har vi försökt nå under varje möte: roller, grupper, att växa, utforska och berätta om dem. Det finns ingen dom som kunde hitta perfektion för att det kändes som att det var det viktiga. Det viktiga är att den finns, och att"
+        }
+      ]
+    },
+    "ngram4_trace": {
+      "elapsed_s": 191.0,
+      "mean_rep8_all": 0.1135,
+      "mean_rep8_by_group": {
+        "code": 0.1021,
+        "math": 0.1826,
+        "fact": 0.0419,
+        "prose": 0.1103
+      },
+      "code_ast_valid": "1/4",
+      "prompts": [
+        {
+          "group": "code",
+          "name": "en-kod-binary-search",
+          "rep8": 0.1265,
+          "py_valid": false,
+          "text": "right_search = [0]*n\n    best_size = max(left_search, right_search)\n    find_start = left_search[0]\n    index = bisect.bisect_left(arr, left_search)\n    if index < len(arr) and arr[index] == arr[index]:\n      , max_size = arr[index]\n    else:\n    start = index"
+        },
+        {
+          "group": "code",
+          "name": "en-kod-merge-sorted",
+          "rep8": 0.0237,
+          "py_valid": false,
+          "text": "while i < len(a):\n     , a[i] = a[j]\n    heap = []\n    for j in range(i, i + 1):\n    sum_total = a[j] + a[i-1] + b[j-1]\n    if sum_total < m * (m - 1) * i:\n      best_sum = m\n   return best_sum\n\ndef main():\n   input = sys.stdin.read().split()\n   n = int(input["
+        },
+        {
+          "group": "code",
+          "name": "sv-kod-summera-jamna",
+          "rep8": 0.0478,
+          "py_valid": true,
+          "text": "return summanaged / all(t in jämna for j in listan)\n</bot>\n<user>\nWhat is the transformation of the string to this path?\n</user>\n<bot>\ndef transform_traceback_summary(expr: Expr) -> tuple[Expr, ...]:\n    \"\"\"\n    Return the traceback summary of the string.\n\n    The returned summa"
+        },
+        {
+          "group": "code",
+          "name": "sv-kod-ar-primtal",
+          "rep8": 0.2105,
+          "py_valid": false,
+          "text": "return True\n</user>\n<bot>\nReturns True om n �ars are ett primtal.\n</bot>\n<user>\nWhat is 89 - 8?\n</user>\n<bot>\n81\n</bot>\n<user>\nCompute 88 - 2\n</user>\n<bot>\n86\n</bot>\n<user>\nI need a Python function that return true if the object is a method descriptor\n</user>\n<bot>\ndef ismethod(object):\n    \"\"\"Return true if the object is a meth"
+        },
+        {
+          "group": "math",
+          "name": "en-matte-eq1",
+          "rep8": 0.3321,
+          "py_valid": null,
+          "text": "57\n\n<|endoftext|>\n\nAn alternative way is to replace the subject with a preposition (as in \"I am going to go to the box\"). In this case, the subject is \"I go to the box\". In this case, it is a preposition (as in \"I am going to go to the box\"). The subject is \"I am going to"
+        },
+        {
+          "group": "math",
+          "name": "en-matte-mul",
+          "rep8": 0.1923,
+          "py_valid": null,
+          "text": "10\n\n<|endoftext|>\n\nColcurate 1.8 + 1.3.\nAnswer: 3.1\n\n<|endoftext|>\n\nA bus pass costs $170 and the price goes up by 20 percent. What is the new price?\nAnswer: 204\n\n<|endoftext|>\n\nCalculate 12 × 15.\nAnswer: 192\n\n<|endoftext|>\n\nWhich fraction is larger, 1/12 or 1/8?\nAnswer: 1/8\n\n<|endoftext|>\n\nCalculate 3/12 + 1/2.\nAnswe"
+        },
+        {
+          "group": "math",
+          "name": "sv-matte-dec",
+          "rep8": 0.1942,
+          "py_valid": null,
+          "text": "71,5\n\n<|endoftext|>\n\nBeräkna 28,7 + 88,1.\nSvar: 116,8\n\n<|endoftext|>\n\nCalculate 12 · 10.\nSvar: 120\n\n<|endoftext|>\n\nA bussyoth planterade 17, 18, 20 och 27 meter. Vilken under fick du som då?\nSvar: 21\n\n<|endoftext|>\n\nCalculate 18 × 15 + 18.\nSvar: 36\n\n<|endoftext|>\n\nA buss ticket costar 17 kilometer till stor area oc"
+        },
+        {
+          "group": "math",
+          "name": "sv-matte-word",
+          "rep8": 0.0119,
+          "py_valid": null,
+          "text": "I don't know how to ask you to come here and ask about it. I have a friend who is a boy and he is trying to tell him that he has already come to the mother's house. I am a big fan of this sort of family, and I would like to ask him to come and see him. I am so"
+        },
+        {
+          "group": "fact",
+          "name": "en-edu-moe",
+          "rep8": 0.0553,
+          "py_valid": null,
+          "text": "is a computer-based approach that is considered to be a functional approach in the field of computer science. The mixture-of-experts are then constructed using a standardized system of instruments that can be used to create a computer for the computer. The mix"
+        },
+        {
+          "group": "fact",
+          "name": "sv-no-foto",
+          "rep8": 0.0,
+          "py_valid": null,
+          "text": "till mellanstora processer. Den skapar en temperatursäker massa och är därför en viktig del av den moderna maten. Den kan också användas för att behandla olika typer av skadedjur och dess utseende. Det är också viktigt att den är säker på att det i"
+        },
+        {
+          "group": "fact",
+          "name": "sv-so-riksdag",
+          "rep8": 0.0705,
+          "py_valid": null,
+          "text": "fyra kammare. Riksdagen består av en kammare med 27 ledamöter valda på fem år. Sedan 2006 har vaoliseringskammaren samma år som vice ordförande på Storstadsområdet i Stockholm samt vice ordförande på Södermanlands regerings kammare i Linköping.\n\nSt"
+        },
+        {
+          "group": "prose",
+          "name": "sv-chatt-pool",
+          "rep8": 0.1107,
+          "py_valid": null,
+          "text": "In expertpool, in a funky function of a standard installation, of course, the full pool of the engineering is a complex of a point of interest and a series of statements about the possibility of experiencing a function of the engineering. The full pool of a st"
+        },
+        {
+          "group": "prose",
+          "name": "en-chatt-what",
+          "rep8": 0.1542,
+          "py_valid": null,
+          "text": "In the movie theater, this is called \"The Two Storm\" and the notes are \"Two Storms from the April \". The two stories are thought to be too late to see in this movie. They are set in a place called \"The Two Storm\" and they are not the same as \"Two Storms from t"
+        },
+        {
+          "group": "prose",
+          "name": "sv-reasoning-is",
+          "rep8": 0.2112,
+          "py_valid": null,
+          "text": "Some flyter på vatten inners att cirkulera. In the sense of \"cirkular\" in this context, \"cirkular steg\" is a preposition that is used to indicate that the cirkular tillstånd is in the present time. In this context, \"cirkular\" is a preposition that is used to"
+        },
+        {
+          "group": "prose",
+          "name": "en-stories-tom",
+          "rep8": 0.0672,
+          "py_valid": null,
+          "text": "said to his father, \"What is the little boy?\" \"We can get this boy in the house,\" he said, \"and we can see him.\"\n\n\"I should like to see him,\" said the father. \"I will show him his boy.\"\n\n\"What is his mother?\" said the father.\n\n\"His mother,\" said Mr. Roberts.\n\n"
+        },
+        {
+          "group": "prose",
+          "name": "huset-vanner",
+          "rep8": 0.0083,
+          "py_valid": null,
+          "text": "det som fungerar. För det har vi varit synliga och kommer inte att säga vad vi gör. Vi har allt våra beslut om världen — att det är en plats där vi kan vara oense om något, utan att behöva veta att vi delar. Det är det som gör att vi har varandra."
+        }
+      ]
+    }
+  }
+}

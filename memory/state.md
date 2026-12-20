@@ -1,11 +1,21 @@
 # Current Model & Project State (`state.md`)
 
-> **Part of:** [Vittra](../README.md) · **Section:** Research Memory (`memory/`) · **Last updated:** 2026-12-18  
-> **Summary:** Authoritative live status of our production run on `Woody` (**Round 4 `Vittra-R4` clean Phase 4 restart from verified `75.05%` archive `step 5,156,645`, `2,354.4M` chars, `720 → 800` experts, following the `2026-12-18` NaN-checkpoint incident at `109.9%` — now protected by 3-layer `minagi/safety.py` NaN-guard + rolling hardlink snapshots**) and completed **`Labb` Round 5 Engine Suite + Controlled 3-Arm Curriculum Proof (`117` controlled arms total)** — consolidated in root `main` as `v2.3.0` (`tag v2.3.0-r5-engine`, prior R3/R4 reference `v2.2.0-r4-ref`).
+> **Part of:** [Vittra](../README.md) · **Section:** Research Memory (`memory/`) · **Last updated:** 2026-12-20  
+> **Summary:** Authoritative live status of our production run on `Woody` (**Round 4 `Vittra-R4` Phase 4 @ `83.0%+` / `753+` experts, `>35h` nonstop, `0` NaN, new restart best `comp18 = 0.6521`**, protected by `minagi/safety.py`) and completed **`Labb` Round 5 Engine Suite + `160M` Exposure-Matched Curriculum Proof + `ngram4_ws` Decoding Upgrade (`Skolprov v1` `7/62 → 15/62`, `Skolprov v2` `0` regression)** — consolidated in root `main` (`v2.3.0+`).
 
 ---
 
-## 1. Production Model (`Woody` — Round 4 `Vittra-R4` **Clean Phase 4 Restart @ `75.05%`, `720 → 800` experts, Protected by `minagi/safety.py`**)
+## 1. Production Model (`Woody` — Round 4 `Vittra-R4` **Phase 4 @ `83.0%+`, `753+ → 800` experts, Protected by `minagi/safety.py`**)
+
+- **Live Phase 4 Status (`2026-12-20 10:32 CET`, `PID 7565`, uptime `1d 11h 20m`, `0` NaN):**
+  - Reached **`step 5,305,359`** (`>83.0%` of R4, `753+` experts, `RAM hit rate = 1.00`, `1,837–1,898 char/s`, `VRAM 8,361 MB`) with **`held-out = 0.6521`** (`train 0.5220`, `logit 21.6`).
+  - **69–72-Checkpoint Non-Reproducibility Audit vs Pre-Crash Run:** Starting from the exact same `75.05%` archive (`step 5,156,645`), `4 / 5` top newborn experts swapped identity while the restarted run averaged `-0.0033 nats` stronger (`0.6621` vs `0.6653`).
+- **Completed `2026-12-20` Decoding Upgrade (`minagi/decode.py` → `adapt_mode="ngram4_ws"`, Applied Mid-Round 4):**
+  - Verified on frozen `base_weights_r4_fresh_720` (`0` weight edits): 16-prompt stress bench dropped `32.0% → 14.6%` rep8 (AST `1/4 → 2/4`, zero whitespace corruption); **`Skolprov v1` doubled `7/62 → 15/62`** (`python 0→1/15` with runnable `is_prime(n)`, `regression_prose 6/6`, `voice_uncertainty 8/8`, `chrF 0.1443 → 0.1805`, `mean_prose_rep8 28.5% → 8.5%`); **`Skolprov v2 math_200` matched `raw` exactly (`92/200 = 46.0%`)**.
+  - Merged to `main` on `2026-12-20` (legacy `adapt_mode="byte"` preserved); enters `Woody` R4 at the next natural phase boundary (`[raw]`, `held-out`, and training weights are 100% unaffected).
+- **Completed `160M` Exposure-Matched Curriculum Proof (`2026-12-20`, `curriculum_160M_long_20261219_results.json`, `seed=100`, `64 → 128` experts, `65/35` exact match):**
+  - **Arm D (`Matched Mixed 65/35`):** **`all_12 = 1.26701`** (`foundation_6 = 1.35763`, `advanced_6 = 1.17640`), **`Skolprov v2` `MC 43.75% (21/48)`**, **`Math 6.0% (12/200)`** — **wins on all 3 headline metrics** (matching `Wave V` `40M` 3-seed `2–1`).
+  - **Arm C (`Spiral Replay` `100% → 30/70`):** `all_12 = 1.27991` (`foundation_6` forgot `1.3944 → 1.4133`, `advanced_6 = 1.14647`), `MC 35.42% (17/48)`, `Math 4.0% (8/200)`. Confirms R5 keeps all lanes active simultaneously without hard intra-round cutoffs.
 
 - **2026-12-18 NaN-Checkpoint Incident, Root Cause & Clean Restart (`PID 102064`):**
   - **Incident:** After reaching `step 5,689,955` (`3,446.6M` chars = `109.87%` pass 1, `800/800` awake, `21` `+1/-1` swaps, ATH `comp18 = 0.6319`), a single `bf16` spike between `04:54` and `05:28 CET` (`loop_practice grad = 74.15` shortly after a `+1/-1` swap at `04:33 CET`) produced `NaN`. Because `train.py` had zero `isfinite` checks, 8 consecutive `NaN` checkpoints overwrote `core.npz` (`24/25`), `routers.npz` (`3/3`), and the `32` resident experts on disk (`767/799` non-resident experts remained finite), while the dashboard silently stayed on the last finite row.

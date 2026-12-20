@@ -18,9 +18,14 @@ import torch.nn.functional as F
 from .precision import amp
 
 
+WS_BYTES = frozenset((9, 10, 13, 32))
+
+
 def pick_next(logits, prev_ids, temperature=0.0, top_k=0, top_p=1.0,
               rep_penalty=1.0, no_repeat_ngram=0,
-              adapt_strength=0.0, adapt_decay=0.88, adapt_window=64):
+              adapt_strength=0.0, adapt_decay=0.88, adapt_window=64,
+              adapt_mode="ngram4_ws", adapt_ngram_window=160,
+              adapt_ngram_decay=0.985):
     """
     Choose the next token. Deterministic when temperature <= 0.
 
@@ -30,61 +35,63 @@ def pick_next(logits, prev_ids, temperature=0.0, top_k=0, top_p=1.0,
     itself will re-enter the same state forever. Extra capacity does not fix
     that, because the loop lives in the decoding rule, not the parameters.
 
-    Three knobs suppress loops without giving up determinism:
+    ADAPTATION MODES (updated 2026-12-20 during Round 4 Phase 4; training loss,
+    gradients, weights, and `[raw]` samples are completely unaffected):
 
-      adapt_strength   ADAPTATION, and the one that works. A decaying trace
-                       per character: what was just said is suppressed, and
-                       the suppression fades. Measured over six prompts, mean
-                       repeated 8-grams:
+      adapt_mode="ngram4_ws" (DEFAULT):
+                       Whitespace-safe 4-gram continuation trace. Penalises
+                       only continuations `nxt` that previously followed the
+                       exact 3-byte prefix `(win[-3], win[-2], win[-1])` inside
+                       the last `adapt_ngram_window` (160) bytes with mild
+                       decay `adapt_ngram_decay` (0.985), while exempting pure
+                       whitespace continuations (protecting Python indentation).
+                       Single bytes ('=', ' ', digits) in new contexts are never
+                       penalised. Verified on frozen Vittra-R4 (`720` experts):
+                         - 16-prompt stress bench: 32.0% -> 14.6% rep8, AST 1/4 -> 2/4
+                         - Skolprov v1 (62 tasks): 7/62 -> 15/62 (Python 0->1/15
+                           with runnable `is_prime(n)`, prose 3->6/6, voice 4->8/8,
+                           translation chrF 0.144 -> 0.181, prose rep8 28.5% -> 8.5%)
+                         - Skolprov v2 math_200: 92/200 (46.0%, zero loss vs raw)
 
-                           greedy alone                       73.5%
-                           greedy + rep_penalty 1.12          59.0%
-                           greedy + adaptation 2.5            11.6%
-
-      rep_penalty      divides the logits of tokens already emitted. Weak,
-                       because it marks a character FOREVER the first time it
-                       appears - after 140 characters that is 93% of the
-                       alphabet, penalised equally, which is no signal. Not
-                       useless (59% against 73.5% without it), but adaptation
-                       does the same job properly and they were not measured
-                       together.
-
-      no_repeat_ngram  hard-bans any n-gram that has already occurred. Keep it
-                       large (12+) at character level, or better, leave it off:
-                       100% of real code files repeat a 32-gram and 40% repeat
-                       a 48-gram, so any value strict enough to stop a loop
-                       also forbids ordinary code. Measured, it barely helped -
-                       the loop simply steps around the ban and resumes.
-
-    WHY ADAPTATION AND NOT A LONGER MEMORY. The trace is deliberately short:
-    at decay 0.88 its half-life is 5.4 characters, so one use of a character
-    costs 2.5 logits now and 0.9 eight characters later - invisible to ordinary
-    text. A character stuck in a loop never gets to decay, and converges to
-    strength/(1-decay) = 20.8 logits, which no loop survives.
-
-    Its blind spot is a loop whose period exceeds that memory. Nothing here
-    catches a phrase that returns every forty characters; only the model
-    getting better does.
-
-    A frequency-normalised variant - charging a character only for use above
-    its natural rate, so space is not billed 4.3 logits for being 20% of all
-    text - was measured and is WORSE, 42.5% against 11.6%. Loops are built out
-    of common characters, so exempting them is what lets the loop through.
+      adapt_mode="byte" (LEGACY):
+                       Original single-byte decaying trace (`adapt_decay=0.88`,
+                       `adapt_window=64`). Preserved for exact historical
+                       reproduction of pre-2026-12-20 `[adapted]` samples.
     """
     logits = logits.clone()
     B = logits.shape[0]
     if adapt_strength and prev_ids is not None and prev_ids.numel():
-        # The trace is a function of the history, not state carried between
-        # calls, so this stays pure and every existing caller keeps working.
-        # Only the last `adapt_window` characters matter: at decay 0.88,
-        # 0.88^64 is 3e-4, and everything older is already nothing.
-        n = min(prev_ids.shape[1], adapt_window)
-        tail = prev_ids[:, -n:]
-        w = (adapt_decay ** torch.arange(n - 1, -1, -1, device=logits.device,
-                                         dtype=logits.dtype))
-        trace = torch.zeros_like(logits)
-        trace.scatter_add_(1, tail, w.expand(B, n))
-        logits = logits - adapt_strength * trace
+        if adapt_mode == "byte":
+            # Legacy single-byte decaying trace.
+            n = min(prev_ids.shape[1], adapt_window)
+            tail = prev_ids[:, -n:]
+            w = (adapt_decay ** torch.arange(n - 1, -1, -1, device=logits.device,
+                                             dtype=logits.dtype))
+            trace = torch.zeros_like(logits)
+            trace.scatter_add_(1, tail, w.expand(B, n))
+            logits = logits - adapt_strength * trace
+        elif adapt_mode == "ngram4_ws":
+            # Whitespace-safe 4-gram continuation trace (default since 2026-12-20).
+            # Scales canonical 2.5 caller default to calibrated 3.0; custom
+            # strengths pass through proportionally.
+            eff_strength = adapt_strength * 1.2
+            win_len = max(int(adapt_ngram_window), int(adapt_window))
+            for b in range(B):
+                seq = prev_ids[b].tolist()
+                if len(seq) >= 4:
+                    win = seq[-win_len:]
+                    prefix = (win[-3], win[-2], win[-1])
+                    prefix_ws = all(x in WS_BYTES for x in prefix)
+                    limit = len(win) - 3
+                    for i in range(limit):
+                        if (win[i], win[i + 1], win[i + 2]) == prefix:
+                            nxt = win[i + 3]
+                            if nxt in WS_BYTES and (prefix_ws or win[-1] in WS_BYTES):
+                                continue
+                            dist = limit - i
+                            logits[b, nxt] = logits[b, nxt] - eff_strength * (adapt_ngram_decay ** dist)
+        else:
+            raise ValueError(f"Unknown adapt_mode: {adapt_mode!r} (expected 'ngram4_ws' or 'byte')")
     if rep_penalty and rep_penalty != 1.0 and prev_ids is not None:
         for b in range(B):
             uniq = torch.unique(prev_ids[b])
