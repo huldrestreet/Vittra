@@ -36,5 +36,6 @@ jobs:
           pip install --quiet --index-url https://download.pytorch.org/whl/cpu torch
           pip install --quiet -e ".[dev]"
           pytest
+          python3 tests/test_adaptation.py
           python3 tests/test_ingest.py
           python3 tests/test_plasticity.py

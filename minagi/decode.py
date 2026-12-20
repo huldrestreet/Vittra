@@ -76,10 +76,10 @@ def pick_next(logits, prev_ids, temperature=0.0, top_k=0, top_p=1.0,
             # strengths pass through proportionally.
             eff_strength = adapt_strength * 1.2
             win_len = max(int(adapt_ngram_window), int(adapt_window))
+            tail_ids = prev_ids[:, -win_len:].tolist()
             for b in range(B):
-                seq = prev_ids[b].tolist()
-                if len(seq) >= 4:
-                    win = seq[-win_len:]
+                win = tail_ids[b]
+                if len(win) >= 4:
                     prefix = (win[-3], win[-2], win[-1])
                     prefix_ws = all(x in WS_BYTES for x in prefix)
                     limit = len(win) - 3

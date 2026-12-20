@@ -1,6 +1,6 @@
 {
   "ts": "2026-12-20T06:24:30Z",
-  "weights": "/home/tomtom/r5_code_bench/base_weights_r4_fresh_720",
+  "weights": "<labb>/base_weights_r4_fresh_720",
   "max_new": 260,
   "modes": {
     "raw": {

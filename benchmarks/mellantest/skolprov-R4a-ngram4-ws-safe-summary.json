@@ -1,7 +1,7 @@
 {
   "exam_version": "1.0",
   "round": "R4a-ngram4-ws-safe",
-  "weights_dir": "/home/tomtom/r5_code_bench/base_weights_r4_fresh_720",
+  "weights_dir": "<labb>/base_weights_r4_fresh_720",
   "resident": 32,
   "resident_requested": 64,
   "resident_actual": 32,
