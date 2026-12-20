@@ -896,7 +896,9 @@ class AutoGrow:
     def __init__(self, grow_k=8, max_experts=1024, dying_frac_max=0.25,
                  keep_ratio_min=0.35, mem_frac_max=0.85, max_disk_gb=0.0,
                  max_in_flight=0,
-                 birth_gate=0.001, recent_mult=4.0):
+                 birth_gate=0.001, recent_mult=4.0,
+                 policy="clock", plateau_window=4, plateau_eps=0.003,
+                 guild_pressure_min=2.0):
         self.grow_k, self.max_experts = grow_k, max_experts
         self.dying_frac_max = dying_frac_max
         self.max_in_flight = max_in_flight
@@ -906,8 +908,47 @@ class AutoGrow:
         self.birth_gate = birth_gate
         # how far past its trial an expert still counts as "recent"
         self.recent_mult = recent_mult
+        self.policy = str(policy or "clock")
+        self.plateau_window = max(2, int(plateau_window))
+        self.plateau_eps = float(plateau_eps)
+        self.guild_pressure_min = float(guild_pressure_min)
+        self._val_hist = []
+        self._prev_use = None
         self.keep_ratio = 1.0
         self.log = []
+
+    def _guild_pressure(self, pool):
+        """Ratio of mean delta-use in the busiest 8 experts to the pool mean."""
+        use = getattr(pool, "use", None)
+        if use is None or use.numel() == 0:
+            return 1.0
+        cur = use.detach().float().cpu()
+        if self._prev_use is not None and self._prev_use.numel() <= cur.numel():
+            du = cur.clone()
+            du[:self._prev_use.numel()] = (cur[:self._prev_use.numel()] - self._prev_use).clamp(min=0.0)
+        else:
+            du = cur.clamp(min=0.0)
+        self._prev_use = cur.clone()
+        mean_du = float(du.mean().item())
+        if mean_du <= 1e-12:
+            return 1.0
+        k = min(8, du.numel())
+        top_mean = float(du.topk(k).values.mean().item())
+        return top_mean / mean_du
+
+    def _loss_delta(self, val_loss):
+        """Recent half mean minus earlier half mean over plateau_window checks (<0 = improving)."""
+        self._val_hist.append(float(val_loss))
+        w = self.plateau_window
+        if len(self._val_hist) > w * 2:
+            self._val_hist = self._val_hist[-(w * 2):]
+        if len(self._val_hist) < w:
+            return None
+        win = self._val_hist[-w:]
+        mid = w // 2
+        earlier = sum(win[:mid]) / max(1, mid)
+        recent = sum(win[mid:]) / max(1, len(win) - mid)
+        return recent - earlier
 
     def _in_flight(self, pool, model_step):
         """Experts that have been added and whose trial has not ended."""
@@ -990,6 +1031,52 @@ class AutoGrow:
         disk = getattr(pool, "disk_bytes", None)
         want = disk(self.grow_k) / 1e9 if disk else 0.0
         in_flight = self._in_flight(pool, model_step)
+
+        if self.policy == "organic":
+            eff_max_in_flight = self.max_in_flight if self.max_in_flight > 0 else 4
+            fits = (in_flight < eff_max_in_flight)
+            kept = (self.keep_ratio >= self.keep_ratio_min)
+            loss_delta = self._loss_delta(val_loss)
+            pressure = self._guild_pressure(pool)
+            veterans_improving = (loss_delta is None) or (loss_delta < -self.plateau_eps)
+            guild_loaded = (pressure >= self.guild_pressure_min)
+            room = (self.grow_k > 0
+                    and n + self.grow_k <= self.max_experts
+                    and mem_frac <= self.mem_frac_max
+                    and (not self.max_disk_gb or want <= self.max_disk_gb))
+
+            rec = {"step": model_step, "val": round(float(val_loss), 4),
+                   "experts": n, "idle": s["idle"], "mem": round(mem_frac, 3),
+                   "in_flight": in_flight,
+                   "disk_gb": round(disk(0) / 1e9, 2) if disk else 0.0,
+                   "keep_ratio": round(self.keep_ratio, 3),
+                   "loss_delta": None if loss_delta is None else round(loss_delta, 5),
+                   "guild_pressure": round(pressure, 3),
+                   "policy": "organic", "grew": 0}
+            if room and fits and kept and (not veterans_improving) and guild_loaded:
+                k = self.grow_k
+                pool.add_experts(k, seed_from=int(pool.use.argmax()),
+                                 step=model_step, birth_gate=self.birth_gate)
+                pool.grow_events.append({"step": model_step, "to": pool.n_experts()})
+                rec["grew"] = k
+                rec["experts"] = pool.n_experts()
+                rec["reason"] = (f"organic grow: plateau (delta={loss_delta:+.4f}), "
+                                 f"guild pressure {pressure:.2f}x >= {self.guild_pressure_min:.2f}x, "
+                                 f"in_flight {in_flight}/{eff_max_in_flight}, earning {self.keep_ratio:.2f}")
+            elif not room:
+                rec["reason"] = f"organic wait: no room ({n} experts, {rec['disk_gb']:.1f} GB, VRAM {100*mem_frac:.0f}%)"
+            elif not fits:
+                rec["reason"] = f"organic wait: {in_flight}/{eff_max_in_flight} newborns still in trial"
+            elif not kept:
+                rec["reason"] = f"organic wait: recent newborns earning {self.keep_ratio:.2f} < {self.keep_ratio_min:.2f}"
+            elif veterans_improving:
+                d_str = "warming up" if loss_delta is None else f"delta={loss_delta:+.4f}"
+                rec["reason"] = f"organic wait: veterans still absorbing data ({d_str})"
+            else:
+                rec["reason"] = f"organic wait: guild load balanced ({pressure:.2f}x < {self.guild_pressure_min:.2f}x)"
+            self.log.append(rec)
+            return rec
+
         fits = True
         room = (self.grow_k > 0
                 and n + self.grow_k <= self.max_experts

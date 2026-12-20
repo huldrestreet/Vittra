@@ -1243,7 +1243,10 @@ def cmd_read(args):
                       keep_ratio_min=args.grow_keep_ratio,
                       max_disk_gb=args.max_disk_gb,
                       birth_gate=args.birth_gate,
-                      recent_mult=args.recent_mult) \
+                      recent_mult=args.recent_mult,
+                      policy=getattr(args, "grow_policy", "clock"),
+                      plateau_eps=float(getattr(args, "grow_plateau_eps", 0.003)),
+                      guild_pressure_min=float(getattr(args, "grow_guild_pressure", 2.0))) \
         if args.grow_k else None
     pool.dying_at = args.dying_at
     _PLOTS.update(on=bool(args.plots), since=args.plot_since,
@@ -2004,6 +2007,9 @@ def cmd_read(args):
                               f"more capacity would make it worse", flush=True)
                     rec = (grower.step(float(loss), pool, step)
                            if (args.save and may_grow) else {"grew": 0})
+                    if getattr(grower, "policy", "clock") == "organic" and rec.get("reason"):
+                        tag = "ORGANIC GROW" if rec["grew"] else "ORGANIC WAIT"
+                        print(f"    [{tag} @ step {step:,}] {rec['reason']}", flush=True)
                     if gone or rec["grew"]:
                         _resync_opt(opt, model, args)
                         pool.attach_optimiser(opt)
@@ -3080,6 +3086,17 @@ def main():
                          "brake's idle line so additions have to earn their way")
     rd.add_argument("--grow-keep-ratio", type=float,
                     default=_cfg(_c, "growth.keep_ratio_min", 0.35))
+    rd.add_argument("--grow-policy", type=str,
+                    default=_cfg(_c, "growth.policy", "clock"),
+                    choices=["clock", "organic"],
+                    help="clock = regular fixed-interval birth; organic = wait for "
+                         "veteran loss plateau, newborn maturation, and local guild pressure")
+    rd.add_argument("--grow-plateau-eps", type=float,
+                    default=_cfg(_c, "growth.plateau_eps", 0.003),
+                    help="organic policy: hold growth while recent loss improves faster than -eps")
+    rd.add_argument("--grow-guild-pressure", type=float,
+                    default=_cfg(_c, "growth.guild_pressure_min", 2.0),
+                    help="organic policy: minimum top-8/mean delta-use ratio to justify new birth")
     rd.add_argument("--trunk-lr-mult", type=float,
                     default=_cfg(_c, "training.trunk_lr_mult", 0.3),
                     help="the trunk is shared by every domain and is where "
