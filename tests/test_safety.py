@@ -130,6 +130,57 @@ class TestSafetyGuards(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, "Refused unsafe pickle"):
                 _safe_torch_load(str(unsafe_pt), map_location="cpu")
 
+    def test_hardlink_snapshot_immutable_after_atomic_overwrite(self):
+        """Hardlink snapshots must retain exact SHA256 after subsequent atomic checkpoint writes."""
+        import hashlib
+        import json
+        import numpy as np
+        from minagi.store import _replace
+
+        def sha256_file(p: Path) -> str:
+            return hashlib.sha256(p.read_bytes()).hexdigest()
+
+        with tempfile.TemporaryDirectory() as td:
+            wdir = Path(td) / "weights-test"
+            (wdir / "experts").mkdir(parents=True)
+            manifest = wdir / "manifest.json"
+            core = wdir / "core.npz"
+            exp0 = wdir / "experts" / "e00000.npz"
+
+            manifest.write_text(json.dumps({"step": 100, "n_experts": 1}), encoding="utf-8")
+            np.savez(core, w=np.ones((4, 4), dtype=np.float32))
+            np.savez(exp0, w1=np.full((4, 4), 2.0, dtype=np.float32))
+
+            snap = Path(snapshot_weights_dir(str(wdir), step=100, keep=4))
+            snap_hashes = {
+                "manifest.json": sha256_file(snap / "manifest.json"),
+                "core.npz": sha256_file(snap / "core.npz"),
+                "experts/e00000.npz": sha256_file(snap / "experts" / "e00000.npz"),
+            }
+            orig_inodes = {
+                "manifest.json": (snap / "manifest.json").stat().st_ino,
+                "core.npz": (snap / "core.npz").stat().st_ino,
+                "experts/e00000.npz": (snap / "experts" / "e00000.npz").stat().st_ino,
+            }
+
+            # Simulate next checkpoint via Vittra's atomic tmp + os.replace path
+            tmp_m = wdir / "manifest.json.tmp"
+            tmp_m.write_text(json.dumps({"step": 200, "n_experts": 1}), encoding="utf-8")
+            _replace(str(tmp_m), str(manifest))
+
+            tmp_c = wdir / "core.tmp.npz"
+            np.savez(tmp_c, w=np.full((4, 4), 9.0, dtype=np.float32))
+            _replace(str(tmp_c), str(core))
+
+            tmp_e = wdir / "experts" / "e00000.tmp.npz"
+            np.savez(tmp_e, w1=np.full((4, 4), 7.0, dtype=np.float32))
+            _replace(str(tmp_e), str(exp0))
+
+            # Snapshot hashes must be byte-identical and inodes must have diverged
+            for rel, expected_sha in snap_hashes.items():
+                self.assertEqual(sha256_file(snap / rel), expected_sha, f"Snapshot mutated: {rel}")
+                self.assertNotEqual((wdir / rel).stat().st_ino, orig_inodes[rel], f"In-place overwrite detected: {rel}")
+
 
 if __name__ == "__main__":
     unittest.main()
