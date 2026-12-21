@@ -151,7 +151,9 @@ class TestSafetyGuards(unittest.TestCase):
             np.savez(core, w=np.ones((4, 4), dtype=np.float32))
             np.savez(exp0, w1=np.full((4, 4), 2.0, dtype=np.float32))
 
-            snap = Path(snapshot_weights_dir(str(wdir), step=100, keep=4))
+            snap = snapshot_weights_dir(str(wdir), step=100, keep_recent=4)
+            self.assertIsNotNone(snap)
+            assert snap is not None
             snap_hashes = {
                 "manifest.json": sha256_file(snap / "manifest.json"),
                 "core.npz": sha256_file(snap / "core.npz"),
