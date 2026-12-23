@@ -1,0 +1,278 @@
+{
+  "w2_a_organic_auto": {
+    "rc": 0,
+    "sec": 446.1,
+    "summary": {
+      "exam_version": "1.0",
+      "round": "w2_a_organic_auto",
+      "weights_dir": "<labb>/w2_a_organic_auto/weights",
+      "resident": 32,
+      "resident_requested": 32,
+      "resident_actual": 32,
+      "elapsed_s": 438.1,
+      "scores": {
+        "python": {
+          "pass": 2,
+          "total": 15
+        },
+        "math": {
+          "pass": 1,
+          "total": 15
+        },
+        "translation": {
+          "pass": 0,
+          "total": 10
+        },
+        "context_recall": {
+          "pass": 0,
+          "total": 8
+        },
+        "regression_prose": {
+          "pass": 4,
+          "total": 6
+        },
+        "voice_uncertainty": {
+          "pass": 7,
+          "total": 8
+        }
+      },
+      "mean_translation_chrf": 0.1319,
+      "mean_prose_rep8": 0.0947,
+      "raw_jsonl": "skolprov-w2_a_organic_auto-raw.jsonl",
+      "grading_notes": {
+        "voice_uncertainty": "Automatic gate measures prose_fluency_r8 (rep_8gram < 0.25 and chars >= 20), not calibrated epistemic uncertainty."
+      }
+    },
+    "tail": "   \"pass\": 7,\n      \"total\": 8\n    }\n  },\n  \"mean_translation_chrf\": 0.1319,\n  \"mean_prose_rep8\": 0.0947,\n  \"raw_jsonl\": \"skolprov-w2_a_organic_auto-raw.jsonl\",\n  \"grading_notes\": {\n    \"voice_uncertainty\": \"Automatic gate measures prose_fluency_r8 (rep_8gram < 0.25 and chars >= 20), not calibrated epistemic uncertainty.\"\n  }\n}\n[loaded] <labb>/w2_a_organic_auto/weights on cuda\n"
+  },
+  "w2_b_slow8_auto": {
+    "rc": 0,
+    "sec": 495.2,
+    "summary": {
+      "exam_version": "1.0",
+      "round": "w2_b_slow8_auto",
+      "weights_dir": "<labb>/w2_b_slow8_auto/weights",
+      "resident": 32,
+      "resident_requested": 32,
+      "resident_actual": 32,
+      "elapsed_s": 487.3,
+      "scores": {
+        "python": {
+          "pass": 1,
+          "total": 15
+        },
+        "math": {
+          "pass": 0,
+          "total": 15
+        },
+        "translation": {
+          "pass": 0,
+          "total": 10
+        },
+        "context_recall": {
+          "pass": 1,
+          "total": 8
+        },
+        "regression_prose": {
+          "pass": 5,
+          "total": 6
+        },
+        "voice_uncertainty": {
+          "pass": 7,
+          "total": 8
+        }
+      },
+      "mean_translation_chrf": 0.1619,
+      "mean_prose_rep8": 0.1618,
+      "raw_jsonl": "skolprov-w2_b_slow8_auto-raw.jsonl",
+      "grading_notes": {
+        "voice_uncertainty": "Automatic gate measures prose_fluency_r8 (rep_8gram < 0.25 and chars >= 20), not calibrated epistemic uncertainty."
+      }
+    },
+    "tail": "\n      \"pass\": 7,\n      \"total\": 8\n    }\n  },\n  \"mean_translation_chrf\": 0.1619,\n  \"mean_prose_rep8\": 0.1618,\n  \"raw_jsonl\": \"skolprov-w2_b_slow8_auto-raw.jsonl\",\n  \"grading_notes\": {\n    \"voice_uncertainty\": \"Automatic gate measures prose_fluency_r8 (rep_8gram < 0.25 and chars >= 20), not calibrated epistemic uncertainty.\"\n  }\n}\n[loaded] <labb>/w2_b_slow8_auto/weights on cuda\n"
+  },
+  "w2_c_delayed8_auto": {
+    "rc": 0,
+    "sec": 492.5,
+    "summary": {
+      "exam_version": "1.0",
+      "round": "w2_c_delayed8_auto",
+      "weights_dir": "<labb>/w2_c_delayed8_auto/weights",
+      "resident": 32,
+      "resident_requested": 32,
+      "resident_actual": 32,
+      "elapsed_s": 484.5,
+      "scores": {
+        "python": {
+          "pass": 1,
+          "total": 15
+        },
+        "math": {
+          "pass": 0,
+          "total": 15
+        },
+        "translation": {
+          "pass": 0,
+          "total": 10
+        },
+        "context_recall": {
+          "pass": 1,
+          "total": 8
+        },
+        "regression_prose": {
+          "pass": 6,
+          "total": 6
+        },
+        "voice_uncertainty": {
+          "pass": 8,
+          "total": 8
+        }
+      },
+      "mean_translation_chrf": 0.1373,
+      "mean_prose_rep8": 0.0438,
+      "raw_jsonl": "skolprov-w2_c_delayed8_auto-raw.jsonl",
+      "grading_notes": {
+        "voice_uncertainty": "Automatic gate measures prose_fluency_r8 (rep_8gram < 0.25 and chars >= 20), not calibrated epistemic uncertainty."
+      }
+    },
+    "tail": " \"pass\": 8,\n      \"total\": 8\n    }\n  },\n  \"mean_translation_chrf\": 0.1373,\n  \"mean_prose_rep8\": 0.0438,\n  \"raw_jsonl\": \"skolprov-w2_c_delayed8_auto-raw.jsonl\",\n  \"grading_notes\": {\n    \"voice_uncertainty\": \"Automatic gate measures prose_fluency_r8 (rep_8gram < 0.25 and chars >= 20), not calibrated epistemic uncertainty.\"\n  }\n}\n[loaded] <labb>/w2_c_delayed8_auto/weights on cuda\n"
+  },
+  "w2_d_equal_static720": {
+    "rc": 0,
+    "sec": 485.0,
+    "summary": {
+      "exam_version": "1.0",
+      "round": "w2_d_equal_static720",
+      "weights_dir": "<labb>/w2_d_equal_static720/weights",
+      "resident": 32,
+      "resident_requested": 32,
+      "resident_actual": 32,
+      "elapsed_s": 477.0,
+      "scores": {
+        "python": {
+          "pass": 0,
+          "total": 15
+        },
+        "math": {
+          "pass": 0,
+          "total": 15
+        },
+        "translation": {
+          "pass": 0,
+          "total": 10
+        },
+        "context_recall": {
+          "pass": 0,
+          "total": 8
+        },
+        "regression_prose": {
+          "pass": 3,
+          "total": 6
+        },
+        "voice_uncertainty": {
+          "pass": 8,
+          "total": 8
+        }
+      },
+      "mean_translation_chrf": 0.179,
+      "mean_prose_rep8": 0.2347,
+      "raw_jsonl": "skolprov-w2_d_equal_static720-raw.jsonl",
+      "grading_notes": {
+        "voice_uncertainty": "Automatic gate measures prose_fluency_r8 (rep_8gram < 0.25 and chars >= 20), not calibrated epistemic uncertainty."
+      }
+    },
+    "tail": "ass\": 8,\n      \"total\": 8\n    }\n  },\n  \"mean_translation_chrf\": 0.179,\n  \"mean_prose_rep8\": 0.2347,\n  \"raw_jsonl\": \"skolprov-w2_d_equal_static720-raw.jsonl\",\n  \"grading_notes\": {\n    \"voice_uncertainty\": \"Automatic gate measures prose_fluency_r8 (rep_8gram < 0.25 and chars >= 20), not calibrated epistemic uncertainty.\"\n  }\n}\n[loaded] <labb>/w2_d_equal_static720/weights on cuda\n"
+  },
+  "w2_e_equal_grow736": {
+    "rc": 0,
+    "sec": 498.7,
+    "summary": {
+      "exam_version": "1.0",
+      "round": "w2_e_equal_grow736",
+      "weights_dir": "<labb>/w2_e_equal_grow736/weights",
+      "resident": 32,
+      "resident_requested": 32,
+      "resident_actual": 32,
+      "elapsed_s": 489.5,
+      "scores": {
+        "python": {
+          "pass": 0,
+          "total": 15
+        },
+        "math": {
+          "pass": 0,
+          "total": 15
+        },
+        "translation": {
+          "pass": 0,
+          "total": 10
+        },
+        "context_recall": {
+          "pass": 0,
+          "total": 8
+        },
+        "regression_prose": {
+          "pass": 5,
+          "total": 6
+        },
+        "voice_uncertainty": {
+          "pass": 8,
+          "total": 8
+        }
+      },
+      "mean_translation_chrf": 0.1598,
+      "mean_prose_rep8": 0.1278,
+      "raw_jsonl": "skolprov-w2_e_equal_grow736-raw.jsonl",
+      "grading_notes": {
+        "voice_uncertainty": "Automatic gate measures prose_fluency_r8 (rep_8gram < 0.25 and chars >= 20), not calibrated epistemic uncertainty."
+      }
+    },
+    "tail": " \"pass\": 8,\n      \"total\": 8\n    }\n  },\n  \"mean_translation_chrf\": 0.1598,\n  \"mean_prose_rep8\": 0.1278,\n  \"raw_jsonl\": \"skolprov-w2_e_equal_grow736-raw.jsonl\",\n  \"grading_notes\": {\n    \"voice_uncertainty\": \"Automatic gate measures prose_fluency_r8 (rep_8gram < 0.25 and chars >= 20), not calibrated epistemic uncertainty.\"\n  }\n}\n[loaded] <labb>/w2_e_equal_grow736/weights on cuda\n"
+  },
+  "w2_f_catweighted_organic": {
+    "rc": 0,
+    "sec": 500.7,
+    "summary": {
+      "exam_version": "1.0",
+      "round": "w2_f_catweighted_organic",
+      "weights_dir": "<labb>/w2_f_catweighted_organic/weights",
+      "resident": 32,
+      "resident_requested": 32,
+      "resident_actual": 32,
+      "elapsed_s": 492.7,
+      "scores": {
+        "python": {
+          "pass": 1,
+          "total": 15
+        },
+        "math": {
+          "pass": 0,
+          "total": 15
+        },
+        "translation": {
+          "pass": 0,
+          "total": 10
+        },
+        "context_recall": {
+          "pass": 1,
+          "total": 8
+        },
+        "regression_prose": {
+          "pass": 3,
+          "total": 6
+        },
+        "voice_uncertainty": {
+          "pass": 7,
+          "total": 8
+        }
+      },
+      "mean_translation_chrf": 0.1773,
+      "mean_prose_rep8": 0.2587,
+      "raw_jsonl": "skolprov-w2_f_catweighted_organic-raw.jsonl",
+      "grading_notes": {
+        "voice_uncertainty": "Automatic gate measures prose_fluency_r8 (rep_8gram < 0.25 and chars >= 20), not calibrated epistemic uncertainty."
+      }
+    },
+    "tail": "      \"total\": 8\n    }\n  },\n  \"mean_translation_chrf\": 0.1773,\n  \"mean_prose_rep8\": 0.2587,\n  \"raw_jsonl\": \"skolprov-w2_f_catweighted_organic-raw.jsonl\",\n  \"grading_notes\": {\n    \"voice_uncertainty\": \"Automatic gate measures prose_fluency_r8 (rep_8gram < 0.25 and chars >= 20), not calibrated epistemic uncertainty.\"\n  }\n}\n[loaded] <labb>/w2_f_catweighted_organic/weights on cuda\n"
+  }
+}

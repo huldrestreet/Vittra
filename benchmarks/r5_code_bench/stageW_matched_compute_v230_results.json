@@ -1,0 +1,557 @@
+{
+  "meta": {
+    "experiment": "R5-Wave-W Matched-Compute Static 720 vs Vittra Lifecycle 720->736",
+    "base_weights": "<labb>/base_weights_r4_fresh_720",
+    "budget_chars": 36864000,
+    "resident": 32,
+    "chunk": 4096,
+    "context_end": 12288
+  },
+  "u1_seed0_grow_ref": {
+    "status": "done",
+    "elapsed_min": 334.8,
+    "metrics": {
+      "after_ho": 0.8233,
+      "after_se": 0.0185,
+      "mean_train_loss": 0.6992,
+      "last_cps": 2240,
+      "max_vram_mb": 9251,
+      "step": 4963331,
+      "n_experts": 736,
+      "context_now": 12288,
+      "r5_comp19": 0.82326,
+      "r5_all20": 0.83685,
+      "n_born": 16,
+      "n_awake": 16,
+      "skolprov_v2": {
+        "sec": 65.7,
+        "math_200": {
+          "correct": 116,
+          "total": 200,
+          "acc_pct": 58.0,
+          "by_op": {
+            "add": "47/50 (94%)",
+            "sub": "28/50 (56%)",
+            "mul": "12/50 (24%)",
+            "div": "29/50 (58%)"
+          },
+          "by_lang": {
+            "sv": "48/100 (48%)",
+            "en": "68/100 (68%)"
+          }
+        },
+        "mc_48_logprob": {
+          "correct": 30,
+          "total": 48,
+          "acc_pct": 62.5,
+          "chance_pct": 25.0,
+          "mean_margin": 0.0085,
+          "by_cat": {
+            "sv_fact": {
+              "score": "9/16 (56.2%)",
+              "mean_margin": 0.0171
+            },
+            "en_fact": {
+              "score": "12/16 (75.0%)",
+              "mean_margin": 0.1952
+            },
+            "python": {
+              "score": "9/16 (56.2%)",
+              "mean_margin": -0.1868
+            }
+          }
+        }
+      }
+    }
+  },
+  "w0_static720_seed0": {
+    "status": "done",
+    "elapsed_min": 314.7,
+    "spec": {
+      "name": "w0_static720_seed0",
+      "seed": 0,
+      "grow_k": 0,
+      "max_exp": 720,
+      "desc": "Matched-compute static 720 pool (seed=0, k=0)"
+    },
+    "metrics": {
+      "after_ho": 0.8255,
+      "after_se": 0.0185,
+      "mean_train_loss": 0.6996,
+      "last_cps": 2240,
+      "max_vram_mb": null,
+      "step": 4963331,
+      "n_experts": 720,
+      "context_now": 12288,
+      "r5_comp19": 0.82563,
+      "r5_all20": 0.83795,
+      "lanes": {
+        "en-chatt-r5": 0.637,
+        "en-edu-r5": 0.866,
+        "en-kod-r5": 0.739,
+        "en-matte-r5": 0.944,
+        "en-no-r5": 0.817,
+        "en-reasoning-r5": 0.611,
+        "en-so-r5": 0.782,
+        "en-stories-r5": 0.725,
+        "en-wiki-r5": 0.881,
+        "huset-r5": 1.072,
+        "sv-chatt-r5": 0.969,
+        "sv-en-par-r5": 0.876,
+        "sv-kod-r5": 0.829,
+        "sv-matte-r5": 0.995,
+        "sv-no-r5": 0.881,
+        "sv-reasoning-r5": 0.545,
+        "sv-so-r5": 0.857,
+        "sv-stories-r5": 0.872,
+        "sv-web-r5": 0.965,
+        "sv-wiki-r5": 0.896
+      },
+      "n_born": 0,
+      "n_awake": 0,
+      "skolprov_v2": {
+        "sec": 71.4,
+        "math_200": {
+          "correct": 119,
+          "total": 200,
+          "acc_pct": 59.5,
+          "by_op": {
+            "add": "46/50 (92%)",
+            "sub": "24/50 (48%)",
+            "mul": "25/50 (50%)",
+            "div": "24/50 (48%)"
+          },
+          "by_lang": {
+            "sv": "55/100 (55%)",
+            "en": "64/100 (64%)"
+          }
+        },
+        "mc_48_logprob": {
+          "correct": 29,
+          "total": 48,
+          "acc_pct": 60.42,
+          "chance_pct": 25.0,
+          "mean_margin": -0.0527,
+          "by_cat": {
+            "sv_fact": {
+              "score": "10/16 (62.5%)",
+              "mean_margin": 0.0458
+            },
+            "en_fact": {
+              "score": "12/16 (75.0%)",
+              "mean_margin": 0.1579
+            },
+            "python": {
+              "score": "7/16 (43.8%)",
+              "mean_margin": -0.3619
+            }
+          }
+        }
+      }
+    }
+  },
+  "paired_summary_grow_minus_static": {
+    "pairs": [
+      {
+        "seed": 0,
+        "static_comp19": 0.82563,
+        "grow_comp19": 0.82326,
+        "delta_grow_minus_static_comp19": -0.00237,
+        "static_math_pct": 59.5,
+        "grow_math_pct": 58.0,
+        "delta_math_pp": -1.5,
+        "static_mc_pct": 60.42,
+        "grow_mc_pct": 62.5,
+        "delta_mc_pp": 2.08
+      },
+      {
+        "seed": 1,
+        "static_comp19": 0.82942,
+        "grow_comp19": 0.83174,
+        "delta_grow_minus_static_comp19": 0.00232,
+        "static_math_pct": 72.0,
+        "grow_math_pct": 72.5,
+        "delta_math_pp": 0.5,
+        "static_mc_pct": 54.17,
+        "grow_mc_pct": 56.25,
+        "delta_mc_pp": 2.08
+      },
+      {
+        "seed": 2,
+        "static_comp19": 0.83368,
+        "grow_comp19": 0.83432,
+        "delta_grow_minus_static_comp19": 0.00064,
+        "static_math_pct": 60.0,
+        "grow_math_pct": 31.0,
+        "delta_math_pp": -29.0,
+        "static_mc_pct": 54.17,
+        "grow_mc_pct": 50.0,
+        "delta_mc_pp": -4.17
+      }
+    ],
+    "comp19": {
+      "n": 3,
+      "mean": 0.0002,
+      "sd": 0.00238
+    },
+    "all20": {
+      "n": 3,
+      "mean": 0.0005,
+      "sd": 0.00139
+    },
+    "math_pp": {
+      "n": 3,
+      "mean": -10.0,
+      "sd": 16.48484
+    },
+    "mc_pp": {
+      "n": 3,
+      "mean": -0.00333,
+      "sd": 3.60844
+    }
+  },
+  "w1_static720_seed1": {
+    "status": "done",
+    "elapsed_min": 309.5,
+    "spec": {
+      "name": "w1_static720_seed1",
+      "seed": 1,
+      "grow_k": 0,
+      "max_exp": 720,
+      "desc": "Matched-compute static 720 pool (seed=1, k=0)"
+    },
+    "metrics": {
+      "after_ho": 0.8294,
+      "after_se": 0.0191,
+      "mean_train_loss": 0.7,
+      "last_cps": 2257,
+      "max_vram_mb": null,
+      "step": 4963330,
+      "n_experts": 720,
+      "context_now": 12288,
+      "r5_comp19": 0.82942,
+      "r5_all20": 0.8489,
+      "lanes": {
+        "en-chatt-r5": 0.653,
+        "en-edu-r5": 0.87,
+        "en-kod-r5": 0.742,
+        "en-matte-r5": 0.962,
+        "en-no-r5": 0.821,
+        "en-reasoning-r5": 0.612,
+        "en-so-r5": 0.788,
+        "en-stories-r5": 0.719,
+        "en-wiki-r5": 0.887,
+        "huset-r5": 1.219,
+        "sv-chatt-r5": 0.96,
+        "sv-en-par-r5": 0.878,
+        "sv-kod-r5": 0.82,
+        "sv-matte-r5": 1.016,
+        "sv-no-r5": 0.884,
+        "sv-reasoning-r5": 0.559,
+        "sv-so-r5": 0.861,
+        "sv-stories-r5": 0.868,
+        "sv-web-r5": 0.962,
+        "sv-wiki-r5": 0.897
+      },
+      "n_born": 0,
+      "n_awake": 0,
+      "skolprov_v2": {
+        "sec": 71.0,
+        "math_200": {
+          "correct": 144,
+          "total": 200,
+          "acc_pct": 72.0,
+          "by_op": {
+            "add": "48/50 (96%)",
+            "sub": "37/50 (74%)",
+            "mul": "23/50 (46%)",
+            "div": "36/50 (72%)"
+          },
+          "by_lang": {
+            "sv": "80/100 (80%)",
+            "en": "64/100 (64%)"
+          }
+        },
+        "mc_48_logprob": {
+          "correct": 26,
+          "total": 48,
+          "acc_pct": 54.17,
+          "chance_pct": 25.0,
+          "mean_margin": -0.1359,
+          "by_cat": {
+            "sv_fact": {
+              "score": "9/16 (56.2%)",
+              "mean_margin": 0.0093
+            },
+            "en_fact": {
+              "score": "11/16 (68.8%)",
+              "mean_margin": 0.1027
+            },
+            "python": {
+              "score": "6/16 (37.5%)",
+              "mean_margin": -0.5197
+            }
+          }
+        }
+      }
+    }
+  },
+  "w1_grow736_seed1": {
+    "status": "done",
+    "elapsed_min": 335.7,
+    "spec": {
+      "name": "w1_grow736_seed1",
+      "seed": 1,
+      "grow_k": 1,
+      "max_exp": 736,
+      "desc": "Vittra lifecycle growth 720->736 m5 (seed=1, k=1)"
+    },
+    "metrics": {
+      "after_ho": 0.8318,
+      "after_se": 0.0192,
+      "mean_train_loss": 0.7,
+      "last_cps": 2248,
+      "max_vram_mb": 9358,
+      "step": 4963330,
+      "n_experts": 736,
+      "context_now": 12288,
+      "r5_comp19": 0.83174,
+      "r5_all20": 0.85035,
+      "lanes": {
+        "en-chatt-r5": 0.661,
+        "en-edu-r5": 0.88,
+        "en-kod-r5": 0.748,
+        "en-matte-r5": 0.958,
+        "en-no-r5": 0.828,
+        "en-reasoning-r5": 0.613,
+        "en-so-r5": 0.793,
+        "en-stories-r5": 0.72,
+        "en-wiki-r5": 0.887,
+        "huset-r5": 1.204,
+        "sv-chatt-r5": 0.962,
+        "sv-en-par-r5": 0.875,
+        "sv-kod-r5": 0.818,
+        "sv-matte-r5": 1.018,
+        "sv-no-r5": 0.887,
+        "sv-reasoning-r5": 0.557,
+        "sv-so-r5": 0.862,
+        "sv-stories-r5": 0.869,
+        "sv-web-r5": 0.965,
+        "sv-wiki-r5": 0.902
+      },
+      "n_born": 16,
+      "n_awake": 16,
+      "skolprov_v2": {
+        "sec": 72.7,
+        "math_200": {
+          "correct": 145,
+          "total": 200,
+          "acc_pct": 72.5,
+          "by_op": {
+            "add": "43/50 (86%)",
+            "sub": "32/50 (64%)",
+            "mul": "31/50 (62%)",
+            "div": "39/50 (78%)"
+          },
+          "by_lang": {
+            "sv": "88/100 (88%)",
+            "en": "57/100 (57%)"
+          }
+        },
+        "mc_48_logprob": {
+          "correct": 27,
+          "total": 48,
+          "acc_pct": 56.25,
+          "chance_pct": 25.0,
+          "mean_margin": -0.0288,
+          "by_cat": {
+            "sv_fact": {
+              "score": "10/16 (62.5%)",
+              "mean_margin": 0.0726
+            },
+            "en_fact": {
+              "score": "10/16 (62.5%)",
+              "mean_margin": 0.1104
+            },
+            "python": {
+              "score": "7/16 (43.8%)",
+              "mean_margin": -0.2694
+            }
+          }
+        }
+      }
+    }
+  },
+  "w2_static720_seed2": {
+    "status": "done",
+    "elapsed_min": 307.5,
+    "spec": {
+      "name": "w2_static720_seed2",
+      "seed": 2,
+      "grow_k": 0,
+      "max_exp": 720,
+      "desc": "Matched-compute static 720 pool (seed=2, k=0)"
+    },
+    "metrics": {
+      "after_ho": 0.8337,
+      "after_se": 0.0199,
+      "mean_train_loss": 0.6943,
+      "last_cps": 2245,
+      "max_vram_mb": null,
+      "step": 4963331,
+      "n_experts": 720,
+      "context_now": 12288,
+      "r5_comp19": 0.83368,
+      "r5_all20": 0.8493,
+      "lanes": {
+        "en-chatt-r5": 0.643,
+        "en-edu-r5": 0.866,
+        "en-kod-r5": 0.748,
+        "en-matte-r5": 0.994,
+        "en-no-r5": 0.819,
+        "en-reasoning-r5": 0.601,
+        "en-so-r5": 0.787,
+        "en-stories-r5": 0.717,
+        "en-wiki-r5": 0.88,
+        "huset-r5": 1.146,
+        "sv-chatt-r5": 0.959,
+        "sv-en-par-r5": 0.927,
+        "sv-kod-r5": 0.823,
+        "sv-matte-r5": 1.058,
+        "sv-no-r5": 0.886,
+        "sv-reasoning-r5": 0.536,
+        "sv-so-r5": 0.851,
+        "sv-stories-r5": 0.87,
+        "sv-web-r5": 0.965,
+        "sv-wiki-r5": 0.91
+      },
+      "n_born": 0,
+      "n_awake": 0,
+      "skolprov_v2": {
+        "sec": 75.7,
+        "math_200": {
+          "correct": 120,
+          "total": 200,
+          "acc_pct": 60.0,
+          "by_op": {
+            "add": "45/50 (90%)",
+            "sub": "25/50 (50%)",
+            "mul": "34/50 (68%)",
+            "div": "16/50 (32%)"
+          },
+          "by_lang": {
+            "sv": "55/100 (55%)",
+            "en": "65/100 (65%)"
+          }
+        },
+        "mc_48_logprob": {
+          "correct": 26,
+          "total": 48,
+          "acc_pct": 54.17,
+          "chance_pct": 25.0,
+          "mean_margin": -0.0229,
+          "by_cat": {
+            "sv_fact": {
+              "score": "8/16 (50.0%)",
+              "mean_margin": -0.0174
+            },
+            "en_fact": {
+              "score": "12/16 (75.0%)",
+              "mean_margin": 0.1109
+            },
+            "python": {
+              "score": "6/16 (37.5%)",
+              "mean_margin": -0.1623
+            }
+          }
+        }
+      }
+    }
+  },
+  "w2_grow736_seed2": {
+    "status": "done",
+    "elapsed_min": 333.6,
+    "spec": {
+      "name": "w2_grow736_seed2",
+      "seed": 2,
+      "grow_k": 1,
+      "max_exp": 736,
+      "desc": "Vittra lifecycle growth 720->736 m5 (seed=2, k=1)"
+    },
+    "metrics": {
+      "after_ho": 0.8343,
+      "after_se": 0.0201,
+      "mean_train_loss": 0.6924,
+      "last_cps": 2239,
+      "max_vram_mb": 9341,
+      "step": 4963331,
+      "n_experts": 736,
+      "context_now": 12288,
+      "r5_comp19": 0.83432,
+      "r5_all20": 0.85045,
+      "lanes": {
+        "en-chatt-r5": 0.645,
+        "en-edu-r5": 0.867,
+        "en-kod-r5": 0.74,
+        "en-matte-r5": 0.996,
+        "en-no-r5": 0.824,
+        "en-reasoning-r5": 0.605,
+        "en-so-r5": 0.792,
+        "en-stories-r5": 0.723,
+        "en-wiki-r5": 0.878,
+        "huset-r5": 1.157,
+        "sv-chatt-r5": 0.965,
+        "sv-en-par-r5": 0.898,
+        "sv-kod-r5": 0.828,
+        "sv-matte-r5": 1.062,
+        "sv-no-r5": 0.883,
+        "sv-reasoning-r5": 0.535,
+        "sv-so-r5": 0.858,
+        "sv-stories-r5": 0.875,
+        "sv-web-r5": 0.967,
+        "sv-wiki-r5": 0.911
+      },
+      "n_born": 16,
+      "n_awake": 16,
+      "skolprov_v2": {
+        "sec": 80.2,
+        "math_200": {
+          "correct": 62,
+          "total": 200,
+          "acc_pct": 31.0,
+          "by_op": {
+            "add": "35/50 (70%)",
+            "sub": "5/50 (10%)",
+            "mul": "19/50 (38%)",
+            "div": "3/50 (6%)"
+          },
+          "by_lang": {
+            "sv": "47/100 (47%)",
+            "en": "15/100 (15%)"
+          }
+        },
+        "mc_48_logprob": {
+          "correct": 24,
+          "total": 48,
+          "acc_pct": 50.0,
+          "chance_pct": 25.0,
+          "mean_margin": -0.1129,
+          "by_cat": {
+            "sv_fact": {
+              "score": "11/16 (68.8%)",
+              "mean_margin": -0.048
+            },
+            "en_fact": {
+              "score": "10/16 (62.5%)",
+              "mean_margin": 0.1265
+            },
+            "python": {
+              "score": "3/16 (18.8%)",
+              "mean_margin": -0.4173
+            }
+          }
+        }
+      }
+    }
+  }
+}

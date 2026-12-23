@@ -269,3 +269,23 @@ We number our controlled experiments **`H1–H58`** to distinguish them unambigu
       - **`Skolprov v1` (`62` tasks, `skolprov-R4a-ngram4-ws-safe-summary.json` vs `skolprov-R4a-utf8-summary.json`):** Total pass **`7/62 → 15/62` (>2×)** — **`python 0/15 → 1/15`** (first runnable sandbox pass: clean `is_prime(n)`), **`regression_prose 3/6 → 6/6 (100%)`**, **`voice_uncertainty 4/8 → 8/8 (100%)`**, **`mean_translation_chrf 0.1443 → 0.1805 (+25.1%)`**, and **`mean_prose_rep8 28.52% → 8.54%` (>3× lower)**.
       - **`Skolprov v2` (`math_200`, `skolprov_v2_math_adapter_compare_20261220.json`):** `raw = 92/200 (46.0%, sv 48/en 44)`, `adapted_current = 91/200 (45.5%, mul 37→34)`, **`ngram4_ws_safe = 92/200 (46.0%, sv 49/en 43)`** — **matched aggregate accuracy vs raw**.
     - *Adopted:* Deployed as default `adapt_mode="ngram4_ws"` in `minagi/decode.py` on `2026-12-20` (legacy `adapt_mode="byte"` retained).
+
+- **H60 (`2026-12-21 → 12-22` — `R5-Wave-W` Matched-Compute 3-Seed Static `720` vs Blind Lifecycle Growth `720 → 736` (`repo_v230`, `stageW_matched_compute_v230_results.json`)):**
+  - *Design:* `n = 3` paired seeds (`0, 1, 2`), identical `36.864M` chars (`9,000` steps), identical `base_weights_r4_fresh_720`, `o4_BC@12k`, `Muon NS5`, `--lane-schedule auto`.
+  - *Paired results (`grow 736 − static 720`):*
+    - `seed 0`: `comp19 0.82326 vs 0.82563 (-0.00237)` · `Math 58.0% vs 59.5% (-1.5 pp)` · `MC 62.50% vs 60.42% (+2.08 pp)`
+    - `seed 1`: `comp19 0.83174 vs 0.82942 (+0.00232)` · `Math 72.5% vs 72.0% (+0.5 pp)` · `MC 56.25% vs 54.17% (+2.08 pp)`
+    - `seed 2`: `comp19 0.83432 vs 0.83368 (+0.00064)` · `Math 31.0% vs 60.0% (-29.0 pp)` · `MC 50.00% vs 54.17% (-4.17 pp)`
+  - *Paired mean (`n = 3`):* `comp19 = +0.00020 ± 0.00238` (`static` won `2–1`), `all20 = +0.00050 ± 0.00139`, **`Math = -10.0 ± 16.5 pp`**, `MC = 0.00 ± 3.61 pp`.
+  - *Verdict:* Fast blind clock-based birthing (`+16` experts over `36.864M` chars) **did not outperform a frozen `720` pool** and destabilised arithmetic on `seed=2`, motivating slower/delayed and organic birth pacing (`H61`).
+
+- **H61 (`2026-12-22 → 12-23` — `R5-Wave-W2` Birth Pacing + 2×2 Lane Schedule + `Skolprov v1 & v2` (`6/6` Arms, `repo_v231`, `stageW2_pacing_diet_v231_results.json` + `stageW2_skolprov_v1_results.json`)):**
+  - *Design & Config Note:* All `6` arms ran on identical `repo_v231` (`seed=0`, `36.864M` chars, `base_weights_r4_fresh_720`, `ngram4_ws`). Note that `repo_v231` inherited the default `config.yaml` (`halt_prior: 0.072`) rather than `r5_production.yaml` (`halt_prior: 0.4`), shifting absolute `comp19` down by `~0.016 nats` vs `Wave W`; all `Wave W2` comparisons are therefore strictly **within-wave**.
+  - *Complete 6-Arm Results (within `Wave W2`, `seed=0`):*
+    1. **`w2_c_delayed8_auto` (WINNER — #1 on all 4 metrics):** `18.432M` veterans-only warmup (`k=0`) → `18.432M` `+8` births (`728` exp), `auto` → **`comp19 = 0.80737`**, `all20 = 0.82160`, **`Math_200 = 89.5% (179/200)`**, **`MC_48 = 60.42%`**, **`Skolprov v1 = 16/62`** (`6/6` prose, `8/8` voice, `1/15` python, `1/8` recall).
+    2. **`w2_b_slow8_auto` (`+8` half-rate clock, `728` exp, `auto`):** `comp19 = 0.80789`, **`all20 = 0.81990`**, `Math = 73.5%`, `MC = 58.33%`, `v1 = 14/62`.
+    3. **`w2_a_organic_auto` (`--grow-policy organic`, `+4` → `724` exp, `4 grows / 20 waits`, `auto`):** `comp19 = 0.80895`, `all20 = 0.82090`, `Math = 73.5%`, `MC = 58.33%`, **`v1 = 14/62`** (only arm with **`2/15` runnable Python** + `1/15` v1-math).
+    4. **`w2_e_equal_grow736` (`equal`, `+16` → `736` exp):** `comp19 = 0.80842`, `all20 = 0.82010`, `Math = 81.5%`, `MC = 60.42%`, `v1 = 13/62` (`0/15` python).
+    5. **`w2_d_equal_static720` (`equal`, `0` births):** `comp19 = 0.80979`, `all20 = 0.82165`, `Math = 61.5%`, `MC = 58.33%`, `v1 = 11/62` (`0/15` python).
+    6. **`w2_f_catweighted_organic` (9 breadth lanes downweighted `0.5` + `organic`, `724` exp — REJECTED):** `comp19 = 0.81758` (`+0.0102` worse), `all20 = 0.83305`, `Math = 71.0%`, `MC = 52.08%`, `v1 = 12/62`.
+  - *Verdict & Next (`Wave W3` launched `2026-12-23`):* `--lane-schedule auto` beats both `equal` and manual breadth downweighting (`catweighted` rejected). Letting veterans absorb new data first (`delayed`) before controlled birthing won every metric on `seed=0`. Because `36.864M` (`9,000` steps) does not allow late newborns to reach full `6,000`-step maturation, **`Wave W3`** (`6` long arms × `73.728M` = `18,000` steps on locked `r5_production.yaml`, `repo_v232 @ f447cdf`) now tests `static720` vs `delayed25` (`clock8` vs `organic` vs new `--grow-lane-aware 1`) with paired `seed=0, 1` replicates.

@@ -1,0 +1,560 @@
+{
+  "meta": {
+    "experiment": "R5-Wave-W2 Birth Pacing + 2x2 Lane Schedule + Skolprov v1 & v2",
+    "repo": "v2.3.1 (0a9f98a: organic grow + ngram4_ws)",
+    "budget_chars": 36864000,
+    "seed": 0
+  },
+  "w2_a_organic_auto": {
+    "status": "done",
+    "elapsed_min": 378.8,
+    "spec": {
+      "name": "w2_a_organic_auto",
+      "desc": "Organic growth (plateau+maturation+guild_pressure), auto schedule",
+      "policy": "organic",
+      "grow_k": 1,
+      "grow_every": 1536000,
+      "max_exp": 736,
+      "lane_schedule": "auto",
+      "lane_weights": "",
+      "two_stage": false
+    },
+    "metrics": {
+      "after_ho": 0.8089,
+      "max_vram_mb": 8745,
+      "step": 4963331,
+      "n_experts": 724,
+      "r5_comp19": 0.80895,
+      "r5_all20": 0.8209,
+      "lanes": {
+        "en-chatt-r5": 0.623,
+        "en-edu-r5": 0.85,
+        "en-kod-r5": 0.725,
+        "en-matte-r5": 0.911,
+        "en-no-r5": 0.798,
+        "en-reasoning-r5": 0.603,
+        "en-so-r5": 0.766,
+        "en-stories-r5": 0.71,
+        "en-wiki-r5": 0.861,
+        "huset-r5": 1.048,
+        "sv-chatt-r5": 0.956,
+        "sv-en-par-r5": 0.845,
+        "sv-kod-r5": 0.82,
+        "sv-matte-r5": 0.97,
+        "sv-no-r5": 0.866,
+        "sv-reasoning-r5": 0.527,
+        "sv-so-r5": 0.847,
+        "sv-stories-r5": 0.858,
+        "sv-web-r5": 0.952,
+        "sv-wiki-r5": 0.882
+      },
+      "n_born": 4,
+      "n_awake": 4,
+      "organic_grows": 4,
+      "organic_waits": 20,
+      "skolprov_v2": {
+        "sec": 77.3,
+        "math_200": {
+          "correct": 147,
+          "total": 200,
+          "acc_pct": 73.5,
+          "by_op": {
+            "add": "44/50 (88%)",
+            "sub": "43/50 (86%)",
+            "mul": "21/50 (42%)",
+            "div": "39/50 (78%)"
+          },
+          "by_lang": {
+            "sv": "70/100 (70%)",
+            "en": "77/100 (77%)"
+          }
+        },
+        "mc_48_logprob": {
+          "correct": 28,
+          "total": 48,
+          "acc_pct": 58.33,
+          "chance_pct": 25.0,
+          "mean_margin": -0.0264,
+          "by_cat": {
+            "sv_fact": {
+              "score": "9/16 (56.2%)",
+              "mean_margin": 0.0011
+            },
+            "en_fact": {
+              "score": "13/16 (81.2%)",
+              "mean_margin": 0.1496
+            },
+            "python": {
+              "score": "6/16 (37.5%)",
+              "mean_margin": -0.2299
+            }
+          }
+        }
+      },
+      "skolprov_v1": {
+        "rc": 2,
+        "tail": "hts-dir WEIGHTS_DIR] [--round ROUND]\n                          [--out-dir OUT_DIR] [--device DEVICE]\n                          [--resident RESIDENT] [--allow-resident-mismatch]\n                          [--max-new MAX_NEW]\nrun_skolprov_v1.py: error: unrecognized arguments: --label w2_a_organic_auto\n"
+      }
+    }
+  },
+  "w2_b_slow8_auto": {
+    "status": "done",
+    "elapsed_min": 385.0,
+    "spec": {
+      "name": "w2_b_slow8_auto",
+      "desc": "Slow clock growth (half rate: 8 births, grow_every=3.072M), auto schedule",
+      "policy": "clock",
+      "grow_k": 1,
+      "grow_every": 3072000,
+      "max_exp": 728,
+      "lane_schedule": "auto",
+      "lane_weights": "",
+      "two_stage": false
+    },
+    "metrics": {
+      "after_ho": 0.8079,
+      "max_vram_mb": 10343,
+      "step": 4963331,
+      "n_experts": 728,
+      "r5_comp19": 0.80789,
+      "r5_all20": 0.8199,
+      "lanes": {
+        "en-chatt-r5": 0.626,
+        "en-edu-r5": 0.85,
+        "en-kod-r5": 0.723,
+        "en-matte-r5": 0.904,
+        "en-no-r5": 0.796,
+        "en-reasoning-r5": 0.597,
+        "en-so-r5": 0.768,
+        "en-stories-r5": 0.712,
+        "en-wiki-r5": 0.861,
+        "huset-r5": 1.048,
+        "sv-chatt-r5": 0.951,
+        "sv-en-par-r5": 0.852,
+        "sv-kod-r5": 0.82,
+        "sv-matte-r5": 0.958,
+        "sv-no-r5": 0.865,
+        "sv-reasoning-r5": 0.531,
+        "sv-so-r5": 0.848,
+        "sv-stories-r5": 0.858,
+        "sv-web-r5": 0.947,
+        "sv-wiki-r5": 0.883
+      },
+      "n_born": 8,
+      "n_awake": 8,
+      "organic_grows": 0,
+      "organic_waits": 0,
+      "skolprov_v2": {
+        "sec": 79.5,
+        "math_200": {
+          "correct": 147,
+          "total": 200,
+          "acc_pct": 73.5,
+          "by_op": {
+            "add": "47/50 (94%)",
+            "sub": "32/50 (64%)",
+            "mul": "38/50 (76%)",
+            "div": "30/50 (60%)"
+          },
+          "by_lang": {
+            "sv": "67/100 (67%)",
+            "en": "80/100 (80%)"
+          }
+        },
+        "mc_48_logprob": {
+          "correct": 28,
+          "total": 48,
+          "acc_pct": 58.33,
+          "chance_pct": 25.0,
+          "mean_margin": -0.0401,
+          "by_cat": {
+            "sv_fact": {
+              "score": "8/16 (50.0%)",
+              "mean_margin": -0.0056
+            },
+            "en_fact": {
+              "score": "12/16 (75.0%)",
+              "mean_margin": 0.227
+            },
+            "python": {
+              "score": "8/16 (50.0%)",
+              "mean_margin": -0.3417
+            }
+          }
+        }
+      },
+      "skolprov_v1": {
+        "rc": 2,
+        "tail": "ights-dir WEIGHTS_DIR] [--round ROUND]\n                          [--out-dir OUT_DIR] [--device DEVICE]\n                          [--resident RESIDENT] [--allow-resident-mismatch]\n                          [--max-new MAX_NEW]\nrun_skolprov_v1.py: error: unrecognized arguments: --label w2_b_slow8_auto\n"
+      }
+    }
+  },
+  "w2_c_delayed8_auto": {
+    "status": "done",
+    "elapsed_min": 404.1,
+    "spec": {
+      "name": "w2_c_delayed8_auto",
+      "desc": "Delayed warmup: 18.432M veterans-only (k=0), then 18.432M with 8 births (k=1), auto",
+      "policy": "clock",
+      "grow_k": 1,
+      "grow_every": 2304000,
+      "max_exp": 728,
+      "lane_schedule": "auto",
+      "lane_weights": "",
+      "two_stage": true
+    },
+    "metrics": {
+      "after_ho": 0.8135,
+      "max_vram_mb": 10413,
+      "step": 4963332,
+      "n_experts": 728,
+      "r5_comp19": 0.80737,
+      "r5_all20": 0.8216,
+      "lanes": {
+        "en-chatt-r5": 0.618,
+        "en-edu-r5": 0.725,
+        "en-kod-r5": 0.737,
+        "en-matte-r5": 1.006,
+        "en-no-r5": 0.84,
+        "en-reasoning-r5": 0.654,
+        "en-so-r5": 0.806,
+        "en-stories-r5": 0.679,
+        "en-wiki-r5": 0.757,
+        "huset-r5": 1.092,
+        "sv-chatt-r5": 0.955,
+        "sv-en-par-r5": 0.901,
+        "sv-kod-r5": 0.793,
+        "sv-matte-r5": 0.99,
+        "sv-no-r5": 0.873,
+        "sv-reasoning-r5": 0.571,
+        "sv-so-r5": 0.782,
+        "sv-stories-r5": 0.85,
+        "sv-web-r5": 0.988,
+        "sv-wiki-r5": 0.815
+      },
+      "n_born": 8,
+      "n_awake": 8,
+      "organic_grows": 0,
+      "organic_waits": 0,
+      "skolprov_v2": {
+        "sec": 88.2,
+        "math_200": {
+          "correct": 179,
+          "total": 200,
+          "acc_pct": 89.5,
+          "by_op": {
+            "add": "49/50 (98%)",
+            "sub": "46/50 (92%)",
+            "mul": "44/50 (88%)",
+            "div": "40/50 (80%)"
+          },
+          "by_lang": {
+            "sv": "85/100 (85%)",
+            "en": "94/100 (94%)"
+          }
+        },
+        "mc_48_logprob": {
+          "correct": 29,
+          "total": 48,
+          "acc_pct": 60.42,
+          "chance_pct": 25.0,
+          "mean_margin": -0.0729,
+          "by_cat": {
+            "sv_fact": {
+              "score": "11/16 (68.8%)",
+              "mean_margin": -0.0784
+            },
+            "en_fact": {
+              "score": "9/16 (56.2%)",
+              "mean_margin": 0.0764
+            },
+            "python": {
+              "score": "9/16 (56.2%)",
+              "mean_margin": -0.2168
+            }
+          }
+        }
+      },
+      "skolprov_v1": {
+        "rc": 2,
+        "tail": "ts-dir WEIGHTS_DIR] [--round ROUND]\n                          [--out-dir OUT_DIR] [--device DEVICE]\n                          [--resident RESIDENT] [--allow-resident-mismatch]\n                          [--max-new MAX_NEW]\nrun_skolprov_v1.py: error: unrecognized arguments: --label w2_c_delayed8_auto\n"
+      }
+    }
+  },
+  "w2_d_equal_static720": {
+    "status": "done",
+    "elapsed_min": 377.1,
+    "spec": {
+      "name": "w2_d_equal_static720",
+      "desc": "2x2 control: fixed equal lane schedule + frozen static 720 pool (k=0)",
+      "policy": "clock",
+      "grow_k": 0,
+      "grow_every": 1536000,
+      "max_exp": 720,
+      "lane_schedule": "equal",
+      "lane_weights": "",
+      "two_stage": false
+    },
+    "metrics": {
+      "after_ho": 0.8098,
+      "max_vram_mb": null,
+      "step": 4963331,
+      "n_experts": 720,
+      "r5_comp19": 0.80979,
+      "r5_all20": 0.82165,
+      "lanes": {
+        "en-chatt-r5": 0.628,
+        "en-edu-r5": 0.855,
+        "en-kod-r5": 0.728,
+        "en-matte-r5": 0.911,
+        "en-no-r5": 0.805,
+        "en-reasoning-r5": 0.594,
+        "en-so-r5": 0.769,
+        "en-stories-r5": 0.708,
+        "en-wiki-r5": 0.862,
+        "huset-r5": 1.047,
+        "sv-chatt-r5": 0.955,
+        "sv-en-par-r5": 0.85,
+        "sv-kod-r5": 0.818,
+        "sv-matte-r5": 0.964,
+        "sv-no-r5": 0.87,
+        "sv-reasoning-r5": 0.529,
+        "sv-so-r5": 0.845,
+        "sv-stories-r5": 0.859,
+        "sv-web-r5": 0.955,
+        "sv-wiki-r5": 0.881
+      },
+      "n_born": 0,
+      "n_awake": 0,
+      "organic_grows": 0,
+      "organic_waits": 0,
+      "skolprov_v2": {
+        "sec": 81.1,
+        "math_200": {
+          "correct": 123,
+          "total": 200,
+          "acc_pct": 61.5,
+          "by_op": {
+            "add": "48/50 (96%)",
+            "sub": "32/50 (64%)",
+            "mul": "16/50 (32%)",
+            "div": "27/50 (54%)"
+          },
+          "by_lang": {
+            "sv": "56/100 (56%)",
+            "en": "67/100 (67%)"
+          }
+        },
+        "mc_48_logprob": {
+          "correct": 28,
+          "total": 48,
+          "acc_pct": 58.33,
+          "chance_pct": 25.0,
+          "mean_margin": 0.006,
+          "by_cat": {
+            "sv_fact": {
+              "score": "8/16 (50.0%)",
+              "mean_margin": 0.0155
+            },
+            "en_fact": {
+              "score": "14/16 (87.5%)",
+              "mean_margin": 0.2174
+            },
+            "python": {
+              "score": "6/16 (37.5%)",
+              "mean_margin": -0.2149
+            }
+          }
+        }
+      },
+      "skolprov_v1": {
+        "rc": 2,
+        "tail": "-dir WEIGHTS_DIR] [--round ROUND]\n                          [--out-dir OUT_DIR] [--device DEVICE]\n                          [--resident RESIDENT] [--allow-resident-mismatch]\n                          [--max-new MAX_NEW]\nrun_skolprov_v1.py: error: unrecognized arguments: --label w2_d_equal_static720\n"
+      }
+    }
+  },
+  "w2_e_equal_grow736": {
+    "status": "done",
+    "elapsed_min": 407.8,
+    "spec": {
+      "name": "w2_e_equal_grow736",
+      "desc": "2x2 control: fixed equal lane schedule + lifecycle growth 720->736 (k=1)",
+      "policy": "clock",
+      "grow_k": 1,
+      "grow_every": 1536000,
+      "max_exp": 736,
+      "lane_schedule": "equal",
+      "lane_weights": "",
+      "two_stage": false
+    },
+    "metrics": {
+      "after_ho": 0.8084,
+      "max_vram_mb": 10135,
+      "step": 4963331,
+      "n_experts": 736,
+      "r5_comp19": 0.80842,
+      "r5_all20": 0.8201,
+      "lanes": {
+        "en-chatt-r5": 0.625,
+        "en-edu-r5": 0.849,
+        "en-kod-r5": 0.723,
+        "en-matte-r5": 0.917,
+        "en-no-r5": 0.795,
+        "en-reasoning-r5": 0.598,
+        "en-so-r5": 0.767,
+        "en-stories-r5": 0.713,
+        "en-wiki-r5": 0.86,
+        "huset-r5": 1.042,
+        "sv-chatt-r5": 0.954,
+        "sv-en-par-r5": 0.852,
+        "sv-kod-r5": 0.815,
+        "sv-matte-r5": 0.964,
+        "sv-no-r5": 0.868,
+        "sv-reasoning-r5": 0.53,
+        "sv-so-r5": 0.846,
+        "sv-stories-r5": 0.856,
+        "sv-web-r5": 0.946,
+        "sv-wiki-r5": 0.882
+      },
+      "n_born": 16,
+      "n_awake": 16,
+      "organic_grows": 0,
+      "organic_waits": 0,
+      "skolprov_v2": {
+        "sec": 84.4,
+        "math_200": {
+          "correct": 163,
+          "total": 200,
+          "acc_pct": 81.5,
+          "by_op": {
+            "add": "49/50 (98%)",
+            "sub": "42/50 (84%)",
+            "mul": "38/50 (76%)",
+            "div": "34/50 (68%)"
+          },
+          "by_lang": {
+            "sv": "73/100 (73%)",
+            "en": "90/100 (90%)"
+          }
+        },
+        "mc_48_logprob": {
+          "correct": 29,
+          "total": 48,
+          "acc_pct": 60.42,
+          "chance_pct": 25.0,
+          "mean_margin": 0.0307,
+          "by_cat": {
+            "sv_fact": {
+              "score": "8/16 (50.0%)",
+              "mean_margin": 0.0259
+            },
+            "en_fact": {
+              "score": "11/16 (68.8%)",
+              "mean_margin": 0.1129
+            },
+            "python": {
+              "score": "10/16 (62.5%)",
+              "mean_margin": -0.0467
+            }
+          }
+        }
+      },
+      "skolprov_v1": {
+        "rc": 2,
+        "tail": "ts-dir WEIGHTS_DIR] [--round ROUND]\n                          [--out-dir OUT_DIR] [--device DEVICE]\n                          [--resident RESIDENT] [--allow-resident-mismatch]\n                          [--max-new MAX_NEW]\nrun_skolprov_v1.py: error: unrecognized arguments: --label w2_e_equal_grow736\n"
+      }
+    }
+  },
+  "w2_f_catweighted_organic": {
+    "status": "done",
+    "elapsed_min": 386.0,
+    "spec": {
+      "name": "w2_f_catweighted_organic",
+      "desc": "Category-weighted lanes (skills/core 1.0, breadth 0.5) + organic growth",
+      "policy": "organic",
+      "grow_k": 1,
+      "grow_every": 1536000,
+      "max_exp": 736,
+      "lane_schedule": "auto",
+      "lane_weights": "sv-web-r5=0.5,sv-stories-r5=0.5,en-stories-r5=0.5,sv-so-r5=0.5,en-so-r5=0.5,sv-no-r5=0.5,en-no-r5=0.5,en-edu-r5=0.5,sv-en-par-r5=0.5",
+      "two_stage": false
+    },
+    "metrics": {
+      "after_ho": 0.8176,
+      "max_vram_mb": 10318,
+      "step": 4963328,
+      "n_experts": 724,
+      "r5_comp19": 0.81758,
+      "r5_all20": 0.83305,
+      "lanes": {
+        "en-chatt-r5": 0.623,
+        "en-edu-r5": 0.849,
+        "en-kod-r5": 0.734,
+        "en-matte-r5": 0.916,
+        "en-no-r5": 0.806,
+        "en-reasoning-r5": 0.597,
+        "en-so-r5": 0.776,
+        "en-stories-r5": 0.732,
+        "en-wiki-r5": 0.864,
+        "huset-r5": 1.127,
+        "sv-chatt-r5": 0.957,
+        "sv-en-par-r5": 0.857,
+        "sv-kod-r5": 0.824,
+        "sv-matte-r5": 0.983,
+        "sv-no-r5": 0.874,
+        "sv-reasoning-r5": 0.553,
+        "sv-so-r5": 0.852,
+        "sv-stories-r5": 0.881,
+        "sv-web-r5": 0.95,
+        "sv-wiki-r5": 0.906
+      },
+      "n_born": 4,
+      "n_awake": 4,
+      "organic_grows": 4,
+      "organic_waits": 20,
+      "skolprov_v2": {
+        "sec": 80.8,
+        "math_200": {
+          "correct": 142,
+          "total": 200,
+          "acc_pct": 71.0,
+          "by_op": {
+            "add": "49/50 (98%)",
+            "sub": "42/50 (84%)",
+            "mul": "20/50 (40%)",
+            "div": "31/50 (62%)"
+          },
+          "by_lang": {
+            "sv": "68/100 (68%)",
+            "en": "74/100 (74%)"
+          }
+        },
+        "mc_48_logprob": {
+          "correct": 25,
+          "total": 48,
+          "acc_pct": 52.08,
+          "chance_pct": 25.0,
+          "mean_margin": -0.0388,
+          "by_cat": {
+            "sv_fact": {
+              "score": "7/16 (43.8%)",
+              "mean_margin": -0.0358
+            },
+            "en_fact": {
+              "score": "11/16 (68.8%)",
+              "mean_margin": 0.1313
+            },
+            "python": {
+              "score": "7/16 (43.8%)",
+              "mean_margin": -0.2118
+            }
+          }
+        }
+      },
+      "skolprov_v1": {
+        "rc": 2,
+        "tail": " WEIGHTS_DIR] [--round ROUND]\n                          [--out-dir OUT_DIR] [--device DEVICE]\n                          [--resident RESIDENT] [--allow-resident-mismatch]\n                          [--max-new MAX_NEW]\nrun_skolprov_v1.py: error: unrecognized arguments: --label w2_f_catweighted_organic\n"
+      }
+    }
+  }
+}

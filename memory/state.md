@@ -1,15 +1,19 @@
 # Current Model & Project State (`state.md`)
 
-> **Part of:** [Vittra](../README.md) · **Section:** Research Memory (`memory/`) · **Last updated:** 2026-12-20  
-> **Summary:** Authoritative live status of our production run on `Woody` (**Round 4 `Vittra-R4` Phase 4 @ `83.0%+` / `753+` experts, `>35h` nonstop, `0` NaN, new restart best `comp18 = 0.6521`**, protected by `minagi/safety.py`) and completed **`Labb` Round 5 Engine Suite + `160M` Exposure-Matched Curriculum Evidence + `ngram4_ws` Decoding Upgrade (`Skolprov v1` `7/62 → 15/62`, `Skolprov v2` matched aggregate `92/200`)** — consolidated in root `main` (`v2.3.0+`).
+> **Part of:** [Vittra](../README.md) · **Section:** Research Memory (`memory/`) · **Last updated:** 2026-12-23  
+> **Summary:** Authoritative live status of our production run on `Woody` (**Round 4 `Vittra-R4` Phase 5 @ `99.13%` / `800` experts, `4d 11h+` nonstop, `0` NaN, `7` `+1/-1` live swaps, Phase-4 best `comp18 = 0.6402`**, protected by `minagi/safety.py`) and completed **`Labb` `Wave W` (`n=3` paired static vs blind grow) + `Wave W2` (`6/6` birth pacing & lane schedule + `Skolprov v1 & v2`) + live `Wave W3` (`6 × 73.7M` long-horizon Phase 1–3 maturation bench with `--grow-lane-aware`)** — consolidated in root `main` (`f447cdf`).
 
 ---
 
-## 1. Production Model (`Woody` — Round 4 `Vittra-R4` **Phase 4 @ `83.0%+`, `753+ → 800` experts, Protected by `minagi/safety.py`**)
+## 1. Production Model (`Woody` — Round 4 `Vittra-R4` **Phase 5 @ `99.13%`, `800` experts, Protected by `minagi/safety.py`**)
 
-- **Live Phase 4 Status (`2026-12-20 10:32 CET`, `PID 7565`, uptime `1d 11h 20m`, `0` NaN):**
-  - Reached **`step 5,305,359`** (`>83.0%` of R4, `753+` experts, `RAM hit rate = 1.00`, `1,837–1,898 char/s`, `VRAM 8,361 MB`) with **`held-out = 0.6521`** (`train 0.5220`, `logit 21.6`).
-  - **69–72-Checkpoint Non-Reproducibility Audit vs Pre-Crash Run:** Starting from the exact same `75.05%` archive (`step 5,156,645`), `4 / 5` top newborn experts swapped identity while the restarted run averaged `-0.0033 nats` stronger (`0.6621` vs `0.6653`).
+- **Live Phase 5 Status (`2026-12-23 09:47 CET`, `PID 7565`, uptime `4d 11h`, `0` NaN):**
+  - Reached **`800` experts** at `step 5,452,849` (`94.39%`, `comp18 = 0.6403`, Phase-4 best `0.6402`, `-0.0051 nats` ahead of pre-crash R4 across `177` matched checkpoints, `N_eff(Δuse) = 538.6` vs `522.5`, `79/80` Phase-4 newborns awake, `+10.6%` higher plasticity `x0.387` vs `x0.350`).
+  - Now at **`step 5,525,562`** (`3,109.9M` chars = **`99.13%`** of pass 1, `7` `+1/-1` live swaps completed, `train = 0.4832`, `held-out = 0.6435`, `1,872 char/s`, `RAM hit rate = 1.00`, `VRAM 8,405 MB`). Reaching `100%` (`3,137M`) on `2026-12-23 ~13:30 CET` and passing the prior crash point (`step 5,705,148`) on `2026-12-25` morning.
+- **Completed `Wave W` (`H60`, `n = 3` paired seeds, `repo_v230`) & `Wave W2` (`H61`, `6/6` + `Skolprov v1 & v2`, `repo_v231`) — Full Ledger in [`experiments.md`](experiments.md):**
+  - **`Wave W` (`36.864M`):** Fast blind birthing (`+16`) did **not** beat frozen `720` (`comp19 +0.00020 ± 0.00238`, `Math -10.0 ± 16.5 pp`, `MC 0.00 ± 3.61 pp`).
+  - **`Wave W2` (`36.864M`, within-wave `seed=0`):** **`w2_c_delayed8_auto`** (veterans-only warmup → `+8` births, `auto`) won all 4 metrics (`comp19 = 0.80737`, **`Math_200 = 89.5%`**, `MC_48 = 60.42%`, **`Skolprov v1 = 16/62`**); **`w2_a_organic_auto`** (`+4`) was the sole arm with **`2/15` runnable Python**; **`w2_f_catweighted_organic`** (manual breadth `0.5`) finished last (`comp19 = 0.81758`, `MC = 52.08%`, rejected).
+  - **`Wave W3` LIVE on `Labb` (`2026-12-23`, `PID 157987`, `6` long arms × `73.728M` = `18,000` steps, locked `r5_production.yaml`, `repo_v232 @ f447cdf`):** Tests `static720` vs `delayed25` (`clock8`, `organic`, and new `--grow-lane-aware 1`) with full `6,000`-step newborn maturation + paired `seed=0, 1` replicates (`~75h` → finishes `2026-12-26`).
 - **Completed `2026-12-20` Decoding Upgrade (`minagi/decode.py` → `adapt_mode="ngram4_ws"`, Applied Mid-Round 4):**
   - Verified on frozen `base_weights_r4_fresh_720` (`0` weight edits): 16-prompt stress bench dropped `32.0% → 14.6%` rep8 (AST `1/4 → 2/4`, zero whitespace corruption); **`Skolprov v1` doubled `7/62 → 15/62`** (`python 0→1/15` with runnable `is_prime(n)`, `regression_prose 6/6`, `voice_uncertainty 8/8`, `chrF 0.1443 → 0.1805`, `mean_prose_rep8 28.5% → 8.5%`); **`Skolprov v2 math_200` matched `raw` aggregate (`92/200 = 46.0%`, sv `49`/en `43` vs `48`/`44`)**.
   - Merged to `main` on `2026-12-20` (legacy `adapt_mode="byte"` preserved); enters `Woody` R4 at the next natural phase boundary (`[raw]`, `held-out`, and training weights are 100% unaffected).
