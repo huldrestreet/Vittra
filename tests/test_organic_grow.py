@@ -79,6 +79,26 @@ class TestOrganicGrow(unittest.TestCase):
         self.assertEqual(pool.n_experts(), 33)
         self.assertIn("organic grow", rec["reason"])
 
+    def test_organic_lane_aware_holds_on_easy_lane_and_grows_on_hard_lane(self):
+        pool = _DummyPool(n=32, use_vals=[10.0] * 32)
+        g = AutoGrow(grow_k=1, max_experts=64, policy="organic", plateau_window=2,
+                     plateau_eps=0.003, guild_pressure_min=2.0, lane_aware=True)
+        # Seed two lanes: hard (1.10) and easy (0.50)
+        pool.use[:8] += 40.0
+        g.step(1.10, pool, model_step=5000, lane_name="sv-matte-r5")
+        pool.use[:8] += 40.0
+        rec_easy = g.step(0.50, pool, model_step=5100, lane_name="en-stories-r5")
+        # Plateau check: 0.50 vs 1.10 looks improving first, feed another 0.50 on easy lane -> plateau but below median
+        pool.use[:8] += 40.0
+        rec_easy2 = g.step(0.50, pool, model_step=5200, lane_name="en-stories-r5")
+        self.assertEqual(rec_easy2["grew"], 0)
+        self.assertIn("below median pressure", rec_easy2["reason"])
+        # Now hit hard lane -> above median -> grows and records lane
+        pool.use[:8] += 40.0
+        rec_hard = g.step(1.10, pool, model_step=5300, lane_name="sv-matte-r5")
+        self.assertEqual(rec_hard["grew"], 1)
+        self.assertEqual(pool.grow_events[-1].get("lane"), "sv-matte-r5")
+
 
 if __name__ == "__main__":
     unittest.main()

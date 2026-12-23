@@ -898,7 +898,7 @@ class AutoGrow:
                  max_in_flight=0,
                  birth_gate=0.001, recent_mult=4.0,
                  policy="clock", plateau_window=4, plateau_eps=0.003,
-                 guild_pressure_min=2.0):
+                 guild_pressure_min=2.0, lane_aware=False):
         self.grow_k, self.max_experts = grow_k, max_experts
         self.dying_frac_max = dying_frac_max
         self.max_in_flight = max_in_flight
@@ -912,7 +912,9 @@ class AutoGrow:
         self.plateau_window = max(2, int(plateau_window))
         self.plateau_eps = float(plateau_eps)
         self.guild_pressure_min = float(guild_pressure_min)
+        self.lane_aware = bool(lane_aware)
         self._val_hist = []
+        self._lane_ema = {}
         self._prev_use = None
         self.keep_ratio = 1.0
         self.log = []
@@ -1001,7 +1003,7 @@ class AutoGrow:
         at = float(getattr(pool, "dying_at", 0.75))
         return float((d[judged[:d.numel()]] < at).sum()) / float(n)
 
-    def step(self, val_loss, pool, model_step):
+    def step(self, val_loss, pool, model_step, lane_name=None):
         s = pool.saturation()
         n = s["experts"]
         idle_frac = s["idle"] / max(n, 1)
@@ -1040,6 +1042,16 @@ class AutoGrow:
             pressure = self._guild_pressure(pool)
             veterans_improving = (loss_delta is None) or (loss_delta < -self.plateau_eps)
             guild_loaded = (pressure >= self.guild_pressure_min)
+            lane_ok = True
+            lane_med = None
+            if lane_name:
+                prev_e = self._lane_ema.get(lane_name)
+                cur_e = float(val_loss) if prev_e is None else (0.75 * prev_e + 0.25 * float(val_loss))
+                self._lane_ema[lane_name] = cur_e
+                if self.lane_aware and len(self._lane_ema) >= 2:
+                    vals = sorted(self._lane_ema.values())
+                    lane_med = vals[len(vals) // 2]
+                    lane_ok = (cur_e >= lane_med)
             room = (self.grow_k > 0
                     and n + self.grow_k <= self.max_experts
                     and mem_frac <= self.mem_frac_max
@@ -1052,17 +1064,22 @@ class AutoGrow:
                    "keep_ratio": round(self.keep_ratio, 3),
                    "loss_delta": None if loss_delta is None else round(loss_delta, 5),
                    "guild_pressure": round(pressure, 3),
+                   "lane": lane_name,
                    "policy": "organic", "grew": 0}
-            if room and fits and kept and (not veterans_improving) and guild_loaded:
+            if room and fits and kept and (not veterans_improving) and guild_loaded and lane_ok:
                 k = self.grow_k
                 pool.add_experts(k, seed_from=int(pool.use.argmax()),
                                  step=model_step, birth_gate=self.birth_gate)
-                pool.grow_events.append({"step": model_step, "to": pool.n_experts()})
+                ev = {"step": model_step, "to": pool.n_experts()}
+                if lane_name:
+                    ev["lane"] = lane_name
+                pool.grow_events.append(ev)
                 rec["grew"] = k
                 rec["experts"] = pool.n_experts()
+                ln_tag = f", lane={lane_name}" if lane_name else ""
                 rec["reason"] = (f"organic grow: plateau (delta={loss_delta:+.4f}), "
                                  f"guild pressure {pressure:.2f}x >= {self.guild_pressure_min:.2f}x, "
-                                 f"in_flight {in_flight}/{eff_max_in_flight}, earning {self.keep_ratio:.2f}")
+                                 f"in_flight {in_flight}/{eff_max_in_flight}, earning {self.keep_ratio:.2f}{ln_tag}")
             elif not room:
                 rec["reason"] = f"organic wait: no room ({n} experts, {rec['disk_gb']:.1f} GB, VRAM {100*mem_frac:.0f}%)"
             elif not fits:
@@ -1072,8 +1089,10 @@ class AutoGrow:
             elif veterans_improving:
                 d_str = "warming up" if loss_delta is None else f"delta={loss_delta:+.4f}"
                 rec["reason"] = f"organic wait: veterans still absorbing data ({d_str})"
-            else:
+            elif not guild_loaded:
                 rec["reason"] = f"organic wait: guild load balanced ({pressure:.2f}x < {self.guild_pressure_min:.2f}x)"
+            else:
+                rec["reason"] = f"organic wait: lane '{lane_name}' below median pressure ({self._lane_ema.get(lane_name, 0):.3f} < {lane_med:.3f})"
             self.log.append(rec)
             return rec
 

@@ -1246,7 +1246,8 @@ def cmd_read(args):
                       recent_mult=args.recent_mult,
                       policy=getattr(args, "grow_policy", "clock"),
                       plateau_eps=float(getattr(args, "grow_plateau_eps", 0.003)),
-                      guild_pressure_min=float(getattr(args, "grow_guild_pressure", 2.0))) \
+                      guild_pressure_min=float(getattr(args, "grow_guild_pressure", 2.0)),
+                      lane_aware=bool(getattr(args, "grow_lane_aware", 0))) \
         if args.grow_k else None
     pool.dying_at = args.dying_at
     _PLOTS.update(on=bool(args.plots), since=args.plot_since,
@@ -2005,7 +2006,7 @@ def cmd_read(args):
                               f"separated by {last_gap:.3f}, over "
                               f"{args.max_gap:.2f} - that is memorising, and "
                               f"more capacity would make it worse", flush=True)
-                    rec = (grower.step(float(loss), pool, step)
+                    rec = (grower.step(float(loss), pool, step, lane_name=lane.name)
                            if (args.save and may_grow) else {"grew": 0})
                     if getattr(grower, "policy", "clock") == "organic" and rec.get("reason"):
                         tag = "ORGANIC GROW" if rec["grew"] else "ORGANIC WAIT"
@@ -3097,6 +3098,9 @@ def main():
     rd.add_argument("--grow-guild-pressure", type=float,
                     default=_cfg(_c, "growth.guild_pressure_min", 2.0),
                     help="organic policy: minimum top-8/mean delta-use ratio to justify new birth")
+    rd.add_argument("--grow-lane-aware", type=int,
+                    default=int(_cfg(_c, "growth.lane_aware", 0)),
+                    help="organic policy: 1 = only birth when the currently read lane has EMA loss >= median across observed lanes")
     rd.add_argument("--trunk-lr-mult", type=float,
                     default=_cfg(_c, "training.trunk_lr_mult", 0.3),
                     help="the trunk is shared by every domain and is where "
