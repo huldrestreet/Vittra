@@ -1,0 +1,728 @@
+{
+  "meta": {
+    "experiment": "R5-Wave-W3 Long Pacing + Lane-Aware Organic (6 x 73.728M = 18k steps)",
+    "repo": "v2.3.2 (main @ f447cdf + locked r5_production.yaml)",
+    "budget_chars": 73728000,
+    "warmup_chars": 18432000,
+    "grow_chars": 55296000
+  },
+  "w3_a_static720_s0": {
+    "status": "done",
+    "elapsed_min": 630.0,
+    "spec": {
+      "name": "w3_a_static720_s0",
+      "desc": "Baseline: frozen static 720 pool (k=0), 73.728M chars, seed=0",
+      "seed": 0,
+      "two_stage": false,
+      "policy": "clock",
+      "lane_aware": 0,
+      "grow_k": 0,
+      "grow_every": 999999999,
+      "max_exp": 720
+    },
+    "metrics": {
+      "after_ho": 0.8262,
+      "step": 4972331,
+      "n_experts": 720,
+      "grow_events": [],
+      "r5_comp19": 0.82895,
+      "r5_all20": 0.84905,
+      "lanes": {
+        "en-chatt-r5": 0.649,
+        "en-edu-r5": 0.873,
+        "en-kod-r5": 0.753,
+        "en-matte-r5": 0.933,
+        "en-no-r5": 0.825,
+        "en-reasoning-r5": 0.619,
+        "en-so-r5": 0.794,
+        "en-stories-r5": 0.746,
+        "en-wiki-r5": 0.88,
+        "huset-r5": 1.231,
+        "sv-chatt-r5": 0.971,
+        "sv-en-par-r5": 0.871,
+        "sv-kod-r5": 0.823,
+        "sv-matte-r5": 0.983,
+        "sv-no-r5": 0.876,
+        "sv-reasoning-r5": 0.57,
+        "sv-so-r5": 0.857,
+        "sv-stories-r5": 0.862,
+        "sv-web-r5": 0.956,
+        "sv-wiki-r5": 0.909
+      },
+      "n_born": 0,
+      "n_awake": 0,
+      "organic_grows": 0,
+      "organic_waits": 0,
+      "skolprov_v2": {
+        "sec": 67.0,
+        "math_200": {
+          "correct": 114,
+          "total": 200,
+          "acc_pct": 57.0,
+          "by_op": {
+            "add": "46/50 (92%)",
+            "sub": "30/50 (60%)",
+            "mul": "15/50 (30%)",
+            "div": "23/50 (46%)"
+          },
+          "by_lang": {
+            "sv": "60/100 (60%)",
+            "en": "54/100 (54%)"
+          }
+        },
+        "mc_48_logprob": {
+          "correct": 24,
+          "total": 48,
+          "acc_pct": 50.0,
+          "chance_pct": 25.0,
+          "mean_margin": -0.0895,
+          "by_cat": {
+            "sv_fact": {
+              "score": "8/16 (50.0%)",
+              "mean_margin": -0.0019
+            },
+            "en_fact": {
+              "score": "11/16 (68.8%)",
+              "mean_margin": 0.0487
+            },
+            "python": {
+              "score": "5/16 (31.2%)",
+              "mean_margin": -0.3154
+            }
+          }
+        }
+      },
+      "skolprov_v1": {
+        "rc": 0,
+        "passed": 12,
+        "total": 62,
+        "scores": {
+          "python": {
+            "pass": 0,
+            "total": 15
+          },
+          "math": {
+            "pass": 0,
+            "total": 15
+          },
+          "translation": {
+            "pass": 0,
+            "total": 10
+          },
+          "context_recall": {
+            "pass": 0,
+            "total": 8
+          },
+          "regression_prose": {
+            "pass": 5,
+            "total": 6
+          },
+          "voice_uncertainty": {
+            "pass": 7,
+            "total": 8
+          }
+        }
+      }
+    }
+  },
+  "w3_b_delayed25_clock8_s0": {
+    "status": "done",
+    "elapsed_min": 640.9,
+    "spec": {
+      "name": "w3_b_delayed25_clock8_s0",
+      "desc": "18.432M warmup (k=0) -> 55.296M slow clock (+8 -> 728, grow_every=4.608M), seed=0",
+      "seed": 0,
+      "two_stage": true,
+      "policy": "clock",
+      "lane_aware": 0,
+      "grow_k": 1,
+      "grow_every": 4608000,
+      "max_exp": 728
+    },
+    "metrics": {
+      "after_ho": 0.8201,
+      "max_vram_mb": 9294,
+      "step": 4972332,
+      "n_experts": 726,
+      "grow_events": [],
+      "r5_comp19": 0.81858,
+      "r5_all20": 0.8376,
+      "lanes": {
+        "en-chatt-r5": 0.621,
+        "en-edu-r5": 0.731,
+        "en-kod-r5": 0.753,
+        "en-matte-r5": 1.008,
+        "en-no-r5": 0.849,
+        "en-reasoning-r5": 0.661,
+        "en-so-r5": 0.813,
+        "en-stories-r5": 0.701,
+        "en-wiki-r5": 0.766,
+        "huset-r5": 1.199,
+        "sv-chatt-r5": 0.976,
+        "sv-en-par-r5": 0.911,
+        "sv-kod-r5": 0.807,
+        "sv-matte-r5": 0.991,
+        "sv-no-r5": 0.874,
+        "sv-reasoning-r5": 0.587,
+        "sv-so-r5": 0.804,
+        "sv-stories-r5": 0.862,
+        "sv-web-r5": 0.995,
+        "sv-wiki-r5": 0.843
+      },
+      "n_born": 6,
+      "n_awake": 6,
+      "organic_grows": 0,
+      "organic_waits": 0,
+      "skolprov_v2": {
+        "sec": 67.6,
+        "math_200": {
+          "correct": 129,
+          "total": 200,
+          "acc_pct": 64.5,
+          "by_op": {
+            "add": "36/50 (72%)",
+            "sub": "38/50 (76%)",
+            "mul": "22/50 (44%)",
+            "div": "33/50 (66%)"
+          },
+          "by_lang": {
+            "sv": "75/100 (75%)",
+            "en": "54/100 (54%)"
+          }
+        },
+        "mc_48_logprob": {
+          "correct": 26,
+          "total": 48,
+          "acc_pct": 54.17,
+          "chance_pct": 25.0,
+          "mean_margin": -0.1119,
+          "by_cat": {
+            "sv_fact": {
+              "score": "9/16 (56.2%)",
+              "mean_margin": -0.028
+            },
+            "en_fact": {
+              "score": "11/16 (68.8%)",
+              "mean_margin": 0.0815
+            },
+            "python": {
+              "score": "6/16 (37.5%)",
+              "mean_margin": -0.3891
+            }
+          }
+        }
+      },
+      "skolprov_v1": {
+        "rc": 0,
+        "passed": 11,
+        "total": 62,
+        "scores": {
+          "python": {
+            "pass": 0,
+            "total": 15
+          },
+          "math": {
+            "pass": 0,
+            "total": 15
+          },
+          "translation": {
+            "pass": 0,
+            "total": 10
+          },
+          "context_recall": {
+            "pass": 0,
+            "total": 8
+          },
+          "regression_prose": {
+            "pass": 4,
+            "total": 6
+          },
+          "voice_uncertainty": {
+            "pass": 7,
+            "total": 8
+          }
+        }
+      }
+    }
+  },
+  "w3_c_delayed25_organic_s0": {
+    "status": "done",
+    "elapsed_min": 641.4,
+    "spec": {
+      "name": "w3_c_delayed25_organic_s0",
+      "desc": "18.432M warmup (k=0) -> 55.296M organic growth (max 736, lane_aware=0), seed=0",
+      "seed": 0,
+      "two_stage": true,
+      "policy": "organic",
+      "lane_aware": 0,
+      "grow_k": 1,
+      "grow_every": 1536000,
+      "max_exp": 736
+    },
+    "metrics": {
+      "after_ho": 0.8203,
+      "max_vram_mb": 9295,
+      "step": 4972337,
+      "n_experts": 724,
+      "grow_events": [],
+      "r5_comp19": 0.81589,
+      "r5_all20": 0.83325,
+      "lanes": {
+        "en-chatt-r5": 0.628,
+        "en-edu-r5": 0.734,
+        "en-kod-r5": 0.749,
+        "en-matte-r5": 1.02,
+        "en-no-r5": 0.85,
+        "en-reasoning-r5": 0.656,
+        "en-so-r5": 0.816,
+        "en-stories-r5": 0.694,
+        "en-wiki-r5": 0.769,
+        "huset-r5": 1.163,
+        "sv-chatt-r5": 0.959,
+        "sv-en-par-r5": 0.915,
+        "sv-kod-r5": 0.805,
+        "sv-matte-r5": 1.001,
+        "sv-no-r5": 0.872,
+        "sv-reasoning-r5": 0.572,
+        "sv-so-r5": 0.787,
+        "sv-stories-r5": 0.846,
+        "sv-web-r5": 0.994,
+        "sv-wiki-r5": 0.835
+      },
+      "n_born": 4,
+      "n_awake": 4,
+      "organic_grows": 4,
+      "organic_waits": 32,
+      "skolprov_v2": {
+        "sec": 78.6,
+        "math_200": {
+          "correct": 110,
+          "total": 200,
+          "acc_pct": 55.0,
+          "by_op": {
+            "add": "49/50 (98%)",
+            "sub": "34/50 (68%)",
+            "mul": "13/50 (26%)",
+            "div": "14/50 (28%)"
+          },
+          "by_lang": {
+            "sv": "43/100 (43%)",
+            "en": "67/100 (67%)"
+          }
+        },
+        "mc_48_logprob": {
+          "correct": 25,
+          "total": 48,
+          "acc_pct": 52.08,
+          "chance_pct": 25.0,
+          "mean_margin": -0.1478,
+          "by_cat": {
+            "sv_fact": {
+              "score": "9/16 (56.2%)",
+              "mean_margin": 0.0605
+            },
+            "en_fact": {
+              "score": "11/16 (68.8%)",
+              "mean_margin": 0.1085
+            },
+            "python": {
+              "score": "5/16 (31.2%)",
+              "mean_margin": -0.6123
+            }
+          }
+        }
+      },
+      "skolprov_v1": {
+        "rc": 0,
+        "passed": 12,
+        "total": 62,
+        "scores": {
+          "python": {
+            "pass": 0,
+            "total": 15
+          },
+          "math": {
+            "pass": 0,
+            "total": 15
+          },
+          "translation": {
+            "pass": 0,
+            "total": 10
+          },
+          "context_recall": {
+            "pass": 1,
+            "total": 8
+          },
+          "regression_prose": {
+            "pass": 3,
+            "total": 6
+          },
+          "voice_uncertainty": {
+            "pass": 8,
+            "total": 8
+          }
+        }
+      }
+    }
+  },
+  "w3_d_delayed25_laneaware_s0": {
+    "status": "done",
+    "elapsed_min": 648.7,
+    "spec": {
+      "name": "w3_d_delayed25_laneaware_s0",
+      "desc": "18.432M warmup (k=0) -> 55.296M organic + lane-aware growth (max 736), seed=0",
+      "seed": 0,
+      "two_stage": true,
+      "policy": "organic",
+      "lane_aware": 1,
+      "grow_k": 1,
+      "grow_every": 1536000,
+      "max_exp": 736
+    },
+    "metrics": {
+      "after_ho": 0.8155,
+      "max_vram_mb": 9409,
+      "step": 4972332,
+      "n_experts": 724,
+      "grow_events": [],
+      "r5_comp19": 0.81421,
+      "r5_all20": 0.8297,
+      "lanes": {
+        "en-chatt-r5": 0.622,
+        "en-edu-r5": 0.733,
+        "en-kod-r5": 0.752,
+        "en-matte-r5": 0.992,
+        "en-no-r5": 0.844,
+        "en-reasoning-r5": 0.663,
+        "en-so-r5": 0.812,
+        "en-stories-r5": 0.702,
+        "en-wiki-r5": 0.77,
+        "huset-r5": 1.124,
+        "sv-chatt-r5": 0.964,
+        "sv-en-par-r5": 0.892,
+        "sv-kod-r5": 0.825,
+        "sv-matte-r5": 0.973,
+        "sv-no-r5": 0.878,
+        "sv-reasoning-r5": 0.571,
+        "sv-so-r5": 0.792,
+        "sv-stories-r5": 0.849,
+        "sv-web-r5": 1.002,
+        "sv-wiki-r5": 0.834
+      },
+      "n_born": 4,
+      "n_awake": 4,
+      "organic_grows": 4,
+      "organic_waits": 32,
+      "skolprov_v2": {
+        "sec": 97.3,
+        "math_200": {
+          "correct": 83,
+          "total": 200,
+          "acc_pct": 41.5,
+          "by_op": {
+            "add": "42/50 (84%)",
+            "sub": "8/50 (16%)",
+            "mul": "25/50 (50%)",
+            "div": "8/50 (16%)"
+          },
+          "by_lang": {
+            "sv": "39/100 (39%)",
+            "en": "44/100 (44%)"
+          }
+        },
+        "mc_48_logprob": {
+          "correct": 27,
+          "total": 48,
+          "acc_pct": 56.25,
+          "chance_pct": 25.0,
+          "mean_margin": -0.0797,
+          "by_cat": {
+            "sv_fact": {
+              "score": "9/16 (56.2%)",
+              "mean_margin": 0.0506
+            },
+            "en_fact": {
+              "score": "12/16 (75.0%)",
+              "mean_margin": 0.056
+            },
+            "python": {
+              "score": "6/16 (37.5%)",
+              "mean_margin": -0.3457
+            }
+          }
+        }
+      },
+      "skolprov_v1": {
+        "rc": 0,
+        "passed": 12,
+        "total": 62,
+        "scores": {
+          "python": {
+            "pass": 1,
+            "total": 15
+          },
+          "math": {
+            "pass": 0,
+            "total": 15
+          },
+          "translation": {
+            "pass": 0,
+            "total": 10
+          },
+          "context_recall": {
+            "pass": 0,
+            "total": 8
+          },
+          "regression_prose": {
+            "pass": 5,
+            "total": 6
+          },
+          "voice_uncertainty": {
+            "pass": 6,
+            "total": 8
+          }
+        }
+      }
+    }
+  },
+  "w3_e_delayed25_clock8_s1": {
+    "status": "done",
+    "elapsed_min": 654.7,
+    "spec": {
+      "name": "w3_e_delayed25_clock8_s1",
+      "desc": "Paired seed=1 replicate of delayed25 slow clock (+8 -> 728)",
+      "seed": 1,
+      "two_stage": true,
+      "policy": "clock",
+      "lane_aware": 0,
+      "grow_k": 1,
+      "grow_every": 4608000,
+      "max_exp": 728
+    },
+    "metrics": {
+      "after_ho": 0.8164,
+      "max_vram_mb": 9325,
+      "step": 4972334,
+      "n_experts": 726,
+      "grow_events": [],
+      "r5_comp19": 0.81537,
+      "r5_all20": 0.83225,
+      "lanes": {
+        "en-chatt-r5": 0.622,
+        "en-edu-r5": 0.736,
+        "en-kod-r5": 0.741,
+        "en-matte-r5": 0.998,
+        "en-no-r5": 0.857,
+        "en-reasoning-r5": 0.654,
+        "en-so-r5": 0.825,
+        "en-stories-r5": 0.704,
+        "en-wiki-r5": 0.777,
+        "huset-r5": 1.153,
+        "sv-chatt-r5": 0.964,
+        "sv-en-par-r5": 0.892,
+        "sv-kod-r5": 0.829,
+        "sv-matte-r5": 0.978,
+        "sv-no-r5": 0.877,
+        "sv-reasoning-r5": 0.57,
+        "sv-so-r5": 0.789,
+        "sv-stories-r5": 0.853,
+        "sv-web-r5": 0.989,
+        "sv-wiki-r5": 0.837
+      },
+      "n_born": 6,
+      "n_awake": 6,
+      "organic_grows": 0,
+      "organic_waits": 0,
+      "skolprov_v2": {
+        "sec": 85.8,
+        "math_200": {
+          "correct": 122,
+          "total": 200,
+          "acc_pct": 61.0,
+          "by_op": {
+            "add": "47/50 (94%)",
+            "sub": "22/50 (44%)",
+            "mul": "32/50 (64%)",
+            "div": "21/50 (42%)"
+          },
+          "by_lang": {
+            "sv": "69/100 (69%)",
+            "en": "53/100 (53%)"
+          }
+        },
+        "mc_48_logprob": {
+          "correct": 29,
+          "total": 48,
+          "acc_pct": 60.42,
+          "chance_pct": 25.0,
+          "mean_margin": -0.0727,
+          "by_cat": {
+            "sv_fact": {
+              "score": "10/16 (62.5%)",
+              "mean_margin": 0.1032
+            },
+            "en_fact": {
+              "score": "14/16 (87.5%)",
+              "mean_margin": 0.2577
+            },
+            "python": {
+              "score": "5/16 (31.2%)",
+              "mean_margin": -0.5791
+            }
+          }
+        }
+      },
+      "skolprov_v1": {
+        "rc": 0,
+        "passed": 13,
+        "total": 62,
+        "scores": {
+          "python": {
+            "pass": 2,
+            "total": 15
+          },
+          "math": {
+            "pass": 0,
+            "total": 15
+          },
+          "translation": {
+            "pass": 0,
+            "total": 10
+          },
+          "context_recall": {
+            "pass": 0,
+            "total": 8
+          },
+          "regression_prose": {
+            "pass": 5,
+            "total": 6
+          },
+          "voice_uncertainty": {
+            "pass": 6,
+            "total": 8
+          }
+        }
+      }
+    }
+  },
+  "w3_f_delayed25_laneaware_s1": {
+    "status": "done",
+    "elapsed_min": 647.8,
+    "spec": {
+      "name": "w3_f_delayed25_laneaware_s1",
+      "desc": "Paired seed=1 replicate of delayed25 organic + lane-aware (max 736)",
+      "seed": 1,
+      "two_stage": true,
+      "policy": "organic",
+      "lane_aware": 1,
+      "grow_k": 1,
+      "grow_every": 1536000,
+      "max_exp": 736
+    },
+    "metrics": {
+      "after_ho": 0.8206,
+      "max_vram_mb": 9303,
+      "step": 4972333,
+      "n_experts": 724,
+      "grow_events": [],
+      "r5_comp19": 0.81395,
+      "r5_all20": 0.83385,
+      "lanes": {
+        "en-chatt-r5": 0.626,
+        "en-edu-r5": 0.737,
+        "en-kod-r5": 0.736,
+        "en-matte-r5": 0.99,
+        "en-no-r5": 0.85,
+        "en-reasoning-r5": 0.653,
+        "en-so-r5": 0.824,
+        "en-stories-r5": 0.722,
+        "en-wiki-r5": 0.771,
+        "huset-r5": 1.212,
+        "sv-chatt-r5": 0.961,
+        "sv-en-par-r5": 0.896,
+        "sv-kod-r5": 0.811,
+        "sv-matte-r5": 0.97,
+        "sv-no-r5": 0.885,
+        "sv-reasoning-r5": 0.562,
+        "sv-so-r5": 0.792,
+        "sv-stories-r5": 0.854,
+        "sv-web-r5": 0.994,
+        "sv-wiki-r5": 0.831
+      },
+      "n_born": 4,
+      "n_awake": 4,
+      "organic_grows": 4,
+      "organic_waits": 32,
+      "skolprov_v2": {
+        "sec": 77.9,
+        "math_200": {
+          "correct": 119,
+          "total": 200,
+          "acc_pct": 59.5,
+          "by_op": {
+            "add": "47/50 (94%)",
+            "sub": "38/50 (76%)",
+            "mul": "22/50 (44%)",
+            "div": "12/50 (24%)"
+          },
+          "by_lang": {
+            "sv": "68/100 (68%)",
+            "en": "51/100 (51%)"
+          }
+        },
+        "mc_48_logprob": {
+          "correct": 26,
+          "total": 48,
+          "acc_pct": 54.17,
+          "chance_pct": 25.0,
+          "mean_margin": -0.0735,
+          "by_cat": {
+            "sv_fact": {
+              "score": "10/16 (62.5%)",
+              "mean_margin": 0.0294
+            },
+            "en_fact": {
+              "score": "10/16 (62.5%)",
+              "mean_margin": 0.1552
+            },
+            "python": {
+              "score": "6/16 (37.5%)",
+              "mean_margin": -0.4049
+            }
+          }
+        }
+      },
+      "skolprov_v1": {
+        "rc": 0,
+        "passed": 12,
+        "total": 62,
+        "scores": {
+          "python": {
+            "pass": 0,
+            "total": 15
+          },
+          "math": {
+            "pass": 0,
+            "total": 15
+          },
+          "translation": {
+            "pass": 0,
+            "total": 10
+          },
+          "context_recall": {
+            "pass": 0,
+            "total": 8
+          },
+          "regression_prose": {
+            "pass": 4,
+            "total": 6
+          },
+          "voice_uncertainty": {
+            "pass": 8,
+            "total": 8
+          }
+        }
+      }
+    }
+  }
+}

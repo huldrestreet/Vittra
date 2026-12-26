@@ -113,7 +113,7 @@ python3 serve.py --weights weights --prime-chars 0
 
 - **[`memory/detailed_overview.md`](memory/detailed_overview.md)** — Full long-form project chronicle, round-by-round tables & all 14 historical plots (preserved from the original README).
 - **[`memory/state.md`](memory/state.md)** — Live production telemetry & current lab wave.
-- **[`memory/experiments.md`](memory/experiments.md)** — Complete controlled experiment ledger (`H1–H62`, `128+` arms, including rejected hypotheses, `Wave W`/`Wave W2`, and the `548k`-step production twin experiment `H62`).
+- **[`memory/experiments.md`](memory/experiments.md)** — Complete controlled experiment ledger (`H1–H63`, `134+` arms, including rejected hypotheses, `Wave W`/`W2`/`W3`, and the `548k`-step production twin experiment `H62`).
 - **[`memory/decisions.md`](memory/decisions.md)** — Settled architectural & lifecycle rules.
 - **[`VERSION.md`](VERSION.md)** — Maps root reference code (`v2.3.0`), Git tags (`v2.2.0-r4-ref`, `v2.3.0-r5-engine`) and sealed checkpoint hashes.
 - **[`benchmarks/`](benchmarks/README.md)** — Skolprov v1/v2, EuroEval OpenAI bridge, R4/R5 bench runners & raw JSON outputs.
