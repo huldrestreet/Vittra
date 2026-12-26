@@ -37,4 +37,5 @@ testpaths = [
     "tests/test_stream_utf8.py",
     "tests/test_r5_engine.py",
     "tests/test_safety.py",
+    "tests/test_organic_grow.py",
 ]

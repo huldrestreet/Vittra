@@ -1969,9 +1969,24 @@ def cmd_read(args):
                             pol_meta["chosen_live"] = force_uid
                             if force_uid in cand_relays:
                                 pol_meta["relays"] = cand_relays[force_uid]
-                        gone = pool.prune(step, survival=survival_steps,
-                                          max_drop=grower.grow_k,
-                                          force_drop_uid=force_uid)
+                        # Fail-closed guard (pre-R5 decision #5): if --prune-policy live evaluated
+                        # K candidates and ALL of them are protected specialists, skip the +1/-1
+                        # ceiling swap cleanly rather than falling back to age/staleness pruning.
+                        skip_all_protected = (
+                            pol == "live"
+                            and bool(pol_meta.get("k_cands"))
+                            and pol_meta.get("chosen_live") is None
+                        )
+                        if skip_all_protected:
+                            gone = 0
+                            pol_meta["skipped_reason"] = "skip_all_protected"
+                            print(f"    [live prune @ step {step:,}] skip_all_protected "
+                                  f"({len(pol_meta.get('protected_live', []))}/{len(pol_meta.get('k_cands', []))} specialists)",
+                                  flush=True)
+                        else:
+                            gone = pool.prune(step, survival=survival_steps,
+                                              max_drop=grower.grow_k,
+                                              force_drop_uid=force_uid)
                         uids_after = [int(pool._f(i)) for i in range(pool._n)]
                         pol_meta["dropped_uids"] = list(set(uids_before) - set(uids_after))
                         try:
@@ -2000,13 +2015,13 @@ def cmd_read(args):
                     # it stood in for: correlation with the gap +0.20, not
                     # monotonic. It held growth off for 14M characters on
                     # evidence that did not exist.
-                    may_grow = _may_grow(last_gap, args.max_gap)
+                    may_grow = _may_grow(last_gap, args.max_gap) and not locals().get("skip_all_protected", False)
                     if not may_grow and step % (args.grow_every * 10) == 0:
                         print(f"    growth held: train and held-out have "
                               f"separated by {last_gap:.3f}, over "
                               f"{args.max_gap:.2f} - that is memorising, and "
                               f"more capacity would make it worse", flush=True)
-                    rec = (grower.step(float(loss), pool, step, lane_name=lane.name)
+                    rec = (grower.step(float(loss.detach()), pool, step, lane_name=lane.name)
                            if (args.save and may_grow) else {"grew": 0})
                     if getattr(grower, "policy", "clock") == "organic" and rec.get("reason"):
                         tag = "ORGANIC GROW" if rec["grew"] else "ORGANIC WAIT"
