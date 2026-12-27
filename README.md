@@ -5,7 +5,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![CI](https://github.com/huldrestreet/Vittra/actions/workflows/ci.yml/badge.svg)](https://github.com/huldrestreet/Vittra/actions/workflows/ci.yml)
-[![Round 4: LIVE Phase 5 (113.4% | 800 Experts | ATH 0.6246)](https://img.shields.io/badge/Round_4-LIVE_Phase_5_113.4%25_%7C_800_Experts_%7C_ATH_0.6246-brightgreen.svg)](memory/state.md)
+[![Round 4: LIVE Phase 6 (119.5% | 800 Experts | Muon vs AdamW Twin)](https://img.shields.io/badge/Round_4-LIVE_Phase_6_119.5%25_%7C_800_Experts_%7C_Muon_vs_AdamW-brightgreen.svg)](memory/state.md)
 [![enwik9 @32: 1.7620 BPB](https://img.shields.io/badge/enwik9_(R4a_@32)-1.7620_BPB-teal.svg)](benchmarks/mellantest/mellantest-R4a-clval.json)
 
 ---
@@ -17,10 +17,10 @@
 Instead of feeding the entire internet in one static mix from step 0, Vittra grows across **8 developmental rounds ("school years")**:
 - **Rounds 1–2 (sealed):** Basic syntax, stories & Swedish/English bilingual foundation
 - **Round 3 (sealed, `138%`):** Dialogue, translation & basic arithmetic (`600` experts)
-- **Round 4 (LIVE Phase 5 @ `113.43%`, `800` experts, ATH `0.6246`, `0` NaN over `7d 10h+`):** Middle school (Grades 4–6) — civics, science, math, Python & `<think>` reasoning *(cleanly restarted `2026-12-18` from the sealed `75.05%` archive under `minagi/safety.py`; passed the prior crash point and surpassed the old ATH `0.6319` — see Section 3 & `H62`)*
-- **Round 5 (corpus & engine `v2.3.0` locked):** Junior High / *Högstadiet* (`20` balanced Swedish/English lanes, `2.97B` chars, `12k` context verified; consolidated in root `main` & tagged `v2.3.0-r5-engine`, now protected by 3-layer NaN-guard + rolling hardlink snapshots)
+- **Round 4 (LIVE Phase 6 @ `119.50%`, `800` experts, Phase 5 ATH `0.6246`, `0` NaN):** Middle school (Grades 4–6) — civics, science, math, Python & `<think>` reasoning *(Phase 5 sealed cleanly at `115.44%` / `step 5,775,307`; Phase 6 runs a parallel **`Muon` vs `AdamW`** twin on an identical locked 19-lane breadth diet toward `150%`, followed by a planned warm-started `AdamW` equal-lane refinement sweep at `+5% / +10% / +15%` — see `H62` & `H64`)*
+- **Round 5 (corpus & engine `v2.3.0` locked):** Junior High / *Högstadiet* (`20` balanced Swedish/English lanes, `2.97B` chars, `12k` context verified; consolidated in root `main` & tagged `v2.3.0-r5-engine`, protected by 3-layer NaN-guard, rolling hardlink snapshots & `minagi/warmstart.py`)
 
-**Hardware:** Production training runs nonstop on a single **AMD RX 9070 16 GB (ROCm 7.2, 64 GB RAM)**; controlled multi-arm ablations (`134+` completed arms across `H1–H63`, 3-seed noise floor `σ = ±0.0081 nats`) run on a separate **RTX 3060 12 GB** before any change touches production.
+**Hardware:** Production training runs nonstop on a single **AMD RX 9070 16 GB (ROCm 7.2, 64 GB RAM)**; controlled multi-arm ablations (`134+` completed arms across `H1–H64`, 3-seed noise floor `σ = ±0.0081 nats`) and the parallel `AdamW` Phase 6 twin run on a separate **RTX 3060 12 GB**.
 
 ---
 
