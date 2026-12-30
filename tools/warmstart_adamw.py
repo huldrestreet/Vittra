@@ -55,7 +55,8 @@ def _iter_calibration_chunks(corpus_dir: Path, tok: ByteTokenizer, block: int, n
     while yielded < n_batches:
         p = shards[int(rng.integers(0, len(shards)))]
         txt = p.read_text(encoding="utf-8", errors="replace")
-        ids = tok.encode(txt)
+        enc = tok.encode(txt)
+        ids = enc.ids if hasattr(enc, "ids") else enc
         if len(ids) < block + 1:
             continue
         start = int(rng.integers(0, len(ids) - block))
@@ -121,7 +122,7 @@ def run_warmstart(args: argparse.Namespace) -> dict:
             print(f"  calibration {b_idx + 1}/{args.batches} (loss {loss.item():.4f})", flush=True)
 
     # 1. Warm-start trunk moments in optim.npz (preserve existing AdamW params that already have |v)
-    optim_path = dst / OPTIM
+    optim_path = dst / (OPTIM + ".npz")
     trunk_converted = 0
     trunk_preserved = 0
     if optim_path.exists():
@@ -132,10 +133,10 @@ def run_warmstart(args: argparse.Namespace) -> dict:
             if (name + "|v") in z.files:
                 trunk_preserved += 1
                 continue
-            p_m = unpack_bf16(z[name + "|m"]).float()
+            p_m = unpack_bf16(z[name + "|m"]).float().to(device)
             if name in trunk_g and trunk_n[name] > 0:
-                gb = trunk_g[name] / trunk_n[name]
-                qc = trunk_q[name] / trunk_n[name]
+                gb = (trunk_g[name] / trunk_n[name]).to(device)
+                qc = (trunk_q[name] / trunk_n[name]).to(device)
             else:
                 gb, qc = None, None
             m_init, v_init = warmstart_moments_from_muon(
@@ -143,8 +144,8 @@ def run_warmstart(args: argparse.Namespace) -> dict:
                 s=args.s, c_g=args.c_g, c_mu=args.c_mu,
                 delta=args.delta, alpha=args.alpha,
             )
-            new_opt[name + "|m"] = pack_bf16(m_init)
-            new_opt[name + "|v"] = pack_bf16(v_init)
+            new_opt[name + "|m"] = pack_bf16(m_init.detach().cpu())
+            new_opt[name + "|v"] = pack_bf16(v_init.detach().cpu())
             new_opt[name + "|t"] = np.asarray(float(ckpt_step))
             trunk_converted += 1
         _savez(str(optim_path), new_opt)
@@ -159,14 +160,14 @@ def run_warmstart(args: argparse.Namespace) -> dict:
         for leaf in ("w1", "w2", "w3"):
             mk, vk = leaf + "_m", leaf + "_v"
             if mk in arrays and vk not in arrays:
-                p_m = torch.from_numpy(arrays[mk].astype(np.float32))
+                p_m = unpack_bf16(arrays[mk]).float().to(device)
                 m_init, v_init = warmstart_moments_from_muon(
                     p_m, None, None,
                     s=args.s, c_g=args.c_g, c_mu=args.c_mu,
                     delta=args.delta, alpha=args.alpha,
                 )
-                arrays[mk] = m_init.numpy().astype(arrays[mk].dtype)
-                arrays[vk] = v_init.numpy().astype(arrays[mk].dtype)
+                arrays[mk] = pack_bf16(m_init.detach().cpu())
+                arrays[vk] = pack_bf16(v_init.detach().cpu())
                 changed = True
         if changed:
             _savez(str(ep), arrays)
