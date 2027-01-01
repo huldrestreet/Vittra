@@ -875,6 +875,13 @@ def cmd_read(args):
     if args.drop_quietest and not confirm_drop(int(args.drop_quietest),
                                                args.weights_dir):
         args.drop_quietest = 0
+    if getattr(args, "sample_prompts", None):
+        _loaded = _load_sample_prompts(args.sample_prompts)
+        if _loaded:
+            SAMPLE_PROMPTS[:] = _loaded
+            print(f"  loaded {len(SAMPLE_PROMPTS)} sample prompts from {args.sample_prompts}")
+        else:
+            print(f"  WARNING: --sample-prompts {args.sample_prompts} yielded 0 prompts; keeping default ({len(SAMPLE_PROMPTS)})")
     # EVERY CADENCE IS CONFIGURED IN CHARACTERS AND USED IN STEPS.
     #
     # A step is `--chunk` characters, so anything counted in steps silently
@@ -2173,20 +2180,29 @@ SAMPLE_PROMPTS = [
      "<user>\nhow do you decide which experts to use?\n</user>\n<bot>\n"),
 ]
 
-# ours: Runda 3 1:1 SAMPLE_PROMPTS (ersatter gamla chess/MediaWiki nar runda3-filen finns)
-_extra_r3 = os.path.join(os.path.dirname(os.path.abspath(__file__)), "samples_extra_runda3.txt")
-_extra = os.path.join(os.path.dirname(os.path.abspath(__file__)), "samples_extra.txt")
-if os.path.exists(_extra_r3):
-    SAMPLE_PROMPTS = []
-    for _line in open(_extra_r3, encoding="utf-8").read().splitlines():
+def _load_sample_prompts(path):
+    """Parse tab-separated `lane<TAB>prompt` lines (ignoring comments/blanks)."""
+    out = []
+    if not path or not os.path.exists(path):
+        return out
+    for _line in open(path, encoding="utf-8").read().splitlines():
         if "\t" in _line and not _line.lstrip().startswith("#"):
             _n, _p = _line.split("\t", 1)
-            SAMPLE_PROMPTS.append((_n, _p.replace("\\n", "\n")))
+            out.append((_n, _p.replace("\\n", "\n")))
+    return out
+
+
+# ours: auto-load round-specific 1:1 SAMPLE_PROMPTS (R5 -> R3 -> extra -> default)
+_repo_root = os.path.dirname(os.path.abspath(__file__))
+_extra_r5 = os.path.join(_repo_root, "configs", "samples_r5.txt")
+_extra_r3 = os.path.join(_repo_root, "samples_extra_runda3.txt")
+_extra = os.path.join(_repo_root, "samples_extra.txt")
+if os.path.exists(_extra_r5):
+    SAMPLE_PROMPTS = _load_sample_prompts(_extra_r5)
+elif os.path.exists(_extra_r3):
+    SAMPLE_PROMPTS = _load_sample_prompts(_extra_r3)
 elif os.path.exists(_extra):
-    for _line in open(_extra, encoding="utf-8").read().splitlines():
-        if "\t" in _line and not _line.lstrip().startswith("#"):
-            _n, _p = _line.split("\t", 1)
-            SAMPLE_PROMPTS.append((_n, _p.replace("\\n", "\n")))
+    SAMPLE_PROMPTS.extend(_load_sample_prompts(_extra))
 
 
 @torch.no_grad()
@@ -2833,6 +2849,9 @@ def main():
     rd.add_argument("--sample-every", type=float, default=0,
                     help="minutes between writing sample generations")
     rd.add_argument("--sample-log", default="runs/samples.txt")
+    rd.add_argument("--sample-prompts",
+                    default=_cfg(_c, "training.sample_prompts", None),
+                    help="path to tab-separated lane<TAB>prompt file (overrides SAMPLE_PROMPTS)")
     rd.add_argument("--sample-chars", type=int, default=140)
     rd.add_argument("--save-every", type=float,
                     default=_cfg(_c, "training.save_every", 5),

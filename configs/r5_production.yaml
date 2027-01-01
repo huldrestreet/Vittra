@@ -75,6 +75,7 @@ training:
   loop_practice_lambda: 0.35
   loop_practice_reps: 6
   loop_practice_adaptive: true
+  sample_prompts: configs/samples_r5.txt
 
 data:
   train: data/train
