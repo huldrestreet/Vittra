@@ -23,7 +23,7 @@ def test_r5_production_config_valid():
     assert cfg["growth"]["birth_mode"] == "guild_voice"
     assert cfg["growth"]["birth_router_jitter"] == 0.35
     assert cfg["growth"]["birth_trial_steps"] == 2250
-    assert cfg["growth"]["maturation_after_steps"] == 6000
+    assert cfg["growth"]["maturation_after_steps"] == 0
 
 
 def test_answer_weight_mask_mean_one():
@@ -70,7 +70,7 @@ def test_effective_r5_cli_defaults_with_torch():
         "import argparse; "
         "sys.argv = ['train.py', 'read', 'data/train']; "
         "import minagi.config as mc; c = mc.load(); "
-        "assert mc.get(c, 'growth.maturation_after_steps') == 6000; "
+        "assert mc.get(c, 'growth.maturation_after_steps') == 0; "
         "assert mc.get(c, 'growth.birth_trial_steps') == 2250; "
         "assert bool(mc.get(c, 'training.loop_practice_adaptive')) is True; "
         "assert mc.get(c, 'training.chunk') == 4096"
