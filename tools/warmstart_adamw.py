@@ -9,6 +9,13 @@ forward/backward passes without updating weights, and writes calibrated
 
 Afterwards, launch `train.py --optimizer adamw --weights <dst>` WITHOUT
 `--fresh-optimizer` so the warm-started moments are restored seamlessly.
+
+NOTE (Experiment H65, 2027-01-01 — see memory/experiments.md & memory/decisions.md):
+Full-model Muon -> AdamW polishing is NOT recommended on 800-expert Paged MoE.
+Moment warm-start removes cold-start shock and delays drift, but without Muon's
+Newton-Schulz orthogonalization the router eventually collapses (mean_cos -> +0.186,
+Skolprov v2 Math 59% -> 32%). Retained for H65 reproduction and potential future
+hybrid-optimizer experiments (Muon on router/experts + AdamW on dense trunk).
 """
 
 from __future__ import annotations
