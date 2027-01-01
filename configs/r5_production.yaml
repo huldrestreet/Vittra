@@ -51,7 +51,7 @@ growth:
   birth_orth_weight: 0.30
   birth_router_jitter: 0.35
   birth_trial_steps: 2250       # halved for chunk=4096 (same chars as 4500@2048)
-  maturation_after_steps: 6000  # halved for chunk=4096 (same chars as 12000@2048)
+  maturation_after_steps: 0     # disabled in production (phases controlled explicitly via growth.k)
 
 prune:
   survival_chars: 150000000
